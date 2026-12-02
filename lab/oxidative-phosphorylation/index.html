@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oxidative Phosphorylation · The Lab · Sean Sooch</title>
+<meta name="description" content="A guided visual lesson: how the electron transport chain passes electrons to oxygen and stores their energy as a proton gradient, how ATP synthase spends it to make ATP, and what cyanide, carbon monoxide, uncouplers, an ATP synthase block and a lack of oxygen do to it.">
+<link rel="canonical" href="https://seansooch.dev/lab/oxidative-phosphorylation/">
+<meta property="og:title" content="Oxidative Phosphorylation">
+<meta property="og:description" content="Watch electrons step down the chain to oxygen, protons pile up behind the inner membrane and flow back through ATP synthase to make ATP, then see what fails when the chain, the gradient or the oxygen is blocked.">
+<meta property="og:url" content="https://seansooch.dev/lab/oxidative-phosphorylation/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/lab/kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="site-top">
+  <div class="site-top-in">
+    <a class="site-brand" href="/" aria-label="Sean Sooch, home">Sean Sooch</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-nav-home" href="/#work">Work</a>
+      <a href="/#writing">Writing</a>
+      <a href="/#films">Films</a>
+      <a href="/#editions">Editions</a>
+      <a class="site-nav-lab" href="/lab/" aria-current="true">The Lab</a>
+    </nav>
+  </div>
+</header>
+<main id="main" data-slug="oxidative-phosphorylation">
+  <div class="intro">
+    <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#cells-membranes-signals">Unit 9: Cells, membranes and signals</a> / Lesson 34</p>
+    <h1>Oxidative<br><span>phosphorylation.</span></h1>
+    <p class="lede">Your cells turn food and the oxygen you breathe into the energy they run on. Follow, one picture at a time, how tiny compartments inside each cell pass energy from food along a row of proteins to oxygen, store it like water behind a dam, and spend that store, then see what fails when the row, the store or the oxygen at the end is blocked.</p>
+    <p class="note">Educational, not for clinical use</p>
+    <div class="lx-plan" data-lx-plan></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Lesson views">
+    <button type="button" role="tab" id="tab-lesson" aria-controls="lesson" aria-selected="true">Lesson</button>
+    <button type="button" role="tab" id="tab-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1">Quiz</button>
+    <button type="button" role="tab" id="tab-summary" aria-controls="summary" aria-selected="false" tabindex="-1">Summary</button>
+    <button type="button" role="tab" id="tab-clinical" aria-controls="clinical" aria-selected="false" tabindex="-1">Clinical values</button>
+    <button type="button" role="tab" id="tab-explore" aria-controls="explore" aria-selected="false" tabindex="-1">Explore freely</button>
+  </div>
+
+  <section id="lesson" role="tabpanel" aria-labelledby="tab-lesson">
+    <article data-step="1" data-step-title="Cells run on ATP" data-kind="cell">
+      <p class="eyebrow">Where the energy is made</p>
+      <h2 tabindex="-1">Cells run on ATP</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The active work a cell does, from moving to building proteins, is paid for with <dfn data-part="atp">ATP</dfn>, a small molecule that carries usable energy, like a charged battery. Most of a cell's ATP is made inside <dfn data-part="mito">mitochondria</dfn>, small bean-shaped compartments in the cell that use the oxygen we breathe. This lesson follows how they do it.</p>
+    </article>
+    <article data-step="2" data-step-title="Inside a mitochondrion" data-kind="mito" hidden>
+      <p class="eyebrow">Where the energy is made</p>
+      <h2 tabindex="-1">Inside a mitochondrion</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">A mitochondrion has two membranes. A smooth <dfn data-part="outer">outer membrane</dfn> wraps it; the <dfn data-part="inner">inner membrane</dfn> is folded many times, which gives it room for a lot of machinery. Inside the inner membrane is the <dfn data-part="matrix">matrix</dfn>, a thick fluid. The narrow gap between the two membranes is the <dfn data-part="ims">intermembrane space</dfn>. Everything in this lesson happens across the inner membrane.</p>
+    </article>
+    <article data-step="3" data-step-title="Food hands over electrons" data-kind="carriers" hidden>
+      <p class="eyebrow">Where the energy is made</p>
+      <h2 tabindex="-1">Food hands over electrons</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Atoms hold <dfn data-part="electron">electrons</dfn>, tiny particles with a negative charge. Breaking down food, such as sugar and fat, strips electrons off it and loads them onto carrier molecules, chiefly <dfn data-part="nadh">NADH</dfn>. NADH brings them to the first protein in the inner membrane and hands them over. From here on, the picture shows a short stretch of the inner membrane, seen edge-on.</p>
+    </article>
+    <article data-step="4" data-step-title="A chain of proteins in the inner membrane" data-kind="chain" hidden>
+      <p class="eyebrow">The electron transport chain</p>
+      <h2 tabindex="-1">A chain of proteins in the inner membrane</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Set in the inner membrane is the <dfn data-part="chain">electron transport chain</dfn>: a row of large proteins called complexes, numbered I to IV, with small carriers that shuttle electrons between them. Electrons pass from NADH to complex I, on to complex III, then to complex IV, the last one, which hands them to oxygen. Complex II, a side entrance for electrons from other fuels, is left out of the picture.</p>
+    </article>
+    <article data-step="5" data-step-title="Electrons step downhill" data-kind="downhill" hidden>
+      <p class="eyebrow">The electron transport chain</p>
+      <h2 tabindex="-1">Electrons step downhill</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Each complex holds electrons a little more tightly than the one before, so passing them on is like walking down a staircase: every step down <dfn data-part="steps">releases some energy</dfn>. Releasing it in small steps, rather than all at once, lets the cell catch it instead of losing it all as heat. The big steps come at complexes I, III and IV.</p>
+    </article>
+    <article data-step="6" data-step-title="Oxygen takes the electrons at the end" data-kind="oxygen" hidden>
+      <p class="eyebrow">The electron transport chain</p>
+      <h2 tabindex="-1">Oxygen takes the electrons at the end</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">At the bottom of the staircase, complex IV hands the electrons to <dfn data-part="oxygen">oxygen</dfn>. Oxygen also picks up <dfn data-part="proton">protons</dfn>, the positively charged centres of hydrogen atoms, from the matrix and becomes <dfn data-part="water">water</dfn>. Oxygen is the <dfn data-part="oxygen">final electron acceptor</dfn>: without it, electrons have nowhere to go, which is why we breathe. ATP is what their energy pays for, not where the electrons end up.</p>
+    </article>
+    <article data-step="7" data-step-title="The energy pumps protons out" data-kind="pumping" hidden>
+      <p class="eyebrow">The electron transport chain</p>
+      <h2 tabindex="-1">The energy pumps protons out</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Complexes I, III and IV use the energy their electrons release as <dfn data-part="pumps">proton pumps</dfn>: they push protons out of the matrix, across the inner membrane, into the intermembrane space. The membrane does not let protons back through on their own, so they pile up outside, a few more with every electron that passes.</p>
+    </article>
+    <article data-step="8" data-step-title="A gradient stores the energy" data-kind="gradient" hidden>
+      <p class="eyebrow">Spending the gradient</p>
+      <h2 tabindex="-1">A gradient stores the energy</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Now there are far more protons outside the matrix than inside it, and more positive charge too. That difference across the inner membrane is a <dfn data-part="gradient">proton gradient</dfn>. It stores energy like water held behind a dam: the protons would rush back into the matrix if given a way. The shaded band shows how big the store is.</p>
+    </article>
+    <article data-step="9" data-step-title="ATP synthase: protons turn a rotor" data-kind="synthase" hidden>
+      <p class="eyebrow">Spending the gradient</p>
+      <h2 tabindex="-1">ATP synthase: protons turn a rotor</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The way back is <dfn data-part="synthase">ATP synthase</dfn>, a protein machine in the inner membrane. Protons flowing down their gradient through its channel turn its <dfn data-part="rotor">rotor</dfn>, like water turning a mill wheel. The turning stalk works the head in the matrix, which joins a <dfn>phosphate</dfn>, a small group of phosphorus and oxygen atoms, onto ADP, which is ATP missing its last phosphate, to make <dfn data-part="atp">ATP</dfn>.</p>
+    </article>
+    <article data-step="10" data-step-title="Chain and synthase run together" data-kind="coupling" hidden>
+      <p class="eyebrow">Spending the gradient</p>
+      <h2 tabindex="-1">Chain and synthase run together</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Pumping out and flowing back are linked, or <dfn>coupled</dfn>: the chain can only pump as fast as protons return, because a steeper gradient pushes back against the pumps. When a cell uses more ATP, ATP synthase runs faster, the gradient eases and the chain speeds up. Making ATP this way, powered by electrons passed to oxygen, is <dfn>oxidative phosphorylation</dfn>.</p>
+    </article>
+    <article data-step="11" data-step-title="A small leak gives off heat" data-kind="leak" hidden>
+      <p class="eyebrow">Spending the gradient</p>
+      <h2 tabindex="-1">A small leak gives off heat</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The inner membrane is not perfectly sealed. A few protons <dfn data-part="leak">leak</dfn> back across it without passing through ATP synthase. Their share of the gradient's energy makes no ATP; it is released as <dfn data-part="heat">heat</dfn>. Normally this leak is small, so most of the energy ends up in ATP.</p>
+    </article>
+    <article data-step="12" data-step-title="Four things to watch" data-kind="dials" hidden>
+      <p class="eyebrow">Spending the gradient</p>
+      <h2 tabindex="-1">Four things to watch</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The bars under the picture track four things the next steps change: <dfn data-part="bar-flow">oxygen use</dfn>, which rises and falls with the flow of electrons, since every electron ends on oxygen; the size of the proton gradient; how fast ATP is made; and the heat from leaking protons. Dashed outlines mark normal. The bars come from a simple teaching model, not from a patient.</p>
+    </article>
+    <article data-step="13" data-step-title="Cyanide: complex IV blocked" data-kind="cyanide" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Cyanide: complex IV blocked</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn data-part="drug">Cyanide</dfn>, a poison found in some smoke, binds complex IV, the last protein of the chain. Electrons can no longer reach oxygen, so they back up along the chain and it stops. No flow means no pumping: the few protons that leak back drain the gradient, and ATP synthase has nothing to spend. Oxygen is still in the blood, but the cells cannot use it.</p>
+    </article>
+    <article data-step="14" data-step-title="Carbon monoxide: a partial complex IV block in the model" data-kind="carbonmonoxide" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Carbon monoxide: a partial complex IV block in the model</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Carbon monoxide, a gas from burning fuel, takes oxygen's seats on <dfn>hemoglobin</dfn>, the oxygen carrier in red blood cells (<a href="/lab/oxygen-hemoglobin-dissociation/">Lesson 9</a>). This lesson also assumes it partly blocks <dfn data-part="chain">complex IV</dfn>; the sources it quotes do not state that, so treat it as illustrative. With that block, the chain slows: oxygen use and ATP fall to about 70 percent of normal and the gradient sags a little.</p>
+    </article>
+    <article data-step="15" data-step-title="Uncouplers: the gradient spent as heat" data-kind="uncoupler" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Uncouplers: the gradient spent as heat</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">An <dfn data-part="leak">uncoupler</dfn>, such as the poison dinitrophenol, makes the inner membrane leaky to protons. They pour back without passing through ATP synthase, so the gradient weakens and can no longer drive it: ATP stops. Nothing holds the chain back now, so it runs faster and oxygen use rises, here to nearly four times normal. Since ATP cannot be formed, the energy from electron transport is lost as heat.</p>
+    </article>
+    <article data-step="16" data-step-title="ATP synthase blocked" data-kind="synthaseblock" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">ATP synthase blocked</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn data-part="drug">Oligomycin</dfn>, a poison used in research, plugs the proton channel of ATP synthase. Protons cannot flow back through it, so ATP synthesis stops. Trapped protons pile up and the gradient rises a little. Pushing against that steeper gradient, the pumps barely move, so electron flow and oxygen use fall almost to nothing, here about 6 percent of normal: the opposite of an uncoupler.</p>
+    </article>
+    <article data-step="17" data-step-title="No oxygen as the final acceptor" data-kind="nooxygen" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">No oxygen as the final acceptor</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">When blood flow to a tissue stops, as in a heart attack or a stroke, no oxygen reaches its mitochondria. The chain is undamaged, but with no final electron acceptor the electrons back up and stop, just as with cyanide: no pumping, the gradient drains, no ATP from the chain. Cells fall back on a slower route that makes a little ATP without oxygen, breaking sugar only partway down, to <dfn>lactic acid</dfn>.</p>
+    </article>
+
+    <div class="step-nav">
+      <button type="button" data-step-back disabled>← Back</button>
+      <span data-step-progress aria-live="polite">Step 1 of 17</span>
+      <button type="button" data-step-next>Next →</button>
+    </div>
+    <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Sizes, counts and speeds are illustrative, and the bars come from a simple teaching model.</p>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></section>
+
+  <section id="summary" role="tabpanel" aria-labelledby="tab-summary" hidden></section>
+
+  <section id="clinical" role="tabpanel" aria-labelledby="tab-clinical" hidden>
+    <h2>Reference values, beside the model.</h2>
+    <p id="disclaimer" class="disclaimer">Loading reference values…</p>
+    <div class="cv-top">
+      <div id="clinical-visual" class="visual"></div>
+      <div class="cv-controls">
+        <div>
+          <label for="clinical-state">Show a drug or state</label>
+          <select id="clinical-state"><option value="baseline">Normal cell</option></select>
+        </div>
+        <div>
+          <button type="button" id="clinical-reset">Back to normal</button>
+        </div>
+      </div>
+    </div>
+    <p id="state-summary" class="state-summary" aria-live="polite">Normal cell.</p>
+    <details class="lx-fine">
+      <summary>The cited evidence for this state</summary>
+      <div id="state-evidence" class="model-note"></div>
+    </details>
+    <details class="lx-fine">
+      <summary>How to read these bars</summary>
+      <p>The grey-blue band is the cited typical adult range. The blue line is the lesson's teaching model: it starts at an illustrative point inside the range and moves when you pick a state here or change a control in Explore freely. In the model only carbon monoxide moves arterial saturation: cyanide, uncouplers and an ATP synthase block act inside the cell, and the "no oxygen" state takes oxygen away at the tissue, as when its blood flow stops. The model's oxygen use, gradient, ATP and heat are relative teaching numbers with no reference range, so they appear in the picture, not as rows here. Arrows appear only where a quoted source states the direction. Where none does, the line under a value names the model's own assumption as an assumption, not as cited evidence.</p>
+    </details>
+    <div id="value-rows"></div>
+    <h3>Sources</h3>
+    <ul id="sources"></ul>
+    <p id="load-error" class="load-error" hidden></p>
+  </section>
+
+  <section id="explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
+    <h2>Block the chain. Watch what follows.</h2>
+    <p class="model-intro">An illustrative teaching model of one stretch of the inner membrane. Change the oxygen supply or add a poison, and see the electron flow, the proton gradient, ATP and heat settle to a new balance, drawn over dashed outlines of normal.</p>
+    <div class="explore-grid">
+      <div id="explore-visual" class="visual"></div>
+      <div class="controls">
+        <fieldset>
+          <legend>Oxygen and the chain</legend>
+          <label for="oxygen">Oxygen reaching the mitochondria <output id="oxygen-out" for="oxygen"></output></label>
+          <input id="oxygen" type="range" min="0" max="100" step="5" value="100">
+          <label for="cyanide">Cyanide (complex IV block) <output id="cyanide-out" for="cyanide"></output></label>
+          <input id="cyanide" type="range" min="0" max="100" step="5" value="0">
+          <label for="co">Carbon monoxide (assumed partial complex IV block) <output id="co-out" for="co"></output></label>
+          <input id="co" type="range" min="0" max="100" step="5" value="0">
+        </fieldset>
+        <fieldset>
+          <legend>The gradient</legend>
+          <label for="uncoupler">Uncoupler (proton leak) <output id="uncoupler-out" for="uncoupler"></output></label>
+          <input id="uncoupler" type="range" min="0" max="100" step="5" value="0">
+          <label for="synthase">ATP synthase block <output id="synthase-out" for="synthase"></output></label>
+          <input id="synthase" type="range" min="0" max="100" step="5" value="0">
+        </fieldset>
+        <button type="button" id="reset">Reset to normal</button>
+      </div>
+    </div>
+    <p id="model-results" class="model-results" aria-live="polite"></p>
+    <details>
+      <summary>How this teaching model works</summary>
+      <p>The chain pushes protons out of the matrix as fast as electrons can reach oxygen, but the gradient it builds pushes back, so pumping slows as the gradient grows. Oxygen reaching the mitochondria and cyanide (which blocks complex IV) set how hard the chain can push. Carbon monoxide is assumed here to partly block complex IV, which the quoted sources do not state. Its effect on hemoglobin only moves the saturation marker in Clinical values; the model does not feed that lower saturation into the chain.</p>
+      <p>Protons come back two ways. Through ATP synthase they make ATP, but only once the gradient is strong enough to turn it. Through a small leak they make heat. An uncoupler widens the leak; an ATP synthase block closes the synthase.</p>
+      <p>The model finds the gradient at which the protons pumped out equal the protons coming back. Oxygen use equals the electron flow, since every electron ends on oxygen. Every figure is relative to the normal cell; none is a measured value. The model leaves out complex II, the other fuels, the cell's back-up route without oxygen and how the body responds over time.</p>
+    </details>
+  </section>
+
+  <footer>Lesson 34 of The Lab · Added 2026-12-02 · <a href="/lab/">All lessons</a></footer>
+</main>
+</body>
+</html>

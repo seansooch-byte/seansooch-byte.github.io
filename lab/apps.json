@@ -815,5 +815,20 @@
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
     }
+  },
+  {
+    "slug": "oxidative-phosphorylation",
+    "title": "Oxidative Phosphorylation",
+    "date": "2026-12-02",
+    "description": "How the electron transport chain stores energy as a proton gradient and ATP synthase spends it, and what fails when the chain, the gradient or the oxygen at the end is blocked.",
+    "category": "medicine",
+    "builder": {
+      "tool": "Claude Code",
+      "model": "claude-opus-4-8"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]

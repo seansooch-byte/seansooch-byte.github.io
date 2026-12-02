@@ -1,0 +1,5 @@
+/* Lesson 34: only what this lesson's own pictures and tabs need. Everything else is /lab/kit/kit.css. */
+/* The cited evidence under the Clinical values state picker: one quote per paragraph, its location muted. */
+#state-evidence p{margin:6px 0}
+#state-evidence span{color:var(--muted)}
+#model-results b{font-weight:600}
