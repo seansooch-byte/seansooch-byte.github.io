@@ -1,0 +1,123 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "about": "Every reference number and every arrow rests on a verbatim excerpt, quoted with its section. A direction the excerpts do not state is left out of a state's shifts and shown as not stated. The teaching model's starting point is in modelBaseline: an illustrative choice, not a reference value.",
+  "modelBaseline": {
+    "about": "Where the illustrative teaching model starts: a saturation chosen inside the cited range. The model's flows (oxygen use, gradient, ATP, heat) are relative teaching numbers with no reference range, so they are not shown here as clinical values.",
+    "sao2": 97
+  },
+  "sources": {
+    "openstaxBio2e": "Clark MA, Douglas M, Choi J. Biology 2e. Houston (TX): OpenStax, Rice University; 2018. Sections 7.4 (Oxidative Phosphorylation) and 39.4 (Transport of Gases in Human Bodily Fluids).",
+    "openstaxBioAP": "Zedalis J, Eggebrecht J. Biology for AP Courses. Houston (TX): OpenStax, Rice University; 2018. Section 7.4 (Oxidative Phosphorylation). https://openstax.org/books/biology-ap-courses/pages/7-4-oxidative-phosphorylation",
+    "openstaxAP2e": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Sections 22.5 (Transport of Gases) and 24.2 (Carbohydrate Metabolism).",
+    "symersky2012": "Symersky J, Osowski D, Walters DE, Mueller DM. Oligomycin frames a common drug-binding site in the ATP synthase. Proc Natl Acad Sci USA. 2012;109(35):13961-13965. Open access: https://pmc.ncbi.nlm.nih.gov/articles/PMC3435195/",
+    "brandNicholls2011": "Brand MD, Nicholls DG. Assessing mitochondrial dysfunction in cells. Biochem J. 2011;435(2):297-312. Open access: https://pmc.ncbi.nlm.nih.gov/articles/PMC3076726/ (section: Cell respiratory control, on inhibiting the ATP synthase with oligomycin)."
+  },
+  "values": [
+    {
+      "id": "sao2", "label": "Hemoglobin oxygen saturation, arterial blood", "unit": "%",
+      "low": 95, "high": 99, "typical": null, "display": "95 to 99", "decimals": 0,
+      "source": "openstaxAP2e", "where": "Section 22.5 Transport of Gases, Function of Hemoglobin",
+      "excerpt": "In a healthy individual with normal hemoglobin levels, hemoglobin saturation generally ranges from 95 percent to 99 percent.",
+      "modelKey": "sao2",
+      "note": "How much of the blood's hemoglobin carries oxygen to the tissues, where the chain uses it. In the teaching model only carbon monoxide moves it."
+    }
+  ],
+  "states": [
+    {
+      "id": "baseline", "label": "Normal cell", "kind": "physiologic",
+      "summary": "Electrons flow down the chain to oxygen, the chain pumps protons out of the matrix, and protons flowing back through ATP synthase make ATP.",
+      "shifts": { "sao2": "none" },
+      "source": "openstaxAP2e", "where": "Section 22.5 Transport of Gases, Function of Hemoglobin",
+      "evidence": [
+        { "source": "openstaxAP2e", "where": "Section 22.5 Transport of Gases, Function of Hemoglobin",
+          "excerpt": "In a healthy individual with normal hemoglobin levels, hemoglobin saturation generally ranges from 95 percent to 99 percent." },
+        { "source": "openstaxBio2e", "where": "Section 7.4 Oxidative Phosphorylation, Chemiosmosis",
+          "excerpt": "In chemiosmosis, the free energy from the series of redox reactions just described is used to pump hydrogen ions (protons) across the mitochondrial membrane." },
+        { "source": "openstaxBio2e", "where": "Section 7.4 Oxidative Phosphorylation, Figure 7.13 caption",
+          "excerpt": "ATP synthase is a complex, molecular machine that uses a proton (H+) gradient to form ATP from ADP and inorganic phosphate (Pi)." }
+      ],
+      "model": {}
+    },
+    {
+      "id": "cyanide", "label": "Cyanide (complex IV blocked)", "kind": "drug",
+      "summary": "Cyanide inhibits cytochrome c oxidase (complex IV), the protein at the end of the chain that hands electrons to oxygen.",
+      "shifts": {},
+      "modelAssumption": { "sao2": "none" },
+      "source": "openstaxBio2e", "where": "Section 7.4 Oxidative Phosphorylation, Figure 7.14 Visual Connection",
+      "evidence": [
+        { "source": "openstaxBio2e", "where": "Section 7.4 Oxidative Phosphorylation, Figure 7.14 Visual Connection",
+          "excerpt": "Cyanide inhibits cytochrome c oxidase, a component of the electron transport chain." },
+        { "source": "openstaxBio2e", "where": "Section 7.4 Oxidative Phosphorylation, Chemiosmosis",
+          "excerpt": "Thus, oxygen is the final electron acceptor in the electron transport chain." }
+      ],
+      "unstatedNote": "The quotes give the mechanism only; no allowed source quoted here states what cyanide does to arterial saturation, so no cited arrow is shown. The teaching model assumes it stays the same, because cyanide acts inside the cell rather than on hemoglobin, and holds its saturation marker steady: a model assumption, not a cited direction. The chain's own response, no electron flow, no pumping, the gradient draining and no ATP from the chain, follows from complex IV being the chain's last step and is the teaching model's output.",
+      "model": { "cyanide": 100 }
+    },
+    {
+      "id": "carbonmonoxide", "label": "Carbon monoxide (complex IV block assumed in the model)", "kind": "drug",
+      "summary": "Carbon monoxide takes oxygen's seats on hemoglobin, so the blood carries less oxygen.",
+      "shifts": {},
+      "modelAssumption": { "sao2": "down" },
+      "source": "openstaxBio2e", "where": "Section 39.4 Transport of Gases in Human Bodily Fluids, Carbon Monoxide Poisoning",
+      "evidence": [
+        { "source": "openstaxBio2e", "where": "Section 39.4 Transport of Gases in Human Bodily Fluids, Carbon Monoxide Poisoning",
+          "excerpt": "Carbon monoxide has a greater affinity for hemoglobin than oxygen. Therefore, when carbon monoxide is present, it binds to hemoglobin preferentially over oxygen. As a result, oxygen cannot bind to hemoglobin, so very little oxygen is transported through the body." }
+      ],
+      "unstatedNote": "The quoted excerpt is mechanism context from Biology 2e, which is not one of the reference sources this tab uses for clinical directions, so no cited arrow is shown for arterial saturation. The teaching model assumes it falls, because carbon monoxide takes seats on hemoglobin, and lowers its saturation marker: that is shown as a model assumption, not a cited direction. None of the allowed sources quoted here states that carbon monoxide blocks complex IV, so that is not asserted as a cited fact; it is the mechanism the lesson teaches and animates (the syllabus places carbon monoxide at complex IV), drawn as a partial block, and how far the chain slows is the teaching model's own illustrative output. The hemoglobin binding curve itself belongs to Lesson 9, Oxygen and Hemoglobin, so it is not redrawn here.",
+      "model": { "co": 100 }
+    },
+    {
+      "id": "uncoupler", "label": "Uncoupler (gradient spent as heat)", "kind": "drug",
+      "summary": "An uncoupler such as dinitrophenol makes the inner membrane leaky to protons, weakening the gradient that drives ATP synthase, so the energy from electron transport is lost as heat instead of making ATP.",
+      "shifts": {},
+      "modelAssumption": { "sao2": "none" },
+      "source": "openstaxBioAP", "where": "7.4 Oxidative Phosphorylation, Chemiosmosis, Think About It, Possible answers to Think About It questions, answer a",
+      "evidence": [
+        { "source": "openstaxBio2e", "where": "Section 7.4 Oxidative Phosphorylation, Figure 7.13 Visual Connection",
+          "excerpt": "Dinitrophenol (DNP) is an “uncoupler” that makes the inner mitochondrial membrane “leaky” to protons." },
+        { "source": "openstaxBioAP", "where": "7.4 Oxidative Phosphorylation, Chemiosmosis, Think About It, Possible answers to Think About It questions, answer a",
+          "excerpt": "Therefore, it weakens the proton concentration gradient that drives protons to pass through ATP synthase." },
+        { "source": "openstaxBioAP", "where": "7.4 Oxidative Phosphorylation, Chemiosmosis, Think About It, Possible answers to Think About It questions, answer a",
+          "excerpt": "Since ATP cannot be formed, the energy from electron transport is lost as heat." }
+      ],
+      "unstatedNote": "The quotes give the mechanism: a leaky membrane, a weaker gradient, no ATP and the energy lost as heat. No allowed source quoted here states what an uncoupler does to arterial saturation, so no cited arrow is shown. The teaching model assumes it stays the same, because an uncoupler acts in the inner membrane rather than on hemoglobin, and holds its saturation marker steady: a model assumption, not a cited direction. The faster electron flow and higher oxygen use are the teaching model's consequence of the gradient no longer holding the chain back.",
+      "model": { "uncoupler": 100 }
+    },
+    {
+      "id": "synthaseblock", "label": "ATP synthase blocked (oligomycin)", "kind": "drug",
+      "summary": "Oligomycin, a potent inhibitor of the mitochondrial ATP synthase, binds its c-ring at the proton channel and blocks proton flow through the enzyme, so the gradient can no longer drive ATP synthesis; respiration falls and the membrane potential rises slightly.",
+      "shifts": {},
+      "modelAssumption": { "sao2": "none" },
+      "source": "brandNicholls2011", "where": "Cell respiratory control: the best general measure of mitochondrial function in cell populations, subsection ATP turnover",
+      "evidence": [
+        { "source": "symersky2012", "where": "Abstract",
+          "excerpt": "Oligomycin has been recognized as a potent inhibitor of the mitochondrial ATP synthase since 1958 when it was reported by Henry Lardy et al." },
+        { "source": "symersky2012", "where": "Abstract",
+          "excerpt": "we propose that in the intact ATP synthase, oligomycin binds at the c-ring positioned at the proton channel and blocks proton translocation by blocking access to the essential carboxyl." },
+        { "source": "openstaxBio2e", "where": "Section 7.4 Oxidative Phosphorylation, Figure 7.13 caption",
+          "excerpt": "ATP synthase is a complex, molecular machine that uses a proton (H+) gradient to form ATP from ADP and inorganic phosphate (Pi)." },
+        { "source": "brandNicholls2011", "where": "Cell respiratory control: the best general measure of mitochondrial function in cell populations, subsection ATP turnover",
+          "excerpt": "The rate of mitochondrial ATP synthesis in a defined basal state can be estimated from the decrease in respiration on inhibiting the ATP synthase with oligomycin" },
+        { "source": "brandNicholls2011", "where": "Cell respiratory control: the best general measure of mitochondrial function in cell populations, subsection ATP turnover",
+          "excerpt": "Since ATP synthase inhibition results in a slight mitochondrial hyperpolarization and the proton leak is voltage-dependent, this approach underestimates ATP synthesis and exaggerates the proton leak prior to inhibition." }
+      ],
+      "unstatedNote": "The quotes establish both the mechanism and the directions the picture shows. Symersky 2012: oligomycin inhibits the ATP synthase and blocks proton flow through it; OpenStax Figure 7.13: the synthase is what turns the proton gradient into ATP, so ATP synthesis from the gradient stops. Brand and Nicholls 2011: when the ATP synthase is inhibited with oligomycin, respiration (oxygen use) falls, and the inhibition causes a slight mitochondrial hyperpolarization, that is, the membrane potential, the proton gradient, rises slightly. The picture's bars follow these: oxygen use falls almost to nothing and the gradient rises a little. No allowed source quoted here states what oligomycin does to arterial saturation, so no cited arrow is shown; the teaching model assumes it stays the same, because oligomycin acts on the synthase inside the cell rather than on hemoglobin, and holds its saturation marker steady: a model assumption, not a cited direction. Oligomycin is a research tool, not a medicine.",
+      "model": { "synthase": 100 }
+    },
+    {
+      "id": "nooxygen", "label": "No oxygen as the final acceptor", "kind": "disease",
+      "summary": "With no oxygen reaching the mitochondria, nothing takes the electrons at the end of the chain, so it stops, and cells fall back on fermentation to lactic acid.",
+      "shifts": {},
+      "modelAssumption": { "sao2": "none" },
+      "source": "openstaxBio2e", "where": "Section 7.4 Oxidative Phosphorylation, Chemiosmosis",
+      "evidence": [
+        { "source": "openstaxBio2e", "where": "Section 7.4 Oxidative Phosphorylation, Chemiosmosis",
+          "excerpt": "Thus, oxygen is the final electron acceptor in the electron transport chain." },
+        { "source": "openstaxAP2e", "where": "Section 24.2 Carbohydrate Metabolism, Anaerobic Respiration",
+          "excerpt": "When oxygen is limited or absent, pyruvate enters an anaerobic pathway called fermentation. In these reactions, pyruvate can be converted into lactic acid." }
+      ],
+      "unstatedNote": "The teaching model takes the oxygen away at the tissue, as when its blood flow stops locally. No allowed source quoted here states what that does to arterial (systemic) saturation, so no cited arrow is shown. The model assumes it stays the same, because a local loss of blood flow does not change how oxygen loads onto hemoglobin in the lungs, and holds its saturation marker steady: a model assumption, not a cited direction.",
+      "model": { "oxygen": 0 }
+    }
+  ]
+}

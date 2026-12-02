@@ -1,0 +1,191 @@
+{
+  "minutes": 26,
+  "prerequisites": ["oxygen-hemoglobin-dissociation", "enzyme-kinetics-inhibitors"],
+  "objectives": [
+    "Trace electrons from NADH along the electron transport chain to oxygen, and name oxygen as the final electron acceptor.",
+    "Explain how the chain stores energy as a proton gradient across the inner membrane and how ATP synthase spends that gradient to make ATP.",
+    "Predict what cyanide, carbon monoxide and a lack of oxygen do to oxygen use, the proton gradient and ATP.",
+    "Tell an uncoupler apart from an ATP synthase block by what each does to oxygen use, the gradient, ATP and heat."
+  ],
+  "checks": {
+    "cyanide": {
+      "prompt": "Cyanide blocks complex IV, the last protein of the chain, the one that hands electrons to oxygen. What happens to the flow of electrons and to ATP?",
+      "choices": [
+        "Electrons back up and stop, the pumps stop, the gradient drains away and ATP stops",
+        "Electrons skip complex IV and go straight to oxygen, so nothing changes",
+        "Electrons keep flowing, but the energy is lost as heat",
+        "Only ATP synthase stops; the chain keeps pumping as before"
+      ],
+      "answer": 0,
+      "why": "With the last step blocked, electrons have nowhere to go, so they back up along the whole chain and it stops. No flow means no pumping; the few protons that leak back drain the gradient, and ATP synthase has nothing left to spend. In this model oxygen use and ATP both fall to zero."
+    },
+    "carbonmonoxide": {
+      "prompt": "This lesson's model assumes carbon monoxide partly blocks complex IV (the sources it quotes do not state this; its known effect is taking oxygen's place on hemoglobin). With that partial block, what happens to the chain?",
+      "choices": [
+        "It slows: oxygen use and ATP both fall, here to about 70 percent of normal",
+        "It speeds up to make up for the block",
+        "It stops completely, exactly as with a full cyanide block",
+        "Nothing changes, because complexes I and III still work"
+      ],
+      "answer": 0,
+      "why": "In the model, carbon monoxide blocks only part of complex IV, so the chain slows rather than stops: electrons move through more slowly, the pumps slow, the gradient sags a little (to about 88 percent here) and ATP falls to about 71 percent. A near-complete block, like cyanide, would stop the chain instead. The complex IV block is the lesson's illustrative assumption, not a quoted fact."
+    },
+    "uncoupler": {
+      "prompt": "An uncoupler, such as dinitrophenol, makes the inner membrane leaky to protons, so they flow back without passing through ATP synthase. What happens?",
+      "choices": [
+        "The gradient falls, ATP stops, the chain runs faster and the energy is lost as heat",
+        "The gradient rises and the chain stops",
+        "The chain stops and no heat is made",
+        "ATP rises, because protons return faster"
+      ],
+      "answer": 0,
+      "why": "Protons pour back through the leak, so the gradient falls (to a little over half here) and is too weak to turn ATP synthase. Nothing holds the chain back any more, so it runs faster: oxygen use rises to nearly four times normal. Since ATP cannot be made, the energy from electron transport is released as heat."
+    },
+    "synthaseblock": {
+      "prompt": "Oligomycin, a research poison, plugs the proton channel of ATP synthase, so protons cannot flow back through it. What happens to ATP, the gradient and oxygen use?",
+      "choices": [
+        "ATP stops, the gradient rises a little and oxygen use falls almost to nothing",
+        "ATP stops, the gradient collapses and oxygen use rises",
+        "ATP keeps being made, because the chain still pumps",
+        "Oxygen use stays normal and the extra energy is lost as heat"
+      ],
+      "answer": 0,
+      "why": "With the only big way back closed, ATP synthesis stops and protons pile up, so the gradient rises a little (about 14 percent here). The pumps now push against that steeper gradient and barely move, so electron flow and oxygen use fall to about 6 percent of normal. That fall is the opposite of an uncoupler."
+    },
+    "nooxygen": {
+      "prompt": "Blood flow to some tissue stops, so no oxygen reaches its mitochondria. The chain itself is undamaged. What happens to electron flow and ATP?",
+      "choices": [
+        "Electrons back up and stop, so the gradient drains and ATP from the chain stops, as with cyanide",
+        "ATP synthase takes over as the electron acceptor",
+        "The chain keeps running on the gradient that is left",
+        "Electron flow speeds up to find more oxygen"
+      ],
+      "answer": 0,
+      "why": "Oxygen is the final electron acceptor. With none, complex IV has nowhere to send electrons, so the chain stops just as it does with cyanide: no pumping, the gradient drains, no ATP from this route. Cells fall back on making a little ATP without oxygen, turning pyruvate into lactic acid."
+    }
+  },
+  "quiz": [
+    {
+      "id": "final-acceptor",
+      "objective": 1,
+      "step": "oxygen",
+      "stem": "What takes the electrons at the very end of the electron transport chain?",
+      "choices": [
+        "Oxygen, which becomes water",
+        "ATP, which stores them",
+        "NADH, which carries them back",
+        "ATP synthase, which spins with them"
+      ],
+      "answer": 0,
+      "why": "Complex IV hands the electrons to oxygen, which picks up protons and becomes water: oxygen is the final electron acceptor. ATP is the product the gradient pays for, not the final electron acceptor, and ATP synthase runs on protons, not electrons."
+    },
+    {
+      "id": "electron-source",
+      "objective": 1,
+      "step": "carriers",
+      "stem": "Where do the electrons that enter the chain come from?",
+      "choices": [
+        "From food, carried to the chain by NADH",
+        "From oxygen, which gives them up at complex IV",
+        "From ATP, which is broken down to free them",
+        "From protons, which turn into electrons in the membrane"
+      ],
+      "answer": 0,
+      "why": "Breaking down food loads electrons onto carriers such as NADH, which hand them to complex I. Oxygen is where electrons end up, not where they start, and protons and electrons are different particles."
+    },
+    {
+      "id": "pumping",
+      "objective": 2,
+      "step": "pumping",
+      "stem": "What does the chain do with the energy its electrons release?",
+      "choices": [
+        "Pumps protons out of the matrix into the intermembrane space",
+        "Joins ADP and phosphate into ATP directly",
+        "Pumps protons from the intermembrane space into the matrix",
+        "Heats the cell, and nothing else"
+      ],
+      "answer": 0,
+      "why": "Complexes I, III and IV use the energy to pump protons out of the matrix, building a gradient. The chain makes no ATP itself: ATP synthase does, when protons flow back in. Pumping into the matrix is the direction ATP synthase lets them return."
+    },
+    {
+      "id": "synthase-power",
+      "objective": 2,
+      "step": "synthase",
+      "stem": "What turns the rotor of ATP synthase?",
+      "choices": [
+        "Protons flowing back into the matrix down their gradient",
+        "Electrons arriving from complex IV",
+        "Oxygen binding to the enzyme's head",
+        "ATP being broken down in the matrix"
+      ],
+      "answer": 0,
+      "why": "ATP synthase is driven by the proton gradient: protons flow back through its channel, turn the rotor, and the rotation drives the head to join ADP and phosphate into ATP. Electrons and oxygen never touch it; they act only on the chain."
+    },
+    {
+      "id": "cyanide-scenario",
+      "objective": 3,
+      "step": "cyanide",
+      "stem": "A person breathes smoke from a fire that contains cyanide. Their blood still carries plenty of oxygen. Why are their cells short of ATP?",
+      "choices": [
+        "Complex IV is blocked, so the chain cannot hand electrons to oxygen and stops",
+        "Their hemoglobin cannot carry oxygen",
+        "Cyanide makes the membrane leak protons, wasting the gradient as heat",
+        "Cyanide destroys the ATP their cells have already made"
+      ],
+      "answer": 0,
+      "why": "Cyanide blocks complex IV, so oxygen is there but cannot be used: electrons back up, pumping stops and ATP synthase has no gradient to spend. Carrying less oxygen is carbon monoxide's effect on hemoglobin; a proton leak is an uncoupler's."
+    },
+    {
+      "id": "co-vs-cyanide",
+      "objective": 3,
+      "step": "carbonmonoxide",
+      "stem": "This lesson's model assumes carbon monoxide partly blocks complex IV, the protein cyanide blocks (an assumption its quoted sources do not state). In the model, how do their effects on the chain differ?",
+      "choices": [
+        "Carbon monoxide partly blocks complex IV and slows the chain; cyanide blocks it almost completely and stops it",
+        "Carbon monoxide stops the chain; cyanide only slows it",
+        "Both speed the chain up and make heat",
+        "Carbon monoxide blocks ATP synthase; cyanide blocks complex I"
+      ],
+      "answer": 0,
+      "why": "In the model, carbon monoxide blocks only part of complex IV, so the chain slows (to about 70 percent here), while cyanide blocks it almost completely and the chain stops. The partial block is the lesson's illustrative assumption; carbon monoxide's quoted effect is taking oxygen's place on hemoglobin."
+    },
+    {
+      "id": "heat-from-leak",
+      "objective": 4,
+      "step": "uncoupler",
+      "stem": "A person takes dinitrophenol, an uncoupler. Why does their body temperature tend to rise?",
+      "choices": [
+        "Protons leak back without making ATP, so the energy from electron transport is released as heat",
+        "Their chain stops, and stopped mitochondria give off heat",
+        "ATP synthase spins faster and makes extra ATP, which is burned as heat",
+        "Their blood carries less oxygen"
+      ],
+      "answer": 0,
+      "why": "An uncoupler lets protons back across the membrane without passing through ATP synthase. The chain races to keep pumping, but ATP cannot be formed, so the energy is lost as heat. The chain speeds up rather than stops, and ATP falls rather than rises."
+    },
+    {
+      "id": "tell-apart",
+      "objective": 4,
+      "step": "synthaseblock",
+      "stem": "Two poisons both stop ATP synthesis in mitochondria. With poison X, oxygen use rises; with poison Y, it falls almost to nothing. Which is which?",
+      "choices": [
+        "X is an uncoupler; Y blocks ATP synthase",
+        "X blocks ATP synthase; Y is an uncoupler",
+        "Both block complex IV",
+        "X is cyanide; Y is carbon monoxide"
+      ],
+      "answer": 0,
+      "why": "An uncoupler drains the gradient, so nothing holds the chain back and oxygen use rises (nearly four times here). Blocking ATP synthase traps protons, the gradient rises a little and the chain barely moves (about 6 percent here). Cyanide and carbon monoxide lower oxygen use, so neither explains a rise."
+    }
+  ],
+  "takeaways": [
+    "Food hands electrons to carriers such as NADH; the electron transport chain in the inner mitochondrial membrane passes them from complex to complex down to oxygen.",
+    "Oxygen is the final electron acceptor: at complex IV it takes the electrons and protons and becomes water. ATP is what the chain's energy pays for, not where the electrons go.",
+    "The energy electrons release is used to pump protons out of the matrix, storing energy as a proton gradient across the inner membrane, like water behind a dam.",
+    "ATP synthase spends the gradient: protons flowing back through it turn its rotor, and the rotation drives the joining of ADP and phosphate into ATP. Normally ATP synthase is the main way back for protons, so the chain and synthase are coupled and keep pace; the normal small leak only gives off a little heat, while a large leak, such as a full-strength uncoupler, uncouples them, letting the chain run faster while no ATP is made.",
+    "Cyanide blocks complex IV and a lack of oxygen leaves it nothing to hand electrons to: either way electrons back up, the chain stops, the gradient drains and ATP from it stops.",
+    "Carbon monoxide takes oxygen's place on hemoglobin, so the blood carries less oxygen. This lesson also assumes it partly blocks complex IV, which its quoted sources do not state; with that illustrative block the chain slows.",
+    "An uncoupler lets protons leak back: the gradient falls, the chain runs faster, oxygen use rises, no ATP is made and the energy is lost as heat.",
+    "Blocking ATP synthase traps protons: no ATP, the gradient rises a little, and electron flow and oxygen use fall almost to nothing."
+  ]
+}
