@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glycolysis, Lactate and Lactic Acidosis · The Lab · Sean Sooch</title>
+<meta name="description" content="A guided visual lesson: how glucose is split to pyruvate, when pyruvate becomes lactate instead of entering the mitochondrion, why blood lactate is a balance between making and clearing, and how hard exercise, shock, a failing liver and metformin push it up, with a pyruvate dehydrogenase block shown in the teaching model.">
+<link rel="canonical" href="https://seansooch.dev/lab/glycolysis-lactate-lactic-acidosis/">
+<meta property="og:title" content="Glycolysis, Lactate and Lactic Acidosis">
+<meta property="og:description" content="Follow glucose to pyruvate, see when pyruvate turns to lactate, and watch blood lactate rise when making outruns clearing, one picture at a time.">
+<meta property="og:url" content="https://seansooch.dev/lab/glycolysis-lactate-lactic-acidosis/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/lab/kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="site-top">
+  <div class="site-top-in">
+    <a class="site-brand" href="/" aria-label="Sean Sooch, home">Sean Sooch</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-nav-home" href="/#work">Work</a>
+      <a href="/#writing">Writing</a>
+      <a href="/#films">Films</a>
+      <a href="/#editions">Editions</a>
+      <a class="site-nav-lab" href="/lab/" aria-current="true">The Lab</a>
+    </nav>
+  </div>
+</header>
+<main id="main" data-slug="glycolysis-lactate-lactic-acidosis">
+  <div class="intro">
+    <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#cells-membranes-signals">Unit 9: Cells, membranes and signals</a> / Lesson 35</p>
+    <h1>Glycolysis, lactate<br><span>and lactic acidosis.</span></h1>
+    <p class="lede">A cell splits glucose into pyruvate for a quick, small payoff of energy. See when pyruvate enters the mitochondrion and when it becomes lactate instead, why blood lactate is a balance between making and clearing, and what tips it into lactic acidosis.</p>
+    <p class="note">Educational, not for clinical use</p>
+    <div class="lx-plan" data-lx-plan></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Lesson views">
+    <button type="button" role="tab" id="tab-lesson" aria-controls="lesson" aria-selected="true">Lesson</button>
+    <button type="button" role="tab" id="tab-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1">Quiz</button>
+    <button type="button" role="tab" id="tab-summary" aria-controls="summary" aria-selected="false" tabindex="-1">Summary</button>
+    <button type="button" role="tab" id="tab-clinical" aria-controls="clinical" aria-selected="false" tabindex="-1">Clinical values</button>
+    <button type="button" role="tab" id="tab-explore" aria-controls="explore" aria-selected="false" tabindex="-1">Explore freely</button>
+  </div>
+
+  <section id="lesson" role="tabpanel" aria-labelledby="tab-lesson">
+    <article data-step="1" data-step-title="Glucose is the cell's ready fuel" data-kind="glucose">
+      <p class="eyebrow">Glycolysis</p>
+      <h2 tabindex="-1">Glucose is the cell's ready fuel</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn data-part="glucose">Glucose</dfn>, a sugar carried in the blood, is the body's most readily available fuel. A cell takes it in across its membrane into the <dfn data-part="cytoplasm">cytoplasm</dfn>, the watery inside of the cell. There the first stage of breaking it down for energy begins.</p>
+    </article>
+    <article data-step="2" data-step-title="Glycolysis splits glucose in two" data-kind="split" hidden>
+      <p class="eyebrow">Glycolysis</p>
+      <h2 tabindex="-1">Glycolysis splits glucose in two</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn data-part="glycolysis">Glycolysis</dfn> is a chain of reactions in the cytoplasm, each run by an enzyme, a protein that speeds up one chemical reaction. It splits one six-carbon glucose into two three-carbon molecules of <dfn data-part="pyruvate">pyruvate</dfn>. It needs no oxygen.</p>
+    </article>
+    <article data-step="3" data-step-title="A small, quick payoff: 2 ATP" data-kind="atp" hidden>
+      <p class="eyebrow">Glycolysis</p>
+      <h2 tabindex="-1">A small, quick payoff: 2 ATP</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Cells keep their energy ready to spend as <dfn data-part="atp">ATP</dfn>, the molecule they use to do work. Glycolysis spends 2 ATP to get started and makes 4, a net gain of only 2 ATP per glucose. That payoff is small, but it comes fast.</p>
+    </article>
+    <article data-step="4" data-step-title="Glycolysis needs NAD+ to keep going" data-kind="nad" hidden>
+      <p class="eyebrow">Glycolysis</p>
+      <h2 tabindex="-1">Glycolysis needs NAD+ to keep going</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Glycolysis also strips electrons off the sugar. A carrier, <dfn data-part="nad">NAD+</dfn>, picks them up and becomes <dfn data-part="nadh">NADH</dfn>: two per glucose. A cell holds only a small stock of NAD+, so unless NADH is turned back into NAD+, the stock runs out and glycolysis stalls. The next steps show the two ways a cell hands it back.</p>
+    </article>
+    <article data-step="5" data-step-title="With oxygen: pyruvate enters the mitochondrion" data-kind="mito" hidden>
+      <p class="eyebrow">Where pyruvate goes</p>
+      <h2 tabindex="-1">With oxygen: pyruvate enters the mitochondrion</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">With oxygen, most pyruvate moves into the <dfn data-part="mito">mitochondrion</dfn>, the cell's power plant. Inside it, the enzyme <dfn data-part="pdh">pyruvate dehydrogenase</dfn> (PDH) turns pyruvate into acetyl CoA, the fuel of the Krebs cycle: a loop of reactions that strips electrons off it. A chain of proteins passes those electrons on to oxygen, making many times more ATP and turning NADH back into NAD+ (<a href="/lab/oxidative-phosphorylation/">Lesson 34</a>).</p>
+    </article>
+    <article data-step="6" data-step-title="Without oxygen: pyruvate becomes lactate" data-kind="lactate" hidden>
+      <p class="eyebrow">Where pyruvate goes</p>
+      <h2 tabindex="-1">Without oxygen: pyruvate becomes lactate</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">When oxygen runs short, the mitochondrion cannot take pyruvate fast enough. The cytoplasm turns the extra into <dfn data-part="lactate">lactate</dfn>, made as lactic acid. That step turns NADH back into NAD+, so glycolysis keeps making its 2 ATP. This route is <dfn data-part="anaerobic">anaerobic glycolysis</dfn>: glycolysis without oxygen.</p>
+    </article>
+    <article data-step="7" data-step-title="Red blood cells always make lactate" data-kind="redcell" hidden>
+      <p class="eyebrow">Where pyruvate goes</p>
+      <h2 tabindex="-1">Red blood cells always make lactate</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn data-part="rbc">Red blood cells</dfn> carry oxygen but have no mitochondria, so their pyruvate has nowhere else to go: they make all their ATP by anaerobic glycolysis and give off lactate all the time. So some lactate is made every moment, even at rest with plenty of oxygen.</p>
+    </article>
+    <article data-step="8" data-step-title="Lactate leaves the cell for the blood" data-kind="blood" hidden>
+      <p class="eyebrow">Lactate in the blood</p>
+      <h2 tabindex="-1">Lactate leaves the cell for the blood</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Lactate does not stay in the cell. It moves out into the <dfn data-part="plasma">plasma</dfn>, the liquid part of the blood, which carries it away. The amount there, <dfn data-part="gauge">blood lactate</dfn>, is what a lab measures. At rest it stays low, because lactate is cleared as fast as it is made.</p>
+    </article>
+    <article data-step="9" data-step-title="The liver recycles lactate: the Cori cycle" data-kind="cori" hidden>
+      <p class="eyebrow">Lactate in the blood</p>
+      <h2 tabindex="-1">The liver recycles lactate: the Cori cycle</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Blood carries lactate to the <dfn data-part="liver">liver</dfn>, which turns it back into pyruvate or into new glucose, a process called <dfn>gluconeogenesis</dfn>. The new glucose returns in the blood to fuel the muscle again. This loop is the <dfn data-part="cori">Cori cycle</dfn>. In this lesson's model, the liver does all of the clearing.</p>
+    </article>
+    <article data-step="10" data-step-title="Blood lactate is a balance" data-kind="balance" hidden>
+      <p class="eyebrow">Lactate in the blood</p>
+      <h2 tabindex="-1">Blood lactate is a balance</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Blood lactate is like water in a sink. <dfn data-part="made">Production</dfn> by cells is the tap; <dfn data-part="cleared">clearance</dfn> by the liver is the drain, and it drains faster the fuller the sink. The level rises until clearing matches making, then holds. Whenever production outruns clearance, the level climbs to a new, higher balance.</p>
+    </article>
+    <article data-step="11" data-step-title="Lactic acid uses up bicarbonate" data-kind="acid" hidden>
+      <p class="eyebrow">Lactate in the blood</p>
+      <h2 tabindex="-1">Lactic acid uses up bicarbonate</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Lactic acid lets go of a <dfn data-part="h">hydrogen ion</dfn>, a tiny charged particle that makes blood more acidic, and leaves lactate. <dfn data-part="bicarbonate">Bicarbonate</dfn>, the blood's main buffer, mops each one up and is used up doing it. <dfn data-part="ph">pH</dfn> is the scale of acidity: lower is more acidic. As bicarbonate falls, pH falls (<a href="/lab/acid-base/">Lesson 11</a>).</p>
+    </article>
+    <article data-step="12" data-step-title="Hyperlactatemia and lactic acidosis" data-kind="thresholds" hidden>
+      <p class="eyebrow">Lactate in the blood</p>
+      <h2 tabindex="-1">Hyperlactatemia and lactic acidosis</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn data-part="hyper">Hyperlactatemia</dfn> is elevated blood lactate: in the source's words, lactate levels above <span data-cv-ref="lactateHyper">the hyperlactatemia threshold</span> without associated acidosis. <dfn data-part="acidosis">Lactic acidosis</dfn> is a serum lactate above <span data-cv-ref="lactateAcidosis">the lactic acidosis threshold</span>, often accompanied by a blood pH below <span data-cv-ref="lactateAcidosis.ph">its cited cutoff</span> and bicarbonate below <span data-cv-ref="lactateAcidosis.hco3">its cited cutoff</span>. In the picture the model's lactate first passes the first line with pH still in range, then the second, and pH falls below its normal range.</p>
+    </article>
+    <article data-step="13" data-step-title="Anaerobic glycolysis: a hard sprint" data-kind="anaerobic" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Anaerobic glycolysis: a hard sprint</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">In a hard sprint, muscles use ATP faster than oxygen can reach their mitochondria. Glycolysis speeds up, the mitochondria take what they can, and the extra pyruvate becomes lactate: a third of it in this lesson's model. Production outruns the liver: in the model blood lactate climbs past the lactic acidosis line and pH dips below its normal range, a temporary metabolic acidosis that settles once the sprint ends and the liver catches up.</p>
+    </article>
+    <article data-step="14" data-step-title="Pyruvate dehydrogenase block" data-kind="pdh" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Pyruvate dehydrogenase block</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">What if pyruvate dehydrogenase is partly blocked? The cited sources name the enzyme's job but state no effect of a block, so this step shows only what this lesson's model does. With the enzyme at under a third of its rate and plenty of oxygen, the model converts about a third of pyruvate in the mitochondrion; the rest becomes lactate, about two thirds, and blood lactate climbs past the lactic acidosis line.</p>
+    </article>
+    <article data-step="15" data-step-title="Shock: too little blood flow" data-kind="shock" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Shock: too little blood flow</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">In <dfn>shock</dfn>, blood flow to the tissues is too low to meet their needs, from heavy blood loss, severe infection (sepsis) or a failing heart. Less oxygen reaches the mitochondria, so more pyruvate becomes lactate: in this lesson's model, more than half of it. Production outruns clearance and, in the model, blood lactate climbs past the lactic acidosis line. A raised lactate is part of how septic shock is recognised.</p>
+    </article>
+    <article data-step="16" data-step-title="Impaired hepatic clearance" data-kind="liver" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Impaired hepatic clearance</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">A failing liver clears lactate slowly: in this lesson's model, at under a third of its normal rate. Tissues make lactate as usual, so the level rises until the slower drain matches the tap again: in the model, about three times normal, above the hyperlactatemia line but below the lactic acidosis line, with pH still in range. Add more production, as in shock, and lactate climbs much further.</p>
+    </article>
+    <article data-step="17" data-step-title="Metformin when lactate cannot be cleared" data-kind="metformin" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Metformin when lactate cannot be cleared</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn data-part="drug">Metformin</dfn>, a diabetes medicine, partly works by holding back the liver's making of new glucose, the route that recycles lactate (<a href="/lab/insulin-glucose/">Lesson 13</a>). With a healthy liver, lactate stays below the hyperlactatemia line in this model. With a liver already clearing poorly, the model's lactate climbs to about six times normal and pH falls below its normal range: metformin-associated lactic acidosis, which is rare.</p>
+    </article>
+
+    <div class="step-nav">
+      <button type="button" data-step-back disabled>← Back</button>
+      <span data-step-progress aria-live="polite">Step 1 of 17</span>
+      <button type="button" data-step-next>Next →</button>
+    </div>
+    <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Arrow widths and lactate levels come from an illustrative teaching model, not from patients.</p>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></section>
+
+  <section id="summary" role="tabpanel" aria-labelledby="tab-summary" hidden></section>
+
+  <section id="clinical" role="tabpanel" aria-labelledby="tab-clinical" hidden>
+    <h2>Reference values, beside the model.</h2>
+    <p id="disclaimer" class="disclaimer">Loading reference values…</p>
+    <div class="cv-top">
+      <div id="clinical-visual" class="visual"></div>
+      <div class="cv-controls">
+        <div>
+          <label for="clinical-state">Show a state</label>
+          <select id="clinical-state"><option value="baseline">At rest, oxygen supplied</option></select>
+        </div>
+        <div>
+          <button type="button" id="clinical-reset">Back to baseline</button>
+        </div>
+      </div>
+    </div>
+    <p id="state-summary" class="state-summary" aria-live="polite">At rest, oxygen supplied.</p>
+    <details class="lx-fine">
+      <summary>The cited evidence for this state</summary>
+      <div id="state-evidence" class="model-note"></div>
+    </details>
+    <details class="lx-fine">
+      <summary>How to read these bars</summary>
+      <p>Grey-blue bands are the cited typical adult ranges; a black tick on a lactate bar is a cited threshold, not a range, because the sources here give no normal range for blood lactate. The blue line is the lesson's teaching model. It starts at an illustrative resting point (pH and bicarbonate inside their cited ranges, lactate below the hyperlactatemia threshold) and moves when you choose a state here or change Explore freely. Its numbers are illustrative, never patient values, and these references are not decision rules. Arrows appear only where a quoted excerpt states the direction; where none does, the row says so.</p>
+    </details>
+    <div id="value-rows"></div>
+    <h3>Sources</h3>
+    <ul id="sources"></ul>
+    <p id="load-error" class="load-error" hidden></p>
+  </section>
+
+  <section id="explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
+    <h2>Turn the tap and the drain. Watch blood lactate.</h2>
+    <p class="model-intro">An illustrative teaching model of one tissue cell, its blood and the liver. Change how hard the tissue works, how much oxygen reaches it, how fast the model's pyruvate dehydrogenase runs and how well the liver clears lactate, and see where pyruvate goes and where blood lactate, bicarbonate and pH settle, drawn over a dashed ghost of normal.</p>
+    <div class="explore-grid">
+      <div id="explore-visual" class="visual"></div>
+      <div class="controls">
+        <fieldset>
+          <legend>Making lactate</legend>
+          <label for="demand">Work the tissue is doing <output id="demand-out" for="demand"></output></label>
+          <input id="demand" type="range" min="100" max="180" step="5" value="100">
+          <label for="oxygen">Oxygen reaching the tissue <output id="oxygen-out" for="oxygen"></output></label>
+          <input id="oxygen" type="range" min="35" max="100" step="5" value="100">
+          <label for="pdh">Pyruvate dehydrogenase working (model only) <output id="pdh-out" for="pdh"></output></label>
+          <input id="pdh" type="range" min="30" max="100" step="5" value="100">
+        </fieldset>
+        <fieldset>
+          <legend>Clearing lactate</legend>
+          <label for="liver">Liver clearance <output id="liver-out" for="liver"></output></label>
+          <input id="liver" type="range" min="30" max="100" step="5" value="100">
+          <label for="metformin">Metformin</label>
+          <select id="metformin"><option value="0">Not taken</option><option value="1">Taken</option></select>
+        </fieldset>
+        <button type="button" id="reset">Reset to normal</button>
+      </div>
+    </div>
+    <p id="model-results" class="model-results" aria-live="polite"></p>
+    <details>
+      <summary>How this teaching model works</summary>
+      <p>Glycolysis makes pyruvate as fast as the tissue works. The mitochondria take pyruvate up to a ceiling that the oxygen supply and pyruvate dehydrogenase set together (the enzyme's slider is the model's assumption; the cited sources state no effect of a block); at rest they take nine tenths of it and have room to spare. A tenth always becomes lactate (red cells, which have no mitochondria, and a trickle from everything else), and so does anything over the ceiling.</p>
+      <p>Blood lactate settles where clearing matches making. The liver clears in proportion to the level, so the level is the lactate made divided by how well the liver clears, scaled so the resting level sits below the hyperlactatemia threshold. Metformin multiplies making by 1.3 and clearing by 0.7: the source names both effects but not their sizes, so these are illustrative.</p>
+      <p>Each lactic acid uses up one bicarbonate. pH comes from bicarbonate against a fixed carbon dioxide, so the model leaves out the faster breathing that partly offsets a metabolic acidosis (Lesson 11), as well as the kidneys, other acids and time. It stops at <span data-model-ref="lactateCap">a ceiling set in its data file</span>, past which it no longer means anything.</p>
+    </details>
+  </section>
+
+  <footer>Lesson 35 of The Lab · Added 2026-12-05 · <a href="/lab/">All lessons</a></footer>
+</main>
+</body>
+</html>

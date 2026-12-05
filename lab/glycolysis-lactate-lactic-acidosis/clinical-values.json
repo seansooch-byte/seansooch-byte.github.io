@@ -1,0 +1,202 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "about": "Every reference number and every arrow rests on a verbatim excerpt from one of the cached open sources, quoted with its file and section. A direction the excerpts do not state is left out of a state's shifts and shown as not stated. Units are kept exactly as each source writes them. The sources give no normal range for blood lactate, only the two thresholds below. The teaching model's starting point is in modelBaseline: illustrative choices, not reference values.",
+  "modelBaseline": {
+    "about": "Where the illustrative teaching model starts. pH, bicarbonate and carbon dioxide are set inside the cited OpenStax ranges; resting lactate is set below the 2 mmol/L hyperlactatemia threshold, because the sources give no normal lactate range. pK and solubility are the textbook constants of the bicarbonate buffer. The model holds carbon dioxide fixed: it leaves out the faster breathing that partly offsets a metabolic acidosis. These are model settings, not reference values.",
+    "lactate": 1.0, "hco3": 25, "pco2": 40, "pK": 6.1, "solubility": 0.03,
+    "lactateCap": 15,
+    "lactateCapAbout": "lactateCap (mmol/L) is not a clinical value: it is where the illustrative model stops, because past it the model no longer means anything. Explore freely's sliders can push the model beyond it, and the page then says the model has stopped."
+  },
+  "sources": {
+    "openstax": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Sections 24.2 (Carbohydrate Metabolism) and 26.5 (Disorders of Acid-Base Balance).",
+    "sp-lactic": "Baddam S, Tubben RE. Lactic Acidosis. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2025. PMID 29262026 (abstract as indexed by Europe PMC).",
+    "sp-mala": "Dyatlova N, Tobarran NV, Kannan L, North R, Wills BK. Metformin-Associated Lactic Acidosis (MALA). In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2023. PMID 35593810 (abstract as indexed by Europe PMC).",
+    "sp-septic": "Mahapatra S, Smith C, Easton-Carr R, Heffner AC. Septic Shock. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. PMID 28613689 (abstract as indexed by Europe PMC).",
+    "sp-hypovolemic": "Taghavi S, Nassar AK, Askari R. Hypovolemia and Hypovolemic Shock. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2025. PMID 30020669 (abstract as indexed by Europe PMC).",
+    "sp-anaerobic": "Melkonian EA, Schury MP. Biochemistry, Anaerobic Glycolysis. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2023. PMID 31536301 (abstract as indexed by Europe PMC)."
+  },
+  "values": [
+    {
+      "id": "ph", "label": "Arterial blood pH", "unit": "pH",
+      "low": 7.35, "high": 7.45, "typical": null, "display": "7.35 to 7.45", "decimals": 2,
+      "source": "openstax", "file": "openstax-ap2e-26-5-disorders-of-acid-base-balance.txt",
+      "where": "Section 26.5 Disorders of Acid-Base Balance, opening paragraph (the same range is given under Table 26.3)",
+      "excerpt": "Normal arterial blood pH is restricted to a very narrow range of 7.35 to 7.45.",
+      "modelKey": "pH",
+      "note": "Below 7.35 is acidosis."
+    },
+    {
+      "id": "hco3", "label": "Bicarbonate (total venous)", "unit": "mM",
+      "low": 22, "high": 29, "typical": null, "display": "22 to 29", "decimals": 1,
+      "source": "openstax", "file": "openstax-ap2e-26-5-disorders-of-acid-base-balance.txt",
+      "where": "Section 26.5 Disorders of Acid-Base Balance, Table 26.3, reference values",
+      "excerpt": "total venous bicarbonate: 22\u201329 mM",
+      "modelKey": "hco3",
+      "note": "The model's bicarbonate is the blood's buffer base; each lactic acid it mops up uses one up."
+    },
+    {
+      "id": "lactateHyper", "label": "Blood lactate, against the hyperlactatemia threshold", "unit": "mmol/L",
+      "low": null, "high": null, "typical": 2, "threshold": "above", "display": "above 2", "decimals": 1, "scale": [0, 8],
+      "source": "sp-lactic", "file": "statpearls-PMID29262026-lactic-acidosis-abstract.txt",
+      "where": "StatPearls, Lactic Acidosis (PMID 29262026), abstract",
+      "excerpt": "In contrast, hyperlactatemia refers to lactate levels above 2 mmol/L without associated acidosis.",
+      "modelKey": "lactate",
+      "note": "A threshold, not a normal range: the sources give no normal lactate range."
+    },
+    {
+      "id": "lactateAcidosis", "label": "Blood lactate, against the lactic acidosis threshold", "unit": "mmol/L",
+      "low": null, "high": null, "typical": 4, "threshold": "above", "display": "above 4", "decimals": 1, "scale": [0, 8],
+      "source": "sp-lactic", "file": "statpearls-PMID29262026-lactic-acidosis-abstract.txt",
+      "where": "StatPearls, Lactic Acidosis (PMID 29262026), abstract",
+      "excerpt": "Lactic acidosis is generally defined as a serum lactate concentration above 4 mmol/L, which is often accompanied by a blood pH of less than 7.35 and a plasma bicarbonate concentration below 20 mmol/L.",
+      "accompanies": { "ph": 7.35, "hco3": 20 },
+      "modelKey": "lactate",
+      "note": "The same source adds that these thresholds may vary when another acid-base disorder coexists."
+    }
+  ],
+  "states": [
+    {
+      "id": "baseline", "label": "At rest, oxygen supplied", "kind": "physiologic",
+      "summary": "Cells send most pyruvate into their mitochondria; red cells and a little of everything else make lactate, which the liver clears as fast as it is made.",
+      "shifts": {},
+      "source": "sp-lactic", "where": "StatPearls Lactic Acidosis abstract; OpenStax Section 24.2, Anaerobic Respiration",
+      "evidence": [
+        { "source": "sp-lactic", "file": "statpearls-PMID29262026-lactic-acidosis-abstract.txt", "where": "StatPearls, Lactic Acidosis (PMID 29262026), abstract",
+          "excerpt": "Lactic acid is produced under normal physiological conditions and is commonly elevated in various disease states." },
+        { "source": "openstax", "file": "openstax-ap2e-24-2-carbohydrate-metabolism.txt", "where": "Section 24.2 Carbohydrate Metabolism, Anaerobic Respiration",
+          "excerpt": "For example, because erythrocytes (red blood cells) lack mitochondria, they must produce their ATP from fermentation." },
+        { "source": "openstax", "file": "openstax-ap2e-24-2-carbohydrate-metabolism.txt", "where": "Section 24.2 Carbohydrate Metabolism, Anaerobic Respiration",
+          "excerpt": "The lactic acid produced diffuses into the plasma and is carried to the liver, where it is converted back into pyruvate or glucose via the Cori cycle." }
+      ],
+      "unstatedNote": "This is the starting point every other state is compared with, so it carries no arrows.",
+      "model": "normal"
+    },
+    {
+      "id": "anaerobic", "label": "Anaerobic glycolysis (strenuous exercise)", "kind": "physiologic",
+      "summary": "Working muscle uses ATP faster than oxygen arrives, so pyruvate the mitochondria cannot take becomes lactic acid, which spills into the blood and uses up bicarbonate.",
+      "shifts": { "lactateHyper": "up", "lactateAcidosis": "up", "ph": "down", "hco3": "down" },
+      "source": "openstax", "where": "Section 24.2 Anaerobic Respiration; Section 26.5 Metabolic Acidosis and Table 26.2",
+      "evidence": [
+        { "source": "openstax", "file": "openstax-ap2e-24-2-carbohydrate-metabolism.txt", "where": "Section 24.2 Carbohydrate Metabolism, Anaerobic Respiration",
+          "excerpt": "When oxygen is limited or absent, pyruvate enters an anaerobic pathway called fermentation. In these reactions, pyruvate can be converted into lactic acid." },
+        { "source": "openstax", "file": "openstax-ap2e-24-2-carbohydrate-metabolism.txt", "where": "Section 24.2 Carbohydrate Metabolism, Anaerobic Respiration",
+          "excerpt": "Similarly, when a person exercises, muscles use ATP faster than oxygen can be delivered to them. They depend on glycolysis and lactic acid production for rapid ATP production." },
+        { "source": "openstax", "file": "openstax-ap2e-24-2-carbohydrate-metabolism.txt", "where": "Section 24.2 Carbohydrate Metabolism, Anaerobic Respiration",
+          "excerpt": "The lactic acid produced diffuses into the plasma and is carried to the liver, where it is converted back into pyruvate or glucose via the Cori cycle." },
+        { "source": "openstax", "file": "openstax-ap2e-26-5-disorders-of-acid-base-balance.txt", "where": "Section 26.5 Disorders of Acid-Base Balance, Metabolic Acidosis (after Table 26.2)",
+          "excerpt": "Strenuous exercise can cause temporary metabolic acidosis due to the production of lactic acid." },
+        { "source": "openstax", "file": "openstax-ap2e-26-5-disorders-of-acid-base-balance.txt", "where": "Section 26.5 Disorders of Acid-Base Balance, Metabolic Acidosis: Primary Bicarbonate Deficiency",
+          "excerpt": "Metabolic acidosis occurs when the blood is too acidic (pH below 7.35) due to too little bicarbonate, a condition called primary bicarbonate deficiency." },
+        { "source": "sp-anaerobic", "file": "statpearls-PMID31536301-biochemistry-anaerobic-glycolysis-abstract.txt", "where": "StatPearls, Biochemistry, Anaerobic Glycolysis (PMID 31536301), abstract",
+          "excerpt": "This final reaction allows for the regeneration of NAD+, a cofactor that must be available in high enough intracellular concentrations for the earlier reactions of glycolysis to remain favorable." }
+      ],
+      "unstatedNote": "The arrows are for the strenuous exercise the OpenStax excerpts name, which they say can cause a temporary metabolic acidosis: lactic acid reaches the plasma (lactate up), and metabolic acidosis is pH below 7.35 from too little bicarbonate (pH and bicarbonate down). The excerpts give no point at which lighter exercise crosses into acidosis.",
+      "model": "anaerobic"
+    },
+    {
+      "id": "pdh",
+      "label": "Pyruvate dehydrogenase block",
+      "kind": "disease",
+      "summary": "Pyruvate dehydrogenase, the enzyme that converts pyruvate into acetyl CoA in the mitochondrial matrix, works more slowly. The cited excerpts describe the enzyme and the fermentation route, but none states how a block changes lactate, pH or bicarbonate, so no arrows are shown.",
+      "shifts": {},
+      "source": "openstax",
+      "where": "Section 24.2 Krebs Cycle and Anaerobic Respiration; StatPearls Lactic Acidosis abstract",
+      "evidence": [
+        {
+          "source": "openstax",
+          "file": "openstax-ap2e-24-2-carbohydrate-metabolism.txt",
+          "where": "Section 24.2 Carbohydrate Metabolism, Krebs Cycle/Citric Acid Cycle/Tricarboxylic Acid Cycle",
+          "excerpt": "The three-carbon pyruvate molecule generated during glycolysis moves from the cytoplasm into the mitochondrial matrix, where it is converted by the enzyme pyruvate dehydrogenase into a two-carbon acetyl coenzyme A (acetyl CoA) molecule."
+        },
+        {
+          "source": "openstax",
+          "file": "openstax-ap2e-24-2-carbohydrate-metabolism.txt",
+          "where": "Section 24.2 Carbohydrate Metabolism, Anaerobic Respiration",
+          "excerpt": "Fermentation occurs in most cells of the body when oxygen is limited or mitochondria are absent or nonfunctional."
+        },
+        {
+          "source": "openstax",
+          "file": "openstax-ap2e-24-2-carbohydrate-metabolism.txt",
+          "where": "Section 24.2 Carbohydrate Metabolism, Anaerobic Respiration",
+          "excerpt": "In these reactions, pyruvate can be converted into lactic acid."
+        },
+        {
+          "source": "sp-lactic",
+          "file": "statpearls-PMID29262026-lactic-acidosis-abstract.txt",
+          "where": "StatPearls, Lactic Acidosis (PMID 29262026), abstract",
+          "excerpt": "Lactic acidosis occurs when lactate production exceeds clearance, most often due to impaired tissue oxygenation resulting from decreased oxygen delivery or mitochondrial dysfunction."
+        },
+        {
+          "source": "sp-lactic",
+          "file": "statpearls-PMID29262026-lactic-acidosis-abstract.txt",
+          "where": "StatPearls, Lactic Acidosis (PMID 29262026), abstract",
+          "excerpt": "true lactic acidosis typically reflects hypoperfusion, altered carbohydrate metabolism, or medication-induced effects"
+        }
+      ],
+      "unstatedNote": "Every direction is unstated: no cached excerpt states the effect of a pyruvate dehydrogenase block itself. The excerpts are context: what the enzyme does and where, that pyruvate is fermented to lactic acid when mitochondria are nonfunctional, and that mitochondrial dysfunction and altered carbohydrate metabolism are named causes of lactic acidosis. Choosing this state sets the teaching model's enzyme to under a third of its normal rate; the lactate the model then shows is the model's result, not a cited shift.",
+      "model": "pdh"
+    },
+    {
+      "id": "shock", "label": "Shock (lactate from hypoperfusion)", "kind": "disease",
+      "summary": "Too little blood flow leaves tissues short of oxygen, so their mitochondria take less pyruvate and more of it becomes lactate than is cleared.",
+      "shifts": { "lactateHyper": "up", "lactateAcidosis": "up" },
+      "source": "sp-septic", "where": "StatPearls Septic Shock, Hypovolemic Shock and Lactic Acidosis abstracts",
+      "evidence": [
+        { "source": "sp-septic", "file": "statpearls-PMID28613689-septic-shock-abstract.txt", "where": "StatPearls, Septic Shock (PMID 28613689), abstract",
+          "excerpt": "In adults, septic shock is identified clinically by the need for vasopressors to maintain a mean arterial pressure (MAP) of at least 65 mm Hg and a serum lactate level greater than 2 mmol/L despite adequate fluid resuscitation." },
+        { "source": "sp-septic", "file": "statpearls-PMID28613689-septic-shock-abstract.txt", "where": "StatPearls, Septic Shock (PMID 28613689), abstract",
+          "excerpt": "Endothelial injury, together with activation of the coagulation and complement cascades, leads to capillary leak, vasodilation, microvascular thrombosis, and impaired tissue perfusion, which drive progression to septic shock and multiorgan dysfunction." },
+        { "source": "sp-hypovolemic", "file": "statpearls-PMID30020669-hypovolemia-hypovolemic-shock-abstract.txt", "where": "StatPearls, Hypovolemia and Hypovolemic Shock (PMID 30020669), abstract",
+          "excerpt": "Hypovolemia leads to inadequate tissue perfusion and hypoxia and can quickly progress to organ dysfunction or failure if not promptly addressed." },
+        { "source": "sp-lactic", "file": "statpearls-PMID29262026-lactic-acidosis-abstract.txt", "where": "StatPearls, Lactic Acidosis (PMID 29262026), abstract",
+          "excerpt": "Lactic acidosis occurs when lactate production exceeds clearance, most often due to impaired tissue oxygenation resulting from decreased oxygen delivery or mitochondrial dysfunction." },
+        { "source": "sp-lactic", "file": "statpearls-PMID29262026-lactic-acidosis-abstract.txt", "where": "StatPearls, Lactic Acidosis (PMID 29262026), abstract",
+          "excerpt": "true lactic acidosis typically reflects hypoperfusion, altered carbohydrate metabolism, or medication-induced effects" },
+        { "source": "sp-anaerobic", "file": "statpearls-PMID31536301-biochemistry-anaerobic-glycolysis-abstract.txt", "where": "StatPearls, Biochemistry, Anaerobic Glycolysis (PMID 31536301), abstract",
+          "excerpt": "In erythrocytes and oxygen-deprived tissue, pyruvate remains within the cytoplasm and converts to lactate, a process referred to as anaerobic glycolysis." }
+      ],
+      "unstatedNote": "Lactate up: the septic shock definition includes a serum lactate greater than 2 mmol/L, and hypoperfusion and decreased oxygen delivery are named causes of lactic acidosis. No excerpt states a direction for pH or bicarbonate in shock. The teaching model also keeps the liver clearing at its normal rate here, though in a real patient it may clear less.",
+      "model": "shock"
+    },
+    {
+      "id": "liver", "label": "Impaired hepatic clearance of lactate", "kind": "disease",
+      "summary": "The liver, which turns lactate back into pyruvate or glucose, clears it more slowly, so lactate rises even though tissues make it at their usual rate.",
+      "shifts": { "lactateHyper": "up", "lactateAcidosis": "up" },
+      "source": "openstax", "where": "Section 24.2 Anaerobic Respiration and Gluconeogenesis; StatPearls Lactic Acidosis abstract",
+      "evidence": [
+        { "source": "openstax", "file": "openstax-ap2e-24-2-carbohydrate-metabolism.txt", "where": "Section 24.2 Carbohydrate Metabolism, Anaerobic Respiration",
+          "excerpt": "The lactic acid produced diffuses into the plasma and is carried to the liver, where it is converted back into pyruvate or glucose via the Cori cycle." },
+        { "source": "openstax", "file": "openstax-ap2e-24-2-carbohydrate-metabolism.txt", "where": "Section 24.2 Carbohydrate Metabolism, Gluconeogenesis",
+          "excerpt": "Gluconeogenesis is the synthesis of new glucose molecules from pyruvate, lactate, glycerol, or the amino acids alanine or glutamine. This process takes place primarily in the liver during periods of low glucose, that is, under conditions of fasting, starvation, and low carbohydrate diets." },
+        { "source": "sp-lactic", "file": "statpearls-PMID29262026-lactic-acidosis-abstract.txt", "where": "StatPearls, Lactic Acidosis (PMID 29262026), abstract",
+          "excerpt": "Lactic acidosis occurs when lactate production exceeds clearance, most often due to impaired tissue oxygenation resulting from decreased oxygen delivery or mitochondrial dysfunction." },
+        { "source": "sp-lactic", "file": "statpearls-PMID29262026-lactic-acidosis-abstract.txt", "where": "StatPearls, Lactic Acidosis (PMID 29262026), abstract",
+          "excerpt": "When increased production is combined with impaired clearance, the severity of illness often worsens." },
+        { "source": "sp-lactic", "file": "statpearls-PMID29262026-lactic-acidosis-abstract.txt", "where": "StatPearls, Lactic Acidosis (PMID 29262026), abstract",
+          "excerpt": "Clinicians should also recognize that hyperlactatemia can occur even in the presence of adequate tissue perfusion and oxygenation" }
+      ],
+      "unstatedNote": "Lactate up: the liver is where the plasma's lactic acid is converted back, and lactate builds up when production exceeds clearance. No excerpt states a direction for pH or bicarbonate when clearance alone is impaired; in the teaching model lactate stays under the lactic acidosis threshold and pH stays in range unless production rises too.",
+      "model": "liver"
+    },
+    {
+      "id": "metformin", "label": "Metformin when lactate cannot be cleared", "kind": "drug",
+      "summary": "Metformin holds back the liver's making of new glucose, the route that recycles lactate; where clearance is already poor, lactate production and reduced clearance together can tip into lactic acidosis, a rare complication.",
+      "shifts": { "lactateHyper": "up", "lactateAcidosis": "up", "ph": "down" },
+      "source": "sp-mala", "where": "StatPearls Metformin-Associated Lactic Acidosis abstract; OpenStax Section 24.2",
+      "evidence": [
+        { "source": "sp-mala", "file": "statpearls-PMID35593810-metformin-associated-lactic-acidosis-abstract.txt", "where": "StatPearls, Metformin-Associated Lactic Acidosis (PMID 35593810), abstract",
+          "excerpt": "Metformin exerts several physiologic actions directed at overall blood glucose reduction through insulin sensitization, antagonization of gluconeogenesis, and increasing intracellular glucose uptake." },
+        { "source": "sp-mala", "file": "statpearls-PMID35593810-metformin-associated-lactic-acidosis-abstract.txt", "where": "StatPearls, Metformin-Associated Lactic Acidosis (PMID 35593810), abstract",
+          "excerpt": "It has several notable side effects, including gastrointestinal symptoms (nausea, vomiting, and diarrhea), increased lactate production, reduced lactate clearance, and the potential to induce acidosis." },
+        { "source": "sp-mala", "file": "statpearls-PMID35593810-metformin-associated-lactic-acidosis-abstract.txt", "where": "StatPearls, Metformin-Associated Lactic Acidosis (PMID 35593810), abstract",
+          "excerpt": "Metformin-associated lactic acidosis (MALA) is a rare complication of altered lactate and hydrogen metabolism defined as pH < 7.35 and lactate > 5.0 mmol/L in the setting of metformin use or overdose." },
+        { "source": "openstax", "file": "openstax-ap2e-24-2-carbohydrate-metabolism.txt", "where": "Section 24.2 Carbohydrate Metabolism, Gluconeogenesis",
+          "excerpt": "Gluconeogenesis is the synthesis of new glucose molecules from pyruvate, lactate, glycerol, or the amino acids alanine or glutamine." },
+        { "source": "sp-lactic", "file": "statpearls-PMID29262026-lactic-acidosis-abstract.txt", "where": "StatPearls, Lactic Acidosis (PMID 29262026), abstract",
+          "excerpt": "When increased production is combined with impaired clearance, the severity of illness often worsens." }
+      ],
+      "unstatedNote": "Lactate up and pH down: the source lists increased lactate production and reduced lactate clearance among metformin's effects and defines the complication by pH below 7.35 with lactate above 5.0 mmol/L. No excerpt states a direction for bicarbonate. The source calls the complication rare; the state here is metformin where lactate cannot be cleared, which the teaching model draws as metformin on top of the poor liver clearance of the previous state.",
+      "model": "metformin"
+    }
+  ]
+}

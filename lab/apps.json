@@ -830,5 +830,20 @@
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
     }
+  },
+  {
+    "slug": "glycolysis-lactate-lactic-acidosis",
+    "title": "Glycolysis, Lactate and Lactic Acidosis",
+    "date": "2026-12-05",
+    "description": "How glucose is split to pyruvate, when pyruvate is turned to lactate instead of entering the mitochondrion, and why lactate then rises in the blood.",
+    "category": "medicine",
+    "builder": {
+      "tool": "Claude Code",
+      "model": "claude-opus-5-5"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]
