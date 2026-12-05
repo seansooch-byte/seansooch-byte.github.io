@@ -1,0 +1,208 @@
+{
+  "minutes": 26,
+  "prerequisites": [
+    "acid-base",
+    "oxidative-phosphorylation"
+  ],
+  "objectives": [
+    "Trace one glucose through glycolysis to two pyruvate, with its small, quick payoff of ATP and its need for NAD+.",
+    "Explain what decides whether pyruvate enters the mitochondrion or becomes lactate, and why making lactate lets glycolysis keep going.",
+    "Explain blood lactate as a balance between how fast cells make it and how fast the liver clears it, and why lactic acid lowers bicarbonate and pH.",
+    "Tell hyperlactatemia apart from lactic acidosis, using the source's definitions.",
+    "Predict how hard exercise, shock, a failing liver and metformin with poor clearance change blood lactate and pH, and what the teaching model shows for a pyruvate dehydrogenase block."
+  ],
+  "checks": {
+    "anaerobic": {
+      "prompt": "In a hard sprint, leg muscles use ATP faster than oxygen can reach their mitochondria, and glycolysis speeds up. The mitochondria take pyruvate only as fast as their oxygen allows. What happens to the extra pyruvate, and to blood lactate?",
+      "choices": [
+        "The extra becomes lactate, and blood lactate climbs past the lactic acidosis line for a while",
+        "It waits in the muscle until oxygen returns, so blood lactate does not change",
+        "It all enters the mitochondria anyway, so only more ATP is made",
+        "Glycolysis stops, so blood lactate falls"
+      ],
+      "answer": 0,
+      "why": "Pyruvate the mitochondria cannot take is turned into lactate, which hands NAD+ back so glycolysis keeps running. In this model a third of the pyruvate becomes lactate, production outruns the liver, and blood lactate rises past the lactic acidosis line while pH dips below the normal range: the temporary metabolic acidosis of strenuous exercise."
+    },
+    "pdh": {
+      "prompt": "In this lesson's model, pyruvate dehydrogenase, the enzyme inside the mitochondrion that turns pyruvate into acetyl CoA, is slowed to under a third of its rate while oxygen stays plentiful. Where does most pyruvate go in the model?",
+      "choices": [
+        "Most of it becomes lactate, even though oxygen is plentiful",
+        "It all still enters the Krebs cycle, because oxygen is present",
+        "It is turned back into glucose inside the same cell",
+        "It stops glycolysis, so no lactate is made"
+      ],
+      "answer": 0,
+      "why": "In the model the mitochondrion can convert pyruvate only as fast as the slowed enzyme allows, about a third of it; the rest becomes lactate, about two thirds, by the same route the cell uses without oxygen. The cited sources describe the enzyme and say fermentation happens when mitochondria are not working, but state no direct effect of a block, so the Clinical values tab shows no arrows for this state."
+    },
+    "shock": {
+      "prompt": "In shock, blood flow to the tissues falls, so less oxygen reaches their mitochondria. In this step the liver keeps clearing lactate at its normal rate. What happens to blood lactate?",
+      "choices": [
+        "It rises: in this model more than half of pyruvate becomes lactate, faster than the liver clears it at the old level",
+        "It falls, because less blood flow carries less lactate",
+        "It stays the same, because the liver clears the extra",
+        "It rises only if the liver fails as well"
+      ],
+      "answer": 0,
+      "why": "With less oxygen the mitochondria take less pyruvate, and in this model more than half of it becomes lactate. Production now outruns clearance, so blood lactate climbs until clearing catches up at a much higher level, past the lactic acidosis line. A real patient's poorly perfused liver often clears less too, which this step leaves out."
+    },
+    "liver": {
+      "prompt": "The liver clears lactate by turning it back into pyruvate or glucose. Suppose it clears at under a third of its normal rate while the tissues make lactate at their normal rate. What happens to blood lactate?",
+      "choices": [
+        "It rises above the hyperlactatemia line but, on its own, stays below the lactic acidosis line",
+        "It stays normal, because the tissues make no more lactate than before",
+        "It rises past the lactic acidosis line straight away",
+        "It falls, because less lactate is turned into glucose"
+      ],
+      "answer": 0,
+      "why": "The tap is unchanged but the drain is slower, so lactate rises until clearing again matches making. In this model that is about three times normal: above the hyperlactatemia line, under the lactic acidosis line, with pH still in its normal range. Add more production, as in shock, and it climbs much further."
+    },
+    "metformin": {
+      "prompt": "Metformin lowers blood glucose partly by holding back the liver's making of new glucose, the same route that recycles lactate. The source lists more lactate production and less lactate clearance among its effects. It is taken by someone whose liver already clears lactate poorly. What happens?",
+      "choices": [
+        "Blood lactate climbs past the lactic acidosis line and pH falls below the normal range",
+        "Nothing, because metformin acts on blood glucose, not lactate",
+        "Lactate rises a little, exactly as with the poor liver alone",
+        "pH rises, because the liver makes less glucose"
+      ],
+      "answer": 0,
+      "why": "Clearance was already low; metformin lowers it further and adds a little production. In this model blood lactate climbs to about six times normal and pH falls below its normal range, the picture the source uses to define metformin-associated lactic acidosis. With normal clearance, metformin keeps lactate below the hyperlactatemia line in this model: the complication is rare."
+    }
+  },
+  "quiz": [
+    {
+      "id": "glycolysis-products",
+      "objective": 1,
+      "step": "split",
+      "stem": "Glycolysis breaks down one glucose molecule in the cytoplasm. What does it end with?",
+      "choices": [
+        "Two pyruvate, a net gain of 2 ATP and 2 NADH",
+        "Two lactate and a net gain of 36 ATP",
+        "Six carbon dioxide molecules and water",
+        "One acetyl CoA and a net gain of 4 ATP"
+      ],
+      "answer": 0,
+      "why": "Glycolysis splits the six-carbon glucose into two three-carbon pyruvate, spends 2 ATP and makes 4 (a net 2), and loads 2 NAD+ into 2 NADH. Carbon dioxide and most of the ATP come later, in the mitochondrion; lactate is made only when pyruvate is turned into it."
+    },
+    {
+      "id": "nad-recycle",
+      "objective": 2,
+      "step": "lactate",
+      "stem": "Turning pyruvate into lactate makes no extra ATP. Why does a cell short of oxygen do it?",
+      "choices": [
+        "It turns NADH back into NAD+, so glycolysis can keep making its 2 ATP",
+        "It makes more ATP than the mitochondrion would",
+        "It stores pyruvate safely until oxygen returns",
+        "It lets the mitochondrion work without oxygen"
+      ],
+      "answer": 0,
+      "why": "Glycolysis needs NAD+ and turns it into NADH. Without oxygen the mitochondrion cannot hand NAD+ back, so the cell uses the pyruvate-to-lactate step to do it. The tempting answer, more ATP, is wrong: anaerobic glycolysis gives only 2 ATP per glucose."
+    },
+    {
+      "id": "red-cells",
+      "objective": 2,
+      "step": "redcell",
+      "stem": "Red blood cells make lactate all the time, even surrounded by oxygen. Why?",
+      "choices": [
+        "They have no mitochondria, so pyruvate has nowhere else to go",
+        "The oxygen they carry poisons their mitochondria",
+        "They lack the enzymes of glycolysis",
+        "They make lactate only during exercise"
+      ],
+      "answer": 0,
+      "why": "Without mitochondria, red cells cannot send pyruvate into the Krebs cycle, so they make all their ATP by anaerobic glycolysis and give off lactate. That is one reason some lactate is made every moment, even at rest."
+    },
+    {
+      "id": "cori-cycle",
+      "objective": 3,
+      "step": "cori",
+      "stem": "Lactate leaves a working muscle in the blood. What does the liver do with it?",
+      "choices": [
+        "Turns it back into pyruvate or into new glucose, which can return to the muscle",
+        "Breathes it out as carbon dioxide",
+        "Stores it as lactate for later",
+        "Passes it straight into the bile"
+      ],
+      "answer": 0,
+      "why": "In the Cori cycle the liver turns lactate back into pyruvate or glucose; the glucose can travel back to fuel the muscle. Breathing out carbon dioxide is how the lungs handle a different waste."
+    },
+    {
+      "id": "steady-level",
+      "objective": 3,
+      "step": "balance",
+      "stem": "A person's blood lactate is high but steady, neither rising nor falling. Which must be true?",
+      "choices": [
+        "Lactate is being cleared exactly as fast as it is being made",
+        "No lactate is being made any more",
+        "No lactate is being cleared at all",
+        "All pyruvate is entering the mitochondria"
+      ],
+      "answer": 0,
+      "why": "A steady level means making and clearing match. A higher level clears faster, so when production rises or clearance weakens, lactate climbs until clearing catches up again, then holds at that higher level."
+    },
+    {
+      "id": "bicarbonate-ph",
+      "objective": 3,
+      "step": "acid",
+      "stem": "Lactic acid builds up in the blood. What happens to bicarbonate and to pH?",
+      "choices": [
+        "Bicarbonate falls as it mops up the acid, and pH falls",
+        "Bicarbonate rises to meet the acid, and pH rises",
+        "Bicarbonate falls, but pH rises",
+        "Neither changes, because lactate is not an acid"
+      ],
+      "answer": 0,
+      "why": "Each hydrogen ion the lactic acid lets go of is mopped up by bicarbonate, which is used up doing it. With less bicarbonate, the blood is more acidic and pH falls: a metabolic acidosis."
+    },
+    {
+      "id": "name-the-level",
+      "objective": 4,
+      "step": "thresholds",
+      "stem": "A patient's blood lactate is above the hyperlactatemia threshold but below the lactic acidosis threshold, without acidosis. Which term fits the source's definitions?",
+      "choices": [
+        "Hyperlactatemia",
+        "Lactic acidosis",
+        "Metabolic alkalosis",
+        "Normal lactate"
+      ],
+      "answer": 0,
+      "why": "The source defines hyperlactatemia as elevated lactate without associated acidosis. Lactic acidosis needs lactate above the higher threshold, often with a low pH and a low bicarbonate, and this level does not reach it. The Clinical values tab quotes both definitions with their numbers."
+    },
+    {
+      "id": "bleeding",
+      "objective": 5,
+      "step": "shock",
+      "stem": "A patient bleeding heavily has cold, pale skin and low blood pressure. Why does their blood lactate rise?",
+      "choices": [
+        "Too little oxygen reaches the tissues, so more pyruvate becomes lactate",
+        "Lost blood takes the liver's glucose with it",
+        "Bleeding stops the liver making any glucose",
+        "Lost blood takes bicarbonate away, and that turns into lactate"
+      ],
+      "answer": 0,
+      "why": "Losing blood volume leaves too little flow, so the tissues get too little oxygen. Their mitochondria take less pyruvate and more becomes lactate, faster than it is cleared."
+    },
+    {
+      "id": "metformin-liver",
+      "objective": 5,
+      "step": "metformin",
+      "stem": "A patient who takes metformin develops severe liver failure. Why is lactic acidosis a concern?",
+      "choices": [
+        "Both the failing liver and metformin cut lactate clearance, so lactate builds up",
+        "Metformin raises blood glucose, which turns into lactate",
+        "Metformin stops red cells making lactate, so the liver stops clearing it",
+        "Liver failure makes metformin raise pH"
+      ],
+      "answer": 0,
+      "why": "The liver's recycling of lactate is the drain. Liver failure narrows it, and metformin, which holds back the liver's making of new glucose, narrows it further and adds a little production, so lactate climbs. Metformin lowers blood glucose; it does not raise it."
+    }
+  ],
+  "takeaways": [
+    "Glycolysis splits one glucose into two pyruvate in the cytoplasm for a net 2 ATP, and turns NAD+ into NADH; it stalls unless NADH is turned back into NAD+.",
+    "With oxygen, most pyruvate moves into the mitochondrion, where pyruvate dehydrogenase turns it into acetyl CoA for the Krebs cycle, and many times more ATP is made.",
+    "When oxygen is short, or pyruvate cannot get into the mitochondrion, pyruvate becomes lactate: that hands NAD+ back so glycolysis can carry on. Red blood cells, with no mitochondria, always work this way.",
+    "Lactate leaves cells for the blood, and the liver turns it back into pyruvate or glucose: the Cori cycle.",
+    "Blood lactate is a balance: whenever production outruns clearance, it climbs until clearing catches up at a higher level.",
+    "Lactic acid uses up bicarbonate, so bicarbonate and pH fall. Hyperlactatemia is elevated blood lactate without associated acidosis; lactic acidosis is lactate above a higher threshold, often with a low pH and a low bicarbonate (the Clinical values tab quotes the numbers).",
+    "A hard sprint and shock raise production; a failing liver slows clearance; metformin, rarely, adds to both when lactate cannot be cleared."
+  ]
+}
