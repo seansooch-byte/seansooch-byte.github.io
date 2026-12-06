@@ -845,5 +845,20 @@
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
     }
+  },
+  {
+    "slug": "cell-adaptation",
+    "title": "Cell Adaptation",
+    "date": "2026-12-06",
+    "description": "How a cell grows, shrinks, multiplies or changes its type when the demand on it changes, and what each of those looks like in an organ.",
+    "category": "medicine",
+    "builder": {
+      "tool": "Claude Code",
+      "model": "claude-opus-5-5"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]
