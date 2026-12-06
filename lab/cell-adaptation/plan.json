@@ -1,0 +1,218 @@
+{
+  "minutes": 24,
+  "prerequisites": ["thyroid-axis", "cell-cycle-chemotherapy"],
+  "objectives": [
+    "Name the five adaptations, hypertrophy, hyperplasia, atrophy, metaplasia and dysplasia, and say whether each changes cell size, cell number or cell type.",
+    "Explain why heart and skeletal muscle grow by hypertrophy, while glands such as the thyroid and prostate can grow by hyperplasia.",
+    "Predict how an organ's mass changes from the size and the number of its cells when the demand on it rises or falls.",
+    "Tell metaplasia apart from dysplasia, using Barrett esophagus and cervical dysplasia as examples.",
+    "Trace each adaptation to the signal that drives it: workload, a hormone, disuse or age, chronic irritation, or a persistent virus."
+  ],
+  "checks": {
+    "hypertrophy": {
+      "prompt": "Aortic stenosis, a narrowed exit valve, makes the left ventricle pump against a higher pressure for months. Adult heart muscle cells do not divide. What happens to the ventricle's wall?",
+      "choices": [
+        "Each muscle cell grows thicker, so the wall thickens with the same number of cells",
+        "The muscle cells divide, so the wall gains new cells",
+        "The wall thins as the chamber stretches",
+        "Nothing changes: the cells already work as hard as they can"
+      ],
+      "answer": 0,
+      "why": "A cell that cannot divide meets a lasting rise in work by adding structural proteins. In pressure overload the new sarcomeres are laid down side by side, so each cell gets thicker and the wall thickens toward the cavity. The count of cells stays the same: that is hypertrophy."
+    },
+    "hyperplasia": {
+      "prompt": "Thyroid follicle cells can divide. In iodine deficiency the pituitary keeps raising TSH, telling them to grow, month after month. What happens to the follicle?",
+      "choices": [
+        "It gains cells, each about its normal size, so the follicle and the gland get bigger",
+        "Each cell grows larger, but no new cells form",
+        "Its cells turn into a different adult cell type",
+        "It shrinks, because the cells are worn out"
+      ],
+      "answer": 0,
+      "why": "Cells that can divide meet a lasting growth signal by dividing: hyperplasia. In the picture the ring goes from 8 cells to 12 of the same size, so it has to grow wider. A bigger cell with no new cells would be hypertrophy instead."
+    },
+    "atrophy": {
+      "prompt": "A muscle is barely used for weeks. Its fibres keep breaking down structural proteins but stop replacing them. What happens to the fibres and to the muscle?",
+      "choices": [
+        "Each fibre shrinks and the muscle loses mass, with the same number of fibres",
+        "The fibres split into more, thinner fibres, so the mass stays the same",
+        "The fibres are replaced by a different kind of cell",
+        "The fibres swell with water and grow"
+      ],
+      "answer": 0,
+      "why": "Losing structural proteins makes each fibre smaller, and a muscle made of smaller fibres has less mass: atrophy. No fibres are added or swapped; in the picture the same seven fibres each end a quarter smaller."
+    },
+    "metaplasia": {
+      "prompt": "Stomach acid washes up onto the lower esophagus for years. The lining's stem cells start making a different adult cell type, one found in the gut. What does the lining become?",
+      "choices": [
+        "Tall columnar cells with mucus-filled goblet cells, in place of the flat, layered squamous cells",
+        "More layers of the same flat squamous cells",
+        "Disorderly, atypical cells of uneven size"
+      ],
+      "answer": 0,
+      "why": "Swapping one adult cell type for another is metaplasia. In Barrett esophagus the stratified squamous lining is replaced by columnar epithelium with goblet cells. The new cells are a normal type in the wrong place, not the atypical cells of dysplasia."
+    },
+    "dysplasia": {
+      "prompt": "Changes build up in the cells of a squamous lining, as they do with a persistent high-risk human papillomavirus (HPV) infection of the cervix. The cells lose their ability to form regular tissue. What does the lining look like?",
+      "choices": [
+        "Atypical cells of abnormal cell and nucleus size, and the orderly layers are lost",
+        "The same neat layers, just more of them",
+        "One normal adult cell type swapped for another normal type",
+        "A thinner lining, because every cell shrinks"
+      ],
+      "answer": 0,
+      "why": "Dysplasia is disordered growth with atypical cells: their size, their nuclei and the tissue's organisation all change. In the picture atypical cells fill 60% of the lining's thickness. Cervical dysplasia is a precursor lesion: a change that can come before cancer, not invasive cancer."
+    }
+  },
+  "quiz": [
+    {
+      "id": "athlete-heart",
+      "objective": 2,
+      "step": "hypertrophy",
+      "stem": "A well-trained endurance runner has a larger heart than an untrained person. What happened to the heart's muscle cells?",
+      "choices": [
+        "Each cell grew larger by adding protein filaments; the number of cells stayed the same",
+        "The muscle cells divided, so there are more of them",
+        "The muscle cells filled with water and swelled",
+        "Fat cells were added between the muscle cells"
+      ],
+      "answer": 0,
+      "why": "Exercise adds protein myofilaments that make each heart muscle cell larger without adding cells: hypertrophy. The tempting answer, cell division, is hyperplasia, which heart muscle cells do not use to grow."
+    },
+    {
+      "id": "why-divide",
+      "objective": 2,
+      "step": "divide",
+      "stem": "An enlarging prostate (benign prostatic hyperplasia, BPH) gains cells, but an enlarging heart does not. Why the difference?",
+      "choices": [
+        "Prostate gland and stromal cells can still divide, while adult heart muscle cells grow larger without dividing",
+        "The heart has no hormone signals to tell it to grow",
+        "Prostate cells cannot change their size, so they must divide",
+        "Heart muscle cells divide too, but the new ones die at once"
+      ],
+      "answer": 0,
+      "why": "Whether a tissue grows by more cells or by bigger cells depends on whether its cells can divide. In BPH stromal and epithelial cells proliferate; muscle cells grow by adding structural proteins instead."
+    },
+    {
+      "id": "mass-doubles",
+      "objective": 3,
+      "step": "mass",
+      "stem": "In this lesson's model, a gland's cells double in number and each keeps its normal size. What happens to the gland's mass?",
+      "choices": [
+        "It doubles",
+        "It stays the same, because each cell is the same size",
+        "It becomes four times as large",
+        "It halves, because each cell has less room"
+      ],
+      "answer": 0,
+      "why": "Mass is cell size times cell number. Twice the cells at the same size is twice the mass. Four times would need both the number and the size to double."
+    },
+    {
+      "id": "cast-atrophy",
+      "objective": 3,
+      "step": "atrophy",
+      "stem": "A leg spends six weeks in a cast. What happens to the thigh muscle, and can it recover?",
+      "choices": [
+        "Its fibres lose structural proteins and shrink; atrophy from disuse can often be reversed with exercise",
+        "Its fibres die and can never be replaced",
+        "Its fibres split into more, smaller fibres, so strength is unchanged",
+        "Nothing happens, because the fibres are still alive"
+      ],
+      "answer": 0,
+      "why": "Disuse lets fibres lose structural proteins, so muscle mass falls: atrophy. Atrophy from disuse can often be reversed with exercise, unlike sarcopenia, the atrophy of ageing, which OpenStax calls irreversible."
+    },
+    {
+      "id": "name-metaplasia",
+      "objective": 1,
+      "step": "metaplasia",
+      "stem": "A lining's flat squamous cells are replaced by tall columnar cells. Each new cell looks normal for its own type. Which adaptation is this?",
+      "choices": [
+        "Metaplasia",
+        "Dysplasia",
+        "Hyperplasia",
+        "Hypertrophy"
+      ],
+      "answer": 0,
+      "why": "Metaplasia changes the cell type: one adult type is replaced by another, and the new cells are normal-looking. Dysplasia is the tempting answer, but it means atypical cells and lost order, not a clean swap."
+    },
+    {
+      "id": "barrett",
+      "objective": 4,
+      "step": "metaplasia",
+      "stem": "A patient with years of heartburn has salmon-coloured lining in the lower esophagus. Biopsies show columnar epithelium with goblet cells. What is this?",
+      "choices": [
+        "Barrett esophagus: intestinal metaplasia",
+        "Dysplasia, because the cells are no longer squamous",
+        "Hyperplasia of the normal squamous lining",
+        "Hypertrophy of the esophageal muscle"
+      ],
+      "answer": 0,
+      "why": "Columnar epithelium with goblet cells in the esophagus is intestinal metaplasia, Barrett esophagus, usually from long-standing reflux. It matters because it predisposes to dysplasia and adenocarcinoma, but the finding itself is a change of cell type."
+    },
+    {
+      "id": "cin",
+      "objective": 4,
+      "step": "dysplasia",
+      "stem": "After a persistent high-risk HPV infection, a cervical biopsy shows atypical cells, with changed cell and nucleus sizes, and a lining that has lost its regular organisation. What is this?",
+      "choices": [
+        "Dysplasia: a precursor lesion of cervical squamous cell carcinoma",
+        "Metaplasia: a normal switch of cell type",
+        "Atrophy: the cells have shrunk from disuse",
+        "Hyperplasia: more cells, each one normal"
+      ],
+      "answer": 0,
+      "why": "Atypical cells and lost organisation mean dysplasia, here cervical dysplasia, also called cervical intraepithelial neoplasia (CIN). It results from persistent high-risk HPV and is the precursor lesion of cervical squamous cell carcinoma; progression to invasive cancer usually takes years to decades. Metaplasia is the tempting answer, but it swaps in normal-looking cells."
+    },
+    {
+      "id": "goiter-signal",
+      "objective": 5,
+      "step": "hyperplasia",
+      "stem": "In iodine deficiency the thyroid makes less hormone. What drives the goiter that follows?",
+      "choices": [
+        "TSH release rises, and over the long term the thyroid follicles undergo hyperplasia",
+        "TSH release falls, so the follicle cells grow to make up for it",
+        "Iodine builds up in the gland and swells it",
+        "The follicle cells turn into a different cell type"
+      ],
+      "answer": 0,
+      "why": "Less thyroid hormone means less feedback on the pituitary, so TSH rises (Lesson 14). Long-term TSH stimulation makes the follicles hyperplastic, and the gland enlarges."
+    },
+    {
+      "id": "unopposed-estrogen",
+      "objective": 5,
+      "step": "hyperplasia",
+      "stem": "A patient has long-standing estrogen stimulation without the balancing effect of progesterone. Which change in the endometrium, the lining of the womb, is expected, and why does its atypical form matter?",
+      "choices": [
+        "Endometrial hyperplasia; its atypical form is the precursor of endometrioid adenocarcinoma",
+        "Endometrial atrophy; it always reverses",
+        "Squamous metaplasia of the endometrium; it has no consequence",
+        "Hypertrophy of the uterine muscle only; the lining is unchanged"
+      ],
+      "answer": 0,
+      "why": "Unopposed estrogen drives disordered proliferation of endometrial glands: hyperplasia. In its atypical forms it is the precursor lesion for endometrioid adenocarcinoma, which is where hyperplasia shades into dysplasia-like atypia."
+    },
+    {
+      "id": "pressure-volume",
+      "objective": 5,
+      "step": "hypertrophy",
+      "stem": "Aortic stenosis gives the left ventricle a pressure overload. Which pattern of hypertrophy follows?",
+      "choices": [
+        "Concentric: sarcomeres added in parallel, so the wall thickens",
+        "Eccentric: sarcomeres added in series, so the chamber dilates",
+        "Hyperplasia: new muscle cells are added",
+        "Atrophy: the wall thins under the load"
+      ],
+      "answer": 0,
+      "why": "Pressure overload, as in aortic stenosis, gives concentric hypertrophy with sarcomeres added in parallel. Eccentric hypertrophy, with sarcomeres in series and a dilated chamber, follows volume overload such as aortic regurgitation."
+    }
+  ],
+  "takeaways": [
+    "Cells adapt when the demand on them changes for a long time: they change their size, their number or their type, and the tissue keeps working.",
+    "Hypertrophy makes cells bigger, not more numerous, by adding structural proteins. Heart and skeletal muscle grow this way, with exercise or with a pressure overload such as aortic stenosis.",
+    "Hyperplasia makes more cells, and only tissues whose cells can divide use it: the thyroid under long-term TSH, the endometrium under unopposed estrogen, the prostate in BPH.",
+    "An organ's mass is its cell size times its cell number, so hypertrophy and hyperplasia both enlarge an organ, by different routes.",
+    "Atrophy is the loss of structural proteins, so cells shrink and mass falls. Atrophy from disuse can often be reversed with exercise; sarcopenia, the atrophy of ageing, cannot.",
+    "Metaplasia replaces one adult cell type with another. In Barrett esophagus, long-standing reflux turns squamous lining into columnar epithelium with goblet cells.",
+    "Dysplasia is disordered growth with atypical cells, a precursor lesion that can come before cancer, as in cervical dysplasia from persistent high-risk HPV. Barrett esophagus predisposes to it."
+  ]
+}

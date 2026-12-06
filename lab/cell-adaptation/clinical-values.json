@@ -1,0 +1,593 @@
+{
+ "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+ "about": "Every reference number and every arrow rests on a verbatim excerpt from a source saved for this lesson, quoted with its file and section. A direction the excerpts do not state is left out of a state's shifts and shown as not stated. Units are kept as each source writes them. A threshold (at least, greater than) is shown as a line with the side that meets it shaded, never as an invented range. The teaching model's starting point is in modelBaseline: illustrative choices, not reference values.",
+ "modelBaseline": {
+  "about": "Where the illustrative teaching model starts. Each organ figure is chosen to sit inside its cited range, or on its cited typical value. These are model settings, not reference values.",
+  "heartF": 275,
+  "heartM": 325,
+  "thyroid": 25,
+  "muscleShare": 40
+ },
+ "sources": {
+  "openstax": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Sections 4.6 (Tissue Injury and Aging), 10.6 (Exercise and Muscle Performance) and 19.1 (Heart Anatomy).",
+  "sp-lvh": "Shams P, Pujari SH, Marwaha K. Left Ventricular Hypertrophy. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. PMID 32491466 (NCBI Bookshelf; abstract as indexed by Europe PMC).",
+  "sp-remodeling": "Liaquat MT, Makaryus AN. Cardiac Electrical and Structural Remodeling. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. PMID 31855391 (NCBI Bookshelf; abstract as indexed by Europe PMC).",
+  "sp-bph": "Ng M, Leslie SW, Baradhi KM. Benign Prostatic Hyperplasia. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. PMID 32644346 (NCBI Bookshelf; abstract as indexed by Europe PMC).",
+  "sp-endometrial": "Singh G, Cue L, Puckett Y. Endometrial Hyperplasia. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. PMID 32809528 (NCBI Bookshelf; abstract as indexed by Europe PMC).",
+  "sp-goiter": "Alkabban FM, Patel BC. Nontoxic Goiter. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. PMID 29489295 (NCBI Bookshelf; abstract as indexed by Europe PMC).",
+  "sp-barrett": "Khieu M, Goosenberg E. Barrett Esophagus. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. PMID 28613697 (NCBI Bookshelf; abstract as indexed by Europe PMC).",
+  "sp-cervical": "Busada C, Landry L, Cooper DB. Cervical Dysplasia. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. PMID 28613609 (NCBI Bookshelf; abstract as indexed by Europe PMC).",
+  "sp-sarcopenia": "Ardeljan AD, Hurezeanu R. Sarcopenia. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. PMID 32809648 (NCBI Bookshelf; abstract as indexed by Europe PMC).",
+  "sp-cachexia": "Daley SF, Ali MA, Ohnuma T, Adigun R. Anorexia and Cachexia. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. PMID 28613696 (NCBI Bookshelf; abstract as indexed by Europe PMC).",
+  "sp-muscle": "McCuller C, Jessu R, Callahan AL. Physiology, Skeletal Muscle. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. PMID 30725824 (NCBI Bookshelf; abstract as indexed by Europe PMC)."
+ },
+ "values": [
+  {
+   "id": "heartF",
+   "label": "Heart weight, adult female",
+   "unit": "grams",
+   "low": 250,
+   "high": 300,
+   "typical": null,
+   "display": "approximately 250 to 300",
+   "decimals": 0,
+   "source": "openstax",
+   "where": "Section 19.1 Heart Anatomy, Shape and Size of the Heart",
+   "file": "openstax-ap2e-19-1-heart-anatomy.txt",
+   "excerpt": "the weight of a female heart is approximately 250\u2013300 grams (9 to 11 ounces)",
+   "modelKey": "heartF",
+   "note": "The model's heart moves only when the chosen tissue is heart muscle."
+  },
+  {
+   "id": "heartM",
+   "label": "Heart weight, adult male",
+   "unit": "grams",
+   "low": 300,
+   "high": 350,
+   "typical": null,
+   "display": "approximately 300 to 350",
+   "decimals": 0,
+   "source": "openstax",
+   "where": "Section 19.1 Heart Anatomy, Shape and Size of the Heart",
+   "file": "openstax-ap2e-19-1-heart-anatomy.txt",
+   "excerpt": "the weight of a male heart is approximately 300\u2013350 grams (11 to 12 ounces)",
+   "modelKey": "heartM",
+   "note": "The same section says the heart of a well-trained athlete can be considerably larger than this."
+  },
+  {
+   "id": "thyroid",
+   "label": "Thyroid gland weight",
+   "unit": "grams",
+   "low": null,
+   "high": null,
+   "typical": 25,
+   "display": "about 25",
+   "decimals": 1,
+   "source": "sp-goiter",
+   "where": "StatPearls, Nontoxic Goiter (PMID 29489295), abstract",
+   "file": "statpearls-PMID29489295-nontoxic-goiter-abstract.txt",
+   "excerpt": "The thyroid gland normally weighs about 25 grams.",
+   "modelKey": "thyroid",
+   "note": "One typical value, no range. The model's gland is the thyroid; it moves only when the chosen tissue is the gland."
+  },
+  {
+   "id": "muscleShare",
+   "label": "Skeletal muscle, share of body weight",
+   "unit": "percent of body weight",
+   "low": null,
+   "high": null,
+   "typical": 40,
+   "display": "approximately 40",
+   "decimals": 1,
+   "source": "sp-muscle",
+   "where": "StatPearls, Physiology, Skeletal Muscle (PMID 30725824), abstract",
+   "file": "statpearls-PMID30725824-physiology-skeletal-muscle-abstract.txt",
+   "excerpt": "Skeletal muscle comprises approximately 40% of the human body weight and contains 50 to 75% of all body proteins.",
+   "modelKey": "muscleShare",
+   "note": "One typical value, no range. The model changes only the muscle and holds the rest of the body fixed."
+  },
+  {
+   "id": "weightLoss",
+   "label": "Weight lost in 6 months, cachexia criterion",
+   "unit": "percent of body weight",
+   "low": 5,
+   "high": null,
+   "typical": null,
+   "threshold": "above",
+   "display": "greater than 5",
+   "decimals": 1,
+   "source": "sp-cachexia",
+   "where": "StatPearls, Anorexia and Cachexia (PMID 28613696), abstract, ASCO criteria",
+   "file": "statpearls-PMID28613696-anorexia-cachexia-abstract.txt",
+   "excerpt": "The diagnostic criteria include weight loss of greater than 5% in 6 months or greater than 2% in individuals already exhibiting sarcopenia or a low body mass index (BMI) of less than 20 kg/m².",
+   "modelKey": null,
+   "note": "A threshold, not a normal range. The teaching model has no time course, so it cannot say what is lost in 6 months, and draws no marker here."
+  },
+  {
+   "id": "barrettLength",
+   "label": "Barrett esophagus: salmon-coloured mucosa above the gastroesophageal junction",
+   "unit": "cm",
+   "low": 1,
+   "high": null,
+   "typical": null,
+   "threshold": "atLeast",
+   "display": "at least 1",
+   "decimals": 0,
+   "source": "sp-barrett",
+   "where": "StatPearls, Barrett Esophagus (PMID 28613697), abstract",
+   "file": "statpearls-PMID28613697-barrett-esophagus-abstract.txt",
+   "excerpt": "Barrett esophagus is a premalignant condition characterized by salmon-colored mucosa extending at least 1 cm proximal to the gastroesophageal junction, with biopsies showing columnar epithelium and goblet cells indicative of intestinal metaplasia.",
+   "modelKey": null,
+   "note": "A defining threshold, not a normal range. The teaching model has no length, so it draws no marker here."
+  },
+  {
+   "id": "barrettGerd",
+   "label": "Barrett esophagus among people with chronic reflux symptoms",
+   "unit": "percent of patients",
+   "low": 5,
+   "high": 12,
+   "typical": null,
+   "display": "5 to 12",
+   "decimals": 0,
+   "source": "sp-barrett",
+   "where": "StatPearls, Barrett Esophagus (PMID 28613697), abstract",
+   "file": "statpearls-PMID28613697-barrett-esophagus-abstract.txt",
+   "excerpt": "Barrett esophagus can be found in 5% to 12% of patients with chronic symptoms of GERD.",
+   "modelKey": null,
+   "note": "How often, not how much: the model draws no marker here."
+  },
+  {
+   "id": "bph60",
+   "label": "BPH on histology at autopsy, males in their 60s",
+   "unit": "percent",
+   "low": 50,
+   "high": 60,
+   "typical": null,
+   "display": "as high as 50 to 60",
+   "decimals": 0,
+   "source": "sp-bph",
+   "where": "StatPearls, Benign Prostatic Hyperplasia (PMID 32644346), abstract",
+   "file": "statpearls-PMID32644346-benign-prostatic-hyperplasia-abstract.txt",
+   "excerpt": "The histological prevalence of BPH at autopsy is as high as 50% to 60% for males in their 60s, increasing to 80% to 90% of those older than 70 years of age.",
+   "modelKey": null,
+   "note": "How often, not how much: the model draws no marker here."
+  },
+  {
+   "id": "bph70",
+   "label": "BPH on histology at autopsy, males older than 70",
+   "unit": "percent",
+   "low": 80,
+   "high": 90,
+   "typical": null,
+   "display": "80 to 90",
+   "decimals": 0,
+   "source": "sp-bph",
+   "where": "StatPearls, Benign Prostatic Hyperplasia (PMID 32644346), abstract",
+   "file": "statpearls-PMID32644346-benign-prostatic-hyperplasia-abstract.txt",
+   "excerpt": "The histological prevalence of BPH at autopsy is as high as 50% to 60% for males in their 60s, increasing to 80% to 90% of those older than 70 years of age.",
+   "modelKey": null,
+   "note": "How often, not how much: the model draws no marker here."
+  }
+ ],
+ "states": [
+  {
+   "id": "baseline",
+   "label": "Normal demand",
+   "kind": "physiologic",
+   "group": "Normal",
+   "summary": "The normal adult reference figures, with no change in demand.",
+   "shifts": {},
+   "source": "openstax",
+   "where": "Section 19.1 Heart Anatomy, Shape and Size of the Heart; StatPearls PMID 29489295 and 30725824, abstracts",
+   "evidence": [
+    {
+     "source": "openstax",
+     "file": "openstax-ap2e-19-1-heart-anatomy.txt",
+     "where": "Section 19.1 Heart Anatomy, Shape and Size of the Heart",
+     "excerpt": "Given the size difference between most members of the sexes, the weight of a female heart is approximately 250\u2013300 grams (9 to 11 ounces), and the weight of a male heart is approximately 300\u2013350 grams (11 to 12 ounces)."
+    },
+    {
+     "source": "sp-goiter",
+     "file": "statpearls-PMID29489295-nontoxic-goiter-abstract.txt",
+     "where": "StatPearls, Nontoxic Goiter, abstract",
+     "excerpt": "The thyroid gland normally weighs about 25 grams."
+    },
+    {
+     "source": "sp-muscle",
+     "file": "statpearls-PMID30725824-physiology-skeletal-muscle-abstract.txt",
+     "where": "StatPearls, Physiology, Skeletal Muscle, abstract",
+     "excerpt": "Skeletal muscle comprises approximately 40% of the human body weight and contains 50 to 75% of all body proteins."
+    }
+   ],
+   "unstatedNote": "These excerpts give the normal figures themselves; they describe no change, so no direction is drawn on any row. The teaching model sits at its baseline.",
+   "model": {
+    "tissue": "heart",
+    "demand": 0,
+    "irritation": 0,
+    "damage": 0
+   }
+  },
+  {
+   "id": "athlete",
+   "label": "Hypertrophy: an endurance athlete's heart",
+   "kind": "physiologic",
+   "group": "Hypertrophy",
+   "summary": "Exercise adds protein myofilaments to each heart muscle cell, so the cells and the heart get larger without more cells.",
+   "shifts": {},
+   "source": "openstax",
+   "where": "Section 19.1 Heart Anatomy, Shape and Size of the Heart",
+   "evidence": [
+    {
+     "source": "openstax",
+     "file": "openstax-ap2e-19-1-heart-anatomy.txt",
+     "where": "Section 19.1 Heart Anatomy, Shape and Size of the Heart",
+     "excerpt": "The heart of a well-trained athlete, especially one specializing in aerobic sports, can be considerably larger than this."
+    },
+    {
+     "source": "openstax",
+     "file": "openstax-ap2e-19-1-heart-anatomy.txt",
+     "where": "Section 19.1 Heart Anatomy, Shape and Size of the Heart",
+     "excerpt": "That is, exercise results in the addition of protein myofilaments that increase the size of the individual cells without increasing their numbers, a concept called hypertrophy."
+    },
+    {
+     "source": "sp-remodeling",
+     "file": "statpearls-PMID31855391-cardiac-electrical-structural-remodeling-abstract.txt",
+     "where": "StatPearls, Cardiac Electrical and Structural Remodeling, abstract",
+     "excerpt": "Structural remodeling of the heart can be physiologic growth occurring in response to exercise, pregnancy, or during the postnatal period."
+    }
+   ],
+   "unstatedNote": "The excerpts say an athlete's heart can be considerably larger and its cells bigger; they do not state a change in heart weight, so the heart-weight rows show no arrow. The teaching model's marker shows the mass its bigger cells add.",
+   "model": {
+    "tissue": "heart",
+    "demand": 0.5,
+    "irritation": 0,
+    "damage": 0
+   }
+  },
+  {
+   "id": "pressure",
+   "label": "Hypertrophy: pressure overload, such as aortic stenosis",
+   "kind": "disease",
+   "group": "Hypertrophy",
+   "summary": "The left ventricle pumps against a higher pressure; sarcomeres are added in parallel and the wall thickens (concentric hypertrophy).",
+   "shifts": {},
+   "source": "sp-lvh",
+   "where": "StatPearls, Left Ventricular Hypertrophy (PMID 32491466), abstract",
+   "evidence": [
+    {
+     "source": "sp-lvh",
+     "file": "statpearls-PMID32491466-left-ventricular-hypertrophy-abstract.txt",
+     "where": "StatPearls, Left Ventricular Hypertrophy, abstract",
+     "excerpt": "Left ventricular hypertrophy (LVH) is a condition in which there is an increase in left ventricular mass, with or without an increase in chamber size"
+    },
+    {
+     "source": "sp-lvh",
+     "file": "statpearls-PMID32491466-left-ventricular-hypertrophy-abstract.txt",
+     "where": "StatPearls, Left Ventricular Hypertrophy, abstract",
+     "excerpt": "In concentric hypertrophy, wall thickness increases symmetrically, and the sarcomeres are added in parallel. Concentric LVH occurs in conditions of pressure overload, such as aortic stenosis."
+    },
+    {
+     "source": "sp-remodeling",
+     "file": "statpearls-PMID31855391-cardiac-electrical-structural-remodeling-abstract.txt",
+     "where": "StatPearls, Cardiac Electrical and Structural Remodeling, abstract",
+     "excerpt": "It can also be pathologic hypertrophy in response to neurohumoral activation, injury to the myocardium, or hypertension."
+    }
+   ],
+   "unstatedNote": "The excerpts state a rise in left ventricular mass, not in whole-heart weight, so the heart-weight rows show no arrow. The teaching model still shows the cells growing.",
+   "model": {
+    "tissue": "heart",
+    "demand": 0.5,
+    "irritation": 0,
+    "damage": 0
+   }
+  },
+  {
+   "id": "goiter",
+   "label": "Hyperplasia: nontoxic goiter from iodine deficiency",
+   "kind": "disease",
+   "group": "Hyperplasia",
+   "summary": "Less thyroid hormone raises TSH; over the long term the follicles become hyperplastic and the gland enlarges.",
+   "shifts": {},
+   "source": "sp-goiter",
+   "where": "StatPearls, Nontoxic Goiter (PMID 29489295), abstract",
+   "evidence": [
+    {
+     "source": "sp-goiter",
+     "file": "statpearls-PMID29489295-nontoxic-goiter-abstract.txt",
+     "where": "StatPearls, Nontoxic Goiter, abstract",
+     "excerpt": "Goiter is the enlargement of the thyroid gland."
+    },
+    {
+     "source": "sp-goiter",
+     "file": "statpearls-PMID29489295-nontoxic-goiter-abstract.txt",
+     "where": "StatPearls, Nontoxic Goiter, abstract",
+     "excerpt": "With decreased thyroid hormone production due to iodine deficiency as an example, TSH release will increase and this, in the long-term, will lead to thyroid follicles hyperplasia and as a result increase in thyroid gland size."
+    }
+   ],
+   "unstatedNote": "The excerpt states that the gland's size increases; it gives no weight, so the thyroid-weight row shows no arrow, while the model's marker shows the mass its extra cells add.",
+   "model": {
+    "tissue": "gland",
+    "demand": 0.5,
+    "irritation": 0,
+    "damage": 0
+   }
+  },
+  {
+   "id": "bph",
+   "label": "Hyperplasia: benign prostatic hyperplasia (BPH)",
+   "kind": "disease",
+   "group": "Hyperplasia",
+   "summary": "Stromal and epithelial cells of the prostate's transition zone proliferate and can compress the urethra.",
+   "shifts": {},
+   "source": "sp-bph",
+   "where": "StatPearls, Benign Prostatic Hyperplasia (PMID 32644346), abstract",
+   "evidence": [
+    {
+     "source": "sp-bph",
+     "file": "statpearls-PMID32644346-benign-prostatic-hyperplasia-abstract.txt",
+     "where": "StatPearls, Benign Prostatic Hyperplasia, abstract",
+     "excerpt": "The development of BPH is characterized by stromal and epithelial cell proliferation in the prostate transition zone, which surrounds the urethra."
+    },
+    {
+     "source": "sp-bph",
+     "file": "statpearls-PMID32644346-benign-prostatic-hyperplasia-abstract.txt",
+     "where": "StatPearls, Benign Prostatic Hyperplasia, abstract",
+     "excerpt": "The histological prevalence of BPH at autopsy is as high as 50% to 60% for males in their 60s, increasing to 80% to 90% of those older than 70 years of age."
+    },
+    {
+     "source": "sp-bph",
+     "file": "statpearls-PMID32644346-benign-prostatic-hyperplasia-abstract.txt",
+     "where": "StatPearls, Benign Prostatic Hyperplasia, abstract",
+     "excerpt": "This leads to urethral compression and bladder outflow obstruction, which can result in clinical manifestations of LUTS, urinary retention, or infections due to incomplete bladder emptying."
+    }
+   ],
+   "unstatedNote": "The prevalence rows describe how common BPH is, not a quantity that rises or falls in one person, so they carry no arrow. The teaching model's gland is the thyroid, so this state is described here and not applied to it.",
+   "model": null
+  },
+  {
+   "id": "endometrial",
+   "label": "Hyperplasia: endometrial hyperplasia from unopposed estrogen",
+   "kind": "disease",
+   "group": "Hyperplasia",
+   "summary": "Estrogen without progesterone's counterbalance drives disordered proliferation of endometrial glands; atypical forms are a precursor of endometrioid adenocarcinoma.",
+   "shifts": {},
+   "source": "sp-endometrial",
+   "where": "StatPearls, Endometrial Hyperplasia (PMID 32809528), abstract",
+   "evidence": [
+    {
+     "source": "sp-endometrial",
+     "file": "statpearls-PMID32809528-endometrial-hyperplasia-abstract.txt",
+     "where": "StatPearls, Endometrial Hyperplasia, abstract",
+     "excerpt": "Defined as the disordered proliferation of endometrial glands, endometrial hyperplasia results from estrogenic stimulation of the endometrial tissue with a relative deficiency of progesterone's counterbalancing effects, often referred to in clinical practice as \"unopposed.\""
+    },
+    {
+     "source": "sp-endometrial",
+     "file": "statpearls-PMID32809528-endometrial-hyperplasia-abstract.txt",
+     "where": "StatPearls, Endometrial Hyperplasia, abstract",
+     "excerpt": "Endometrial hyperplasia, in atypical forms, is the precursor lesion for endometrioid adenocarcinoma of the endometrium, representing the most common gynecologic malignancy in industrialized countries."
+    }
+   ],
+   "unstatedNote": "None of the rows here measures the endometrium, so no arrows. The teaching model has no endometrium, so this state is described and not applied to it.",
+   "model": null
+  },
+  {
+   "id": "disuse",
+   "label": "Atrophy: disuse",
+   "kind": "physiologic",
+   "group": "Atrophy",
+   "summary": "An unused muscle loses structural proteins and mass; atrophy from disuse can often be reversed with exercise.",
+   "shifts": {},
+   "source": "openstax",
+   "where": "Section 10.6 Exercise and Muscle Performance",
+   "evidence": [
+    {
+     "source": "openstax",
+     "file": "openstax-ap2e-10-6-exercise-and-muscle-performance.txt",
+     "where": "Section 10.6 Exercise and Muscle Performance, introduction",
+     "excerpt": "The reverse, when structural proteins are lost and muscle mass decreases, is called atrophy ."
+    },
+    {
+     "source": "openstax",
+     "file": "openstax-ap2e-10-6-exercise-and-muscle-performance.txt",
+     "where": "Section 10.6 Exercise and Muscle Performance, Everyday Connection: Aging and Muscle Tissue",
+     "excerpt": "Although atrophy due to disuse can often be reversed with exercise, muscle atrophy with age, referred to as sarcopenia, is irreversible."
+    }
+   ],
+   "unstatedNote": "The excerpts state that muscle mass decreases; they give no figure for muscle's share of body weight, so that row shows no arrow, while the model's marker shows what its smaller muscle would mean.",
+   "model": {
+    "tissue": "muscle",
+    "demand": -0.5,
+    "irritation": 0,
+    "damage": 0
+   }
+  },
+  {
+   "id": "sarcopenia",
+   "label": "Atrophy: sarcopenia, with age",
+   "kind": "disease",
+   "group": "Atrophy",
+   "summary": "Progressive loss of muscle mass and strength with age; fibres die and are replaced by connective and fat tissue, and it is irreversible.",
+   "shifts": {},
+   "source": "sp-sarcopenia",
+   "where": "StatPearls, Sarcopenia (PMID 32809648), abstract; OpenStax Sections 4.6 and 10.6",
+   "evidence": [
+    {
+     "source": "sp-sarcopenia",
+     "file": "statpearls-PMID32809648-sarcopenia-abstract.txt",
+     "where": "StatPearls, Sarcopenia, abstract",
+     "excerpt": "Sarcopenia is a musculoskeletal disease generally defined by the progressive loss of muscle mass and strength, particularly in elderly populations."
+    },
+    {
+     "source": "openstax",
+     "file": "openstax-ap2e-10-6-exercise-and-muscle-performance.txt",
+     "where": "Section 10.6 Exercise and Muscle Performance, Everyday Connection: Aging and Muscle Tissue",
+     "excerpt": "As muscles age, muscle fibers die, and they are replaced by connective tissue and adipose tissue"
+    },
+    {
+     "source": "openstax",
+     "file": "openstax-ap2e-10-6-exercise-and-muscle-performance.txt",
+     "where": "Section 10.6 Exercise and Muscle Performance, Everyday Connection: Aging and Muscle Tissue",
+     "excerpt": "Although atrophy due to disuse can often be reversed with exercise, muscle atrophy with age, referred to as sarcopenia, is irreversible."
+    },
+    {
+     "source": "openstax",
+     "file": "openstax-ap2e-4-6-tissue-injury-and-aging.txt",
+     "where": "Section 4.6 Tissue Injury and Aging, Tissue and Aging",
+     "excerpt": "Many tissues, including those in muscles, lose mass through a process called atrophy ."
+    }
+   ],
+   "unstatedNote": "No row here is stated to move. The teaching model shrinks every fibre; it does not model fibres dying or being replaced by connective and fat tissue.",
+   "model": {
+    "tissue": "muscle",
+    "demand": -0.5,
+    "irritation": 0,
+    "damage": 0
+   }
+  },
+  {
+   "id": "cachexia",
+   "label": "Atrophy: cachexia",
+   "kind": "disease",
+   "group": "Atrophy",
+   "summary": "In advanced cancer and long-term illness, skeletal muscle and fat are lost and weight falls; conventional nutritional support does not reverse it.",
+   "shifts": {
+    "weightLoss": "up"
+   },
+   "source": "sp-cachexia",
+   "where": "StatPearls, Anorexia and Cachexia (PMID 28613696), abstract",
+   "evidence": [
+    {
+     "source": "sp-cachexia",
+     "file": "statpearls-PMID28613696-anorexia-cachexia-abstract.txt",
+     "where": "StatPearls, Anorexia and Cachexia, abstract",
+     "excerpt": "Cachexia is a severe, multifactorial condition characterized by the significant loss of skeletal muscle mass and adipose tissue, commonly observed in patients with advanced cancer, chronic infections, and long-term illnesses such as chronic obstructive pulmonary disease (COPD), renal failure, heart failure, and late-stage, inflammatory autoimmune diseases."
+    },
+    {
+     "source": "sp-cachexia",
+     "file": "statpearls-PMID28613696-anorexia-cachexia-abstract.txt",
+     "where": "StatPearls, Anorexia and Cachexia, abstract, ASCO criteria",
+     "excerpt": "The diagnostic criteria include weight loss of greater than 5% in 6 months or greater than 2% in individuals already exhibiting sarcopenia or a low body mass index (BMI) of less than 20 kg/m²."
+    },
+    {
+     "source": "sp-cachexia",
+     "file": "statpearls-PMID28613696-anorexia-cachexia-abstract.txt",
+     "where": "StatPearls, Anorexia and Cachexia, abstract",
+     "excerpt": "These factors contribute to weight loss, muscle atrophy, and diminished physical function, worsening patients' prognosis."
+    },
+    {
+     "source": "sp-cachexia",
+     "file": "statpearls-PMID28613696-anorexia-cachexia-abstract.txt",
+     "where": "StatPearls, Anorexia and Cachexia, abstract",
+     "excerpt": "This metabolic dysregulation, combined with systemic inflammation, alimentary tract dysfunction, and anorexia, makes conventional nutritional support ineffective in reversing the condition."
+    }
+   ],
+   "unstatedNote": "Weight loss is part of the definition, so that row shows a rise. The teaching model shrinks muscle only, leaves out the fat that cachexia also loses, and has no time course, so it is not compared with this criterion.",
+   "model": {
+    "tissue": "muscle",
+    "demand": -0.8,
+    "irritation": 0,
+    "damage": 0
+   }
+  },
+  {
+   "id": "barrett",
+   "label": "Metaplasia: Barrett esophagus",
+   "kind": "disease",
+   "group": "Metaplasia",
+   "summary": "Long-standing reflux replaces the esophagus's squamous lining with columnar epithelium and goblet cells (intestinal metaplasia), which predisposes to dysplasia and adenocarcinoma.",
+   "shifts": {},
+   "source": "sp-barrett",
+   "where": "StatPearls, Barrett Esophagus (PMID 28613697), abstract",
+   "evidence": [
+    {
+     "source": "sp-barrett",
+     "file": "statpearls-PMID28613697-barrett-esophagus-abstract.txt",
+     "where": "StatPearls, Barrett Esophagus, abstract",
+     "excerpt": "Barrett esophagus is a premalignant condition characterized by salmon-colored mucosa extending at least 1 cm proximal to the gastroesophageal junction, with biopsies showing columnar epithelium and goblet cells indicative of intestinal metaplasia."
+    },
+    {
+     "source": "sp-barrett",
+     "file": "statpearls-PMID28613697-barrett-esophagus-abstract.txt",
+     "where": "StatPearls, Barrett Esophagus, abstract",
+     "excerpt": "Most cases are acquired, with the precipitant usually being long-standing gastroesophageal reflux (GERD)."
+    },
+    {
+     "source": "sp-barrett",
+     "file": "statpearls-PMID28613697-barrett-esophagus-abstract.txt",
+     "where": "StatPearls, Barrett Esophagus, abstract",
+     "excerpt": "The condition predisposes patients to developing dysplasia and esophageal adenocarcinoma, a cancer with high morbidity and mortality that has been increasing in incidence over the past 50 years."
+    }
+   ],
+   "unstatedNote": "The Barrett rows are a defining threshold and a frequency, not quantities that move in one person, so they carry no arrow. The teaching model shows three quarters of its lining patch replaced.",
+   "model": {
+    "tissue": "lining",
+    "demand": 0,
+    "irritation": 0.75,
+    "damage": 0
+   }
+  },
+  {
+   "id": "transformation",
+   "label": "Metaplasia: the cervix's transformation zone",
+   "kind": "physiologic",
+   "group": "Metaplasia",
+   "summary": "Between the original and current squamocolumnar junctions, columnar epithelium is replaced by stratified squamous epithelium, most actively in adolescence and the first pregnancy.",
+   "shifts": {},
+   "source": "sp-cervical",
+   "where": "StatPearls, Cervical Dysplasia (PMID 28613609), abstract",
+   "evidence": [
+    {
+     "source": "sp-cervical",
+     "file": "statpearls-PMID28613609-cervical-dysplasia-abstract.txt",
+     "where": "StatPearls, Cervical Dysplasia, abstract",
+     "excerpt": "Dysplasia arises in the transformation zone, the region between the original and current squamocolumnar junctions, where columnar epithelium is replaced by stratified squamous epithelium through metaplasia."
+    },
+    {
+     "source": "sp-cervical",
+     "file": "statpearls-PMID28613609-cervical-dysplasia-abstract.txt",
+     "where": "StatPearls, Cervical Dysplasia, abstract",
+     "excerpt": "Metaplasia is most active during adolescence and the first pregnancy, and immature metaplastic cells are particularly susceptible to HPV infection."
+    }
+   ],
+   "unstatedNote": "No row here measures the cervix, so no arrows. This metaplasia runs the other way from Barrett's (columnar to squamous), which the teaching model does not draw, so this state is described here and not applied to it.",
+   "model": null
+  },
+  {
+   "id": "cin",
+   "label": "Dysplasia: cervical dysplasia (CIN)",
+   "kind": "disease",
+   "group": "Dysplasia",
+   "summary": "Persistent high-risk HPV infection leads to a precursor lesion of squamous cell carcinoma in the transformation zone.",
+   "shifts": {},
+   "source": "sp-cervical",
+   "where": "StatPearls, Cervical Dysplasia (PMID 28613609), abstract",
+   "evidence": [
+    {
+     "source": "sp-cervical",
+     "file": "statpearls-PMID28613609-cervical-dysplasia-abstract.txt",
+     "where": "StatPearls, Cervical Dysplasia, abstract",
+     "excerpt": "Cervical dysplasia, also known as cervical intraepithelial neoplasia (CIN), is the precursor lesion of cervical squamous cell carcinoma and results from persistent infection with high-risk human papillomavirus (hrHPV)."
+    },
+    {
+     "source": "sp-cervical",
+     "file": "statpearls-PMID28613609-cervical-dysplasia-abstract.txt",
+     "where": "StatPearls, Cervical Dysplasia, abstract",
+     "excerpt": "Because progression from persistent infection to invasive cancer usually takes years to decades, screening and treatment of precancerous lesions, together with HPV vaccination, can prevent most cervical cancers."
+    },
+    {
+     "source": "sp-cervical",
+     "file": "statpearls-PMID28613609-cervical-dysplasia-abstract.txt",
+     "where": "StatPearls, Cervical Dysplasia, abstract",
+     "excerpt": "Dysplasia arises in the transformation zone, the region between the original and current squamocolumnar junctions, where columnar epithelium is replaced by stratified squamous epithelium through metaplasia."
+    }
+   ],
+   "unstatedNote": "No row here measures the cervix, so no arrows. The teaching model fills 60 percent of its lining's thickness with atypical cells; that share is illustrative, not a grade.",
+   "model": {
+    "tissue": "lining",
+    "demand": 0,
+    "irritation": 0,
+    "damage": 0.6
+   }
+  }
+ ]
+}
