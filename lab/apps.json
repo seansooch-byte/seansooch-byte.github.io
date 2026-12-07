@@ -860,5 +860,20 @@
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
     }
+  },
+  {
+    "slug": "cell-injury-necrosis-apoptosis",
+    "title": "Cell Injury, Necrosis and Apoptosis",
+    "date": "2026-12-07",
+    "description": "Where reversible injury ends, and how necrosis and apoptosis take a cell apart in different ways.",
+    "category": "medicine",
+    "builder": {
+      "tool": "Claude Code",
+      "model": "claude-opus-5-5"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]

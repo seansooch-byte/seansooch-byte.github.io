@@ -1,0 +1,220 @@
+{
+  "minutes": 28,
+  "prerequisites": ["na-k-pump-digoxin", "oxidative-phosphorylation", "glycolysis-lactate-lactic-acidosis", "cell-adaptation"],
+  "objectives": [
+    "Explain how too little oxygen lowers a cell's ATP and makes it swell.",
+    "Tell reversible injury apart from irreversible injury, and predict what removing the stress does on each side of the point of no return.",
+    "Tell necrosis apart from apoptosis, and name coagulative and liquefactive necrosis with a setting for each.",
+    "Explain how free radicals damage a cell and what neutralizes them.",
+    "Name what dying cells release into the blood: troponin and CK-MB from heart muscle, ALT from liver cells."
+  ],
+  "checks": {
+    "reversible": {
+      "prompt": "Low oxygen has cut a cell's ATP to a fifth of normal, so its sodium pump slows. Water follows sodium. The stress has not lasted long. What happens to the cell?",
+      "choices": [
+        "It swells, but its membrane holds, and it can recover if oxygen returns",
+        "It shrinks, because water leaves it",
+        "It bursts at once and spills its contents",
+        "Nothing, because the pump does not need ATP"
+      ],
+      "answer": 0,
+      "why": "With the pump slowed, sodium builds up inside and water follows it in, so the cell swells, by about a third in the model. Damage is still short of the point of no return, so the injury is reversible: bring oxygen back and the cell recovers."
+    },
+    "coagulative": {
+      "prompt": "Low oxygen goes on in heart muscle until the cells pass the point of no return and die by necrosis. What is left of each cell?",
+      "choices": [
+        "Its outline stays, its nucleus fades away, and its broken membrane lets contents leak out",
+        "Nothing: the whole cell dissolves into liquid within hours",
+        "Neat membrane-wrapped pieces that leak nothing",
+        "A healthy cell again, once blood flow returns"
+      ],
+      "answer": 0,
+      "why": "After ischemia in any organ except the brain, necrosis is usually coagulative: dead cells keep their outlines for days but lose their nuclei. Their membranes have broken, so contents such as troponin and CK-MB leak into the blood. Dissolving into liquid is liquefactive necrosis."
+    },
+    "liquefactive": {
+      "prompt": "Bacteria infect a tissue. Digestive enzymes from the bacteria, from lysosomes and from neutrophils get to work on the dead cells. What happens to the tissue's shape?",
+      "choices": [
+        "It dissolves into a liquid mass, often pus",
+        "It stays firm, with cell outlines kept for days",
+        "It is taken apart in tidy closed pieces with no inflammation",
+        "It swells for a while and then fully recovers"
+      ],
+      "answer": 0,
+      "why": "Enzymes digest the dead cells, so the tissue loses its cell outlines within hours and turns into a liquid, often creamy pus full of neutrophils. That is liquefactive necrosis, the pattern of infections and of ischemia in the brain."
+    },
+    "apoptosis": {
+      "prompt": "A cell with badly damaged DNA switches on its caspases, the enzymes of programmed cell death. What happens to its membrane and to the tissue around it?",
+      "choices": [
+        "The membrane bulges into blebs but stays closed, and phagocytes eat the pieces without significant inflammation",
+        "The membrane bursts, contents spill and the tissue becomes inflamed",
+        "The cell swells and dissolves into liquid",
+        "Nothing changes, because caspases only repair DNA"
+      ],
+      "answer": 0,
+      "why": "Apoptosis takes a cell apart in order: chromatin condenses, DNA breaks into pieces, and the membrane blebs without breaking. Phagocytes clear the pieces, and the tissue around them is not significantly inflamed. A bursting membrane is necrosis."
+    },
+    "radicals": {
+      "prompt": "A cell makes free radicals faster than its peroxisomes and antioxidants can neutralize them. What follows?",
+      "choices": [
+        "Oxidative stress: the extra radicals oxidize membrane lipids, proteins and DNA, and the damage builds",
+        "Nothing, because free radicals are harmless",
+        "The cell makes extra ATP from the radicals",
+        "The radicals leave the cell without touching anything"
+      ],
+      "answer": 0,
+      "why": "Free radicals have an unpaired electron, so they can oxidize other molecules, and they can set off chain reactions in which those molecules become reactive too. When radicals outrun the defenses, the damage to lipids, proteins and DNA is oxidative stress, and in the model it builds past the point of no return."
+    }
+  },
+  "quiz": [
+    {
+      "id": "oxygen-atp",
+      "objective": 1,
+      "step": "energy",
+      "stem": "Why does a typical body cell, such as a heart muscle cell, soon run short of ATP when it gets too little oxygen?",
+      "choices": [
+        "Its mitochondria use oxygen to make ATP",
+        "Oxygen is itself stored as ATP",
+        "The sodium pump makes ATP from oxygen",
+        "Blood brings ready-made ATP with the oxygen"
+      ],
+      "answer": 0,
+      "why": "Mitochondria use oxygen to turn the energy in food into ATP. With little oxygen they make little ATP, and only what glycolysis, the breakdown of glucose without oxygen, still makes is left. The pump spends ATP; it does not make it."
+    },
+    {
+      "id": "why-swell",
+      "objective": 1,
+      "step": "reversible",
+      "stem": "A cell's ATP falls. Why does the cell swell?",
+      "choices": [
+        "Its sodium pump slows, sodium builds up inside, and water follows the sodium in",
+        "The pump uses ATP to push water into the cell",
+        "Its membrane stretches because it is short of energy",
+        "Potassium floods out and water rushes in to replace it"
+      ],
+      "answer": 0,
+      "why": "The sodium-potassium pump spends ATP to keep sodium out. With little ATP it slows, sodium collects inside, and water follows dissolved particles, so the cell swells. The pump never moves water itself."
+    },
+    {
+      "id": "point-of-no-return",
+      "objective": 2,
+      "step": "threshold",
+      "stem": "Two cells get the same low-oxygen stress. In the first, blood flow returns before the damage reaches the point of no return; in the second, after it. What happens?",
+      "choices": [
+        "The first recovers; the second dies even though oxygen returned",
+        "Both recover once oxygen returns",
+        "Both die, because any injury is permanent",
+        "The second recovers faster, because it had longer to adapt"
+      ],
+      "answer": 0,
+      "why": "Early injury is reversible: remove the stress and the cell recovers. Past the point of no return the injury is irreversible, and removing the stress no longer saves the cell."
+    },
+    {
+      "id": "necrosis-sign",
+      "objective": 3,
+      "step": "twoways",
+      "stem": "Which feature points to necrosis rather than apoptosis?",
+      "choices": [
+        "The plasma membrane ruptures, contents spill, and inflammation follows",
+        "Caspases take the cell apart in an orderly way",
+        "Chromatin condenses and the membrane blebs but stays closed",
+        "Phagocytes clear the pieces without significant inflammation"
+      ],
+      "answer": 0,
+      "why": "Necrosis is uncontrolled: organelles swell, the membrane ruptures and the spilled contents set off inflammation. The other three describe apoptosis."
+    },
+    {
+      "id": "outlines-no-nuclei",
+      "objective": 3,
+      "step": "coagulative",
+      "stem": "After a heart attack, a pathologist looks at the dead heart muscle and sees cells whose outlines are kept but which have no nuclei. Which pattern is this?",
+      "choices": [
+        "Coagulative necrosis",
+        "Liquefactive necrosis",
+        "Apoptosis",
+        "Reversible injury"
+      ],
+      "answer": 0,
+      "why": "Preserved cell outlines without nuclei are the mark of coagulative necrosis, the usual pattern after ischemia in every organ except the brain. Liquefactive necrosis would have dissolved the outlines."
+    },
+    {
+      "id": "brain-ischemia",
+      "objective": 3,
+      "step": "liquefactive",
+      "stem": "Too little blood flow kills part of the brain. Which pattern of necrosis follows?",
+      "choices": [
+        "Liquefactive: the dead tissue turns into a liquid",
+        "Coagulative, as in every other organ",
+        "No necrosis, because brain cells only die by apoptosis",
+        "No cell death, because brain cells always recover"
+      ],
+      "answer": 0,
+      "why": "The brain is the exception: ischemia there gives liquefactive necrosis, not the coagulative pattern seen after ischemia everywhere else. Liquefactive necrosis is also the pattern of infections."
+    },
+    {
+      "id": "apoptosis-true",
+      "objective": 3,
+      "step": "caspases",
+      "stem": "Which statement about apoptosis is true?",
+      "choices": [
+        "It is programmed, needs ATP, and is carried out mainly by caspases",
+        "It only ever happens by accident, never in healthy tissue",
+        "It always sets off strong inflammation",
+        "It begins when the plasma membrane bursts"
+      ],
+      "answer": 0,
+      "why": "Apoptosis is a genetically programmed, ATP-dependent process run mainly by caspases, switched on by the intrinsic or extrinsic pathway. It also clears unneeded cells in healthy tissue, and it does not set off the inflammatory response."
+    },
+    {
+      "id": "radical-chain",
+      "objective": 4,
+      "step": "defenses",
+      "stem": "What makes free radicals so damaging?",
+      "choices": [
+        "They have an unpaired electron, so they can oxidize other molecules and can set off chain reactions",
+        "They carry extra oxygen into the cell and drown it",
+        "They break ATP down into sugar",
+        "They are digestive enzymes that leak from lysosomes"
+      ],
+      "answer": 0,
+      "why": "A free radical's unpaired electron lets it take electrons from other molecules, oxidizing them; sometimes those molecules become reactive in turn, setting off a chain reaction. Lysosomal enzymes are a different hazard, the one behind liquefaction."
+    },
+    {
+      "id": "oxidative-stress",
+      "objective": 4,
+      "step": "radicals",
+      "stem": "What tips a cell into oxidative stress?",
+      "choices": [
+        "Reactive oxygen species build up beyond what peroxisomes and antioxidants can neutralize",
+        "Making any free radicals at all",
+        "Having too many antioxidants",
+        "Making too much ATP"
+      ],
+      "answer": 0,
+      "why": "Every cell makes some reactive oxygen species as it makes ATP, and its defenses neutralize many of them. Oxidative stress is the damage that follows when they accumulate beyond the capacity of those defenses."
+    },
+    {
+      "id": "alt-meaning",
+      "objective": 5,
+      "step": "markers",
+      "stem": "A blood test shows a high ALT. What does it most directly tell you?",
+      "choices": [
+        "Liver cells have lost membrane integrity or died, releasing an enzyme from inside them",
+        "The liver is making extra ALT to repair itself",
+        "Heart muscle has died",
+        "The kidneys are failing to clear ALT"
+      ],
+      "answer": 0,
+      "why": "ALT sits inside liver cells. Loss of their membrane integrity or necrosis releases it into the blood. Dying heart muscle releases troponin and CK-MB instead."
+    }
+  ],
+  "takeaways": [
+    "Mitochondria use oxygen to make ATP, and the sodium-potassium pump spends ATP to keep sodium out of the cell; water follows the sodium.",
+    "Too little oxygen (hypoxia), often from too little blood flow (ischemia), cuts ATP: the pump slows, sodium and water build up inside, and the cell swells.",
+    "Early injury is reversible: remove the stress and the cell recovers. Past a point of no return it is irreversible, and the cell dies even if the stress then stops.",
+    "Necrosis is uncontrolled death: organelles swell, the membrane ruptures, contents spill and inflammation follows.",
+    "Coagulative necrosis, the usual pattern after ischemia in every organ except the brain, keeps cell outlines without nuclei for days; liquefactive necrosis, in infections and in brain ischemia, digests tissue into liquid.",
+    "Apoptosis is programmed, ATP-dependent death run by caspases: chromatin condenses, DNA breaks up, the membrane blebs but stays closed, and phagocytes clear the pieces without significant inflammation.",
+    "Free radicals have an unpaired electron and oxidize lipids, proteins and DNA; peroxisomes and antioxidants neutralize them, and oxidative stress begins when radicals outrun those defenses.",
+    "What dying cells spill becomes a blood test: troponin and CK-MB from heart muscle, ALT from liver cells. A rise points toward that organ but does not prove it: skeletal muscle holds a little CK-MB, and other tissues hold some ALT."
+  ]
+}
