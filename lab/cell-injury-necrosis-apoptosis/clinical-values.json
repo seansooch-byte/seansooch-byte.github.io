@@ -1,0 +1,258 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "about": "Every reference number and every state rests on verbatim excerpts from the cached open sources for this lesson, quoted with their file and section. A direction the excerpts do not state is left out of a state's shifts and shown as not stated. Units are kept exactly as each source writes them. The teaching model's starting point is in modelBaseline: an illustrative choice, not a reference value.",
+  "modelBaseline": {
+    "about": "Where the illustrative teaching model starts: serum ALT for a healthy cell standing in for liver cells, chosen to sit below the cited typical upper figure. As the model's cell spills its contents, the model lifts this figure; that rise is illustrative, not a patient value.",
+    "alt": 20
+  },
+  "sources": {
+    "openstax": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Sections 3.1 (The Cell Membrane), 3.2 (The Cytoplasm and Cellular Organelles), 3.5 (Cell Growth and Division), 4.6 (Tissue Injury and Aging) and 19.1 (Heart Anatomy).",
+    "sp-liquefactive": "Adigun R, Basit H, Zubair M, Murray J. Cell Liquefactive Necrosis. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2025. PubMed abstract, PMID 28613685.",
+    "sp-necrosis": "Khalid N, Azimpouran M. Necrosis Pathology. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2023. PubMed abstract, PMID 32491559.",
+    "sp-apoptosis": "Merheb E, Zubair M, Bokhari SRA. Apoptosis and Cell Death: Signaling in Health and Diseases. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. PubMed abstract, PMID 29762996.",
+    "sp-reperfusion": "Ikhlas M, Atherton NS. Vascular Reperfusion Injury. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2023. PubMed abstract, PMID 32965881.",
+    "sp-mi": "Ojha N, Dhamoon AS. Myocardial Infarction. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2023. PubMed abstract, PMID 30725761.",
+    "sp-troponin": "Zubair M, Sharma S. Analytical and Clinical Aspects of Troponin Testing. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. PubMed abstract, PMID 29939582.",
+    "sp-ckmb": "Kurapati R, Zubair M. Creatine Kinase MB: Diagnostic Utility and Limitations. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. PubMed abstract, PMID 32491523.",
+    "sp-alt": "Moriles KE, Zubair M, Azer SA. Alanine Aminotransferase (ALT) Test. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2024. PubMed abstract, PMID 32644704.",
+    "sp-atn": "Hanif MO, Rout P, Ramphul K. Acute Renal Tubular Necrosis. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2025. PubMed abstract, PMID 29939592."
+  },
+  "values": [
+    {
+      "id": "alt", "label": "Serum ALT (alanine aminotransferase)", "unit": "IU/L",
+      "low": null, "high": 30, "typical": null, "display": "typically <30", "decimals": 0,
+      "source": "sp-alt", "where": "StatPearls, Alanine Aminotransferase (ALT) Test, PubMed abstract (PMID 32644704)",
+      "excerpt": "ALT is detectable in serum at low concentrations (typically <30 IU/L).",
+      "evidence": [
+        { "source": "sp-alt", "file": "statpearls-PMID32644704-aminotransferase-abstract.txt", "where": "StatPearls, Alanine Aminotransferase (ALT) Test, PubMed abstract (PMID 32644704)",
+          "excerpt": "ALT is detectable in serum at low concentrations (typically <30 IU/L)." }
+      ],
+      "modelKey": "alt",
+      "note": "The source gives an upper figure only, so the band runs up to 30. The model's marker reads the model cell as a liver cell."
+    },
+    {
+      "id": "altHalfLife", "label": "ALT half-life in the blood", "unit": "hours",
+      "low": null, "high": null, "typical": 47, "display": "approximately 47", "decimals": 0,
+      "source": "sp-alt", "where": "StatPearls, Alanine Aminotransferase (ALT) Test, PubMed abstract (PMID 32644704)",
+      "excerpt": "ALT is aggregated primarily in the cytosol of hepatocytes, consists of 496 amino acids, and has a half-life of approximately 47 hours.",
+      "evidence": [
+        { "source": "sp-alt", "file": "statpearls-PMID32644704-aminotransferase-abstract.txt", "where": "StatPearls, Alanine Aminotransferase (ALT) Test, PubMed abstract (PMID 32644704)",
+          "excerpt": "ALT is aggregated primarily in the cytosol of hepatocytes, consists of 496 amino acids, and has a half-life of approximately 47 hours." }
+      ],
+      "modelKey": null,
+      "note": "A single cited figure, not a range. The teaching model has no clock, so it is not compared with the model."
+    },
+    {
+      "id": "ckmbHeart", "label": "CK-MB share of creatine kinase in heart muscle", "unit": "%",
+      "low": null, "high": null, "typical": 15, "display": "15", "decimals": 0,
+      "source": "sp-ckmb", "where": "StatPearls, Creatine Kinase MB: Diagnostic Utility and Limitations, PubMed abstract (PMID 32491523)",
+      "excerpt": "The myocardium has 15% CK-MB isoenzyme and 85% CK-MM.",
+      "evidence": [
+        { "source": "sp-ckmb", "file": "statpearls-PMID32491523-creatine-kinase-mb-abstract.txt", "where": "StatPearls, Creatine Kinase MB: Diagnostic Utility and Limitations, PubMed abstract (PMID 32491523)",
+          "excerpt": "The myocardium has 15% CK-MB isoenzyme and 85% CK-MM." }
+      ],
+      "modelKey": null,
+      "note": "What heart muscle holds, not a blood level. Not compared with the model."
+    },
+    {
+      "id": "ckmmHeart", "label": "CK-MM share of creatine kinase in heart muscle", "unit": "%",
+      "low": null, "high": null, "typical": 85, "display": "85", "decimals": 0,
+      "source": "sp-ckmb", "where": "StatPearls, Creatine Kinase MB: Diagnostic Utility and Limitations, PubMed abstract (PMID 32491523)",
+      "excerpt": "The myocardium has 15% CK-MB isoenzyme and 85% CK-MM.",
+      "evidence": [
+        { "source": "sp-ckmb", "file": "statpearls-PMID32491523-creatine-kinase-mb-abstract.txt", "where": "StatPearls, Creatine Kinase MB: Diagnostic Utility and Limitations, PubMed abstract (PMID 32491523)",
+          "excerpt": "The myocardium has 15% CK-MB isoenzyme and 85% CK-MM." }
+      ],
+      "modelKey": null,
+      "note": "What heart muscle holds, not a blood level. Not compared with the model."
+    },
+    {
+      "id": "ckmbSkeletal", "label": "CK-MB share of creatine kinase in skeletal muscle", "unit": "%",
+      "low": 1, "high": 3, "typical": null, "display": "about 1 to 3", "decimals": 0,
+      "source": "sp-ckmb", "where": "StatPearls, Creatine Kinase MB: Diagnostic Utility and Limitations, PubMed abstract (PMID 32491523)",
+      "excerpt": "Skeletal muscles contain about 1% to 3% of CK-MB.",
+      "evidence": [
+        { "source": "sp-ckmb", "file": "statpearls-PMID32491523-creatine-kinase-mb-abstract.txt", "where": "StatPearls, Creatine Kinase MB: Diagnostic Utility and Limitations, PubMed abstract (PMID 32491523)",
+          "excerpt": "Skeletal muscles contain about 1% to 3% of CK-MB." }
+      ],
+      "modelKey": null,
+      "note": "Far less than heart muscle's 15%, but not none: CK-MB alone does not prove the heart is the source. Not compared with the model."
+    }
+  ],
+  "states": [
+    {
+      "id": "baseline", "label": "Healthy cell", "kind": "physiologic",
+      "summary": "A cell keeps its structure and function by adapting to changes around it.",
+      "shifts": {},
+      "source": "sp-liquefactive", "where": "StatPearls, Cell Liquefactive Necrosis, PubMed abstract (PMID 28613685), opening",
+      "evidence": [
+        { "source": "sp-liquefactive", "file": "statpearls-PMID28613685-cell-liquefactive-necrosis-abstract.txt", "where": "StatPearls, Cell Liquefactive Necrosis, PubMed abstract (PMID 28613685), opening",
+          "excerpt": "Cells maintain their structure and function by adapting to environmental changes." }
+      ],
+      "unstatedNote": "The excerpt names no blood value, so no directions are shown.",
+      "model": { "stress": "none", "strength": 100, "time": 0 }
+    },
+    {
+      "id": "reversible", "label": "Reversible injury (cell swelling)", "kind": "disease",
+      "summary": "Early or mild damage that the cell can recover from if the stressor is removed; a cell that takes on too much water swells.",
+      "shifts": {},
+      "source": "sp-liquefactive", "where": "StatPearls, Cell Liquefactive Necrosis, PubMed abstract (PMID 28613685), Reversible Cell Injury; OpenStax Section 3.1",
+      "evidence": [
+        { "source": "sp-liquefactive", "file": "statpearls-PMID28613685-cell-liquefactive-necrosis-abstract.txt", "where": "StatPearls, Cell Liquefactive Necrosis, PubMed abstract (PMID 28613685), Reversible Cell Injury",
+          "excerpt": "In the early or mild stages of injury, cellular damage remains reversible if the stressor is removed." },
+        { "source": "sp-liquefactive", "file": "statpearls-PMID28613685-cell-liquefactive-necrosis-abstract.txt", "where": "StatPearls, Cell Liquefactive Necrosis, PubMed abstract (PMID 28613685), Reversible Cell Injury",
+          "excerpt": "Although there may be noticeable structural and functional impairments during this phase, the cell retains the capacity to recover and restore normal function." },
+        { "source": "openstax", "file": "openstax-ap2e-3-1-the-cell-membrane.txt", "where": "OpenStax Section 3.1 The Cell Membrane, Active Transport",
+          "excerpt": "The sodium-potassium pump , which is also called Na + /K + ATPase, transports sodium out of a cell while moving potassium into the cell." },
+        { "source": "openstax", "file": "openstax-ap2e-3-1-the-cell-membrane.txt", "where": "OpenStax Section 3.1 The Cell Membrane, Passive Transport",
+          "excerpt": "Cells in a hypotonic solution will take on too much water and swell, with the risk of eventually bursting." }
+      ],
+      "unstatedNote": "The excerpts describe the pump and swelling from water entry; how the lesson links them (low ATP slows the pump, sodium and water collect inside) is the teaching model's mechanism. No blood value direction is stated.",
+      "model": { "stress": "ischemia", "strength": 100, "time": 40 }
+    },
+    {
+      "id": "coagulative", "label": "Coagulative necrosis", "kind": "disease",
+      "summary": "The default pattern of necrosis after ischemia or hypoxia in every organ except the brain: the tissue stays firm and keeps its architecture for days, with cell outlines preserved but no nuclei.",
+      "shifts": {},
+      "source": "sp-liquefactive", "where": "StatPearls, Cell Liquefactive Necrosis, PubMed abstract (PMID 28613685), Coagulative Necrosis",
+      "evidence": [
+        { "source": "sp-liquefactive", "file": "statpearls-PMID28613685-cell-liquefactive-necrosis-abstract.txt", "where": "StatPearls, Cell Liquefactive Necrosis, PubMed abstract (PMID 28613685), Coagulative Necrosis",
+          "excerpt": "This is the default pattern of necrosis associated with ischemia or hypoxia in every organ except the brain." },
+        { "source": "sp-liquefactive", "file": "statpearls-PMID28613685-cell-liquefactive-necrosis-abstract.txt", "where": "StatPearls, Cell Liquefactive Necrosis, PubMed abstract (PMID 28613685), Coagulative Necrosis",
+          "excerpt": "Gross Appearance: Tissue is firm, and architecture is maintained for days after cell death. Microscopic: Preserved cell outlines without nuclei." },
+        { "source": "sp-necrosis", "file": "statpearls-PMID32491559-necrosis-pathology-abstract.txt", "where": "StatPearls, Necrosis Pathology, PubMed abstract (PMID 32491559)",
+          "excerpt": "It is an uncontrolled cell death that results in swelling of the cell organelles, plasma membrane rupture and eventual lysis of the cell, and spillage of intracellular contents into the surrounding tissue leading to tissue damage." }
+      ],
+      "unstatedNote": "These excerpts name no blood value, so no directions are shown. In the model the cell's membrane breaks and its contents spill.",
+      "model": { "stress": "ischemia", "strength": 100, "time": 100 }
+    },
+    {
+      "id": "mi", "label": "Myocardial infarction (heart attack)", "kind": "disease",
+      "summary": "Lack of blood flow and oxygen to part of the heart kills cardiac muscle cells, which release creatine kinase MB and cardiac troponin into the blood.",
+      "shifts": {},
+      "source": "openstax", "where": "OpenStax Section 19.1 Heart Anatomy, Diseases of the Heart: Myocardial Infarction; StatPearls PMID 30725761 and 29939582",
+      "evidence": [
+        { "source": "openstax", "file": "openstax-ap2e-19-1-heart-anatomy.txt", "where": "OpenStax Section 19.1 Heart Anatomy, Diseases of the Heart: Myocardial Infarction",
+          "excerpt": "It normally results from a lack of blood flow (ischemia) and oxygen (hypoxia) to a region of the heart, resulting in death of the cardiac muscle cells." },
+        { "source": "openstax", "file": "openstax-ap2e-19-1-heart-anatomy.txt", "where": "OpenStax Section 19.1 Heart Anatomy, Diseases of the Heart: Myocardial Infarction",
+          "excerpt": "Common blood tests indicating an MI include elevated levels of creatine kinase MB (an enzyme that catalyzes the conversion of creatine to phosphocreatine, consuming ATP) and cardiac troponin (the regulatory protein for muscle contraction), both of which are released by damaged cardiac muscle cells." },
+        { "source": "sp-mi", "file": "statpearls-PMID30725761-myocardial-infarction-abstract.txt", "where": "StatPearls, Myocardial Infarction, PubMed abstract (PMID 30725761)",
+          "excerpt": "Prolonged deprivation of oxygen supply to the myocardium can lead to myocardial cell death and necrosis." },
+        { "source": "sp-troponin", "file": "statpearls-PMID29939582-troponin-testing-abstract.txt", "where": "StatPearls, Analytical and Clinical Aspects of Troponin Testing, PubMed abstract (PMID 29939582)",
+          "excerpt": "High-sensitivity 5th-generation assays enabled the detection of minute troponin concentrations at single-digit nanogram-per-liter levels, facilitating earlier diagnosis and enabling accelerated rule-out protocols." }
+      ],
+      "unstatedNote": "Troponin and CK-MB rise in the blood, but this tab holds no blood reference figure for either (the sources give none), so no arrow is shown. The ALT marker reads the model cell as a liver cell; the excerpts say nothing about ALT in a heart attack.",
+      "model": { "stress": "ischemia", "strength": 100, "time": 100 }
+    },
+    {
+      "id": "liverNecrosis", "label": "Liver cell injury or necrosis (ALT release)", "kind": "disease",
+      "summary": "Liver cells that lose membrane integrity or die by necrosis release ALT into the blood in high concentrations.",
+      "shifts": { "alt": "up" },
+      "source": "sp-alt", "where": "StatPearls, Alanine Aminotransferase (ALT) Test, PubMed abstract (PMID 32644704)",
+      "evidence": [
+        { "source": "sp-alt", "file": "statpearls-PMID32644704-aminotransferase-abstract.txt", "where": "StatPearls, Alanine Aminotransferase (ALT) Test, PubMed abstract (PMID 32644704)",
+          "excerpt": "However, any process that leads to loss of hepatocyte membrane integrity or necrosis results in the release of ALT in high concentrations in the plasma." },
+        { "source": "sp-alt", "file": "statpearls-PMID32644704-aminotransferase-abstract.txt", "where": "StatPearls, Alanine Aminotransferase (ALT) Test, PubMed abstract (PMID 32644704)",
+          "excerpt": "An increase in ALT serum levels indicates definite liver cell injury due to many causes." },
+        { "source": "sp-alt", "file": "statpearls-PMID32644704-aminotransferase-abstract.txt", "where": "StatPearls, Alanine Aminotransferase (ALT) Test, PubMed abstract (PMID 32644704), opening",
+          "excerpt": "Alanine aminotransferase (ALT) is an enzyme found predominantly in the liver but also in other tissues such as the kidneys, heart, and muscle cells." }
+      ],
+      "unstatedNote": "The excerpts do not name a cause, so the model shows it with its low-oxygen path; any cause that breaks the membrane would do the same in the model.",
+      "model": { "stress": "ischemia", "strength": 100, "time": 100 }
+    },
+    {
+      "id": "atn", "label": "Acute tubular necrosis (kidney)", "kind": "disease",
+      "summary": "Kidney tubule cells are damaged and die after an ischemic event, a nephrotoxic mechanism, or both.",
+      "shifts": {},
+      "source": "sp-atn", "where": "StatPearls, Acute Renal Tubular Necrosis, PubMed abstract (PMID 29939592)",
+      "evidence": [
+        { "source": "sp-atn", "file": "statpearls-PMID29939592-acute-tubular-necrosis-abstract.txt", "where": "StatPearls, Acute Renal Tubular Necrosis, PubMed abstract (PMID 29939592)",
+          "excerpt": "The pattern of injury that defines acute tubular necrosis includes renal cell damage and death. An ischemic event, a nephrotoxic mechanism, or a mixture of both causes intrarenal vasoconstriction or a direct effect of drug toxicity." }
+      ],
+      "unstatedNote": "The excerpt names no blood value, so no directions are shown. The model shows the ischemic cause.",
+      "model": { "stress": "ischemia", "strength": 100, "time": 100 }
+    },
+    {
+      "id": "liquefactive", "label": "Liquefactive necrosis", "kind": "disease",
+      "summary": "The pattern of infections and of ischemia in the brain: hydrolytic enzymes from bacteria or lysosomes dissolve the dead tissue into a liquid mass, and the tissue profile is lost within hours.",
+      "shifts": {},
+      "source": "sp-liquefactive", "where": "StatPearls, Cell Liquefactive Necrosis, PubMed abstract (PMID 28613685), Cell Necrosis and Liquefactive Necrosis",
+      "evidence": [
+        { "source": "sp-liquefactive", "file": "statpearls-PMID28613685-cell-liquefactive-necrosis-abstract.txt", "where": "StatPearls, Cell Liquefactive Necrosis, PubMed abstract (PMID 28613685), Cell Necrosis",
+          "excerpt": "The first is liquefactive necrosis, also known as colliquative necrosis, which is characterized by partial or complete dissolution of dead tissue and transformation into a liquid, viscous mass. The loss of tissue and cellular profile occurs within hours in liquefactive necrosis." },
+        { "source": "sp-liquefactive", "file": "statpearls-PMID28613685-cell-liquefactive-necrosis-abstract.txt", "where": "StatPearls, Cell Liquefactive Necrosis, PubMed abstract (PMID 28613685), Cell Necrosis",
+          "excerpt": "The enzymes responsible for liquefaction are derived from bacterial or lysosomal hydrolytic enzymes." },
+        { "source": "sp-liquefactive", "file": "statpearls-PMID28613685-cell-liquefactive-necrosis-abstract.txt", "where": "StatPearls, Cell Liquefactive Necrosis, PubMed abstract (PMID 28613685), Liquefactive Necrosis",
+          "excerpt": "Liquefactive Necrosis The pattern of necrosis is seen with infections. Also, the pattern is seen following ischemic injury in the brain." },
+        { "source": "sp-liquefactive", "file": "statpearls-PMID28613685-cell-liquefactive-necrosis-abstract.txt", "where": "StatPearls, Cell Liquefactive Necrosis, PubMed abstract (PMID 28613685), Liquefactive Necrosis",
+          "excerpt": "Gross Appearance: The tissue is liquid and sometimes creamy yellow because of pus formation. Microscopic: Inflammatory cells with numerous neutrophils." }
+      ],
+      "unstatedNote": "These excerpts name no blood value, so no directions are shown. The model shows the infection path.",
+      "model": { "stress": "infection", "strength": 100, "time": 100 }
+    },
+    {
+      "id": "apoptosis", "label": "Apoptosis (programmed cell death)", "kind": "physiologic",
+      "summary": "A genetically programmed, ATP-dependent process, mediated mainly by caspases, that dismantles a cell in order without significant inflammation: chromatin condenses, DNA fragments, the membrane blebs, and phagocytes clear the remains.",
+      "shifts": {},
+      "source": "sp-apoptosis", "where": "StatPearls, Apoptosis and Cell Death: Signaling in Health and Diseases, PubMed abstract (PMID 29762996); OpenStax Sections 4.6 and 3.5",
+      "evidence": [
+        { "source": "sp-apoptosis", "file": "statpearls-PMID29762996-apoptosis-and-cell-death-abstract.txt", "where": "StatPearls, Apoptosis and Cell Death, PubMed abstract (PMID 29762996)",
+          "excerpt": "Advances in molecular biology have established apoptosis as a genetically programmed, adenosine triphosphate (ATP)-dependent, enzyme-mediated mechanism that enables the orderly dismantling of cells without provoking significant inflammation or injury to surrounding tissues." },
+        { "source": "sp-apoptosis", "file": "statpearls-PMID29762996-apoptosis-and-cell-death-abstract.txt", "where": "StatPearls, Apoptosis and Cell Death, PubMed abstract (PMID 29762996)",
+          "excerpt": "At the cellular level, apoptosis is characterized by coordinated structural and biochemical alterations, including cytoskeletal breakdown, chromatin condensation, DNA fragmentation, and membrane blebbing." },
+        { "source": "sp-apoptosis", "file": "statpearls-PMID29762996-apoptosis-and-cell-death-abstract.txt", "where": "StatPearls, Apoptosis and Cell Death, PubMed abstract (PMID 29762996)",
+          "excerpt": "The apoptotic process is primarily mediated by caspases, a family of cysteine proteases activated through intrinsic and extrinsic signaling pathways. The intrinsic and extrinsic pathways may function independently or converge to initiate a coordinated cascade of enzymatic events that result in cellular disassembly and phagocytic clearance." },
+        { "source": "openstax", "file": "openstax-ap2e-4-6-tissue-injury-and-aging.txt", "where": "OpenStax Section 4.6 Tissue Injury and Aging, Tissue Injury and Repair",
+          "excerpt": "Apoptosis is programmed cell death, a normal step-by-step process that destroys cells no longer needed by the body. By mechanisms still under investigation, apoptosis does not initiate the inflammatory response." },
+        { "source": "openstax", "file": "openstax-ap2e-3-5-cell-growth-and-division.txt", "where": "OpenStax Section 3.5 Cell Growth and Division, Cell Cycle Control and cancer",
+          "excerpt": "For example, a cell that should be programmed to self-destruct (a process called apoptosis) due to extensive DNA damage might instead be triggered to proliferate by an oncoprotein." }
+      ],
+      "unstatedNote": "These excerpts name no blood value, so no directions are shown. The model's apoptotic cell spills nothing, so its ALT marker stays put; the sources do not state what apoptosis does to ALT.",
+      "model": { "stress": "apoptosis", "strength": 100, "time": 100 }
+    },
+    {
+      "id": "radicals", "label": "Free-radical injury (oxidative stress)", "kind": "disease",
+      "summary": "Reactive oxygen species with unpaired electrons oxidize other molecules; peroxisomes and antioxidants neutralize many, and when they accumulate beyond those defenses the damage to lipids, proteins and nucleic acids is oxidative stress.",
+      "shifts": {},
+      "source": "openstax", "where": "OpenStax Section 3.2 The Cytoplasm and Cellular Organelles, Peroxisomes",
+      "evidence": [
+        { "source": "openstax", "file": "openstax-ap2e-3-2-the-cytoplasm-and-cellular-organelles.txt", "where": "OpenStax Section 3.2, Peroxisomes",
+          "excerpt": "Free radicals are reactive because they contain free unpaired electrons; they can easily oxidize other molecules throughout the cell, causing cellular damage and even cell death." },
+        { "source": "openstax", "file": "openstax-ap2e-3-2-the-cytoplasm-and-cellular-organelles.txt", "where": "OpenStax Section 3.2, Peroxisomes",
+          "excerpt": "Defense mechanisms such as detoxification within the peroxisome and certain cellular antioxidants serve to neutralize many of these molecules." },
+        { "source": "openstax", "file": "openstax-ap2e-3-2-the-cytoplasm-and-cellular-organelles.txt", "where": "OpenStax Section 3.2, Peroxisomes",
+          "excerpt": "Sometimes though, ROS accumulate beyond the capacity of such defenses. Oxidative stress is the term used to describe damage to cellular components caused by ROS." },
+        { "source": "openstax", "file": "openstax-ap2e-3-2-the-cytoplasm-and-cellular-organelles.txt", "where": "OpenStax Section 3.2, Peroxisomes",
+          "excerpt": "ROS can cause permanent damage to cellular lipids, proteins, carbohydrates, and nucleic acids." }
+      ],
+      "unstatedNote": "These excerpts name no blood value and no pattern of death, so no directions are shown. In the model, oxidative damage breaks the membrane once it passes the point of no return.",
+      "model": { "stress": "radicals", "strength": 100, "time": 100, "defenses": 60 }
+    },
+    {
+      "id": "reperfusion", "label": "Reperfusion injury", "kind": "disease",
+      "summary": "When blood and oxygen return after ischemia, the inflammatory process and cytokines can occasionally add further damage to cells and their membranes.",
+      "shifts": {},
+      "source": "sp-reperfusion", "where": "StatPearls, Vascular Reperfusion Injury, PubMed abstract (PMID 32965881)",
+      "evidence": [
+        { "source": "sp-reperfusion", "file": "statpearls-PMID32965881-vascular-reperfusion-injury-abstract.txt", "where": "StatPearls, Vascular Reperfusion Injury, PubMed abstract (PMID 32965881)",
+          "excerpt": "Vascular reperfusion injury, also known as the ischemic-reperfusion injury, is a paradoxical concept that is still under exploration, where reperfusion can occasionally exacerbate the cellular damage already caused by ischemia/hypoxia." },
+        { "source": "sp-reperfusion", "file": "statpearls-PMID32965881-vascular-reperfusion-injury-abstract.txt", "where": "StatPearls, Vascular Reperfusion Injury, PubMed abstract (PMID 32965881)",
+          "excerpt": "Post revascularization, there is a sudden increase in blood and oxygen flow that triggers the activation of the inflammatory process, release of cytokines, and results in further damage to cells and their membranes." }
+      ],
+      "unstatedNote": "The teaching model does not simulate reperfusion: removing its stress never adds damage. No blood value direction is stated.",
+      "model": null
+    },
+    {
+      "id": "fatNecrosis", "label": "Fat necrosis", "kind": "disease",
+      "summary": "Acute inflammation in fat-rich tissue such as pancreas or breast: damaged cells release digestive enzymes that break lipids down to free fatty acids.",
+      "shifts": {},
+      "source": "sp-liquefactive", "where": "StatPearls, Cell Liquefactive Necrosis, PubMed abstract (PMID 28613685), Fat Necrosis",
+      "evidence": [
+        { "source": "sp-liquefactive", "file": "statpearls-PMID28613685-cell-liquefactive-necrosis-abstract.txt", "where": "StatPearls, Cell Liquefactive Necrosis, PubMed abstract (PMID 28613685), Fat Necrosis",
+          "excerpt": "Fat necrosis occurs from acute inflammation affecting tissues with numerous adipocytes, such as pancreas and breast tissue. Damaged cells release digestive enzymes, which break down lipids to generate free fatty acids." }
+      ],
+      "unstatedNote": "The teaching model has no fat cell, so it does not simulate this state. No blood value direction is stated.",
+      "model": null
+    }
+  ]
+}
