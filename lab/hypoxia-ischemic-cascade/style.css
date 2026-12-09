@@ -1,0 +1,4 @@
+/* Lesson 38: only what this lesson's own tabs need. Everything else, the pictures' text classes included, is /lab/kit/kit.css. */
+#state-evidence p{margin:6px 0}
+#state-evidence span{color:var(--muted)}
+#explore fieldset + fieldset{margin-top:10px}

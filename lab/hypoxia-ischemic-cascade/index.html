@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypoxia and the Ischemic Cascade · The Lab · Sean Sooch</title>
+<meta name="description" content="A guided visual lesson: what a cell does in the minutes after its blood flow stops. ATP falls, the sodium pump fails, sodium, water and calcium come in, and the membrane fails; then hypoxia with flow, and the injury that returning flow can add.">
+<link rel="canonical" href="https://seansooch.dev/lab/hypoxia-ischemic-cascade/">
+<meta property="og:title" content="Hypoxia and the Ischemic Cascade">
+<meta property="og:description" content="Follow one cell, minute by minute, after its blood flow stops: ATP falls, sodium and calcium come in, and the membrane fails.">
+<meta property="og:url" content="https://seansooch.dev/lab/hypoxia-ischemic-cascade/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/lab/kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="site-top">
+  <div class="site-top-in">
+    <a class="site-brand" href="/" aria-label="Sean Sooch, home">Sean Sooch</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-nav-home" href="/#work">Work</a>
+      <a href="/#writing">Writing</a>
+      <a href="/#films">Films</a>
+      <a href="/#editions">Editions</a>
+      <a class="site-nav-lab" href="/lab/" aria-current="true">The Lab</a>
+    </nav>
+  </div>
+</header>
+<main id="main" data-slug="hypoxia-ischemic-cascade">
+  <div class="intro">
+    <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#cells-membranes-signals">Unit 9: Cells, membranes and signals</a> / Lesson 38</p>
+    <h1>Hypoxia and the<br><span>ischemic cascade.</span></h1>
+    <p class="lede">What a cell does in the minutes after its blood flow stops (ischemia) or it gets too little oxygen (hypoxia): its ATP, the small molecule it spends as energy, falls, sodium and calcium come in, and its outer skin, the membrane, fails. Build the cell's energy budget first, then watch it run out, one picture at a time.</p>
+    <p class="note">Educational, not for clinical use</p>
+    <div class="lx-plan" data-lx-plan></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Lesson views">
+    <button type="button" role="tab" id="tab-lesson" aria-controls="lesson" aria-selected="true">Lesson</button>
+    <button type="button" role="tab" id="tab-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1">Quiz</button>
+    <button type="button" role="tab" id="tab-summary" aria-controls="summary" aria-selected="false" tabindex="-1">Summary</button>
+    <button type="button" role="tab" id="tab-clinical" aria-controls="clinical" aria-selected="false" tabindex="-1">Clinical values</button>
+    <button type="button" role="tab" id="tab-explore" aria-controls="explore" aria-selected="false" tabindex="-1">Explore freely</button>
+  </div>
+
+  <section id="lesson" role="tabpanel" aria-labelledby="tab-lesson">
+    <article data-step="1" data-step-title="A cell lives on a steady supply" data-kind="supply">
+      <p class="eyebrow">The supply</p>
+      <h2 tabindex="-1">A cell lives on a steady supply</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Most cells sit close to a <dfn data-part="capillary">capillary</dfn>, the thinnest kind of blood vessel. Blood flowing through it brings <dfn data-part="oxygen">oxygen</dfn> and <dfn data-part="glucose">glucose</dfn>, a sugar, and carries waste away. This lesson follows one cell through the minutes after that supply changes.</p>
+    </article>
+    <article data-step="2" data-step-title="Oxygen lets mitochondria make ATP" data-kind="mito" hidden>
+      <p class="eyebrow">The supply</p>
+      <h2 tabindex="-1">Oxygen lets mitochondria make ATP</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">A cell spends <dfn data-part="atp">ATP</dfn>, a small molecule that carries energy, on almost everything it does. In most cells, most of it is made by <dfn data-part="mito">mitochondria</dfn>, bean-shaped parts inside the cell that use oxygen to release the energy in fuel from glucose (<a href="/lab/oxidative-phosphorylation/">Lesson 34</a>). Without oxygen, mitochondria make no ATP.</p>
+    </article>
+    <article data-step="3" data-step-title="Without oxygen, glycolysis makes only a little" data-kind="glycolysis" hidden>
+      <p class="eyebrow">The supply</p>
+      <h2 tabindex="-1">Without oxygen, glycolysis makes only a little</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Before mitochondria get their fuel, glucose is split in the cell's fluid by <dfn data-part="glyco">glycolysis</dfn>. That needs no oxygen but makes only a little ATP. Without oxygen it ends in <dfn data-part="lactate">lactate</dfn>, a waste made along with acid, which flowing blood carries away (<a href="/lab/glycolysis-lactate-lactic-acidosis/">Lesson 35</a>). With oxygen, mitochondria make far more ATP from each glucose; the ATP drawn is not to scale.</p>
+    </article>
+    <article data-step="4" data-step-title="ATP runs the sodium-potassium pump" data-kind="pump" hidden>
+      <p class="eyebrow">Keeping the balance</p>
+      <h2 tabindex="-1">ATP runs the sodium-potassium pump</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The cell's thin outer skin is its <dfn data-part="membrane">membrane</dfn>. <dfn data-part="sodium">Sodium</dfn> is crowded outside it and <dfn data-part="potassium">potassium</dfn> inside. The <dfn data-part="pump">sodium-potassium pump</dfn>, a protein in the membrane, spends ATP to push sodium out and bring potassium in, keeping those differences (<a href="/lab/na-k-pump-digoxin/">Lesson 26</a>).</p>
+    </article>
+    <article data-step="5" data-step-title="Sodium leaks back in all the time" data-kind="leak" hidden>
+      <p class="eyebrow">Keeping the balance</p>
+      <h2 tabindex="-1">Sodium leaks back in all the time</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The membrane is not sealed. Through <dfn data-part="leak">leak channels</dfn>, small pores in it, a little sodium seeps back in and a little potassium seeps out, all the time. The pump keeps pace, so the levels hold steady, for as long as it has ATP to spend.</p>
+    </article>
+    <article data-step="6" data-step-title="Water follows sodium" data-kind="water" hidden>
+      <p class="eyebrow">Keeping the balance</p>
+      <h2 tabindex="-1">Water follows sodium</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Water crosses the membrane easily and moves toward the side with more dissolved particles: <dfn data-part="water">osmosis</dfn> (Lesson 25). So if sodium built up inside, water would follow it in and the cell would <dfn data-part="cell">swell</dfn> past its normal size, the dashed outline. This picture shows that on its own; the last stage shows when it happens.</p>
+    </article>
+    <article data-step="7" data-step-title="Calcium is kept very low inside" data-kind="calcium" hidden>
+      <p class="eyebrow">Keeping the balance</p>
+      <h2 tabindex="-1">Calcium is kept very low inside</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn data-part="calcium">Calcium</dfn> is kept far lower inside the cell than outside. A <dfn data-part="capump">calcium pump</dfn> in the membrane pushes it out, and the <dfn data-part="er">endoplasmic reticulum</dfn>, a network of sacs inside the cell, packs more of it away. Both jobs spend ATP.</p>
+    </article>
+    <article data-step="8" data-step-title="Too much calcium turns on harmful enzymes" data-kind="enzymes" hidden>
+      <p class="eyebrow">Injury</p>
+      <h2 tabindex="-1">Too much calcium turns on harmful enzymes</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Calcium switches on <dfn data-part="enzyme">enzymes</dfn>, proteins that speed up chemical reactions. A small, brief rise carries a signal. A large, lasting rise switches on enzymes that break down proteins and the fats of the membrane, and loads the mitochondria with calcium, so they make less ATP. That is calcium <dfn data-part="damage">damage</dfn>.</p>
+    </article>
+    <article data-step="9" data-step-title="Past the point of no return" data-kind="pnr" hidden>
+      <p class="eyebrow">Injury</p>
+      <h2 tabindex="-1">Past the point of no return</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">A cell repairs damage while it still has ATP. Beyond a certain amount, the <dfn data-part="pnr">point of no return</dfn>, it can no longer recover, even if its supply comes back. Its membrane fails, its contents spill out and it dies. This swelling, bursting death is <dfn data-part="spill">necrosis</dfn> (<a href="/lab/cell-injury-necrosis-apoptosis/">Lesson 37</a>).</p>
+    </article>
+    <article data-step="10" data-step-title="Hypoxia or ischemia" data-kind="terms" hidden>
+      <p class="eyebrow">Injury</p>
+      <h2 tabindex="-1">Hypoxia or ischemia</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn data-part="hypoxia">Hypoxia</dfn> means the tissues get too little oxygen, whatever the cause; blood may even keep flowing but carry too little. <dfn data-part="ischemia">Ischemia</dfn> means blood flow itself is cut down or stopped, for example by a clot. Less oxygen and glucose arrive and waste is cleared more slowly; when flow stops completely, nothing arrives and waste stays.</p>
+    </article>
+    <article data-step="11" data-step-title="The cascade runs on a clock" data-kind="clock" hidden>
+      <p class="eyebrow">Injury</p>
+      <h2 tabindex="-1">The cascade runs on a clock</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">This lesson's model follows one cell after its blood flow stops at minute 0. ATP falls first; sodium and calcium then build up inside; damage climbs behind them and crosses the point of no return at minute 33.5. The minutes are the model's own. Real tissues differ: brain and heart muscle, which use the most oxygen, are among the most vulnerable.</p>
+    </article>
+    <article data-step="12" data-step-title="Ischemia: blood flow stops" data-kind="ischemia" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Ischemia: blood flow stops</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">A clot blocks the vessel and flow stops. The oxygen left in the cell is used up within about two minutes. Glycolysis makes a little ATP for a while, but with no glucose arriving it fades, and lactate builds up because nothing carries it away. In this model most of the ATP is gone by minute 10.</p>
+    </article>
+    <article data-step="13" data-step-title="Hypoxia with flow preserved" data-kind="hypoxia" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Hypoxia with flow preserved</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Now blood keeps flowing but carries only about a third of its normal oxygen, as when the lungs cannot load enough. Glucose still arrives and lactate is carried away, so glycolysis keeps helping. In this model ATP falls to about half and holds there, and damage stays far below the point of no return for the whole hour. Ischemia is usually the harsher injury.</p>
+    </article>
+    <article data-step="14" data-step-title="ATP runs low: the sodium pump fails" data-kind="pumpfail" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">ATP runs low: the sodium pump fails</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">As ATP runs low, the pump slows but the leaks do not. Sodium builds up inside, water follows it in and the cell swells, pushing its membrane out past the dashed line; potassium seeps out into the fluid around it. In this model, by minute 20 of ischemia the cell is a fifth bigger than normal.</p>
+    </article>
+    <article data-step="15" data-step-title="Calcium overload" data-kind="calciumload" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Calcium overload</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">With ATP nearly gone, the calcium pumps stop: calcium is no longer pushed out or packed away, and the stores leak what they held. Calcium builds up, switching on enzymes that cut up membrane fats and proteins and harming the mitochondria. In this model damage reaches the point of no return at minute 33.5 of ischemia, and the membrane fails over the next six minutes.</p>
+    </article>
+    <article data-step="16" data-step-title="Reperfusion injury" data-kind="reperfusion" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Reperfusion injury</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">An ischemic cell needs its flow back, but the return can add harm. Oxygen returning to a badly injured cell, its calcium already high, can form <dfn data-part="radicals">oxygen radicals</dfn>, unstable forms of oxygen that can damage the molecules they meet. In this model, flow restored at minute 28, before the 33.5-minute mark, still tips the cell past the point of no return, at minute 31. That is <dfn>reperfusion injury</dfn>.</p>
+    </article>
+
+    <div class="step-nav">
+      <button type="button" data-step-back disabled>← Back</button>
+      <span data-step-progress aria-live="polite">Step 1 of 16</span>
+      <button type="button" data-step-next>Next →</button>
+    </div>
+    <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. The bars under the pictures are the lesson's teaching model, with a dashed tick where each level sits normally and, on the damage bar, a red tick at the point of no return. The model's minutes and particle counts are illustrative, not a patient's.</p>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></section>
+
+  <section id="summary" role="tabpanel" aria-labelledby="tab-summary" hidden></section>
+
+  <section id="clinical" role="tabpanel" aria-labelledby="tab-clinical" hidden>
+    <h2>Reference values, beside the model.</h2>
+    <p id="disclaimer" class="disclaimer">Loading reference values…</p>
+    <div class="cv-top">
+      <div id="clinical-visual" class="visual"></div>
+      <div class="cv-controls">
+        <div>
+          <label for="clinical-state">Show a state</label>
+          <select id="clinical-state"><option value="normal">Normal flow and oxygen</option></select>
+        </div>
+        <div>
+          <label for="clinical-minute">Minutes since the change (model) <output id="clinical-minute-label" for="clinical-minute">30</output></label>
+          <input id="clinical-minute" type="range" min="0" max="60" step="0.5" value="30">
+        </div>
+        <div>
+          <button type="button" id="clinical-reset">Back to normal</button>
+        </div>
+      </div>
+    </div>
+    <p id="state-summary" class="state-summary" aria-live="polite">Normal flow and oxygen.</p>
+    <details class="lx-fine">
+      <summary>The cited evidence for this state</summary>
+      <div id="state-evidence" class="model-note"></div>
+    </details>
+    <details class="lx-fine">
+      <summary>How to read these bars</summary>
+      <p>A grey-blue band is a cited typical adult range; a black tick is a single cited typical value. The blue line is the lesson's teaching model, one cell, at the minute chosen above. It starts on each cited typical value, or inside the cited range, and moves when you change the state or the minute here or the settings in Explore freely. The potassium marker is the fluid right around the model's cell, compared with a plasma range. The model's numbers are illustrative, never patient values, and these references are not decision rules. Arrows appear only where a quoted source states the direction; everything else reads "not stated".</p>
+    </details>
+    <div id="value-rows"></div>
+    <h3>Sources</h3>
+    <ul id="sources"></ul>
+    <p id="load-error" class="load-error" hidden></p>
+  </section>
+
+  <section id="explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
+    <h2>Cut the supply. Watch the clock.</h2>
+    <p class="model-intro">An illustrative teaching model of one cell. Set the blood flow and the oxygen it carries from minute 0, choose whether and when normal flow returns, then drag through the minutes. The picture is drawn over a dashed outline of the normal cell; the numbers under it are the model's own.</p>
+    <div class="explore-grid">
+      <div id="explore-visual" class="visual"></div>
+      <div class="controls">
+        <fieldset>
+          <legend>Start from</legend>
+          <label for="preset">Preset</label>
+          <select id="preset">
+            <option value="normal">Normal flow and oxygen</option>
+            <option value="ischemia">Ischemia (flow stopped)</option>
+            <option value="hypoxia">Hypoxia with flow preserved</option>
+            <option value="reperfusion">Ischemia, flow restored at minute 28</option>
+            <option value="custom">Custom settings</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>The supply from minute 0</legend>
+          <label for="flow">Blood flow <output id="flow-out" for="flow"></output></label>
+          <input id="flow" type="range" min="0" max="100" step="5" value="100">
+          <label for="o2">Oxygen in the arriving blood <output id="o2-out" for="o2"></output></label>
+          <input id="o2" type="range" min="0" max="100" step="5" value="100">
+          <label for="reflow">Normal flow returns at <output id="reflow-out" for="reflow"></output></label>
+          <input id="reflow" type="range" min="1" max="61" step="1" value="61">
+        </fieldset>
+        <fieldset>
+          <legend>Time</legend>
+          <label for="minute">Minute <output id="minute-out" for="minute"></output></label>
+          <input id="minute" type="range" min="0" max="60" step="0.5" value="30">
+        </fieldset>
+        <button type="button" id="reset">Reset to normal</button>
+      </div>
+    </div>
+    <p id="model-results" class="model-results" aria-live="polite"></p>
+    <details>
+      <summary>How this teaching model works</summary>
+      <p>Every level is a share of normal and time runs in minutes from the change. The cell's oxygen follows the supply: blood flow times the oxygen the blood carries. With oxygen, the mitochondria make the ATP the cell needs. With too little, glycolysis adds up to a quarter of normal, but only while flow brings glucose and carries lactate away; with no flow it fades over minutes.</p>
+      <p>ATP follows what is made, over a few minutes. As it falls, sodium leaks in faster than the pump moves it back, the cell swells with the water that follows, and potassium builds up in the fluid around it. Calcium builds up as its pumps and stores fail.</p>
+      <p>Damage grows with calcium loading, and the cell repairs it while it has ATP. When oxygen comes back to a cell whose calcium is already high, oxygen radicals add more damage. When damage reaches the point of no return the cell stops repairing, makes no more ATP as its membrane fails over the next six minutes, and is dead.</p>
+      <p>The model leaves out inflammation, the kidneys, the rest of the body and the differences between tissues. Its constants were chosen so that, with flow stopped, the point of no return comes at minute 33.5, and with flow restored at minute 28 it comes at minute 31.</p>
+    </details>
+  </section>
+
+  <footer>Lesson 38 of The Lab · Added 2026-12-09 · <a href="/lab/">All lessons</a></footer>
+</main>
+</body>
+</html>
