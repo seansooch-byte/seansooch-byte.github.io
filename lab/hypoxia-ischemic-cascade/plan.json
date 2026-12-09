@@ -1,0 +1,204 @@
+{
+  "minutes": 25,
+  "prerequisites": ["na-k-pump-digoxin", "oxidative-phosphorylation", "glycolysis-lactate-lactic-acidosis", "cell-injury-necrosis-apoptosis"],
+  "objectives": [
+    "Explain how blood flow and oxygen keep a cell supplied with ATP, and how little ATP it can make without oxygen.",
+    "Tell hypoxia apart from ischemia, and predict which one drains a cell's ATP faster.",
+    "Trace what follows when ATP runs low: the sodium-potassium pump fails, sodium and water come in, potassium leaks out and calcium builds up.",
+    "Explain the point of no return, and why restoring flow can still add injury (reperfusion injury)."
+  ],
+  "checks": {
+    "ischemia": {
+      "prompt": "Blood flow to a cell stops completely. Its mitochondria need oxygen to make ATP, and glycolysis needs glucose brought by the blood. What happens to the cell's ATP over the next ten minutes?",
+      "choices": [
+        "It falls steeply: most of it is gone by minute 10",
+        "It stays normal, because glycolysis takes over the whole job",
+        "It rises, because the cell stops spending it",
+        "It falls to about half and holds there"
+      ],
+      "answer": 0,
+      "why": "With no flow there is no oxygen for the mitochondria, and glycolysis fades as glucose runs out and lactate builds up. In this lesson's model most of the ATP is gone by minute 10. Holding at about half is what the model shows for hypoxia with flow preserved, the next step."
+    },
+    "hypoxia": {
+      "prompt": "Blood keeps flowing, but it carries only about a third of the normal oxygen. Glucose still arrives and lactate is still carried away. Compared with ischemia, what happens to the cell's ATP?",
+      "choices": [
+        "It falls part way, to about half, and holds there",
+        "It falls just as fast as in ischemia, to almost nothing",
+        "It stays normal, because blood is still flowing",
+        "It rises, because glycolysis speeds up past normal"
+      ],
+      "answer": 0,
+      "why": "Some oxygen still reaches the mitochondria, and flowing blood keeps glycolysis going by bringing glucose and carrying lactate away. In the model ATP falls to about half and holds, and damage stays far below the point of no return for the hour shown. Ischemia cuts both supplies at once."
+    },
+    "pumpfail": {
+      "prompt": "ATP runs low, so the sodium-potassium pump slows, while sodium keeps leaking in through the membrane. Water follows sodium. What happens to the cell?",
+      "choices": [
+        "Sodium builds up inside, water follows it in and the cell swells",
+        "Sodium leaves the cell, and the cell shrinks",
+        "Nothing changes until the very last ATP is gone",
+        "Potassium builds up inside, and the cell shrinks"
+      ],
+      "answer": 0,
+      "why": "The leaks keep going while the pump slows, so sodium builds up inside. Water follows it in by osmosis and the cell swells; potassium leaks out into the fluid around it. In the model the cell is a fifth bigger than normal by minute 20 of ischemia."
+    },
+    "calciumload": {
+      "prompt": "With ATP almost gone, calcium is no longer pumped out of the cell or packed into its stores. What does the calcium that builds up inside do?",
+      "choices": [
+        "It switches on enzymes that damage the membrane and proteins, and harms the mitochondria",
+        "It helps the mitochondria make more ATP",
+        "It shrinks the cell back to its normal size",
+        "Nothing, because calcium has no effect inside a cell"
+      ],
+      "answer": 0,
+      "why": "Calcium switches enzymes on. A large, lasting rise turns on enzymes that break down membrane fats and proteins, and calcium loaded into mitochondria cuts their ATP output further. In the model damage reaches the point of no return at minute 33.5 of ischemia, and the membrane fails over the next six minutes."
+    },
+    "reperfusion": {
+      "prompt": "In the model, flow and oxygen come back at minute 28 of ischemia, before the cell's 33.5-minute point of no return. Oxygen now reaches a cell already loaded with calcium. What happens?",
+      "choices": [
+        "Oxygen radicals add damage, and the cell crosses the point of no return at minute 31",
+        "The cell is certain to recover, because flow came back before minute 33.5",
+        "Nothing changes: the cell crosses at minute 33.5 as it would have anyway",
+        "The cell's ATP returns to normal within a minute"
+      ],
+      "answer": 0,
+      "why": "Returning oxygen meets a calcium-loaded cell and forms oxygen radicals, which add damage while ATP is still low. In the model the cell crosses the point of no return at minute 31, sooner than it would have with no reflow. Coming back before the 33.5-minute mark does not guarantee recovery."
+    }
+  },
+  "quiz": [
+    {
+      "id": "who-makes-atp",
+      "objective": 1,
+      "step": "mito",
+      "stem": "Which part of a cell needs oxygen to make most of its ATP?",
+      "choices": [
+        "The mitochondria",
+        "The nucleus",
+        "The sodium-potassium pump",
+        "The cell membrane"
+      ],
+      "answer": 0,
+      "why": "Mitochondria use oxygen to release the energy in fuel such as glucose, and in most cells they make most of the ATP. The pump spends ATP; it does not make it."
+    },
+    {
+      "id": "glycolysis-alone",
+      "objective": 1,
+      "step": "glycolysis",
+      "stem": "A cell has glucose but no oxygen. Which statement is true?",
+      "choices": [
+        "Glycolysis still makes a little ATP, and lactate is left over",
+        "Glycolysis makes as much ATP as the mitochondria would",
+        "No ATP at all can be made without oxygen",
+        "The cell makes extra oxygen from the glucose"
+      ],
+      "answer": 0,
+      "why": "Glycolysis needs no oxygen, but on its own it makes only a little ATP and ends in lactate, which flowing blood carries away. Thinking that no ATP at all is made forgets glycolysis."
+    },
+    {
+      "id": "name-the-injury",
+      "objective": 2,
+      "step": "terms",
+      "stem": "A clot blocks the small artery feeding part of the heart muscle, and no blood reaches it. What is this?",
+      "choices": [
+        "Ischemia: flow has stopped, so neither oxygen nor glucose arrives and waste is not carried away",
+        "Hypoxia with flow preserved: blood still reaches the muscle but with little oxygen",
+        "A calcium shortage inside the muscle cells",
+        "Reperfusion injury, because the clot is still in place"
+      ],
+      "answer": 0,
+      "why": "Ischemia means blood flow itself is cut down or stopped: reduced flow brings less oxygen and glucose, and stopped flow, as here, brings none. In hypoxia with flow preserved, blood keeps flowing but carries too little oxygen. Reperfusion injury needs flow to come back."
+    },
+    {
+      "id": "hypoxia-vs-ischemia",
+      "objective": 2,
+      "step": "hypoxia",
+      "stem": "Why does a cell in hypoxia with flow preserved keep more of its ATP than a cell in ischemia?",
+      "choices": [
+        "Flowing blood still brings glucose and carries lactate away, so glycolysis keeps helping",
+        "Hypoxia raises the oxygen in the cell above normal",
+        "The pump stops using ATP in hypoxia",
+        "Ischemia leaves oxygen untouched and only removes glucose"
+      ],
+      "answer": 0,
+      "why": "Both starve the mitochondria of oxygen, but ischemia also cuts the glucose supply and lets lactate build up. In the model, ATP holds near half in hypoxia and is mostly gone by minute 10 of ischemia."
+    },
+    {
+      "id": "why-swell",
+      "objective": 3,
+      "step": "pumpfail",
+      "stem": "Why does a cell swell in the minutes after its blood flow stops?",
+      "choices": [
+        "ATP runs low, the pump slows, sodium builds up inside and water follows it in",
+        "Extra blood is pushed into the cell",
+        "Calcium is pumped out and water follows it",
+        "The membrane hardens and traps water"
+      ],
+      "answer": 0,
+      "why": "The sodium-potassium pump needs ATP. With ATP low, sodium leaking in is no longer pumped back out, and water follows sodium by osmosis. That is why swelling is one of the first signs of injury."
+    },
+    {
+      "id": "potassium-out",
+      "objective": 3,
+      "step": "pumpfail",
+      "stem": "Brain tissue has just lost its blood flow. Which way does potassium in the fluid around its cells move?",
+      "choices": [
+        "It rises, as potassium leaks out of cells and is no longer pumped back in",
+        "It falls, as potassium floods into cells",
+        "It stays fixed, because potassium cannot cross the membrane",
+        "It falls to zero, because the blood takes it away"
+      ],
+      "answer": 0,
+      "why": "The pump normally brings potassium back in as fast as it leaks out. With ATP low, potassium keeps leaking out and builds up around the cells. Flow has stopped, so blood is not taking it away."
+    },
+    {
+      "id": "calcium-harm",
+      "objective": 3,
+      "step": "calciumload",
+      "stem": "Late in ischemia, calcium builds up inside the cell. What harm does it do?",
+      "choices": [
+        "It switches on enzymes that break down the membrane and proteins, and harms the mitochondria",
+        "It refills the cell's ATP",
+        "It closes the leaks so sodium stops coming in",
+        "It shrinks the swollen cell"
+      ],
+      "answer": 0,
+      "why": "A large, lasting calcium rise turns on enzymes that cut up membrane fats and proteins, and mitochondria loaded with calcium make even less ATP. That drives the damage toward the point of no return."
+    },
+    {
+      "id": "no-return",
+      "objective": 4,
+      "step": "pnr",
+      "stem": "What happens to a cell once its damage passes the point of no return?",
+      "choices": [
+        "It can no longer recover, even if flow returns: its membrane fails and it dies by necrosis",
+        "It recovers as soon as flow returns",
+        "It shrinks neatly and is cleared without its contents spilling",
+        "It starts making ATP again without oxygen"
+      ],
+      "answer": 0,
+      "why": "Past the point of no return repair is no longer possible: the membrane fails, the cell's contents spill out and it dies by necrosis. Shrinking neatly without spilling describes a different kind of death, apoptosis (Lesson 37)."
+    },
+    {
+      "id": "reflow-28",
+      "objective": 4,
+      "step": "reperfusion",
+      "stem": "In this lesson's model, flow returns at minute 28 of ischemia. With no reflow the cell would cross the point of no return at minute 33.5. What happens?",
+      "choices": [
+        "It crosses sooner, at minute 31, as oxygen radicals add to the damage",
+        "It is certain to recover, because flow came back first",
+        "It crosses at minute 33.5, exactly as without reflow",
+        "It never crosses, because ATP comes back at once"
+      ],
+      "answer": 0,
+      "why": "Returning oxygen meets a calcium-loaded cell whose ATP is still low, so oxygen radicals add damage: reperfusion injury. Coming back before the 33.5-minute mark does not guarantee recovery; in the model it tips over at minute 31."
+    }
+  ],
+  "takeaways": [
+    "Blood flow brings oxygen and glucose and carries waste away. With oxygen, mitochondria make most of a cell's ATP; glycolysis alone makes only a little and leaves lactate.",
+    "Hypoxia is too little oxygen reaching the tissues, with or without normal blood flow; ischemia is flow itself cut down or stopped, so less oxygen and glucose arrive (none if flow stops) and waste is cleared slowly or not at all. Ischemia is usually the harsher injury.",
+    "ATP pays for the sodium-potassium pump and the calcium pumps, which hold sodium and calcium low inside the cell against constant leaks.",
+    "When ATP runs low, sodium builds up inside, water follows it in and the cell swells, while potassium leaks out into the fluid around the cell.",
+    "Calcium that builds up switches on enzymes that damage membranes and proteins, and harms the mitochondria, so even less ATP is made.",
+    "Past the point of no return the cell cannot recover: its membrane fails and it dies by necrosis. In this lesson's model that comes at minute 33.5 of ischemia.",
+    "Restoring flow is needed, but the return can add injury through oxygen radicals: in the model, reflow at minute 28 still tips the cell over, at minute 31."
+  ]
+}

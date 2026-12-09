@@ -1,0 +1,141 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "about": "Every reference number and every arrow rests on a verbatim excerpt from an open source, quoted with its section and the cached copy it was checked against. A direction the excerpts do not state word for word is left out of a state's shifts and shown as not stated. Units are kept as each source writes them. The teaching model's starting point is in modelBaseline: illustrative choices, not reference values.",
+  "modelBaseline": {
+    "about": "Where the illustrative teaching model starts, and how far its potassium marker can move. Each starting figure sits on its cited typical value or inside its cited range. kRise is the model's own scale (how much the potassium around the cell rises when the cell has lost all control of its sodium), not a reference value.",
+    "pao2": 100, "tissueO2": 40, "kOut": 4.2, "kRise": 3
+  },
+  "sources": {
+    "openstax": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Sections 4.6 (Tissue Injury and Aging), 12.4 (The Action Potential), 19.1 (Heart Anatomy), 22.4 (Gas Exchange) and 26.3 (Electrolyte Balance). Cached copies: sources/cell-injury-necrosis-apoptosis/openstax-ap2e-4-6-tissue-injury-and-aging.txt, sources/ion-channels-channelopathies/openstax-ap2e-12-4-the-action-potential.txt, sources/cell-injury-necrosis-apoptosis/openstax-ap2e-19-1-heart-anatomy.txt, sources/ventilation-perfusion/openstax-ap2e-22.4-gas-exchange.txt, sources/na-k-pump-digoxin/openstax-ap2e-26-3-electrolyte-balance.txt.",
+    "sp-reperfusion": "Ikhlas M, Atherton NS. Vascular Reperfusion Injury. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2023. PMID 32965881 (NCBI Bookshelf). Abstract, cached at sources/cell-injury-necrosis-apoptosis/statpearls-PMID32965881-vascular-reperfusion-injury-abstract.txt."
+  },
+  "values": [
+    {
+      "id": "pao2", "label": "Oxygen partial pressure in the blood reaching the tissues", "unit": "mm Hg",
+      "low": null, "high": null, "typical": 100, "display": "about 100", "decimals": 0,
+      "source": "openstax", "where": "Section 22.4 Gas Exchange, Internal Respiration",
+      "file": "ventilation-perfusion/openstax-ap2e-22.4-gas-exchange.txt",
+      "excerpt": "In contrast, the partial pressure of oxygen in the blood is about 100 mm Hg.",
+      "modelKey": "pao2",
+      "note": "Oxygenated blood arriving at the tissues (arterial blood). The source gives one typical value, not a range."
+    },
+    {
+      "id": "tissueO2", "label": "Oxygen partial pressure in the tissues", "unit": "mm Hg",
+      "low": null, "high": null, "typical": 40, "display": "about 40", "decimals": 0,
+      "source": "openstax", "where": "Section 22.4 Gas Exchange, Internal Respiration",
+      "file": "ventilation-perfusion/openstax-ap2e-22.4-gas-exchange.txt",
+      "excerpt": "The partial pressure of oxygen in tissues is low, about 40 mm Hg, because oxygen is continuously used for cellular respiration.",
+      "modelKey": "tissueO2",
+      "note": "The source gives one typical value, not a range. The model's marker is the oxygen inside its one cell, scaled to this value."
+    },
+    {
+      "id": "kOut", "label": "Potassium (plasma reference; the model shows the fluid around its cell)", "unit": "mM",
+      "low": 3.5, "high": 5, "typical": null, "display": "3.50 to 5.00", "decimals": 2,
+      "source": "openstax", "where": "Section 26.3 Electrolyte Balance, Table 26.1 Electrolyte and Ion Reference Values (Potassium, Plasma)",
+      "file": "na-k-pump-digoxin/openstax-ap2e-26-3-electrolyte-balance.txt",
+      "excerpt": "Potassium K + 3.50-5.00 (mM)",
+      "excerptNote": "The source prints the range with an en dash; it is written here with a hyphen.",
+      "modelKey": "kOut",
+      "note": "The reference is plasma. The model's marker is the potassium in the fluid right around its cell, which can rise further than plasma does."
+    }
+  ],
+  "states": [
+    {
+      "id": "normal", "label": "Normal flow and oxygen", "kind": "physiologic",
+      "summary": "Leaks and pumps balance: sodium that slowly leaks in and potassium that slowly leaks out are moved back by the sodium-potassium pump.",
+      "shifts": {},
+      "source": "openstax", "where": "Section 12.4 The Action Potential, The Membrane Potential",
+      "evidence": [
+        { "source": "openstax", "where": "Section 12.4 The Action Potential, The Membrane Potential",
+          "file": "ion-channels-channelopathies/openstax-ap2e-12-4-the-action-potential.txt",
+          "excerpt": "Leakage channels allow Na + to slowly move into the cell or K + to slowly move out, and the Na + /K + pump restores them." }
+      ],
+      "unstatedNote": "The baseline is the comparison point, so no arrows are shown. The teaching model starts on the cited typical values and inside the cited potassium range.",
+      "model": { "preset": "normal", "minute": 30 }
+    },
+    {
+      "id": "ischemia", "label": "Ischemia (flow stopped)", "kind": "disease",
+      "summary": "The flow of blood to a tissue is restricted, so its cells receive insufficient amounts of oxygen, and potassium in the fluid outside the cells is elevated.",
+      "shifts": { "kOut": "up" },
+      "source": "openstax", "where": "Section 19.1 Heart Anatomy, Disorders of the Heart: Coronary Artery Disease; Section 12.4 The Action Potential, Homeostatic Imbalances: Potassium Concentration",
+      "evidence": [
+        { "source": "openstax", "where": "Section 19.1 Heart Anatomy, Disorders of the Heart: Coronary Artery Disease",
+          "file": "cell-injury-necrosis-apoptosis/openstax-ap2e-19-1-heart-anatomy.txt",
+          "excerpt": "As the coronary blood vessels become occluded, the flow of blood to the tissues will be restricted, a condition called ischemia that causes the cells to receive insufficient amounts of oxygen, called hypoxia." },
+        { "source": "openstax", "where": "Section 12.4 The Action Potential, Homeostatic Imbalances: Potassium Concentration",
+          "file": "ion-channels-channelopathies/openstax-ap2e-12-4-the-action-potential.txt",
+          "excerpt": "Following a stroke or other ischemic event, extracellular K + levels are elevated." }
+      ],
+      "unstatedNote": "Arterial oxygen and tissue oxygen: not stated. The excerpts say the cells receive insufficient oxygen but give no measured partial pressure or its direction, so no arrow is shown for either.",
+      "model": { "preset": "ischemia", "minute": 10 }
+    },
+    {
+      "id": "hypoxia", "label": "Hypoxia with flow preserved (low arterial oxygen)", "kind": "disease",
+      "summary": "Hypoxia is cells receiving insufficient amounts of oxygen. In this lesson the blood keeps flowing but carries less oxygen; that setting is the teaching model's, not a cited measurement.",
+      "shifts": {},
+      "source": "openstax", "where": "Section 19.1 Heart Anatomy, Disorders of the Heart: Coronary Artery Disease",
+      "evidence": [
+        { "source": "openstax", "where": "Section 19.1 Heart Anatomy, Disorders of the Heart: Coronary Artery Disease",
+          "file": "cell-injury-necrosis-apoptosis/openstax-ap2e-19-1-heart-anatomy.txt",
+          "excerpt": "As the coronary blood vessels become occluded, the flow of blood to the tissues will be restricted, a condition called ischemia that causes the cells to receive insufficient amounts of oxygen, called hypoxia." }
+      ],
+      "unstatedNote": "Every value: not stated. None of the openly accessible sources available here states the direction of arterial oxygen, tissue oxygen or potassium in hypoxia with flow preserved, so no arrow is shown. The model lowers arterial oxygen (to about a third of normal) only because that is the case this lesson illustrates.",
+      "model": { "preset": "hypoxia", "minute": 30 }
+    },
+    {
+      "id": "pumpfail", "label": "ATP depletion and sodium-pump failure (minutes into ischemia)", "kind": "disease",
+      "summary": "The sodium-potassium pump runs on ATP and keeps potassium low outside cells. After an ischemic event potassium outside cells is elevated, and sodium leaking into cells is an early sign of cell disease.",
+      "shifts": { "kOut": "up" },
+      "source": "openstax", "where": "Sections 12.4 (The Action Potential: Electrically Active Cell Membranes; Homeostatic Imbalances: Potassium Concentration) and 26.3 (Electrolyte Balance, Potassium)",
+      "evidence": [
+        { "source": "openstax", "where": "Section 12.4 The Action Potential, Electrically Active Cell Membranes",
+          "file": "ion-channels-channelopathies/openstax-ap2e-12-4-the-action-potential.txt",
+          "excerpt": "The sodium/potassium pump requires energy in the form of adenosine triphosphate (ATP), so it is also referred to as an ATPase." },
+        { "source": "openstax", "where": "Section 26.3 Electrolyte Balance, Potassium",
+          "file": "na-k-pump-digoxin/openstax-ap2e-26-3-electrolyte-balance.txt",
+          "excerpt": "The low levels of potassium in blood and CSF are due to the sodium-potassium pumps in cell membranes, which maintain the normal potassium concentration gradients between the ICF and ECF." },
+        { "source": "openstax", "where": "Section 12.4 The Action Potential, Homeostatic Imbalances: Potassium Concentration",
+          "file": "ion-channels-channelopathies/openstax-ap2e-12-4-the-action-potential.txt",
+          "excerpt": "Following a stroke or other ischemic event, extracellular K + levels are elevated." },
+        { "source": "openstax", "where": "Section 12.4 The Action Potential, Homeostatic Imbalances: Potassium Concentration",
+          "file": "ion-channels-channelopathies/openstax-ap2e-12-4-the-action-potential.txt",
+          "excerpt": "They lose their K + buffering ability and the function of the pump is affected, or even reversed. One of the early signs of cell disease is this \"leaking\" of sodium ions into the body cells." }
+      ],
+      "unstatedNote": "Arterial oxygen and tissue oxygen: not stated by these excerpts, so no arrow is shown. In this lesson the pump failure is the same ischemic event a few minutes on, which is why the ischemic-event excerpt is quoted here too.",
+      "model": { "preset": "ischemia", "minute": 20 }
+    },
+    {
+      "id": "calciumload", "label": "Calcium overload (late ischemia)", "kind": "disease",
+      "summary": "The late stage of ischemic injury: a lack of blood flow and oxygen ends in the death of the cells, by necrosis (accidental cell death).",
+      "shifts": {},
+      "source": "openstax", "where": "Section 19.1 Heart Anatomy, Diseases of the Heart: Myocardial Infarction; Section 4.6 Tissue Injury and Aging",
+      "evidence": [
+        { "source": "openstax", "where": "Section 19.1 Heart Anatomy, Diseases of the Heart: Myocardial Infarction",
+          "file": "cell-injury-necrosis-apoptosis/openstax-ap2e-19-1-heart-anatomy.txt",
+          "excerpt": "It normally results from a lack of blood flow (ischemia) and oxygen (hypoxia) to a region of the heart, resulting in death of the cardiac muscle cells." },
+        { "source": "openstax", "where": "Section 4.6 Tissue Injury and Aging, Tissue Injury and Repair",
+          "file": "cell-injury-necrosis-apoptosis/openstax-ap2e-4-6-tissue-injury-and-aging.txt",
+          "excerpt": "Necrosis , or accidental cell death, causes inflammation." }
+      ],
+      "unstatedNote": "No direction is shown for any value: none of the available open sources gives a quoted measurement for calcium overload, so every value is marked not stated. The calcium mechanism on the Lesson tab is taught from the teaching model, not from a cited measurement.",
+      "model": { "preset": "ischemia", "minute": 30 }
+    },
+    {
+      "id": "reperfusion", "label": "Reperfusion injury", "kind": "disease",
+      "summary": "Compared with the ischemia before it: when blood and oxygen flow suddenly return, the return can occasionally worsen the damage to cells and their membranes.",
+      "basis": "compared with the ischemia before reflow",
+      "shifts": {},
+      "source": "sp-reperfusion", "where": "StatPearls PMID 32965881, Vascular Reperfusion Injury, abstract",
+      "evidence": [
+        { "source": "sp-reperfusion", "where": "StatPearls PMID 32965881, Vascular Reperfusion Injury, abstract",
+          "file": "cell-injury-necrosis-apoptosis/statpearls-PMID32965881-vascular-reperfusion-injury-abstract.txt",
+          "excerpt": "where reperfusion can occasionally exacerbate the cellular damage already caused by ischemia/hypoxia." },
+        { "source": "sp-reperfusion", "where": "StatPearls PMID 32965881, Vascular Reperfusion Injury, abstract",
+          "file": "cell-injury-necrosis-apoptosis/statpearls-PMID32965881-vascular-reperfusion-injury-abstract.txt",
+          "excerpt": "Post revascularization, there is a sudden increase in blood and oxygen flow that triggers the activation of the inflammatory process, release of cytokines, and results in further damage to cells and their membranes." }
+      ],
+      "unstatedNote": "Tissue oxygen: not stated. The excerpt says blood and oxygen flow increase, not that the tissue oxygen partial pressure rises, so no arrow is shown. Arterial oxygen and potassium: not stated. The excerpt names inflammation and cytokines; the oxygen-radical damage on the Lesson tab is the teaching model's mechanism.",
+      "model": { "preset": "reperfusion", "minute": 31 }
+    }
+  ]
+}
