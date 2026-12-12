@@ -9,7 +9,8 @@
 #      hand can pass accept_drift to deploy anyway, once Sean has read the list.
 #   3. Deploy with a pinned wrangler, from a directory outside the bundle (wrangler writes .wrangler/ into its cwd).
 #   4. Audit after. Every file must match live; the edge is given a few tries to catch up.
-# On a pull request only step 1 runs, with no secrets, so a change that would be refused is caught before it merges.
+# On a pull request steps 1 and 2 run, with no secrets and nothing deployed: a refusal fails the check, and the audit's
+# DIFF list is a report of what the merge would change on the site.
 #
 # Needs two repository secrets: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (see ARCHITECTURE.md, "Deploying").
 name: deploy
@@ -31,7 +32,12 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 env:
   PROJECT: sean-sooch-portfolio
-  ORIGIN: https://seansooch.dev
+  # The audits compare with the project's own pages.dev address, which serves the same production deployment as
+  # seansooch.dev. Cloudflare answers GitHub's runners on seansooch.dev with a bot challenge (403, cf-mitigated:
+  # challenge), so they cannot read the custom domain; pages.dev is outside that zone's settings.
+  ORIGIN: https://sean-sooch-portfolio.pages.dev
+  # Lets tools/stage.sh pass a redirect to seansooch.dev or a subdomain that answers with that same challenge.
+  STAGE_CHALLENGE_OK: '1'
   WRANGLER: wrangler@4.173.1
 
 jobs:
@@ -45,16 +51,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: TEMPORARY - how Cloudflare answers a GitHub runner
-        continue-on-error: true
-        run: |
-          for u in https://seansooch.dev/ https://seansooch.dev/robots.txt https://situation.seansooch.dev/ \
-                   https://sean-sooch-portfolio.pages.dev/ https://sean-sooch-portfolio.pages.dev/robots.txt; do
-            echo "== $u"
-            curl -s -o /dev/null -D - --max-time 30 "$u" | grep -iE '^(HTTP/|server:|cf-mitigated|location|content-type|x-robots)' || true
-          done
       - name: Stage (the deploy gates)
         run: tools/stage.sh "$RUNNER_TEMP/bundle"
+      - name: Audit against live (a report; this change is expected to differ)
+        run: |
+          set -uo pipefail
+          tools/audit.sh "$RUNNER_TEMP/bundle" "$ORIGIN" > "$RUNNER_TEMP/audit.txt" 2>&1
+          cat "$RUNNER_TEMP/audit.txt"
+          { echo "### Audit of this pull request against live"; echo; echo '```'; cat "$RUNNER_TEMP/audit.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          grep -q " files identical to " "$RUNNER_TEMP/audit.txt" || { echo "the audit did not finish" >&2; exit 1; }
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

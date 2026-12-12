@@ -88,14 +88,19 @@ flowchart LR
 `.github/workflows/deploy.yml` is the laptop deploy, run by GitHub on every push to `main` (and by hand from the
 Actions tab). One deploy runs at a time, in push order.
 
-1. `tools/stage.sh` builds the bundle; any refusal stops the run and nothing ships. The same job runs on every pull
-   request, without secrets, so a change it would refuse is caught before it merges.
+1. `tools/stage.sh` builds the bundle; any refusal stops the run and nothing ships. Every pull request runs it too,
+   without secrets, with the audit below as a report, so a change it would refuse is caught before it merges.
 2. `tools/audit.sh` against live. Only files changed since the last successful deploy run (or, before the first one,
    since the push's base) may differ. A difference anywhere else means live and `main` have drifted apart, for instance
    after a laptop deploy of an unpushed commit, and the run stops rather than overwrite it. Read the list in the run's
    summary; if `main` is right, run the workflow by hand with `accept_drift`.
 3. `wrangler pages deploy`, with wrangler pinned in the workflow (`WRANGLER`), tagged with the commit hash.
 4. `tools/audit.sh` again, retried for up to two minutes: every file must match live, or the run fails.
+
+Cloudflare answers GitHub's runners on the seansooch.dev zone with a bot challenge (403, `cf-mitigated: challenge`;
+seen 2026-12-12), so the workflow audits against `https://sean-sooch-portfolio.pages.dev`, which serves the same
+production deployment, and sets `STAGE_CHALLENGE_OK=1`, under which `tools/stage.sh` notes rather than refuses a
+redirect to seansooch.dev or a subdomain that answers with that challenge. Every other redirect host is still checked.
 
 It needs two repository secrets (Settings, Secrets and variables, Actions):
 
