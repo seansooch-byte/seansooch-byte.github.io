@@ -11,7 +11,7 @@ lab pipeline needs `python3` too, because `node tools/lab-index.mjs` runs the bu
 and `playwright-core`, which they look for in `~/aa-main/node_modules` (set `PLAYWRIGHT_FROM` to another
 `node_modules` folder to look elsewhere); the captures also need `cwebp` on the PATH. None of it ships.
 
-The Astra homepage has its own renderer and route at `/astra/`. Its register, reading list and screening room are built from the edition record. The cover is a locally held illustration. The Astra Record at `/astra/record/` binds the same archive sections and anchors to a bookshelf generated from the volume list. Its styles live in `astra/record.css`. The notebook stylesheet also supplies a reading layout on the shared essay, course and record pages when Astra is selected. An explicit view link takes precedence over the saved preference.
+The Astra homepage has its own renderer and route at `/astra/`. Eclipse (GPT-6.3 Astra, December 11) builds its orbital subject links, project gallery, writing and films from the edition record. The cover artwork is astra/eclipse.webp. v4/site.js previews subject counts on hover or focus. Each link works without scripts. The Astra Record at `/astra/record/` binds the same archive sections and anchors to a bookshelf generated from the volume list. Its styles live in `astra/record.css`. The notebook stylesheet also supplies a reading layout on the shared essay, course and record pages when Astra is selected. An explicit view link takes precedence over the saved preference.
 
 ## How it ships
 
@@ -29,7 +29,7 @@ flowchart LR
     P -->|"the manifest: which plates<br>exist, their size and day"| B
     V -->|"a stamp of each file's bytes"| B
     B --> E
-    B --> A["/astra/: illustrated Field Notes and project register"]
+    B --> A["/astra/: Eclipse and project gallery"]
     B --> AR["/astra/record/ and its volume links"]
     A --> |shares search, voice and appearance controls| V
   end

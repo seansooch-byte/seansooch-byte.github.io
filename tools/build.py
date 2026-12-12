@@ -1020,53 +1020,67 @@ def record_parts(site):
 
 
 def render_notebook(site):
+    """Astra 6.3. Six subjects orbit the cover and link to the project gallery."""
     r = site['record']
-    groups = []
-    tabs = []
+    groups, orbit, tabs = [], [], []
+    number = 0
     for world in r['worlds']:
         entries = [w for w in r['works'] if w['world'] == world['id']]
         section = 'world-' + world['slug']
-        tabs.append(f'<a href="#{section}">{esc(world["name"])}</a>')
+        name = esc(world['name'])
+        count = len(entries)
+        orbit.append(f'<a href="#{section}" data-count="{count}"><span>{name}</span></a>')
+        tabs.append(f'<a href="#{section}">{name} <sup>{count}</sup></a>')
         rows = []
         for w in entries:
-            capture = plate_img(site, w['id'], w['name'] + plate_note(w, '. '), '(max-width:700px) 85vw, 30vw') or ''
-            archives = ''.join(f'<a href="{esc(e["url"])}">{esc(edition_label(e))}</a> ' for e in w['editions'][:-1] if e.get('url'))
-            rows.append(f'''<details class="entry" id="{w['id']}" data-entry="{w['id']}">
-              <summary><span>{breakable(w['name'])}</span><small>{esc(w.get('sub') or world['name'])}</small></summary>
-              <div class="entry-body"><div>{capture}</div><div>{said(site, w)}
-              <p><a class="ink-link" href="{esc(w['url'])}">{esc(w['go'])} ↗</a></p>
-              {f'<p>Archive · {archives}</p>' if archives else ''}</div></div></details>''')
-        groups.append(f'<section class="shelf" id="{section}"><h3>{esc(world["name"])} <small>({len(entries)})</small></h3><div>{"".join(rows)}</div></section>')
+            number += 1
+            capture = plate_img(site, w['id'], w['name'] + plate_note(w, '. '), '(max-width:620px) 92vw, (max-width:960px) 45vw, 30vw')
+            archives = ' · '.join(f'<a href="{esc(e["url"])}">{esc(edition_label(e))}</a>' for e in w['editions'][:-1] if e.get('url'))
+            url = '/lab/?view=astra' if w['id'] == 'lab' else esc(w['url'])
+            rows.append(f'''<article class="object" id="{w['id']}" data-entry="{w['id']}">
+              <a href="{url}" class="exposure">{capture or '<strong>AdmissionsAcademy</strong>'}
+              <span><small>{number:02}</small>{breakable(w['name'])} <i aria-hidden="true">↗</i></span></a>
+              {said(site, w)}
+              <div class="object-foot"><a href="{url}">{esc(w['go'])} ↗</a>
+              {f'<details><summary>Archive</summary>{archives}</details>' if archives else ''}</div></article>''')
+        groups.append(f'<section class="sector" id="{section}"><h3>{name} <sup>{count:02}</sup></h3><div>{"".join(rows)}</div></section>')
     papers = ''.join(f'''<article id="{p['id']}"><small>{esc(p['when'])}</small>
-      <h3><a href="{esc(p['href'])}">{esc(p['name'])}</a></h3>{said(site,p)}
-      <p>{' · '.join(f'<a href="{esc(l["href"])}">{esc(l["label"])}</a>' for l in p['links'])}</p></article>''' for p in r['papers'])
-    movies = ''.join(f'''<a class="reel" id="{f['id']}" href="{esc(f['src'])}"><img src="{esc(f['poster'])}" width="1280" height="720" alt="" loading="lazy"><span>{esc(f['name'])}</span><small>{esc(f['length'])}</small></a>''' if f['poster'] else
-                     f'<a class="reel" id="{f["id"]}" href="{esc(f["src"])}"><span>{esc(f["name"])}</span><small>{esc(f["length"])}</small></a>' for f in r['films'])
-    home = f'''{head(site, 'Field Notes · Sean Sooch / Astra', 'An illustrated field notebook of medicine, military service and software by Sean Sooch.', '/astra/')}
-</head><body class="notebook"><a class="skip" href="#work">Skip to projects</a>
-<header class="folio-bar"><a class="folio-name" href="/astra/"><i aria-hidden="true">✳</i> Sean Sooch</a>
-<nav aria-label="Notebook"><a href="#work">Projects</a><a href="#writing">Writing</a><a href="#films">Films</a><a href="/astra/record/">Record</a></nav>
-<button class="link js-only" type="button" data-theme-flip="usa">USA</button><a class="view-return" data-edition="fable" href="/?view=fable">Fable view ↗</a></header>
+      <h3><a href="{esc(p['href'])}">{esc(p['name'])} ↗</a></h3><div>{said(site,p)}
+      <p>{' · '.join(f'<a href="{esc(l["href"])}">{esc(l["label"])}</a>' for l in p['links'])}</p></div></article>''' for p in r['papers'])
+    movies = []
+    for f in r['films']:
+        poster = f'<img src="{esc(f["poster"])}" width="1280" height="720" alt="" loading="lazy">' if f['poster'] else ''
+        movies.append(f'''<a class="reel" id="{f['id']}" href="{esc(f['src'])}"><span>{poster}<i aria-hidden="true">▶</i></span>{esc(f['name'])}<small>{esc(f['length'])}</small></a>''')
+    return f'''{head(site, 'Sean Sooch · Eclipse / GPT-6.3 Astra', 'Explore Sean Sooch’s projects in medicine, military service, AI, sports, humanities and music.', '/astra/')}
+</head><body class="atlas"><a class="skip" href="#work">Skip to projects</a>
+<header class="observatory"><a class="signature" href="/astra/"><i aria-hidden="true">✦</i> Astra <small>6.3</small></a>
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#writing">Writing</a><a href="#films">Films</a><a href="/lab/?view=astra">Lab</a><a href="/astra/record/">Record</a></nav>
+<button class="js-only" type="button" data-theme-flip="usa">USA</button><button class="js-only" type="button" data-palette-open>Search <kbd>/</kbd></button><a class="switch" data-edition="fable" href="/?view=fable">Fable view ↗</a></header>
 {posted(site)}
 <aside class="when-posted"><p>{esc(r['theme']['note'])}</p><p>{esc(r['theme']['notice'])}</p></aside>
 <main id="top">
-<section class="jacket"><div class="jacket-copy"><p class="imprint">Vol. 04 <span></span> The Astra edition</p>
-<h1>Field<br><em>Notes.</em></h1><p class="byline">By {esc(r['site']['name'])}</p>
-<p class="deck">Projects from a medical student and military officer working with frontier AI.</p>
-<a class="turn-page" href="#work">Browse the projects <span>↓</span></a></div>
-<figure class="frontispiece"><img src="/astra/heart.webp" width="1024" height="1024" alt="An engraved anatomical heart branching into copper circuit traces in front of a vermilion sun">
-<figcaption><span>Fig. 1</span> Anatomy of a machine</figcaption></figure></section>
-<section class="register" id="work"><header class="chapter-title"><h2>Project register</h2><small>{len(r['works'])} projects</small></header>
-<nav class="shelf-tabs" aria-label="Project subjects">{' '.join(tabs)}</nav>{''.join(groups)}</section>
-<section class="reading" id="writing"><header class="chapter-title"><h2>Reading desk</h2><small>Writing</small></header><div>{papers}</div></section>
-<section class="cinema" id="films"><header class="chapter-title"><h2>Screening room</h2><small>Films</small></header><div>{movies}</div></section>
-</main><footer class="folio-foot"><div><b>Field Notes.</b><p>Sean Sooch · Design by OpenAI Astra</p></div>
-<nav aria-label="Notebook tools"><a href="/lab/?view=astra">The Lab</a><a href="/astra/record/">Site record</a>
-<button type="button" class="link js-only" data-palette-open>Search index</button><button type="button" class="link js-only" data-voice-toggle>Plain language</button>
-<button type="button" class="link js-only" data-theme-set="auto">Device appearance</button><button type="button" class="link js-only" data-theme-set="usa">USA appearance</button></nav></footer>
+<section class="totality">
+<div class="identity"><small>Vol. 04 &nbsp; / &nbsp; Eclipse</small>
+<h1>Sean <em>Sooch</em></h1>
+<p>Medical student. Military officer.<br>Building software with frontier AI.</p>
+<a href="#work">Explore the work <span aria-hidden="true">↓</span></a></div>
+<nav class="orbits" aria-label="Explore projects by subject">
+<img src="/astra/eclipse.webp?v={stamp(site['root'], '/astra/eclipse.webp')}" width="1254" height="1254" fetchpriority="high" alt="">
+{''.join(orbit)}
+<div aria-hidden="true"><b>{len(r['works'])}</b><small>Projects</small></div></nav>
+</section>
+<section id="work"><header class="axis"><small>01 / {len(r['works'])} projects</small><h2>Work</h2>
+<nav aria-label="Subjects">{''.join(tabs)}</nav></header>{''.join(groups)}</section>
+<section class="papers" id="writing"><header class="axis"><small>02 / {len(r['papers'])} papers</small><h2>Writing</h2></header>{papers}</section>
+<section class="screen" id="films"><header class="axis"><small>03 / {len(movies)} films</small><h2>Films</h2></header><div>{''.join(movies)}</div></section>
+</main>
+<footer class="meridian"><div><a class="signature" href="#top"><i aria-hidden="true">✦</i> Sean Sooch ↑</a><p>Eclipse · Designed by OpenAI GPT-6.3 Astra</p></div>
+<nav aria-label="Reading options"><a href="/astra/record/">The Record</a>
+<button type="button" class="js-only" data-voice-toggle>Plain language</button>
+<button type="button" class="js-only" data-theme-set="usa">USA</button>
+<button type="button" class="js-only" data-theme-set="auto">Device appearance</button></nav></footer>
 {palette(site,index_entries(site))}
 </body></html>'''
-    return home
 
 
 def render_home(site):
@@ -1108,7 +1122,7 @@ def render_astra_record(site):
     spines = ''.join(f'''<a href="#{vol_key(v)}"><small>{esc(v['vol'])}</small>
       <span>{esc(v['name'])}</span><i aria-hidden="true">✳</i></a>''' for v in reversed(volumes))
     sheet = stamp(site['root'], '/astra/record.css')
-    return f'''{head(site, 'The Record · Sean Sooch / Astra', fill(site, r['text']['record_page']), '/astra/record/')}
+    return f'''{head(site, 'The Record · Sean Sooch / GPT-6.3 Astra', fill(site, r['text']['record_page']), '/astra/record/')}
 <link rel="stylesheet" href="/astra/record.css?v={sheet}">
 </head>
 <body class="page-record bindings">
@@ -1116,7 +1130,7 @@ def render_astra_record(site):
 {bar(site, here='record', voices=True).replace('href="?view=fable"', 'href="/record/?view=fable"')}
 <main class="wrap" id="top">
   <section class="bookcase" aria-labelledby="record-top">
-    <div><a class="shelfmark" href="/astra/">✳ &nbsp; Field Notes &nbsp; / &nbsp; Astra</a>
+    <div><a class="shelfmark" href="/astra/">✳ &nbsp; Eclipse &nbsp; / &nbsp; Astra 6.3</a>
     <h1 id="record-top">The <em>Record.</em></h1>
     <p>Each volume is a different answer to the same question. How do you put a life’s work on one page?</p></div>
     <nav class="bindings-stack" aria-label="Jump to a volume">{spines}</nav>

@@ -168,6 +168,23 @@
   }
   if (work) $$('button[data-filter]', work).forEach(function (b) { b.addEventListener('click', function () { filter(b.getAttribute('data-filter')); }); });
 
+  // The map is made of ordinary section links. Preview a subject on hover or keyboard focus.
+  var orbit = $('.orbits');
+  if (orbit) {
+    var total = $('b', orbit), unit = $('small', orbit), count = total.textContent;
+    $$('a[data-count]', orbit).forEach(function (a) {
+      function preview() {
+        total.textContent = a.dataset.count;
+        unit.textContent = a.dataset.count === '1' ? 'Project' : 'Projects';
+      }
+      function reset() { total.textContent = count; unit.textContent = 'Projects'; }
+      a.addEventListener('mouseenter', preview);
+      a.addEventListener('focus', preview);
+      a.addEventListener('mouseleave', reset);
+      a.addEventListener('blur', reset);
+    });
+  }
+
   // A link to a work the filter hides shows everything again, then goes there. An anchor the home page gave up to the
   // record page (boot.js sends a fresh load on; this catches a hash changed on a page already open) goes there.
   var moved = (doc.documentElement.getAttribute('data-moved') || '').split(' ');

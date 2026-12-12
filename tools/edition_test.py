@@ -121,6 +121,11 @@ class Base(unittest.TestCase):
 class Astra(Base):
     def test_notebook_is_a_separate_document_with_the_full_register(self):
         page = self.out['astra/index.html']
+        self.assertIn("GPT-6.3 Astra", page)
+        self.assertIn("/astra/eclipse.webp", page)
+        self.assertNotIn("heart.webp", page)
+        for subject in self.rec["worlds"]:
+            self.assertIn('href="#world-' + subject['slug'] + '"', page)
         d = Doc(page)
         self.assertEqual(set(d.attr('data-entry')), {w['id'] for w in self.rec['works']})
         for item in self.rec['papers'] + self.rec['films']:
