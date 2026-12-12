@@ -36,7 +36,10 @@
       var home = path === '/' || path === '/astra/';
       var next = link.dataset.edition;
       var destination = new URL(home ? (next === 'astra' ? '/astra/' : '/') : location.pathname, location.origin);
-      if (destination.pathname !== '/astra/') destination.searchParams.set('view', next);
+      if (path === '/record/' || path === '/astra/record/') {
+        destination.pathname = next === 'astra' ? '/astra/record/' : '/record/';
+      }
+      if (!destination.pathname.startsWith('/astra/')) destination.searchParams.set('view', next);
       var shared = (root.dataset.notebookAnchors || '').split(' ');
       if (!home || next === 'fable' || shared.includes(location.hash.slice(1))) destination.hash = location.hash;
       link.href = destination.href;

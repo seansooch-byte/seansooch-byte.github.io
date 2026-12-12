@@ -10,13 +10,18 @@
 (function () {
   var d = document.documentElement;
   var choice = new URLSearchParams(location.search).get('view');
-  var notebook = location.pathname === '/astra/' || location.pathname === '/astra/index.html';
+  var path = location.pathname.replace(/index\.html$/, '');
+  var notebook = path === '/astra/' || path === '/astra/record/';
   var selected = notebook ? 'astra' : choice;
   try {
     if (selected === 'astra' || selected === 'fable') localStorage.setItem('edition-view', selected);
     else selected = localStorage.getItem('edition-view');
   } catch (e) { /* Explicit links work without storage. */ }
   if (selected === 'astra') d.dataset.edition = 'astra';
+  if (path === '/record/' && selected === 'astra') {
+    location.replace('/astra/record/' + location.hash);
+    return;
+  }
   // Historical home fragments still land on the document that owns them.
   var shared = (d.dataset.notebookAnchors || '').split(' ');
   if ((location.pathname === '/' || location.pathname === '/index.html') && selected === 'astra' && (!location.hash || shared.includes(location.hash.slice(1)))) {

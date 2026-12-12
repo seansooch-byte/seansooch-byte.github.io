@@ -1045,7 +1045,7 @@ def render_notebook(site):
     home = f'''{head(site, 'Field Notes · Sean Sooch / Astra', 'An illustrated field notebook of medicine, military service and software by Sean Sooch.', '/astra/')}
 </head><body class="notebook"><a class="skip" href="#work">Skip to projects</a>
 <header class="folio-bar"><a class="folio-name" href="/astra/"><i aria-hidden="true">✳</i> Sean Sooch</a>
-<nav aria-label="Notebook"><a href="#work">Projects</a><a href="#writing">Writing</a><a href="#films">Films</a><a href="/record/?view=astra">Record</a></nav>
+<nav aria-label="Notebook"><a href="#work">Projects</a><a href="#writing">Writing</a><a href="#films">Films</a><a href="/astra/record/">Record</a></nav>
 <button class="link js-only" type="button" data-theme-flip="usa">USA</button><a class="view-return" data-edition="fable" href="/?view=fable">Fable view ↗</a></header>
 {posted(site)}
 <aside class="when-posted"><p>{esc(r['theme']['note'])}</p><p>{esc(r['theme']['notice'])}</p></aside>
@@ -1061,7 +1061,7 @@ def render_notebook(site):
 <section class="reading" id="writing"><header class="chapter-title"><h2>Reading desk</h2><small>Writing</small></header><div>{papers}</div></section>
 <section class="cinema" id="films"><header class="chapter-title"><h2>Screening room</h2><small>Films</small></header><div>{movies}</div></section>
 </main><footer class="folio-foot"><div><b>Field Notes.</b><p>Sean Sooch · Design by OpenAI Astra</p></div>
-<nav aria-label="Notebook tools"><a href="/lab/?view=astra">The Lab</a><a href="/record/?view=astra">Site record</a>
+<nav aria-label="Notebook tools"><a href="/lab/?view=astra">The Lab</a><a href="/astra/record/">Site record</a>
 <button type="button" class="link js-only" data-palette-open>Search index</button><button type="button" class="link js-only" data-voice-toggle>Plain language</button>
 <button type="button" class="link js-only" data-theme-set="auto">Device appearance</button><button type="button" class="link js-only" data-theme-set="usa">USA appearance</button></nav></footer>
 {palette(site,index_entries(site))}
@@ -1099,6 +1099,35 @@ def render_home(site):
 </body>
 </html>
 '''
+
+
+def render_astra_record(site):
+    """A second binding for the same archive. Keep every section anchor interchangeable."""
+    r = site['record']
+    volumes = [v for v in r['volumes'] if v['status'] != 'awaiting']
+    spines = ''.join(f'''<a href="#{vol_key(v)}"><small>{esc(v['vol'])}</small>
+      <span>{esc(v['name'])}</span><i aria-hidden="true">✳</i></a>''' for v in reversed(volumes))
+    sheet = stamp(site['root'], '/astra/record.css')
+    return f'''{head(site, 'The Record · Sean Sooch / Astra', fill(site, r['text']['record_page']), '/astra/record/')}
+<link rel="stylesheet" href="/astra/record.css?v={sheet}">
+</head>
+<body class="page-record bindings">
+<a class="skip" href="#top">Skip to the archive</a>
+{bar(site, here='record', voices=True).replace('href="?view=fable"', 'href="/record/?view=fable"')}
+<main class="wrap" id="top">
+  <section class="bookcase" aria-labelledby="record-top">
+    <div><a class="shelfmark" href="/astra/">✳ &nbsp; Field Notes &nbsp; / &nbsp; Astra</a>
+    <h1 id="record-top">The <em>Record.</em></h1>
+    <p>Each volume is a different answer to the same question. How do you put a life’s work on one page?</p></div>
+    <nav class="bindings-stack" aria-label="Jump to a volume">{spines}</nav>
+  </section>
+  <nav class="contents-line" aria-label="In this volume"><a href="#editions">Editions</a><a href="#record">Measurements</a><a href="#about">Making the site</a><a href="#index">Index</a></nav>
+  {record_parts(site)}
+</main>
+{colophon(site, dated=True)}
+{palette(site, index_entries(site))}
+{probes(site)}
+</body></html>'''
 
 
 def render_record(site):
@@ -1383,7 +1412,7 @@ def render_sitemap(site):
     home += [e.get('date') for w in r['works'] for e in w.get('editions', [])]
     lessons = [(a['slug'], max([a['date']] + [v.get('date') for v in a.get('revisions') or [] if isinstance(v, dict) and real_day(v.get('date'))]))
                for a in lab['apps']]
-    rows = [('/', max(d for d in home if real_day(d))), ('/record/', max(ed['issued'], ed['counted'])), ('/two-stories/', ed['issued'])] + [('/astra/', None)] + [(p, None) for p in ELSEWHERE]
+    rows = [('/', max(d for d in home if real_day(d))), ('/record/', max(ed['issued'], ed['counted'])), ('/two-stories/', ed['issued'])] + [('/astra/', None), ('/astra/record/', None)] + [(p, None) for p in ELSEWHERE]
     rows += [('/lab/', max((d for _, d in lessons), default=None))] + [(f'/lab/{s}/', d) for s, d in lessons]
     body = '\n'.join(f'  <url><loc>{ORIGIN}{p}</loc>' + (f'<lastmod>{d}</lastmod>' if d else '') + '</url>' for p, d in rows)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
@@ -1396,6 +1425,7 @@ def pages(site):
         'index.html': render_home(site),
         'astra/index.html': render_notebook(site),
         'record/index.html': render_record(site),
+        'astra/record/index.html': render_astra_record(site),
         'two-stories/index.html': render_essay(site),
         'lab/index.html': render_lab(site),
         '404.html': render_404(site),

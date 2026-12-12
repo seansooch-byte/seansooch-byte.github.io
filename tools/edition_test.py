@@ -571,7 +571,7 @@ class Hygiene(Base):
         for path, text in self.out.items():
             if path.endswith('.html'):
                 self.assertNotRegex(text, r'href="/#(editions|record|index|about)"', f'{path} still links an anchor that moved')
-                if path != 'record/index.html':
+                if path not in ('record/index.html', 'astra/record/index.html'):
                     self.assertNotRegex(text, r'href="#(editions|record|index|about)"', f'{path} links an anchor it does not have')
 
     def test_assets_are_asked_for_by_their_stamp(self):
@@ -619,6 +619,7 @@ class Hygiene(Base):
             if not path.endswith('.html'):
                 continue
             known = site_css + (ROOT / "astra" / "notebook.css").read_text() + scripts + (lab_css if path == 'lab/index.html' else '')
+            if path == 'astra/record/index.html': known += (ROOT / 'astra' / 'record.css').read_text()
             for cls in sorted({c for a in Doc(text).attr('class') for c in a.split()}):
                 self.assertRegex(known, r'\.' + re.escape(cls) + r'(?![\w-])', f'{path}: nothing styles or reads the class "{cls}"')
 
