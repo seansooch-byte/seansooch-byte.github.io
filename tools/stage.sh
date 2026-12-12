@@ -35,6 +35,11 @@
 #     host that does not answer. A retired edition is deployed to its archive
 #     first; the redirects to it ship after. (Needs the network, as the audit
 #     and the deploy that follow do.)
+#     With STAGE_CHALLENGE_OK=1 (set only by the GitHub deploy workflow), an
+#     address on seansooch.dev or one of its subdomains that answers with
+#     Cloudflare's bot challenge (403, cf-mitigated: challenge) is a note, not a
+#     refusal: Cloudflare challenges GitHub's runners on that zone, so a runner
+#     cannot see past it. Any other host, and any other answer, is still checked.
 #   - Refuses a commit whose Lab fails tools/lab-check.mjs. Lessons 22 to 25 went
 #     live or merged off the syllabus or off the kit (2026-11-07 to -15) because
 #     the check ran nowhere a lesson had to pass. A lesson that predates this gate and
@@ -105,8 +110,17 @@ fi
 # A redirect to another host must lead somewhere: a retired edition's archive is deployed before the redirects to it.
 dead=$({ git show HEAD:_redirects 2>/dev/null || true; } | awk '!/^#/ && tolower($2) ~ /^https?:\/\// { sub(/:splat.*$/, "", $2); print $2 }' | sort -u | while IFS= read -r to; do
   # -g: the address is asked as written; curl would otherwise expand [1-100] in it into a hundred requests.
-  code=$(curl -g -s -o /dev/null -L --max-time 60 -w '%{http_code}' "$to" || true)
-  case "$code" in (2??) ;; (*) echo "  $to (answered ${code:-nothing})" ;; esac
+  got=$(curl -g -s -o /dev/null -L --max-time 60 -w '%{http_code} %header{cf-mitigated}' "$to" || true)
+  code=${got%% *}; mitigated=${got#"$code"}; mitigated=${mitigated# }
+  host=${to#*://}; host=${host%%/*}
+  case "$code" in
+    (2??) ;;
+    (403) if [ "${STAGE_CHALLENGE_OK:-}" = 1 ] && [ "$mitigated" = challenge ] \
+             && case "$host" in (seansooch.dev|*.seansooch.dev) true ;; (*) false ;; esac; then
+            echo "note:  $to answered with Cloudflare's bot challenge; not checked from here" >&2
+          else echo "  $to (answered 403)"; fi ;;
+    (*) echo "  $to (answered ${code:-nothing})" ;;
+  esac
 done)
 if [ -n "$dead" ]; then
   echo "refusing to stage: _redirects sends readers to an address that does not answer (deploy the archive first)" >&2

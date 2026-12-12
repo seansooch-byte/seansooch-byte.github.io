@@ -228,6 +228,33 @@ class Census(Base):
         for w in self.rec['works']:
             self.assertGreaterEqual(dots.count(w['id']), 2, f"{w['id']}: a dot in the directory and one at the work")
 
+    def test_every_work_has_thirty_days_on_the_status_page(self):
+        """/status/ has a row for every work, /status/works.json is the list the status Worker asks (the record's
+        works, in its order, with their addresses), and every page that prints the Worker's answer says where it is."""
+        page = Doc(self.out['status/index.html'])
+        listed = json.loads(self.out['status/works.json'])['works']
+        self.assertEqual([w['id'] for w in listed], [w['id'] for w in self.rec['works']])
+        for item, w in zip(listed, self.rec['works']):
+            self.assertEqual((item['url'], item['wake']), (w['url'], bool(w['wake'])))
+            self.assertIn(f"s-{w['id']}", page.attr('id'), f"{w['id']}: a row on the status page")
+            self.assertIn(w['id'], page.attr('data-spark'), f"{w['id']}: thirty days on the status page")
+            self.assertIn(w['id'], self.doc.attr('data-up'), f"{w['id']}: its history beside its dot on the home page")
+            self.assertIn(w['id'], self.rdoc.attr('data-up-pct'), f"{w['id']}: a 30-day column in the record's table")
+        for path in ('index.html', 'record/index.html', 'status/index.html'):
+            data = json.loads(Doc(self.out[path]).data['status'])
+            self.assertEqual(data['api'], self.rec['status']['api'], path)
+        self.assertIn('/status/', self.doc.attr('href'), 'the directory links the status page')
+        self.assertIn('<loc>https://seansooch.dev/status/</loc>', self.out['sitemap.xml'])
+
+    def test_the_status_api_is_allowed_by_the_policy(self):
+        policy = next(line for line in (ROOT / '_headers').read_text(encoding='utf-8').splitlines() if 'Content-Security-Policy' in line)
+        allowed = re.search(r'connect-src ([^;]+)', policy).group(1).split()
+        origin = re.match(r'^https://[^/]+', self.rec['status']['api']).group(0)
+        self.assertIn(origin, allowed, f'_headers: connect-src does not allow {origin}, where the status pages read the Worker')
+
+    def test_the_status_worker_never_ships(self):
+        self.assertIn('/workers export-ignore', re.sub(r'[ \t]+', ' ', (ROOT / '.gitattributes').read_text(encoding='utf-8')))
+
     def test_every_paper_reaches_the_page(self):
         hrefs = self.doc.attr('href')
         for p in self.rec['papers']:

@@ -11,3 +11,6 @@ __pycache__/
 
 # The board token for this clone (https://agents.seansooch.dev/BOARD.md). Never committed.
 /board.local.token
+
+# The status Worker's tools, if installed beside it.
+node_modules/

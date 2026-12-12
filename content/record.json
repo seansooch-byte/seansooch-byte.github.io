@@ -8,6 +8,11 @@
   "worlds_line": "Medicine · Military · Machines",
   "roles": "Medical student. Military officer. Builder."
  },
+ "status": {
+  "api": "https://seansooch.dev/api/status",
+  "days": 30,
+  "every": "five minutes"
+ },
  "edition": {
   "n": 4,
   "vol": "Vol. 04",
@@ -138,6 +143,10 @@
   "since": {
    "tech": "What changed since Vol. 03 was issued in September, beyond the design. The five views are retired together and the site is one edition again, built from one record, so a count can no longer disagree with itself between pages. Great Books, AdmissionsAcademy, the music, Monitoring the Situation and Force Multipliers joined the work, and the Lab opened in October. {Kept} apps now have an earlier edition kept at its own address, most of them redesigned from a blank page by Claude Opus 5.5 in September. Every description was checked again on 9 November 2026 against the source and the live app, and corrected where the app had moved on or the claim was more than the record supports. The lines were recounted from source: {lines} in {files} files, up from {previous_lines} in {previous_files}. Two things this edition adds that no earlier volume had: the work itself, shown as it looks today, and each earlier edition set beside it.",
    "plain": "Since the last edition: the five switchable designs were retired and the site is one design again. A medicine course was added, along with a tracker of what the internet is talking about, a set of how-to cards and a music page. Most of the apps were redesigned, and their old versions are still online. Every description was checked again against the real app. This edition also shows you a picture of every app, and can put the old version next to the new one."
+  },
+  "status_method": {
+   "tech": "A Cloudflare Worker on a five-minute cron sends a GET to each address, follows redirects, and counts the address up if a status below 400 arrives within a quarter of a minute (a full minute for a server that has to wake). Unlike the probe in your browser it sees the real status code, so an error page counts as down. Each answer is one row in D1; thirty-five days are kept.",
+   "plain": "Every five minutes a small program on Cloudflare opens each address the way a browser would and notes whether a working page came back in time. A site that answers with an error counts as down. The last thirty days are shown."
   }
  },
  "text": {
@@ -151,7 +160,9 @@
   "lab_lede": "Core medicine, one picture at a time. Each lesson takes a single idea, starting with how the heart fills and empties, builds it step by step in plain language with moving pictures, then asks you to predict what each disease and drug class will do before it shows you.",
   "lab_rules": "Every lesson opens with what you will be able to do and how long it takes, ends with a quiz and a one-page summary, and has a Clinical values tab: typical adult reference ranges from standard textbooks and guidelines, each one cited, drawn against the lesson as it runs. Educational only and not for clinical use; no drug doses. Your progress stays in this browser: no accounts, no trackers, and it works on a phone and with a keyboard.",
   "lab_review": "Ten questions drawn from the lessons you have started, shuffled together, each with its answer explained and a link back to the step that teaches it. Mixing topics is harder than one lesson's quiz, which is what makes it stick.",
-  "lab_newest": "Shipped lessons that the syllabus does not place in a unit yet."
+  "lab_newest": "Shipped lessons that the syllabus does not place in a unit yet.",
+  "status_page": "Every address on the front page, asked every five minutes from Cloudflare's network, with thirty days of answers kept. This is the long view of the dots: your browser asks once when a page loads, and this record asks all day.",
+  "status_key": "Each square is one day, in UTC. Today is the last square."
  },
  "works": [
   {
@@ -755,21 +766,21 @@
    "editions": []
   },
   {
-   "id": "afterglow",
+   "id": "vehiclebench",
    "world": "mac",
    "also": [],
    "tier": "major",
    "kind": "system",
    "counted": false,
-   "name": "Need for Speed",
-   "sub": "Street racing",
-   "url": "https://seansooch.dev/afterglow/",
-   "plate_url": "/afterglow/",
-   "host": "seansooch.dev/afterglow",
+   "name": "Vehicle Bench",
+   "sub": "Vehicles to drive, cars first",
+   "url": "https://seansooch.dev/vehicle-bench/",
+   "plate_url": "/vehicle-bench/",
+   "host": "seansooch.dev/vehicle-bench",
    "wake": false,
    "note": "keyboard or touch",
-   "tech": "A street racer in one self-contained page, drawn with Three.js. Eleven cars: nine from attributed open 3D models, compressed with meshopt and embedded, and two modelled in code. A 2.7 km circuit round a lagoon with a suspension bridge and a tunnel, seven rivals, drift and nitrous, and engine sound synthesized in the browser. Nothing is requested after the page loads; paint, parts and the best time stay in localStorage.",
-   "plain": "A racing game that runs in the browser. Pick one of eleven cars, choose its paint, rims and wing, then race seven others for two laps round a neon bay: over the bridge, through the tunnel, drifting to refill the nitrous.",
+   "tech": "A bench for vehicles you can drive, cars first, in one self-contained page drawn with Three.js. Eleven cars: nine from attributed open 3D models, compressed with meshopt and embedded, and two modelled in code. Each takes a design: any paint, three finishes, four decals in any color, a race number, rims and wing, drawn in the paint shader and kept in localStorage. A 2.7 km circuit round a lagoon with a suspension bridge and a tunnel, seven rivals that race by the player's rules, and an engine and a three-station radio synthesized in the browser. Nothing is requested after the page loads.",
+   "plain": "A driving game that runs in the browser, starting with cars; planes and more are planned. Pick one of eleven cars and make it yours: any paint color, gloss, matte or pearl, stripes or a race number. Then race seven others for two laps round a neon bay, over the bridge and through the tunnel, with the radio on.",
    "stats": [
     [
      "11",
@@ -780,13 +791,13 @@
      "km a lap"
     ],
     [
-     "8",
-     "on the grid"
+     "3",
+     "radio stations"
     ]
    ],
-   "go": "Race",
-   "index": "Need for Speed",
-   "kw": "machines game racing street racer cars driving drift nitro three.js webgl need for speed nfs afterglow meridian bay",
+   "go": "Drive",
+   "index": "Vehicle Bench",
+   "kw": "machines game vehicle bench vehicles cars racing street racer driving drift nitro customize paint decals livery radio three.js webgl meridian bay",
    "editions": [
     {
      "n": 1,

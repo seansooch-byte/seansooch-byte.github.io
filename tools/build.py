@@ -219,6 +219,9 @@ def validate(record, essay, plates):
     ed, site = record['edition'], record['site']
     need(real_day(ed.get('issued')) and real_day(ed.get('counted')), 'the edition needs the day it was issued and the day it was counted, as 2026-11-09')
     need(isinstance(site.get('first_deploy'), str) and re.match(r'^\d{4}-\d{2}\Z', site['first_deploy']) and dated(site['first_deploy']), 'the site needs the month of its first deploy, as 2026-04')
+    st = record.get('status') or {}
+    need(HTTPS.match(str(st.get('api', ''))) and isinstance(st.get('days'), int) and 0 < st['days'] <= 90,
+         'the record needs status.api, the https address of the status Worker, and status.days, a whole number of days up to 90')
     worlds = set()
     for w in record['worlds']:
         need(ID.match(str(w.get('id', ''))) and SLUG.match(str(w.get('slug', ''))), f"world {w.get('id')!r} needs a plain id and slug")
@@ -527,6 +530,7 @@ def directory(site):
       <div class="dir-h"><h2 id="dir-h">Every address on this page</h2><p class="lbl" data-tally aria-live="polite">{len(r['works'])} addresses, asked from your browser when the page loads</p></div>
       <div class="dir-cols">{''.join(groups)}</div>
       <p class="lbl dir-key"><span><i class="dot is-yes"></i>answered</span><span><i class="dot is-wake"></i>waking</span><span><i class="dot is-no"></i>no answer</span><span>of {len(r['works'])}, in milliseconds</span></p>
+      <p class="lbl dir-more"><a class="go" href="/status/">Thirty days of answers, asked every {esc(r['status']['every'])}</a></p>
     </aside>'''
 
 
@@ -618,7 +622,9 @@ def label_of(site, w):
 
 def live(w):
     note = f'<span class="note">{esc(w["note"])}</span>' if w.get('note') else ''
-    return f'<span class="live"><i class="dot" data-dot="{w["id"]}"></i><span data-ms="{w["id"]}">not asked yet</span>{note}</span>'
+    return (f'<span class="live"><i class="dot" data-dot="{w["id"]}"></i><span data-ms="{w["id"]}">not asked yet</span>{note}'
+            f'<a class="up" href="/status/#s-{w["id"]}" data-up="{w["id"]}" hidden><span class="spark" data-spark="{w["id"]}" aria-hidden="true"></span>'
+            f'<span data-up-pct="{w["id"]}"></span></a></span>')
 
 
 def the_plate(site, w, sizes):
@@ -919,7 +925,7 @@ def record_section(site):
     world = {w['id']: w['name'] for w in r['worlds']}
     rows = ''.join(
         f'<tr><th scope="row"><a href="/#{w["id"]}">{breakable(w["name"])}</a></th><td><a href="{esc(w["url"])}" target="_blank" rel="noopener">{esc(w["host"])}</a></td>'
-        f'<td>{esc(world[w["world"]])}</td><td><i class="dot" data-dot="{w["id"]}"></i><span data-state="{w["id"]}">not asked yet</span></td><td class="num" data-ms="{w["id"]}" data-bare></td></tr>'
+        f'<td>{esc(world[w["world"]])}</td><td><i class="dot" data-dot="{w["id"]}"></i><span data-state="{w["id"]}">not asked yet</span></td><td class="num" data-ms="{w["id"]}" data-bare></td><td class="num"><a href="/status/#s-{w["id"]}" data-up-pct="{w["id"]}">…</a></td></tr>'
         for w in r['works'])
     return f'''<section class="sec" id="record" aria-labelledby="record-h">
     <span class="alias" id="ch1"></span><span class="alias" id="ch2"></span>
@@ -941,7 +947,7 @@ def record_section(site):
       </div>
     </div>
     <div class="table-wrap sheet"><table class="eds status">
-      <thead><tr><th scope="col">Work</th><th scope="col">Address</th><th scope="col">World</th><th scope="col">Answer</th><th scope="col" class="num">Round trip</th></tr></thead>
+      <thead><tr><th scope="col">Work</th><th scope="col">Address</th><th scope="col">World</th><th scope="col">Answer</th><th scope="col" class="num">Round trip</th><th scope="col" class="num">30 days</th></tr></thead>
       <tbody>{rows}</tbody>
     </table></div>
     {said(site, r['prose']['caution'], 'say-s wide')}
@@ -951,6 +957,82 @@ def record_section(site):
       <div>{said(site, r['prose']['method'])}{said(site, r['prose']['note'], 'say note')}</div>
     </div>
   </section>'''
+
+
+def status_data(site):
+    """Where /v4/site.js reads the status Worker's answer, on each page that prints it."""
+    st = site['record']['status']
+    data = json.dumps({'api': st['api'], 'days': st['days']}, separators=(',', ':')).replace('<', '\\u003c')
+    return f'<script type="application/json" id="status">{data}</script>'
+
+
+def works_json(site):
+    """/status/works.json: the addresses the status Worker asks. It reads them from the site on every run, so a work
+    added to the record is checked from the deploy that adds it."""
+    r = site['record']
+    world = {w['id']: w['name'] for w in r['worlds']}
+    works = [{'id': w['id'], 'name': w['name'], 'url': w['url'], 'world': world[w['world']], 'wake': bool(w['wake'])} for w in r['works']]
+    return json.dumps({'about': 'The addresses the status Worker (workers/status) asks. Written by tools/build.py from content/record.json.',
+                       'works': works}, ensure_ascii=False, indent=1) + '\n'
+
+
+def render_status(site):
+    """/status/: thirty days of answers for every work, from the status Worker. The rows are written here; the
+    reader's browser fills them from the Worker's JSON. Without scripts the page says so and links the JSON."""
+    r, st = site['record'], site['record']['status']
+    n = st['days']
+    groups = []
+    for world in r['worlds']:
+        works = [w for w in r['works'] if w['world'] == world['id']]
+        rows = ''.join(
+            f'<tr id="s-{w["id"]}"><th scope="row"><i class="dot" data-now="{w["id"]}"></i><a href="/#{w["id"]}">{breakable(w["name"])}</a>'
+            f'<span class="lbl host">{esc(w["host"])}</span></th>'
+            f'<td class="days-cell"><span class="spark wide" data-spark="{w["id"]}"></span></td>'
+            f'<td class="num" data-up-24="{w["id"]}">…</td><td class="num" data-up-7="{w["id"]}">…</td>'
+            f'<td class="num" data-up-pct="{w["id"]}">…</td><td class="num" data-up-ms="{w["id"]}">…</td></tr>'
+            for w in works)
+        groups.append(f'<tbody><tr class="grp"><th scope="rowgroup" colspan="6">{esc(world["name"])}</th></tr>{rows}</tbody>')
+    return f'''{head(site, 'Status · ' + r['site']['name'], told(site, 'status_page'), '/status/')}
+</head>
+<body>
+<a class="skip" href="#top">Skip to the page</a>
+{bar(site, voices=True)}
+<main class="wrap" id="top">
+  <section class="mast pair" aria-labelledby="status-top">
+    <div>
+      <p class="lbl">{esc(r['site']['name'])} · {esc(r['edition']['vol'])}</p>
+      <h1 id="status-top">Status</h1>
+      <p class="lede">{told(site, 'status_page')}</p>
+    </div>
+    <aside class="sheet lost">
+      <dl class="ledger">
+        <div><dt>Up now</dt><dd><span data-up-now>…</span> <span class="of">of {len(r['works'])}</span></dd><dd class="std lbl" data-checked>waiting for the record</dd></div>
+        <div><dt>Thirty-day uptime</dt><dd><span data-overall>…</span></dd><dd class="std lbl">every check of every address</dd></div>
+      </dl>
+      <p class="lbl" data-status-msg aria-live="polite"></p>
+      <noscript><p class="lbl">The record is drawn by a script. Without it, read it as JSON: <a href="{esc(st['api'])}">{esc(st['api'])}</a></p></noscript>
+    </aside>
+  </section>
+  <section class="sec" id="history" aria-labelledby="history-h">
+    <header class="sec-h"><h2 id="history-h">Every address, {word(n)} days</h2><p class="lbl">{told(site, 'status_key')}</p></header>
+    <div class="table-wrap sheet"><table class="eds uptime">
+      <thead><tr><th scope="col">Work</th><th scope="col">Each day</th><th scope="col" class="num">24 hours</th><th scope="col" class="num">7 days</th><th scope="col" class="num">{n} days</th><th scope="col" class="num">Answer, 24 h</th></tr></thead>
+      {''.join(groups)}
+    </table></div>
+    <p class="lbl dir-key"><span><i class="spark-key is-up"></i>every check answered</span><span><i class="spark-key is-dip"></i>at least 95 percent</span><span><i class="spark-key is-down"></i>under 95 percent</span><span><i class="spark-key"></i>not yet checked</span></p>
+    {said(site, r['prose']['status_method'], 'say-s wide')}
+  </section>
+  <section class="sec" id="failures" aria-labelledby="failures-h">
+    <header class="sec-h"><h2 id="failures-h">Recent failed checks</h2><p class="lbl">the last 25 in {word(n)} days, newest first</p></header>
+    <ol class="fails" data-fails><li class="lbl">…</li></ol>
+  </section>
+</main>
+{colophon(site)}
+{palette(site, index_entries(site))}
+{status_data(site)}
+</body>
+</html>
+'''
 
 
 def probes(site):
@@ -984,6 +1066,7 @@ def index_entries(site):
             out.append({'t': f'{view["name"]} ({v["vol"]}, view {view["siglum"]})', 'h': f'/record/#{key}-{view["siglum"].lower()}', 'k': f'editions archive view {view["by"]}', 's': 'Editions'})
     for t, h, k in [('Work', '/#work', 'section apps systems'), ('Writing', '/#writing', 'section papers'), ('Films', '/#films', 'section video'),
                     ('Every address on the front page (directory)', '/#dir-h', 'status reachability live hosts'),
+                    ('Status: thirty days of every address', '/status/', 'status uptime history outages down monitor'),
                     ('Record: how this site is made and kept', '/record/', 'section record colophon about'),
                     ('Editions', '/record/#editions', 'section volumes archive'),
                     ('Counted and measured (record)', '/record/#record', 'lines files questions round trip readiness status'),
@@ -1121,6 +1204,7 @@ def render_home(site):
 {film_dialog()}
 {palette(site, index_entries(site))}
 {probes(site)}
+{status_data(site)}
 </body>
 </html>
 '''
@@ -1152,6 +1236,7 @@ def render_astra_record(site):
 {colophon(site, dated=True)}
 {palette(site, index_entries(site))}
 {probes(site)}
+{status_data(site)}
 </body></html>'''
 
 
@@ -1181,6 +1266,7 @@ def render_record(site):
 {colophon(site, dated=True)}
 {palette(site, index_entries(site))}
 {probes(site)}
+{status_data(site)}
 </body>
 </html>
 '''
@@ -1437,7 +1523,7 @@ def render_sitemap(site):
     home += [e.get('date') for w in r['works'] for e in w.get('editions', [])]
     lessons = [(a['slug'], max([a['date']] + [v.get('date') for v in a.get('revisions') or [] if isinstance(v, dict) and real_day(v.get('date'))]))
                for a in lab['apps']]
-    rows = [('/', max(d for d in home if real_day(d))), ('/record/', max(ed['issued'], ed['counted'])), ('/two-stories/', ed['issued'])] + [('/astra/', None), ('/astra/record/', None)] + [(p, None) for p in ELSEWHERE]
+    rows = [('/', max(d for d in home if real_day(d))), ('/record/', max(ed['issued'], ed['counted'])), ('/two-stories/', ed['issued']), ('/status/', None)] + [('/astra/', None), ('/astra/record/', None)] + [(p, None) for p in ELSEWHERE]
     rows += [('/lab/', max((d for _, d in lessons), default=None))] + [(f'/lab/{s}/', d) for s, d in lessons]
     body = '\n'.join(f'  <url><loc>{ORIGIN}{p}</loc>' + (f'<lastmod>{d}</lastmod>' if d else '') + '</url>' for p, d in rows)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
@@ -1453,12 +1539,16 @@ def pages(site):
         'astra/record/index.html': render_astra_record(site),
         'two-stories/index.html': render_essay(site),
         'lab/index.html': render_lab(site),
+        'status/index.html': render_status(site),
+        'status/works.json': works_json(site),
         '404.html': render_404(site),
         'sitemap.xml': render_sitemap(site),
     }
     # No two elements of a page share an id. A film or a unit named after one of the page's own parts (its index
     # data, say) would otherwise be found in that part's place by the page's script.
     for p, text in out.items():
+        if not p.endswith('.html'):
+            continue
         twice = sorted(i for i, n in Counter(re.findall(r'\sid="([^"]*)"', text)).items() if n > 1)
         if twice:
             raise ValueError(f'{p} would have two elements with the id {twice[0]!r}: rename the work, paper, film, part or unit that takes it')

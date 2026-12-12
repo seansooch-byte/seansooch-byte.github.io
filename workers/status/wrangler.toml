@@ -1,0 +1,23 @@
+# seansooch-status: checks every work on seansooch.dev on a schedule and answers /api/status.
+# Deployed by hand from this folder (npx wrangler deploy), like the site. See README.md.
+name = "seansooch-status"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# seansooch.dev is a zone on the same Cloudflare account as the Pages project, so this route puts the
+# API on the site's own origin and the pages need no extra connect-src entry.
+routes = [{ pattern = "seansooch.dev/api/status*", zone_name = "seansooch.dev" }]
+# It must stay above the first [table]: below one, TOML reads it as that table's key and no route is made.
+
+# Every five minutes. 25 addresses x 288 runs = 7,200 rows a day, well inside D1's free tier.
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+WORKS_URL = "https://seansooch.dev/status/works.json"
+KEEP_DAYS = "35"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "seansooch-status"
+database_id = "a8a885e2-d6fb-40df-b13b-c9cab80b924c"
