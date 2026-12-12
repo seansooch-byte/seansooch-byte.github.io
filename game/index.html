@@ -1,0 +1,91 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>Vehicle Bench • Meridian Run</title><style>
+*{box-sizing:border-box}body{margin:0;background:#14122a;color:white;font:600 14px Arial,sans-serif;overflow:hidden;user-select:none;touch-action:none}canvas{display:block}#screen{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#08081f66,transparent 24%,transparent 70%,#04051abb)}button{pointer-events:auto;font:inherit;color:inherit;cursor:pointer;background:#131927a8;border:1px solid #fff4;padding:12px 17px;border-radius:5px}button:hover{border-color:white}button:active{transform:scale(.96)}header,footer{position:absolute;left:4%;right:4%;display:flex;justify-content:space-between;align-items:center}header{top:5%}footer{bottom:6%}strong,h1,b,.cta{font-family:Impact,'Arial Black',sans-serif;font-style:italic;line-height:1;font-weight:900}strong{font-size:clamp(18px,2vw,33px);letter-spacing:-1px}i,em{color:#e1ff44}i{letter-spacing:-4px;margin-right:10px}small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#d4d6e7;margin:8px 0}#garage{position:absolute;inset:0;background:linear-gradient(90deg,#08091cea,transparent 54%);z-index:-1}article{position:absolute;left:4%;top:31%}h1{font-size:clamp(38px,6.2vw,120px);letter-spacing:-.04em;margin:12px 0 20px;transform:scaleX(.85);transform-origin:left}#paints button{padding:0;width:28px;height:28px;border-radius:50%;margin:8px 10px 0 0;border:none}#paints .chosen{outline:2px solid white;outline-offset:4px}.cta{font-size:clamp(18px,2vw,32px);padding:20px 3vw;background:#e1ff44;color:#111222;border:0;box-shadow:0 6px 35px #dfff441a}.cta:hover{background:white}#course{font-size:22px}#guide{font-size:12px;color:#ebedf8;line-height:2;text-align:center}#stats{display:flex;text-shadow:0 2px 5px #070721;gap:4vw}b{font-size:clamp(20px,3vw,54px);font-variant-numeric:tabular-nums}#speed{position:absolute;right:4%;bottom:6%;text-align:right}#speed b{font-size:clamp(54px,8vw,140px)}#tank{height:7px;background:#fff3;width:16vw;transform:skew(-18deg)}#fill{background:#51efff;height:100%}#map{position:absolute;bottom:5%;left:3%;width:min(15vw,168px);background:#131927a8;border:1px solid #fff4;border-radius:5px}#center{position:absolute;top:28%;width:100%;text-align:center;color:#e1ff44;text-shadow:0 3px 20px #0008;font:italic 900 9vw Impact,sans-serif}#overlay{position:absolute;inset:0;text-align:center;background:#05081abf;backdrop-filter:blur(7px);padding-top:20vh}#overlay h1{transform-origin:center}#overlay button{margin:10px}#touch{display:none;position:absolute;bottom:3%;width:96%;left:2%;justify-content:space-between}#touch button{padding:18px;font-size:18px;touch-action:none} [hidden]{display:none!important}
+@media(pointer:coarse){#touch{display:flex}#map{bottom:calc(3% + 86px)}#speed{bottom:calc(3% + 150px)}#guide,#hint{display:none}}
+@media(max-width:850px){#guide{display:none}article{top:21%}#paints button{width:20px;height:20px}h1{margin:5px 0}#course{font-size:16px}small{font-size:9px}#overlay{padding-top:12vh}}
+@media(orientation:portrait){article{top:15%}footer{flex-direction:column;gap:15px}#garage{background:linear-gradient(#090b22aa,transparent 55%)}#stats{gap:12px}header button{padding:8px}#map{width:24vw}}
+
+article{top:46%;transform:translateY(-50%);width:32vw}
+#picker{display:flex;gap:5px;margin-bottom:3.6vh}
+#picker button{padding:0 12px;font-size:23px}
+select{pointer-events:auto;color:white;background:#121329cf;border:1px solid #fff4;border-radius:4px;padding:10px;font:600 13px Arial;max-width:20vw;cursor:pointer}
+#model{white-space:nowrap;font-size:min(5.75vw,10vh);margin:1.5vh 0}
+#tune{margin:3vh 0;width:min(26vw,295px)}
+#tune div{display:flex;justify-content:space-between;align-items:center;margin:9px 0;text-transform:uppercase;font-size:10px;letter-spacing:1.6px}
+#tune span{background:#ffffff30;width:68%;height:5px;transform:skew(-20deg)}
+#tune u{display:block;height:100%;background:#e1ff44}
+#paints button{width:min(2vw,25px);height:min(2vw,25px);margin-right:min(1.05vw,12px)}
+#orbit{position:absolute;bottom:19%;left:67%;transform:translateX(-50%);font-size:10px}
+@media(orientation:portrait){article{top:13%;transform:none;width:94vw}#picker{margin-bottom:15px}select{max-width:65vw}#model{font-size:9vw}#tune,#orbit{display:none}#paints button{width:5vw;height:5vw;margin-right:3vw}footer{bottom:2.5%}#course{text-align:center}}
+@media(max-height:560px) and (orientation:landscape){#tune,#orbit{display:none}#picker{margin-bottom:2vh}#picker button,select{padding:4px 7px;font-size:12px}article{top:48%}#spec{letter-spacing:1px}}
+#mods{display:flex;gap:5px;margin-top:2vh}#mods button{white-space:nowrap;font-size:clamp(10px,1vw,13px);padding:9px .8vw;border-radius:18px;background:#171525a6}
+#orbit{bottom:15%;font-size:9px}#tune{margin:2.2vh 0}
+#garage{background:linear-gradient(90deg,#060711f7,#090a18cf 20%,transparent 48%),linear-gradient(0deg,#060811af,transparent 39%)}
+#picker{margin-bottom:2.6vh}
+#model{font-size:min(5.15vw,9vh);letter-spacing:-.02em}
+@media(orientation:portrait){#garage{background:linear-gradient(#060711ee,transparent 52%)}#mods{margin-top:12px}#mods button{padding:7px 11px}#model{font-size:7vw;margin:4px 0}#picker{margin-bottom:8px}}
+@media(max-height:500px){#mods button{padding:4px 6px}#mods{margin-top:1vh}#orbit{display:none}}
+#authors{position:absolute;left:4%;bottom:1.4%;background:none;color:#bbc0d1;font-size:11px;border:none;padding:0}dialog{max-width:min(570px,92vw);background:#111125;color:white;border:1px solid #fff4;padding:25px;border-radius:14px;max-height:84vh;line-height:1.42}dialog::backdrop{background:#000a}dialog a{color:#dfff42}dialog button{float:right}pre{white-space:pre-wrap}#model{font-size:min(4.68vw,8vh)}@media(orientation:portrait){#model{font-size:7vw}#authors{font-size:10px}#mods{margin-top:5px}article{top:11%}footer{gap:6px}}
+input{pointer-events:auto;font:inherit;color:inherit}
+input[type=color]{appearance:none;-webkit-appearance:none;width:24px;height:24px;padding:0;border:1px solid #fff8;border-radius:50%;background:none;cursor:pointer;overflow:hidden}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0}input[type=color]::-moz-color-swatch{border:0}
+#paints{display:flex;flex-wrap:wrap;align-items:center}#paints button{margin-right:min(.75vw,9px)}#paints input{width:min(2vw,25px);height:min(2vw,25px);margin-top:8px;background:conic-gradient(#f43,#fd3,#4e6,#3cf,#84f,#f4a,#f43)}
+#mods{flex-wrap:wrap;width:min(34vw,470px)}#mods label{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:clamp(10px,1vw,13px);padding:3px 11px;border-radius:18px;background:#171525a6;border:1px solid #fff4}
+#number{width:38px;background:none;border:0;text-align:center;-moz-appearance:textfield}#mods input[type=color]{width:20px;height:20px}
+@media(orientation:portrait){#paints input{width:5vw;height:5vw}#mods{width:auto}}
+
+header{flex-wrap:wrap;gap:8px}#tools{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}#tools button{white-space:nowrap}#radio{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+#hint{position:absolute;top:56%;width:100%;text-align:center;color:#fff;text-shadow:0 2px 8px #000c;letter-spacing:1px;margin:0}
+#touch{align-items:flex-end}#touch div{display:grid;grid-template-columns:1fr 1fr;gap:8px}#touch button{min-width:74px;padding:20px 8px;font-size:15px;letter-spacing:.5px;background:#131927cc}#touch div:first-child button{font-size:22px;min-width:80px;padding:26px 8px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 18px;margin:8px 0 18px;font-weight:400}dt{font-weight:700;color:#e1ff44;white-space:nowrap}dd{margin:0}h3{margin:18px 0 4px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#d4d6e7}dialog{overflow:auto}
+@media(max-width:600px){#help span{display:none}#tools button{padding:8px 9px;font-size:12px}#radio{max-width:104px}}
+@media(max-height:500px){#touch button{padding:14px 8px}#touch div:first-child button{padding:20px 8px}#speed{bottom:calc(3% + 118px)}#map{bottom:calc(3% + 72px);width:min(13vw,120px)}header{top:3%}}
+ </style></head><body><div id="screen">
+<section id="garage"><button id="authors">Model credits</button><article><div id="picker"><button id="prev" aria-label="Previous car">‹</button><select id="list" aria-label="Choose car"></select><button id="next" aria-label="Next car">›</button></div><small><em id="maker"></em></small><h1 id="model"></h1><small id="spec"></small><div id="tune"></div><small id="paint"></small><div id="paints"></div><div id="mods"><button id="wing"></button><button id="rims"></button><button id="finish"></button><button id="decal"></button><label>Decal color<input type="color" id="ink"></label><label>No.<input type="number" id="number" min="0" max="99" inputmode="numeric"></label></div></article><small id="orbit">↔ &nbsp; Drag to rotate</small><footer><div id="course">Meridian Bay<small id="length"></small></div><div id="guide">WASD / Arrows &nbsp; Drive &nbsp; · &nbsp; Space &nbsp; Drift &nbsp; · &nbsp; Shift &nbsp; Nitro<br>C &nbsp; Camera &nbsp; · &nbsp; M &nbsp; Radio &nbsp; · &nbsp; H &nbsp; All controls</div><button class="cta" id="start">RACE &nbsp; ↗</button></footer></section>
+<header><strong id="brand"><i>///</i> VEHICLE BENCH</strong><div id="stats" hidden><div><small>Position</small><b id="pos"></b></div><div><small>Lap</small><b id="lap"></b></div><div><small>Race time</small><b id="time"></b></div></div><div id="tools"><button id="help" aria-label="Controls">?<span> Controls</span></button> <button id="view" hidden></button> <button id="radio"></button> <button id="sound"></button> <button id="pause" hidden aria-label="Pause">Ⅱ</button></div></header>
+<section id="hud" hidden><canvas id="map" width="320" height="400"></canvas><div id="speed"><b id="km"></b><small>KM/H &nbsp; <em id="gear"></em></small><div id="tank"><div id="fill"></div></div><small id="nitro">Nitro</small></div><div id="center"></div><small id="hint">↑ Gas &nbsp;·&nbsp; ← → Steer &nbsp;·&nbsp; Space Drift &nbsp;·&nbsp; Shift Nitro &nbsp;·&nbsp; C Camera &nbsp;·&nbsp; H Controls</small><div id="touch"><div><button data-key="ArrowLeft" aria-label="Steer left">◀</button><button data-key="ArrowRight" aria-label="Steer right">▶</button></div><div><button data-key="Space">DRIFT</button><button data-key="ShiftLeft">NITRO</button><button data-key="ArrowDown">BRAKE</button><button data-key="ArrowUp">GAS</button></div></div></section>
+<div id="overlay" hidden><small id="info"></small><h1 id="title"></h1><p id="result"></p><button class="cta" id="resume"></button><button id="restart">Restart</button><button id="back">Garage</button></div></div><dialog id="controls"><button id="shut">Close</button><h2>Controls</h2>
+<h3>Keyboard</h3><dl><dt>W or ↑</dt><dd>Accelerate</dd><dt>S or ↓</dt><dd>Brake</dd><dt>A D or ← →</dt><dd>Steer</dd><dt>Space</dt><dd>Drift: hold it while steering. Drifting refills nitro.</dd><dt>Shift</dt><dd>Nitro</dd><dt>C</dt><dd>Camera: chase, close, driver</dd><dt>M</dt><dd>Radio</dd><dt>R</dt><dd>Restart the race</dd><dt>Esc or P</dt><dd>Pause</dd><dt>Enter</dt><dd>Start</dd><dt>H or ?</dt><dd>This list</dd></dl>
+<h3>Phone or tablet</h3><dl><dt>◀ ▶</dt><dd>Steer, under your left thumb</dd><dt>GAS · BRAKE</dt><dd>Hold to accelerate or slow, under your right thumb</dd><dt>DRIFT</dt><dd>Hold while steering. Drifting refills nitro.</dd><dt>NITRO</dt><dd>Hold for a burst of speed</dd><dt>Top of screen</dt><dd>Camera, radio, sound and pause</dd></dl>
+<p>Two laps of Meridian Bay against seven rivals. Turning the phone sideways gives the widest view.</p></dialog><dialog id="credits"><button id="close">Close</button><h2>Model credits</h2>Mesh sources via Sketchfab and Objaverse · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><p>Adapted for Vehicle Bench with mesh compression, new materials, wheel animation, lighting and optional aero parts.</p><p><a target="_blank" rel="noopener" href="https://sketchfab.com/models/78d5c47ab2554c2592b7e499179a0792">Porsche 911 GT3</a> · ChevroletSS</p><p><a target="_blank" rel="noopener" href="https://sketchfab.com/models/d805bec04cf5407fa7c036c20c726d39">Free McLaren P1 GTR</a> · ALIEEEN</p><p><a target="_blank" rel="noopener" href="https://sketchfab.com/models/ff56607d5c2243ad93bf4df3825a6c44">Nissan GTR 2015</a> · David_Holiday</p><p><a target="_blank" rel="noopener" href="https://sketchfab.com/models/9d5567162cc44e70a3b6cb7279e09d1e">Toyota Supra 1997</a> · David_Holiday</p><p><a target="_blank" rel="noopener" href="https://sketchfab.com/models/378d4e93a9a2413f9a1a4f870b5dac02">Audi R8</a> · Siddarth.Prashanth</p><p><a target="_blank" rel="noopener" href="https://sketchfab.com/models/05848afc28ec4390bd2eb2b800da6816">Ford Mustang GT</a> · IZZ08</p><p><a target="_blank" rel="noopener" href="https://sketchfab.com/models/a3ab68741e494d9296df3e9d98d7ff16">Dodge Viper 2010</a> · David_Holiday</p><p><a target="_blank" rel="noopener" href="https://sketchfab.com/models/1d1da07ee9dd4324a3b3f1572153a3ab">Bugatti Chiron Sport</a> · syn</p><p><a target="_blank" rel="noopener" href="https://sketchfab.com/models/b07aa40cfa734421a03045f675288a14">Aventador</a> · sebastian33</p><p id="synth"><b style="font:inherit;font-weight:700">Radio.</b> The stations are played live by the game’s own synthesizer from patterns written in its source. Nothing is recorded, sampled or streamed.</p><details><summary>Software licenses</summary><pre>MIT License
+
+Copyright (c) 2016-2026 Arseny Kapoulkine
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+</pre></details></dialog><script type="application/json" id="tracks">[]</script><script>/*BUNDLE*/</script></body></html>
