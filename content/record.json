@@ -779,12 +779,12 @@
    "host": "seansooch.dev/vehicle-bench",
    "wake": false,
    "note": "keyboard or touch",
-   "tech": "A bench for vehicles you can drive, cars first, in one self-contained page drawn with Three.js. Eleven cars: nine from attributed open 3D models, compressed with meshopt and embedded, and two modelled in code. Each takes a design: any paint, three finishes, four decals in any color, a race number, rims and wing, drawn in the paint shader and kept in localStorage. A 2.7 km circuit round a lagoon with a suspension bridge and a tunnel, seven rivals that race by the player's rules, three cameras including the driver's eye, an engine synthesized in the browser, and a radio of eight instrumentals made with Suno, streamed from the page's own folder. Keyboard on a computer, on-screen buttons on a phone.",
-   "plain": "A driving game that runs in the browser, starting with cars; planes and more are planned. Pick one of eleven cars and make it yours: any paint color, gloss, matte or pearl, stripes or a race number. Then race seven others for two laps round a neon bay, over the bridge and through the tunnel, from behind the car or from the driver's seat, with the radio on. It plays on a phone too.",
+   "tech": "A bench for vehicles you can drive, cars first, in one self-contained page drawn with Three.js. Eleven cars: nine from attributed open 3D models, compressed with meshopt and embedded, and two modelled in code. Each takes a design: any paint, three finishes, four decals in any color, a race number, rims and wing, drawn in the paint shader and kept in localStorage. A 2.7 km circuit round a lagoon with a suspension bridge and a tunnel, seven rivals that race by the player's rules, three cameras including the driver's eye, an engine synthesized in the browser, and a radio of eight instrumentals made with Suno, streamed from the page's own folder. Three display jets fly a gate trial over the same circuits and a point-to-point rescue flight, Sunbreak Pass, where the radio turns to its flying anthem. Keyboard on a computer, on-screen buttons on a phone.",
+   "plain": "A game of vehicles that runs in the browser: eleven cars and three display jets. Pick one and make it yours: any paint color, gloss, matte or pearl, stripes or a race number. Then race seven others for two laps round a neon bay, over the bridge and through the tunnel, from behind the car or from the driver's seat, with the radio on. Or take a jet through the gates, or down an alpine valley on the Sunbreak Pass rescue flight. It plays on a phone too.",
    "stats": [
     [
-     "11",
-     "cars"
+     "14",
+     "vehicles"
     ],
     [
      "2.7",
