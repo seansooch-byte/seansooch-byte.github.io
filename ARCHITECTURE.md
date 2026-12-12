@@ -58,7 +58,9 @@ flowchart LR
 ```
 
 - **Hosting.** Cloudflare Pages project `sean-sooch-portfolio`, production branch `main`, deployed by direct upload with
-  wrangler from Sean's laptop. Cloudflare is not connected to GitHub. **Merging a pull request does not deploy.**
+  wrangler. Cloudflare is not connected to GitHub: a GitHub Action (`.github/workflows/deploy.yml`) runs the same
+  stage, audit and wrangler steps on every push to `main`, so **merging a pull request deploys** once the two secrets in
+  "Deploying" below are set. Until they are, the deploy step fails and the laptop deploy is still the only one.
 - **GitHub** is the record of what is live and the place changes are proposed. GitHub Pages is off and must stay off: it
   would serve the Markdown, `tools/` and `content/` that the bundle leaves out. `CNAME` is left over from when it was on,
   and still ships because it always has.
@@ -80,6 +82,36 @@ flowchart LR
   was actually assigned. (4) Deploy the archive and verify it by content, with `X-Robots-Tag: noindex` on every path.
   (5) Only then deploy the new edition, whose `_redirects` and home page point at the archive. `tools/stage.sh` enforces
   the order: it will not stage while a redirect target does not answer. (6) Push `main` and the tag.
+
+## Deploying
+
+`.github/workflows/deploy.yml` is the laptop deploy, run by GitHub on every push to `main` (and by hand from the
+Actions tab). One deploy runs at a time, in push order.
+
+1. `tools/stage.sh` builds the bundle; any refusal stops the run and nothing ships. Every pull request runs it too,
+   without secrets, with the audit below as a report, so a change it would refuse is caught before it merges.
+2. `tools/audit.sh` against live. Only files changed since the last successful deploy run (or, before the first one,
+   since the push's base) may differ. A difference anywhere else means live and `main` have drifted apart, for instance
+   after a laptop deploy of an unpushed commit, and the run stops rather than overwrite it. Read the list in the run's
+   summary; if `main` is right, run the workflow by hand with `accept_drift`.
+3. `wrangler pages deploy`, with wrangler pinned in the workflow (`WRANGLER`), tagged with the commit hash.
+4. `tools/audit.sh` again, retried for up to two minutes: every file must match live, or the run fails.
+
+Cloudflare answers GitHub's runners on the seansooch.dev zone with a bot challenge (403, `cf-mitigated: challenge`;
+seen 2026-12-12), so the workflow audits against `https://sean-sooch-portfolio.pages.dev`, which serves the same
+production deployment, and sets `STAGE_CHALLENGE_OK=1`, under which `tools/stage.sh` notes rather than refuses a
+redirect to seansooch.dev or a subdomain that answers with that challenge. Every other redirect host is still checked.
+
+It needs two repository secrets (Settings, Secrets and variables, Actions):
+
+- `CLOUDFLARE_API_TOKEN`: a Cloudflare API token with one permission, Account, **Cloudflare Pages, Edit**, scoped to
+  the account that holds `sean-sooch-portfolio` (My Profile, API Tokens, Create Token, Custom token). Nothing else:
+  not zone or DNS access, and not the Global API Key.
+- `CLOUDFLARE_ACCOUNT_ID`: that account's ID, from the Cloudflare dashboard's account home (Account details).
+
+The run deploys `main` as it is, so a laptop deploy is still for what `main` does not hold: a retired edition's
+archive (a separate project), and the order in "Retiring an edition". The Lab pipeline's own deploy of a lesson and this
+one ship the same commit, so either may land first. GitHub Pages stays off; this workflow does not use it.
 
 ## The edition: one record, one builder
 
