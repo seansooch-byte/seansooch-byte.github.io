@@ -779,8 +779,8 @@
    "host": "seansooch.dev/vehicle-bench",
    "wake": false,
    "note": "keyboard or touch",
-   "tech": "A bench for vehicles you can drive, cars first, in one self-contained page drawn with Three.js. Eleven cars: nine from attributed open 3D models, compressed with meshopt and embedded, and two modelled in code. Each takes a design: any paint, three finishes, four decals in any color, a race number, rims and wing, drawn in the paint shader and kept in localStorage. A 2.7 km circuit round a lagoon with a suspension bridge and a tunnel, seven rivals that race by the player's rules, and an engine and a three-station radio synthesized in the browser. Nothing is requested after the page loads.",
-   "plain": "A driving game that runs in the browser, starting with cars; planes and more are planned. Pick one of eleven cars and make it yours: any paint color, gloss, matte or pearl, stripes or a race number. Then race seven others for two laps round a neon bay, over the bridge and through the tunnel, with the radio on.",
+   "tech": "A bench for vehicles you can drive, cars first, in one self-contained page drawn with Three.js. Eleven cars: nine from attributed open 3D models, compressed with meshopt and embedded, and two modelled in code. Each takes a design: any paint, three finishes, four decals in any color, a race number, rims and wing, drawn in the paint shader and kept in localStorage. A 2.7 km circuit round a lagoon with a suspension bridge and a tunnel, seven rivals that race by the player's rules, three cameras including the driver's eye, and an engine and a three-station radio synthesized in the browser. Keyboard on a computer, on-screen buttons on a phone. Nothing is requested after the page loads.",
+   "plain": "A driving game that runs in the browser, starting with cars; planes and more are planned. Pick one of eleven cars and make it yours: any paint color, gloss, matte or pearl, stripes or a race number. Then race seven others for two laps round a neon bay, over the bridge and through the tunnel, from behind the car or from the driver's seat. It plays on a phone too.",
    "stats": [
     [
      "11",
@@ -797,7 +797,7 @@
    ],
    "go": "Drive",
    "index": "Vehicle Bench",
-   "kw": "machines game vehicle bench vehicles cars racing street racer driving drift nitro customize paint decals livery radio three.js webgl meridian bay",
+   "kw": "machines game vehicle bench vehicles cars racing street racer driving drift nitro customize paint decals livery radio first person phone mobile touch three.js webgl meridian bay",
    "editions": [
     {
      "n": 1,
