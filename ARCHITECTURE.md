@@ -193,6 +193,23 @@ record it renders outlives it.
 To add a work: one entry in `works` (and a `connect-src` entry in `_headers`), `node tools/plates.mjs <id>`,
 `python3 tools/build.py`, `python3 -I tools/edition_test.py`. Nothing else names a work, and no count needs editing.
 
+### Status: thirty days of answers
+
+The probe in the reader's browser asks each address once, when a page loads. The status Worker asks all day.
+`workers/status/` is a Cloudflare Worker (its own deploy, never in the bundle: `/workers` is `export-ignore`) that,
+every five minutes, reads `/status/works.json` from the live site, sends a GET to each work's address, and writes one
+row per address to D1, keeping 35 days. It answers `GET /api/status` (the address is `status.api` in the record) with,
+for each work, the last check, uptime over 24 hours, 7 and 30 days, and one `[up, checks]` pair per UTC day.
+
+- `tools/build.py` writes `status/index.html` (a row per work, grouped by world, with thirty empty day cells) and
+  `status/works.json` (the record's works and addresses, which is the Worker's list) and puts the API's address in a
+  `<script type="application/json" id="status">` block on the home, record and status pages.
+- `v4/site.js` fetches the API and fills the status page, a 30-day column in the record's status table, and a short
+  history with its percentage beside each dot on the home page. If the API does not answer, the status page says so
+  and the home page's history stays hidden; the probe is not affected.
+- Up means a status below 400 in time, so unlike the probe, an error page counts as down.
+- `workers/status/README.md` has the first deploy (create the D1 database, apply `schema.sql`, `wrangler deploy`).
+
 ### Earlier editions
 
 Retired editions are kept, each frozen in its own Pages project with `X-Robots-Tag: noindex` on every path and no
