@@ -45,6 +45,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: TEMPORARY - how Cloudflare answers a GitHub runner
+        continue-on-error: true
+        run: |
+          for u in https://seansooch.dev/ https://seansooch.dev/robots.txt https://situation.seansooch.dev/ \
+                   https://sean-sooch-portfolio.pages.dev/ https://sean-sooch-portfolio.pages.dev/robots.txt; do
+            echo "== $u"
+            curl -s -o /dev/null -D - --max-time 30 "$u" | grep -iE '^(HTTP/|server:|cf-mitigated|location|content-type|x-robots)' || true
+          done
       - name: Stage (the deploy gates)
         run: tools/stage.sh "$RUNNER_TEMP/bundle"
 
