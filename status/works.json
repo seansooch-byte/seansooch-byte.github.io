@@ -93,9 +93,9 @@
    "wake": false
   },
   {
-   "id": "afterglow",
-   "name": "Need for Speed",
-   "url": "https://seansooch.dev/afterglow/",
+   "id": "vehiclebench",
+   "name": "Vehicle Bench",
+   "url": "https://seansooch.dev/vehicle-bench/",
    "world": "Machines",
    "wake": false
   },
