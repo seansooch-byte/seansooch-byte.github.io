@@ -1,0 +1,163 @@
+# Deploy seansooch.dev to Cloudflare Pages when main changes, through the same gates as a deploy from Sean's laptop.
+#
+# The order is the laptop's (ARCHITECTURE.md, "Hosting"): tools/stage.sh, then tools/audit.sh, then wrangler.
+#   1. Stage. tools/stage.sh refuses a symlink, a stale ?v= stamp, an edition page that is not build.py's, a Lab that
+#      fails lab-check, and a redirect to a host that does not answer. A refusal stops the run; nothing ships.
+#   2. Audit before. The DIFF list must be only files this deploy changed: the commits since the last successful run of
+#      this workflow (or, before the first one, since the push's own base). A DIFF anywhere else means live and main
+#      have drifted apart (an unpushed laptop deploy, say), and the run stops rather than overwrite it. A run started by
+#      hand can pass accept_drift to deploy anyway, once Sean has read the list.
+#   3. Deploy with a pinned wrangler, from a directory outside the bundle (wrangler writes .wrangler/ into its cwd).
+#   4. Audit after. Every file must match live; the edge is given a few tries to catch up.
+# On a pull request steps 1 and 2 run, with no secrets and nothing deployed: a refusal fails the check, and the audit's
+# DIFF list is a report of what the merge would change on the site.
+#
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (see ARCHITECTURE.md, "Deploying").
+name: deploy
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      accept_drift:
+        description: Deploy even if the audit finds live files that differ outside this change (read the list first)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  # One deploy at a time, in order. A newer push waits rather than cancelling a deploy halfway.
+  group: ${{ github.event_name == 'pull_request' && format('stage-{0}', github.ref) || 'deploy-production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+env:
+  PROJECT: sean-sooch-portfolio
+  # The audits compare with the project's own pages.dev address, which serves the same production deployment as
+  # seansooch.dev. Cloudflare answers GitHub's runners on seansooch.dev with a bot challenge (403, cf-mitigated:
+  # challenge), so they cannot read the custom domain; pages.dev is outside that zone's settings.
+  ORIGIN: https://sean-sooch-portfolio.pages.dev
+  # Lets tools/stage.sh pass a redirect to seansooch.dev or a subdomain that answers with that same challenge.
+  STAGE_CHALLENGE_OK: '1'
+  WRANGLER: wrangler@4.173.1
+
+jobs:
+  stage:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Stage (the deploy gates)
+        run: tools/stage.sh "$RUNNER_TEMP/bundle"
+      - name: Audit against live (a report; this change is expected to differ)
+        run: |
+          set -uo pipefail
+          tools/audit.sh "$RUNNER_TEMP/bundle" "$ORIGIN" > "$RUNNER_TEMP/audit.txt" 2>&1 || true
+          cat "$RUNNER_TEMP/audit.txt"
+          { echo "### Audit of this pull request against live"; echo; echo '```'; cat "$RUNNER_TEMP/audit.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          grep -q " files identical to " "$RUNNER_TEMP/audit.txt" || { echo "the audit did not finish" >&2; exit 1; }
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    environment:
+      name: production
+      url: https://seansooch.dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Stage (the deploy gates)
+        run: tools/stage.sh "$RUNNER_TEMP/bundle"
+
+      - name: Find what this deploy changes
+        # The base is the commit the last successful deploy run shipped, when it is an ancestor of this one; otherwise
+        # the commit before the push. Only files changed since then may differ from live.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          last=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/runs?branch=main&status=success&per_page=20" \
+            --jq '[.workflow_runs[] | select(.event != "pull_request")][0].head_sha // empty' 2>/dev/null || true)
+          base=""
+          for c in "$last" "$BEFORE"; do
+            if [ -n "$c" ] && [ "$c" != 0000000000000000000000000000000000000000 ] \
+               && git cat-file -e "$c^{commit}" 2>/dev/null && git merge-base --is-ancestor "$c" HEAD; then
+              base=$c; break
+            fi
+          done
+          if [ -z "$base" ]; then
+            echo "no earlier deploy or push base to compare with; every DIFF will count as drift" >&2
+            : > "$RUNNER_TEMP/changed.txt"
+          else
+            git diff --name-only "$base" HEAD > "$RUNNER_TEMP/changed.txt"
+          fi
+          echo "base=${base:-none}"
+          { echo "### Changes since ${base:-nothing}"; echo; sed 's/^/- /' "$RUNNER_TEMP/changed.txt"; echo; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Audit before deploy (only this change may differ from live)
+        env:
+          ACCEPT_DRIFT: ${{ github.event_name == 'workflow_dispatch' && inputs.accept_drift }}
+        run: |
+          set -uo pipefail
+          tools/audit.sh "$RUNNER_TEMP/bundle" "$ORIGIN" > "$RUNNER_TEMP/audit-before.txt" 2>&1 || true
+          cat "$RUNNER_TEMP/audit-before.txt"
+          # audit.sh exits 1 whenever a file differs, which is expected before a deploy; GitHub runs steps with bash -e,
+          # so without the || true above the step would end there. A run that never reached the
+          # tally measured nothing and is a failure, not a clean result.
+          grep -q " files identical to " "$RUNNER_TEMP/audit-before.txt" || { echo "the audit did not finish" >&2; exit 1; }
+          drift=$(grep '^DIFF' "$RUNNER_TEMP/audit-before.txt" | awk '{ sub(/^\//, "", $2); print $2 }' \
+            | grep -vxF -f "$RUNNER_TEMP/changed.txt" || true)
+          { echo "### Audit before deploy"; echo; echo '```'; cat "$RUNNER_TEMP/audit-before.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$drift" ]; then
+            { echo; echo "**Live differs outside this change:**"; echo; echo "$drift" | sed 's/^/- \//'; } >> "$GITHUB_STEP_SUMMARY"
+            if [ "$ACCEPT_DRIFT" = "true" ]; then
+              echo "::warning::live differs outside this change; deploying anyway (accept_drift)"
+            else
+              echo "::error::live differs outside this change, so main and the site have drifted apart. Nothing was deployed."
+              echo "$drift" | sed 's/^/  \//'
+              echo "Read the list; if main is right, rerun this workflow by hand with accept_drift."
+              exit 1
+            fi
+          fi
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ] \
+            || { echo "::error::CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is not set (ARCHITECTURE.md, Deploying)"; exit 1; }
+          npx --yes "$WRANGLER" pages deploy "$RUNNER_TEMP/bundle" --project-name "$PROJECT" --branch=main \
+            --commit-hash="$GITHUB_SHA" --commit-dirty=true
+
+      - name: Audit after deploy (every file must match live)
+        run: |
+          set -uo pipefail
+          for try in 1 2 3 4 5; do
+            sleep 20
+            if tools/audit.sh "$RUNNER_TEMP/bundle" "$ORIGIN" > "$RUNNER_TEMP/audit-after.txt" 2>&1; then
+              cat "$RUNNER_TEMP/audit-after.txt"
+              { echo "### Audit after deploy"; echo; tail -1 "$RUNNER_TEMP/audit-after.txt"; } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "try $try: $(tail -1 "$RUNNER_TEMP/audit-after.txt")"
+          done
+          cat "$RUNNER_TEMP/audit-after.txt"
+          { echo "### Audit after deploy: files still differ"; echo; echo '```'; cat "$RUNNER_TEMP/audit-after.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::the deploy finished but live does not match the bundle"
+          exit 1

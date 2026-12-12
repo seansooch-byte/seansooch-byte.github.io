@@ -46,7 +46,7 @@ flowchart LR
   T & FM & LD & EK & M -->|built output copied in| Repo
   Pipe["lab pipeline<br>(outside this repo)"] -->|"pull request per lesson: lab/ and the lab<br>lines of sitemap.xml, by build.py --lab"| Repo
   Repo -->|git push| GH["GitHub, private"]
-  Game["afterglow/index.html<br>self-contained street racer"] --> Repo
+  Game["vehicle-bench/index.html<br>self-contained driving game"] --> Repo
   Repo -->|"tools/stage.sh: runs lab-check and build.py --check,<br>then git archive minus export-ignore"| Bundle["/tmp/seansooch-bundle"]
   GH -->|"every pull request touching lab/:<br>tools/lab-check.mjs --base"| Gate["GitHub Actions<br>lab-check"]
   Bundle -->|tools/audit.sh| Check{"equal to live,<br>or only the intended diffs"}
@@ -58,7 +58,9 @@ flowchart LR
 ```
 
 - **Hosting.** Cloudflare Pages project `sean-sooch-portfolio`, production branch `main`, deployed by direct upload with
-  wrangler from Sean's laptop. Cloudflare is not connected to GitHub. **Merging a pull request does not deploy.**
+  wrangler. Cloudflare is not connected to GitHub: a GitHub Action (`.github/workflows/deploy.yml`) runs the same
+  stage, audit and wrangler steps on every push to `main`, so **merging a pull request deploys** once the two secrets in
+  "Deploying" below are set. Until they are, the deploy step fails and the laptop deploy is still the only one.
 - **GitHub** is the record of what is live and the place changes are proposed. GitHub Pages is off and must stay off: it
   would serve the Markdown, `tools/` and `content/` that the bundle leaves out. `CNAME` is left over from when it was on,
   and still ships because it always has.
@@ -80,6 +82,36 @@ flowchart LR
   was actually assigned. (4) Deploy the archive and verify it by content, with `X-Robots-Tag: noindex` on every path.
   (5) Only then deploy the new edition, whose `_redirects` and home page point at the archive. `tools/stage.sh` enforces
   the order: it will not stage while a redirect target does not answer. (6) Push `main` and the tag.
+
+## Deploying
+
+`.github/workflows/deploy.yml` is the laptop deploy, run by GitHub on every push to `main` (and by hand from the
+Actions tab). One deploy runs at a time, in push order.
+
+1. `tools/stage.sh` builds the bundle; any refusal stops the run and nothing ships. Every pull request runs it too,
+   without secrets, with the audit below as a report, so a change it would refuse is caught before it merges.
+2. `tools/audit.sh` against live. Only files changed since the last successful deploy run (or, before the first one,
+   since the push's base) may differ. A difference anywhere else means live and `main` have drifted apart, for instance
+   after a laptop deploy of an unpushed commit, and the run stops rather than overwrite it. Read the list in the run's
+   summary; if `main` is right, run the workflow by hand with `accept_drift`.
+3. `wrangler pages deploy`, with wrangler pinned in the workflow (`WRANGLER`), tagged with the commit hash.
+4. `tools/audit.sh` again, retried for up to two minutes: every file must match live, or the run fails.
+
+Cloudflare answers GitHub's runners on the seansooch.dev zone with a bot challenge (403, `cf-mitigated: challenge`;
+seen 2026-12-12), so the workflow audits against `https://sean-sooch-portfolio.pages.dev`, which serves the same
+production deployment, and sets `STAGE_CHALLENGE_OK=1`, under which `tools/stage.sh` notes rather than refuses a
+redirect to seansooch.dev or a subdomain that answers with that challenge. Every other redirect host is still checked.
+
+It needs two repository secrets (Settings, Secrets and variables, Actions):
+
+- `CLOUDFLARE_API_TOKEN`: a Cloudflare API token with one permission, Account, **Cloudflare Pages, Edit**, scoped to
+  the account that holds `sean-sooch-portfolio` (My Profile, API Tokens, Create Token, Custom token). Nothing else:
+  not zone or DNS access, and not the Global API Key.
+- `CLOUDFLARE_ACCOUNT_ID`: that account's ID, from the Cloudflare dashboard's account home (Account details).
+
+The run deploys `main` as it is, so a laptop deploy is still for what `main` does not hold: a retired edition's
+archive (a separate project), and the order in "Retiring an edition". The Lab pipeline's own deploy of a lesson and this
+one ship the same commit, so either may land first. GitHub Pages stays off; this workflow does not use it.
 
 ## The edition: one record, one builder
 
@@ -192,6 +224,23 @@ record it renders outlives it.
 
 To add a work: one entry in `works` (and a `connect-src` entry in `_headers`), `node tools/plates.mjs <id>`,
 `python3 tools/build.py`, `python3 -I tools/edition_test.py`. Nothing else names a work, and no count needs editing.
+
+### Status: thirty days of answers
+
+The probe in the reader's browser asks each address once, when a page loads. The status Worker asks all day.
+`workers/status/` is a Cloudflare Worker (its own deploy, never in the bundle: `/workers` is `export-ignore`) that,
+every five minutes, reads `/status/works.json` from the live site, sends a GET to each work's address, and writes one
+row per address to D1, keeping 35 days. It answers `GET /api/status` (the address is `status.api` in the record) with,
+for each work, the last check, uptime over 24 hours, 7 and 30 days, and one `[up, checks]` pair per UTC day.
+
+- `tools/build.py` writes `status/index.html` (a row per work, grouped by world, with thirty empty day cells) and
+  `status/works.json` (the record's works and addresses, which is the Worker's list) and puts the API's address in a
+  `<script type="application/json" id="status">` block on the home, record and status pages.
+- `v4/site.js` fetches the API and fills the status page, a 30-day column in the record's status table, and a short
+  history with its percentage beside each dot on the home page. If the API does not answer, the status page says so
+  and the home page's history stays hidden; the probe is not affected.
+- Up means a status below 400 in time, so unlike the probe, an error page counts as down.
+- `workers/status/README.md` has the first deploy (create the D1 database, apply `schema.sql`, `wrangler deploy`).
 
 ### Earlier editions
 
@@ -425,6 +474,6 @@ working methods (agent workflows, reading, spaced repetition) and state no clini
 its foot. A claim on the home page about how a work was checked is a claim like any other: it is in the record, and it
 is checked against that work's own records when the edition is.
 
-## Need for Speed, the street racer at /afterglow/
+## Vehicle Bench
 
-`/afterglow/index.html` is a self-contained WebGL racing game built with Three.js. Its compressed vehicle meshes, shaders, styles, audio synthesis and model attribution dialog are embedded. It makes no runtime asset requests and stores only car customization and best race time in browser localStorage. The source build lives in the Codex racing workspace and the built HTML is copied into this site. The game is named Need for Speed (it shipped as Afterglow on 2026-12-11 and was renamed the same day); its address, its record id and its localStorage keys keep the first name, so links and saved times survive. Its plate is taken from this repo's own copy (`plate_url` is a path, so serve the repo at `--base` to retake it). It is a work in the record (`afterglow`, Machines), so the home page, the directory and the index list it like any other.
+`/vehicle-bench/index.html` is a self-contained WebGL driving game built with Three.js: a bench for vehicles, cars first, with other kinds (planes) planned. Its compressed vehicle meshes, shaders, styles, sound and model attribution dialog are embedded. It makes no runtime requests: the engine, the effects and the radio's three stations are synthesized in the browser from patterns in its source. It stores only each vehicle's design (paint, finish, decal, decal color, race number, rims, wing), the chosen vehicle, the radio station and the best race time in browser localStorage, under keys that begin `vb`. The source build lives in the Codex racing workspace (`work/main.js`, `work/index.html`, built by `work/build.sh`) and the built HTML is copied into this site. It is a work in the record (`vehiclebench`, Machines), so the home page, the directory and the index list it like any other; its plate is taken from this repo's own copy (`plate_url` is a path, so serve the repo at `--base` to retake it).

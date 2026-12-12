@@ -1,10 +1,4 @@
 {
- "afterglow": {
-  "w": 1440,
-  "h": 900,
-  "url": "http://localhost:8104/afterglow/",
-  "taken": "2026-12-12"
- },
  "agi": {
   "w": 1440,
   "h": 900,
@@ -244,6 +238,12 @@
   "h": 900,
   "url": "https://toolkit-v1.pages.dev/toolkit/",
   "taken": "2026-11-09"
+ },
+ "vehiclebench": {
+  "w": 1440,
+  "h": 900,
+  "url": "http://localhost:8104/vehicle-bench/",
+  "taken": "2026-12-12"
  },
  "vol1": {
   "w": 1440,
