@@ -1,0 +1,200 @@
+{
+  "minutes": 25,
+  "prerequisites": [
+    "adh-water-balance"
+  ],
+  "objectives": [
+    "Explain the two spaces and the forces across a capillary.",
+    "Describe how proteins and tissue pressure influence fluid movement.",
+    "Predict the effects of altered capillary pressure or plasma protein.",
+    "Distinguish impaired drainage from permeability and tissue protein changes."
+  ],
+  "checks": {
+    "hydro": {
+      "prompt": "Capillary hydrostatic pressure rises. What happens to the outward push?",
+      "choices": [
+        "outward push grows",
+        "The opposite change",
+        "No change in the mechanism"
+      ],
+      "answer": 0,
+      "why": "A stronger pressure inside the capillary pushes more fluid outward."
+    },
+    "oncotic": {
+      "prompt": "Plasma protein concentration falls. What happens to the inward pull?",
+      "choices": [
+        "inward pull shrinks",
+        "The opposite change",
+        "No change in the mechanism"
+      ],
+      "answer": 0,
+      "why": "Fewer plasma proteins weaken the inward pull, favoring fluid leaving the vessel."
+    },
+    "lymph": {
+      "prompt": "A lymph vessel becomes blocked. What happens to tissue fluid drainage?",
+      "choices": [
+        "drainage falls",
+        "The opposite change",
+        "No change in the mechanism"
+      ],
+      "answer": 0,
+      "why": "A blocked lymph vessel drains less fluid, so fluid accumulates in tissue."
+    },
+    "permeability": {
+      "prompt": "The capillary wall becomes more permeable. What happens to protein movement?",
+      "choices": [
+        "proteins leak out",
+        "The opposite change",
+        "No change in the mechanism"
+      ],
+      "answer": 0,
+      "why": "A leakier wall lets proteins and fluid enter the tissue."
+    },
+    "interstitial": {
+      "prompt": "Protein concentration in the tissue rises. What happens to water movement?",
+      "choices": [
+        "more water moves toward tissue",
+        "less water moves toward tissue",
+        "No change in water movement"
+      ],
+      "answer": 0,
+      "why": "More protein in tissue draws water toward the tissue."
+    }
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "objective": 1,
+      "step": "capillary",
+      "stem": "Where is plasma found?",
+      "choices": [
+        "Inside a capillary",
+        "Inside a lymph node only",
+        "Inside every cell",
+        "Only in tissue"
+      ],
+      "answer": 0,
+      "why": "Plasma is the liquid inside blood vessels."
+    },
+    {
+      "id": "q2",
+      "objective": 1,
+      "step": "hydrostatic",
+      "stem": "What does capillary hydrostatic pressure do?",
+      "choices": [
+        "Pushes fluid outward",
+        "Pulls fluid inward through proteins",
+        "Drains tissue through lymph",
+        "Makes proteins inside cells"
+      ],
+      "answer": 0,
+      "why": "Pressure in the vessel pushes outward."
+    },
+    {
+      "id": "q3",
+      "objective": 2,
+      "step": "plasma",
+      "stem": "What does plasma protein pull favor?",
+      "choices": [
+        "Water staying in the vessel",
+        "Water moving out of the vessel",
+        "Lymph blockage",
+        "Protein production in tissue"
+      ],
+      "answer": 0,
+      "why": "Plasma proteins favor water staying inside the vessel."
+    },
+    {
+      "id": "q4",
+      "objective": 2,
+      "step": "tissue",
+      "stem": "What does tissue protein pull favor?",
+      "choices": [
+        "Water moving toward tissue",
+        "Water moving toward plasma",
+        "Blocking lymph drainage",
+        "Lowering capillary pressure"
+      ],
+      "answer": 0,
+      "why": "Tissue proteins favor water moving toward tissue."
+    },
+    {
+      "id": "q5",
+      "objective": 3,
+      "step": "hydro",
+      "stem": "A rise in capillary pressure changes which force?",
+      "choices": [
+        "Outward push increases",
+        "Inward protein pull increases",
+        "Lymph drainage stops",
+        "Tissue pressure disappears"
+      ],
+      "answer": 0,
+      "why": "Higher capillary pressure strengthens the outward push."
+    },
+    {
+      "id": "q6",
+      "objective": 3,
+      "step": "oncotic",
+      "stem": "Low plasma protein has what effect?",
+      "choices": [
+        "Inward pull weakens",
+        "Outward pressure vanishes",
+        "Lymph vessels close",
+        "Tissue protein disappears"
+      ],
+      "answer": 0,
+      "why": "Less plasma protein means a weaker inward pull."
+    },
+    {
+      "id": "q7",
+      "objective": 4,
+      "step": "lymph",
+      "stem": "A lymph vessel is blocked. Why can tissue swell?",
+      "choices": [
+        "Drainage is reduced",
+        "Capillary pressure must rise",
+        "Plasma protein must rise",
+        "The capillary moves"
+      ],
+      "answer": 0,
+      "why": "Blocked drainage allows fluid to accumulate even without an increased outward push."
+    },
+    {
+      "id": "q8",
+      "objective": 4,
+      "step": "permeability",
+      "stem": "What can a leakier capillary wall allow?",
+      "choices": [
+        "Protein to enter tissue",
+        "Protein to disappear",
+        "Lymph to stop in every case",
+        "Tissue pressure to become zero"
+      ],
+      "answer": 0,
+      "why": "A leakier wall permits proteins to escape into tissue."
+    },
+    {
+      "id": "q9",
+      "objective": 4,
+      "step": "interstitial",
+      "stem": "More tissue protein favors which movement?",
+      "choices": [
+        "Water toward tissue",
+        "Water toward plasma",
+        "Water into red cells only",
+        "No water movement"
+      ],
+      "answer": 0,
+      "why": "Tissue protein increases the pull toward tissue."
+    }
+  ],
+  "takeaways": [
+    "Capillaries exchange fluid with the space between cells.",
+    "Capillary hydrostatic pressure pushes fluid outward; positive tissue hydrostatic pressure pushes inward, while negative tissue pressure favors outward movement.",
+    "Plasma proteins favor water remaining in the vessel, while tissue proteins favor water moving outward.",
+    "Lymph vessels return filtered fluid to the circulation.",
+    "Edema is excess fluid in the tissue space when filtration and drainage are out of balance.",
+    "Higher capillary pressure, lower plasma protein, leakier vessels, more tissue protein or blocked lymph drainage can favor edema."
+  ]
+}

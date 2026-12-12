@@ -1,0 +1,100 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "sources": {
+    "openstax": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. OpenStax, Rice University; 2022. Section 20.3 Capillary Exchange. https://openstax.org/books/anatomy-and-physiology-2e/pages/20-3-capillary-exchange",
+    "edema": "Lent-Schochet D, Jialal I. Physiology, Edema. StatPearls Publishing; updated 2023. NCBI Bookshelf NBK537065. https://www.ncbi.nlm.nih.gov/books/NBK537065/",
+    "guyton": "Hall JE, Hall ME. Guyton and Hall Textbook of Medical Physiology. 14th ed. Elsevier; 2021. Chapter 16, Capillary Hydrostatic Pressure. https://clinref.com/data/uploads/books/Guyton_and_Hall_Textbook_of_Medical_Physiology_14th_Ed.pdf#page=198"
+  },
+  "values": [
+    {
+      "id": "plasma",
+      "label": "Plasma colloid osmotic pressure",
+      "unit": "mm Hg",
+      "low": null,
+      "high": null,
+      "typical": 25,
+      "modelKey": "plasma",
+      "source": "openstax",
+      "where": "Section 20.3, Interaction of Hydrostatic and Osmotic Pressures",
+      "excerpt": "the BCOP remains fairly constant at about 25 mm Hg throughout the length of the capillary"
+    },
+    {
+      "id": "hydro",
+      "label": "Capillary hydrostatic pressure (skeletal muscle and gut)",
+      "unit": "mm Hg",
+      "low": null,
+      "high": null,
+      "typical": 25,
+      "modelKey": "hydro",
+      "source": "guyton",
+      "where": "Chapter 16, Capillary Hydrostatic Pressure; direct micropipette estimate",
+      "excerpt": "average capillary pressure of about 25 mm Hg in some tissues, such as the skeletal muscle and gut"
+    }
+  ],
+  "states": [
+    {
+      "id": "baseline",
+      "label": "Normal",
+      "kind": "physiologic",
+      "summary": "The illustrative baseline.",
+      "shifts": {},
+      "source": "openstax",
+      "where": "Section 20.3",
+      "excerpt": "An important function of the lymphatic system is to return the fluid (lymph) to the blood."
+    },
+    {
+      "id": "hydro",
+      "label": "Raised capillary hydrostatic pressure",
+      "kind": "disease",
+      "summary": "A stronger pressure inside the capillary pushes more fluid outward.",
+      "shifts": {
+        "hydro": "up"
+      },
+      "source": "edema",
+      "where": "Physiology, Edema, Development",
+      "excerpt": "Potential mechanisms include elevated capillary hydrostatic pressure, increased capillary permeability, increased interstitial oncotic pressure, decreased plasma oncotic pressure, lymphatic obstruction, or a combination of these factors."
+    },
+    {
+      "id": "oncotic",
+      "label": "Low plasma oncotic pressure",
+      "kind": "disease",
+      "summary": "Fewer plasma proteins weaken the inward pull, favoring fluid leaving the vessel.",
+      "shifts": {
+        "plasma": "down"
+      },
+      "source": "edema",
+      "where": "Physiology, Edema, Development",
+      "excerpt": "Potential mechanisms include elevated capillary hydrostatic pressure, increased capillary permeability, increased interstitial oncotic pressure, decreased plasma oncotic pressure, lymphatic obstruction, or a combination of these factors."
+    },
+    {
+      "id": "lymph",
+      "label": "Lymphatic obstruction",
+      "kind": "disease",
+      "summary": "A blocked lymph vessel drains less fluid, so fluid accumulates in tissue.",
+      "shifts": {},
+      "source": "edema",
+      "where": "Physiology, Edema, Development",
+      "excerpt": "Potential mechanisms include elevated capillary hydrostatic pressure, increased capillary permeability, increased interstitial oncotic pressure, decreased plasma oncotic pressure, lymphatic obstruction, or a combination of these factors."
+    },
+    {
+      "id": "permeability",
+      "label": "Increased capillary permeability",
+      "kind": "disease",
+      "summary": "A leakier wall lets proteins and fluid enter the tissue.",
+      "shifts": {},
+      "source": "edema",
+      "where": "Physiology, Edema, Development",
+      "excerpt": "Potential mechanisms include elevated capillary hydrostatic pressure, increased capillary permeability, increased interstitial oncotic pressure, decreased plasma oncotic pressure, lymphatic obstruction, or a combination of these factors."
+    },
+    {
+      "id": "interstitial",
+      "label": "Raised interstitial oncotic pressure",
+      "kind": "disease",
+      "summary": "More protein in tissue draws water toward the tissue.",
+      "shifts": {},
+      "source": "edema",
+      "where": "Physiology, Edema, Development",
+      "excerpt": "Potential mechanisms include elevated capillary hydrostatic pressure, increased capillary permeability, increased interstitial oncotic pressure, decreased plasma oncotic pressure, lymphatic obstruction, or a combination of these factors."
+    }
+  ]
+}

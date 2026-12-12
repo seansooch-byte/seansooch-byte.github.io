@@ -890,5 +890,20 @@
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
     }
+  },
+  {
+    "slug": "starling-forces-edema",
+    "title": "Starling Forces and Edema",
+    "date": "2026-12-12",
+    "description": "The four forces that decide whether fluid stays in a capillary or leaves it, and the ways that balance tips into edema.",
+    "category": "medicine",
+    "builder": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]
