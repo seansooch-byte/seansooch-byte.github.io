@@ -47,8 +47,8 @@ from pathlib import Path         # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ORIGIN = 'https://seansooch.dev'
-FONTS = ('https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900'
-         '&family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&display=swap')
+# The faces live in /v4/fonts/ and site.css declares them. The head preloads the two every page paints first.
+PRELOAD_FONTS = ('mona-sans-latin', 'roboto-serif-latin')
 SLUG = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*\Z')
 ID = re.compile(r'^[a-z][a-z0-9]*\Z')
 # An address on another host, and a path on this one. A browser reads "//host", "/\\host" and a path with a tab or a
@@ -403,12 +403,23 @@ def head(site, title, description, path, kind='website', more='', moved=()):
 <meta name="theme-color" content="#d1d1ce" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b1b1a" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS.replace('&', '&amp;')}">
+{preload_fonts(root)}
 <link rel="stylesheet" href="/v4/site.css?v={stamp(root, '/v4/site.css')}">
 <link rel="stylesheet" href="/astra/notebook.css?v={stamp(root, '/astra/notebook.css')}">
 <script src="/v4/boot.js?v={stamp(root, '/v4/boot.js')}"></script>
 <script src="/v4/site.js?v={stamp(root, '/v4/site.js')}" defer></script>{more}'''
+
+
+
+def preload_fonts(root):
+    """The preload links for the faces named in PRELOAD_FONTS. Each file is named <face>.<hash>.woff2; exactly one per face."""
+    links = []
+    for face in PRELOAD_FONTS:
+        found = sorted((root / 'v4' / 'fonts').glob(f'{face}.*.woff2'))
+        if len(found) != 1:
+            raise SystemExit(f'v4/fonts/ should hold exactly one {face}.*.woff2, not {len(found)}')
+        links.append(f'<link rel="preload" href="/v4/fonts/{found[0].name}" as="font" type="font/woff2" crossorigin>')
+    return ''.join(links)
 
 
 def bar(site, here=None, voices=False):

@@ -48,3 +48,9 @@ https://:version.:project.pages.dev/*
 # browser kept for Pages' default four hours.
 /lab/*
   Cache-Control: no-cache
+
+# The edition's faces. Each file's name carries a hash of its bytes (see the top of /v4/site.css), so a
+# changed face is a new address and a browser may keep these for a year.
+/v4/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *

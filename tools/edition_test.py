@@ -621,7 +621,29 @@ class Hygiene(Base):
                         now = hashlib.md5((ROOT / asset.lstrip('/')).read_bytes()).hexdigest()[:10]
                         self.assertEqual(stamp, now, f'{path} asks for {asset} by {stamp or "no stamp"}; the file is {now}')
                         seen.add(asset)
-        self.assertEqual(seen, {'/' + p.relative_to(ROOT).as_posix() for p in (ROOT / 'v4').rglob('*') if p.is_file()}, 'a file in v4/ that no page asks for, or the reverse')
+        fonts = ROOT / 'v4' / 'fonts'
+        self.assertEqual(seen, {'/' + p.relative_to(ROOT).as_posix() for p in (ROOT / 'v4').rglob('*') if p.is_file() and fonts not in p.parents}, 'a file in v4/ that no page asks for, or the reverse')
+
+    def test_faces_are_served_from_this_origin(self):
+        """The edition's faces are files in /v4/fonts/, named by the first ten hex of their MD5 and declared in site.css,
+        and no edition page asks Google Fonts (or any other host) for a face. Each preload names a face site.css declares."""
+        css = (ROOT / 'v4' / 'site.css').read_text()
+        declared = set(re.findall(r'url\(fonts/([^)]+)\)', css))
+        files = {p.name for p in (ROOT / 'v4' / 'fonts').iterdir()}
+        self.assertTrue(files, 'no faces in v4/fonts/')
+        self.assertEqual(declared, files, 'a face site.css declares that is not in v4/fonts/, or the reverse')
+        for name in files:
+            stamp = name.rsplit('.', 2)[1]
+            self.assertEqual(stamp, hashlib.md5((ROOT / 'v4' / 'fonts' / name).read_bytes()).hexdigest()[:10], f'{name} is not named by its stamp')
+        for path, text in self.out.items():
+            if path.endswith('.html'):
+                self.assertNotIn('fonts.googleapis.com', text, f'{path} still asks Google Fonts')
+                self.assertNotIn('fonts.gstatic.com', text, f'{path} still asks Google Fonts')
+                preloads = re.findall(r'<link rel="preload" href="/v4/fonts/([^"]+)" as="font" type="font/woff2" crossorigin>', text)
+                if path != 'sitemap.xml':
+                    self.assertEqual(len(preloads), 2, f'{path} should preload the two latin uprights')
+                for name in preloads:
+                    self.assertIn(name, files, f'{path} preloads {name}, which is not in v4/fonts/')
 
     def test_plates_are_asked_for_by_their_stamp(self):
         """A plate is retaken under the same name, and the host keeps an image four hours: so every plate a page shows,
