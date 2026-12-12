@@ -7,4 +7,5 @@
 *.md            export-ignore
 /tools          export-ignore
 /content        export-ignore
+/workers        export-ignore
 /plates/manifest.json  export-ignore

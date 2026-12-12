@@ -1,0 +1,180 @@
+{
+ "about": "The addresses the status Worker (workers/status) asks. Written by tools/build.py from content/record.json.",
+ "works": [
+  {
+   "id": "step2",
+   "name": "Step 2 CK Qbank",
+   "url": "https://step2-ck.pages.dev/",
+   "world": "Medicine",
+   "wake": false
+  },
+  {
+   "id": "handoff",
+   "name": "Patient Handoff Tracker",
+   "url": "https://patient-handoff-tracker.onrender.com/",
+   "world": "Medicine",
+   "wake": true
+  },
+  {
+   "id": "ekg",
+   "name": "Read This",
+   "url": "https://seansooch.dev/ekg/",
+   "world": "Medicine",
+   "wake": false
+  },
+  {
+   "id": "microtd",
+   "name": "MICRO TD",
+   "url": "https://micro-td.pages.dev/",
+   "world": "Medicine",
+   "wake": false
+  },
+  {
+   "id": "anatomy",
+   "name": "Anatomy Bench",
+   "url": "https://anatomy-bench.pages.dev/",
+   "world": "Medicine",
+   "wake": false
+  },
+  {
+   "id": "lab",
+   "name": "The Lab",
+   "url": "https://seansooch.dev/lab/",
+   "world": "Medicine",
+   "wake": false
+  },
+  {
+   "id": "admissions",
+   "name": "AdmissionsAcademy",
+   "url": "https://admissionsacademy.org/",
+   "world": "Medicine",
+   "wake": false
+  },
+  {
+   "id": "toolkit",
+   "name": "Hospital and Field Toolkit",
+   "url": "https://seansooch.dev/toolkit/",
+   "world": "Medicine",
+   "wake": false
+  },
+  {
+   "id": "warrior",
+   "name": "Warrior Ready",
+   "url": "https://warrior-ready.pages.dev/",
+   "world": "Military",
+   "wake": false
+  },
+  {
+   "id": "agi",
+   "name": "AGI Capability Tracker",
+   "url": "https://differential-c57.pages.dev/",
+   "world": "Machines",
+   "wake": false
+  },
+  {
+   "id": "sims",
+   "name": "Simulators",
+   "url": "https://simulators-4lb.pages.dev/",
+   "world": "Machines",
+   "wake": false
+  },
+  {
+   "id": "situation",
+   "name": "Monitoring the Situation",
+   "url": "https://situation.seansooch.dev/",
+   "world": "Machines",
+   "wake": false
+  },
+  {
+   "id": "campus",
+   "name": "Open Campus",
+   "url": "https://campus.seansooch.dev/",
+   "world": "Machines",
+   "wake": false
+  },
+  {
+   "id": "vehiclebench",
+   "name": "Vehicle Bench",
+   "url": "https://seansooch.dev/vehicle-bench/",
+   "world": "Machines",
+   "wake": false
+  },
+  {
+   "id": "forge",
+   "name": "Forge",
+   "url": "https://forge-8ce.pages.dev/",
+   "world": "Machines",
+   "wake": false
+  },
+  {
+   "id": "space",
+   "name": "Space Explorer",
+   "url": "https://cic-dashboard.pages.dev/",
+   "world": "Machines",
+   "wake": false
+  },
+  {
+   "id": "multipliers",
+   "name": "Force Multipliers",
+   "url": "https://seansooch.dev/force-multipliers/",
+   "world": "Machines",
+   "wake": false
+  },
+  {
+   "id": "edge",
+   "name": "Edge Draft Terminal",
+   "url": "https://edge-7yj.pages.dev/",
+   "world": "Sports",
+   "wake": false
+  },
+  {
+   "id": "ncaat",
+   "name": "NCAAT Bracket",
+   "url": "https://ncaat-bracket-2026.pages.dev/",
+   "world": "Sports",
+   "wake": false
+  },
+  {
+   "id": "masters",
+   "name": "Masters 2026 Hub",
+   "url": "https://masters-2026.pages.dev/",
+   "world": "Sports",
+   "wake": false
+  },
+  {
+   "id": "detroit",
+   "name": "Detroit Sports Hub",
+   "url": "https://detroit-sports.pages.dev/",
+   "world": "Sports",
+   "wake": false
+  },
+  {
+   "id": "greatbooks",
+   "name": "Great Books",
+   "url": "https://great-books.pages.dev/",
+   "world": "Humanities",
+   "wake": false
+  },
+  {
+   "id": "reading",
+   "name": "Reading Room",
+   "url": "https://reading-room.pages.dev/",
+   "world": "Humanities",
+   "wake": false
+  },
+  {
+   "id": "philosophy",
+   "name": "Philosophy Room",
+   "url": "https://philosophy-room.pages.dev/",
+   "world": "Humanities",
+   "wake": false
+  },
+  {
+   "id": "music",
+   "name": "Music",
+   "url": "https://seansooch.dev/music/",
+   "world": "Music",
+   "wake": false
+  }
+ ]
+}

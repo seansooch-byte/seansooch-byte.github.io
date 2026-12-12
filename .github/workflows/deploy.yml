@@ -56,7 +56,7 @@ jobs:
       - name: Audit against live (a report; this change is expected to differ)
         run: |
           set -uo pipefail
-          tools/audit.sh "$RUNNER_TEMP/bundle" "$ORIGIN" > "$RUNNER_TEMP/audit.txt" 2>&1
+          tools/audit.sh "$RUNNER_TEMP/bundle" "$ORIGIN" > "$RUNNER_TEMP/audit.txt" 2>&1 || true
           cat "$RUNNER_TEMP/audit.txt"
           { echo "### Audit of this pull request against live"; echo; echo '```'; cat "$RUNNER_TEMP/audit.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           grep -q " files identical to " "$RUNNER_TEMP/audit.txt" || { echo "the audit did not finish" >&2; exit 1; }
@@ -112,9 +112,10 @@ jobs:
           ACCEPT_DRIFT: ${{ github.event_name == 'workflow_dispatch' && inputs.accept_drift }}
         run: |
           set -uo pipefail
-          tools/audit.sh "$RUNNER_TEMP/bundle" "$ORIGIN" > "$RUNNER_TEMP/audit-before.txt" 2>&1
+          tools/audit.sh "$RUNNER_TEMP/bundle" "$ORIGIN" > "$RUNNER_TEMP/audit-before.txt" 2>&1 || true
           cat "$RUNNER_TEMP/audit-before.txt"
-          # audit.sh exits 1 whenever a file differs, which is expected before a deploy. A run that never reached the
+          # audit.sh exits 1 whenever a file differs, which is expected before a deploy; GitHub runs steps with bash -e,
+          # so without the || true above the step would end there. A run that never reached the
           # tally measured nothing and is a failure, not a clean result.
           grep -q " files identical to " "$RUNNER_TEMP/audit-before.txt" || { echo "the audit did not finish" >&2; exit 1; }
           drift=$(grep '^DIFF' "$RUNNER_TEMP/audit-before.txt" | awk '{ sub(/^\//, "", $2); print $2 }' \

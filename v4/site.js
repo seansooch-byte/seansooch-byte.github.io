@@ -8,6 +8,8 @@
 //     stopped as soon as the host answers, so no page is downloaded). Its dots fill, its round trip is printed wherever it is named, and the
 //     tallies (directory, record) follow. A host that has to wake reads "waking" after four seconds and gets
 //     ninety; the rest get twenty. "Ask them all again" repeats it.
+//   - Thirty days: where a page carries #status, the status Worker's JSON fills the /status/ page, the record's
+//     30-day column and a short history beside each dot. If it does not answer, nothing else is held up.
 //   - Worlds: a chip shows one world's works. Following a link to a hidden work shows everything again.
 //   - Side by side: a work with an earlier edition can give its caption's half to that edition's plate, one row
 //     at a time or all at once. A work with two kept editions lets the reader pick which.
@@ -157,6 +159,83 @@
   $$('[data-ask]').forEach(function (b) { b.addEventListener('click', askAll); });
   if (probes.length) {
     if (doc.readyState === 'complete') askAll(); else addEventListener('load', askAll);
+  }
+
+  /* ---------- thirty days of answers ---------- */
+  // The status Worker (workers/status) asks every address every five minutes and keeps thirty days. Its JSON fills
+  // the /status/ page, the 30-day column on the record page, and a short history beside each dot on the home page.
+  // If it does not answer, those places say so or stay hidden; the probe from this tab is not affected.
+  var status = null;
+  try { status = JSON.parse(($('script#status') || {}).textContent || 'null'); } catch (e) { status = null; }
+  function pct(x) {
+    if (x === null || x === undefined) return 'no record';
+    var p = x * 100;
+    return (p === 100 ? '100' : p >= 99.95 ? '99.9' : p.toFixed(p >= 99 ? 2 : 1)) + '%';
+  }
+  function cellClass(c) { return !c ? '' : c[0] === c[1] ? 'is-up' : c[0] / c[1] >= 0.95 ? 'is-dip' : 'is-down'; }
+  function when(t) {
+    var d = new Date(t * 1000);
+    return d.toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+  function drawStatus(s) {
+    var upNow = 0, named = {};
+    s.works.forEach(function (w) {
+      named[w.id] = w.name;
+      if (w.now && w.now.ok) upNow++;
+      $$('[data-spark="' + w.id + '"]').forEach(function (el) {
+        el.textContent = '';
+        w.daily.forEach(function (c, i) {
+          var cell = doc.createElement('i');
+          var cls = cellClass(c);
+          if (cls) cell.className = cls;
+          cell.title = s.days[i] + ': ' + (c ? c[0] + ' of ' + c[1] + ' checks answered' : 'no record');
+          el.appendChild(cell);
+        });
+      });
+      $$('[data-up-pct="' + w.id + '"]').forEach(function (el) { el.textContent = pct(w.uptime.d30) + (el.closest('.up') ? ' over 30 days' : ''); });
+      $$('[data-up-7="' + w.id + '"]').forEach(function (el) { el.textContent = pct(w.uptime.d7); });
+      $$('[data-up-24="' + w.id + '"]').forEach(function (el) { el.textContent = pct(w.uptime.h24); });
+      $$('[data-up-ms="' + w.id + '"]').forEach(function (el) { el.textContent = w.ms24 === null ? 'n/a' : w.ms24 + ' ms'; });
+      $$('[data-now="' + w.id + '"]').forEach(function (el) {
+        el.className = 'dot' + (w.now ? (w.now.ok ? ' is-yes' : ' is-no') : '');
+        el.title = w.now ? (w.now.ok ? 'up' : 'down: ' + (w.now.err || 'no answer')) + ', ' + when(w.now.at) : 'not checked yet';
+      });
+      $$('[data-up="' + w.id + '"]').forEach(function (el) { el.hidden = w.uptime.d30 === null; });
+    });
+    $$('[data-up-now]').forEach(function (el) { el.textContent = String(upNow); });
+    $$('[data-overall]').forEach(function (el) { el.textContent = pct(s.overall); });
+    $$('[data-checked]').forEach(function (el) { el.textContent = s.checked ? 'last checked ' + when(s.checked) + ', your time' : 'not checked yet'; });
+    $$('[data-fails]').forEach(function (list) {
+      list.textContent = '';
+      if (!s.failures.length) {
+        var none = doc.createElement('li');
+        none.className = 'lbl';
+        none.textContent = 'None in the record. Every check answered.';
+        list.appendChild(none);
+      }
+      s.failures.forEach(function (f) {
+        var li = doc.createElement('li'), name = doc.createElement('a'), why = doc.createElement('span');
+        name.href = '#s-' + f.work;
+        name.textContent = named[f.work] || f.work;
+        why.className = 'lbl';
+        why.textContent = when(f.at) + ' · ' + (f.err || 'no answer');
+        li.appendChild(name);
+        li.appendChild(why);
+        list.appendChild(li);
+      });
+    });
+    $$('[data-status-msg]').forEach(function (el) { el.textContent = ''; });
+  }
+  function statusFailed() {
+    $$('[data-status-msg]').forEach(function (el) { el.textContent = 'The status record did not answer just now. Try again in a minute.'; });
+    $$('[data-up-pct],[data-up-7],[data-up-24],[data-up-ms],[data-up-now],[data-overall]').forEach(function (el) { if (el.textContent === '…') el.textContent = 'n/a'; });
+    $$('[data-fails]').forEach(function (list) { list.textContent = ''; });
+  }
+  if (status && status.api) {
+    fetch(status.api, { credentials: 'omit', referrerPolicy: 'no-referrer' })
+      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+      .then(function (s) { if (!s || !Array.isArray(s.works)) throw new Error('shape'); drawStatus(s); })
+      .catch(statusFailed);
   }
 
   /* ---------- one world at a time ---------- */
