@@ -46,6 +46,7 @@ flowchart LR
   T & FM & LD & EK & M -->|built output copied in| Repo
   Pipe["lab pipeline<br>(outside this repo)"] -->|"pull request per lesson: lab/ and the lab<br>lines of sitemap.xml, by build.py --lab"| Repo
   Repo -->|git push| GH["GitHub, private"]
+  Game["afterglow/index.html<br>self-contained street racer"] --> Repo
   Repo -->|"tools/stage.sh: runs lab-check and build.py --check,<br>then git archive minus export-ignore"| Bundle["/tmp/seansooch-bundle"]
   GH -->|"every pull request touching lab/:<br>tools/lab-check.mjs --base"| Gate["GitHub Actions<br>lab-check"]
   Bundle -->|tools/audit.sh| Check{"equal to live,<br>or only the intended diffs"}
@@ -421,3 +422,7 @@ and goes in at the source, never in the generated page. The briefing cards of Fo
 working methods (agent workflows, reading, spaced repetition) and state no clinical values; each cites its sources at
 its foot. A claim on the home page about how a work was checked is a claim like any other: it is in the record, and it
 is checked against that work's own records when the edition is.
+
+## Afterglow street racer
+
+`/afterglow/index.html` is a self-contained WebGL racing game built with Three.js. Its compressed vehicle meshes, shaders, styles, audio synthesis and model attribution dialog are embedded. It makes no runtime asset requests and stores only car customization and best race time in browser localStorage. The source build lives in the Codex racing workspace and the built HTML is copied into this site.
