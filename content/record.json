@@ -761,9 +761,10 @@
    "tier": "major",
    "kind": "system",
    "counted": false,
-   "name": "Afterglow",
+   "name": "Need for Speed",
    "sub": "Street racing",
    "url": "https://seansooch.dev/afterglow/",
+   "plate_url": "/afterglow/",
    "host": "seansooch.dev/afterglow",
    "wake": false,
    "note": "keyboard or touch",
@@ -784,8 +785,8 @@
     ]
    ],
    "go": "Race",
-   "index": "Afterglow",
-   "kw": "machines game racing street racer cars driving drift nitro three.js webgl afterglow meridian bay",
+   "index": "Need for Speed",
+   "kw": "machines game racing street racer cars driving drift nitro three.js webgl need for speed nfs afterglow meridian bay",
    "editions": [
     {
      "n": 1,

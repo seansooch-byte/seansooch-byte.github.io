@@ -423,6 +423,6 @@ working methods (agent workflows, reading, spaced repetition) and state no clini
 its foot. A claim on the home page about how a work was checked is a claim like any other: it is in the record, and it
 is checked against that work's own records when the edition is.
 
-## Afterglow street racer
+## Need for Speed, the street racer at /afterglow/
 
-`/afterglow/index.html` is a self-contained WebGL racing game built with Three.js. Its compressed vehicle meshes, shaders, styles, audio synthesis and model attribution dialog are embedded. It makes no runtime asset requests and stores only car customization and best race time in browser localStorage. The source build lives in the Codex racing workspace and the built HTML is copied into this site. It is a work in the record (`afterglow`, Machines), so the home page, the directory and the index list it like any other.
+`/afterglow/index.html` is a self-contained WebGL racing game built with Three.js. Its compressed vehicle meshes, shaders, styles, audio synthesis and model attribution dialog are embedded. It makes no runtime asset requests and stores only car customization and best race time in browser localStorage. The source build lives in the Codex racing workspace and the built HTML is copied into this site. The game is named Need for Speed (it shipped as Afterglow on 2026-12-11 and was renamed the same day); its address, its record id and its localStorage keys keep the first name, so links and saved times survive. Its plate is taken from this repo's own copy (`plate_url` is a path, so serve the repo at `--base` to retake it). It is a work in the record (`afterglow`, Machines), so the home page, the directory and the index list it like any other.
