@@ -392,8 +392,10 @@ the old page had answers with a 301 to the new site.
 - `_headers` marks every `*.pages.dev` host of this project `noindex`. Only the custom domain is indexable. Keep the file
   in every deploy; it never appears in the upload receipt.
 - `_headers` also sets security headers on every path and host: HSTS (one year, no `includeSubDomains`, no `preload`),
-  `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, a `Permissions-Policy`, and a **report-only**
-  Content-Security-Policy that logs violations to the console and blocks nothing. Its `connect-src` names every host the
+  `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, a `Permissions-Policy`, and an **enforced**
+  Content-Security-Policy (report-only until 2026-12-12; no report endpoint, so a blocked load shows only in the
+  console). A new third-party script, style, font, image or fetch must be added to it or the browser blocks it;
+  `'wasm-unsafe-eval'` is there for `/afterglow/`. Its `connect-src` names every host the
   home page asks: a new address needs an entry there. The policy also allows Cloudflare Web Analytics' two hosts, for
   when it is switched on; on 2026-11-09 live HTML carried no beacon (Cloudflare adds only a challenge script and a
   hidden link to each page, both from this origin, and `tools/audit.sh` removes them before it compares).
