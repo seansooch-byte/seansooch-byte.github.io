@@ -403,9 +403,19 @@ the old page had answers with a 301 to the new site.
 
 ## Third-party requests at runtime
 
-Google Fonts on most pages, and `hls.js` from cdn.jsdelivr.net (pinned by integrity hash) on `/music/`,
+Google Fonts on most pages outside the edition, and `hls.js` from cdn.jsdelivr.net (pinned by integrity hash) on `/music/`,
 `/music/last-light/` and `/music/three-roads/`. Nothing else is loaded from another origin (the home page's requests to
 each address are opaque and never read), and no page posts data anywhere.
+
+The edition's own pages (everything `tools/build.py` writes, Astra included) ask no other host for type since
+2026-12-12: Mona Sans and Roboto Serif are variable woff2 files in `/v4/fonts/`, latin and latin-ext only, declared at
+the top of `/v4/site.css` and named by the first ten hex of their MD5 so `_headers` can cache them for a year. Each
+page preloads the two latin uprights (`PRELOAD_FONTS` in `build.py`); `edition_test.py` fails if a page asks Google
+Fonts again or a file and its name disagree. To refresh a face, fetch the same Google Fonts CSS, keep the latin and
+latin-ext files, rename them by stamp and rewrite the `@font-face` block. Lessons, the toolkit and the other
+laptop-built pages still use Google Fonts; their sources are outside this repo. On a phone (520 px and under) the
+home page leaves out the Lab's lesson outline (its line and the course link stay) and cuts plates to 2:1, which takes
+about 2,900 px off a 29,900 px page.
 
 ## Other hosts
 

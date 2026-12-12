@@ -7,6 +7,17 @@
    3. Two voices, two faces. What is said is serif (--said); what is measured or operated is sans (--meas).
    Pages are written by tools/build.py; nothing here is page-specific except the three blocks named at the end. */
 
+/* The two faces, served from this origin (since 2026-12-12; before, from Google Fonts). Variable woff2 files cut by
+   Google into latin and latin-ext; a browser fetches a file only when the page uses a character in its range. Each
+   name carries the first ten hex of its MD5 (the stamp every v4 asset carries), so _headers can cache /v4/fonts/ for a year. The head preloads the
+   two latin uprights; tools/build.py finds them by name. */
+@font-face{font-family:"Mona Sans";font-style:normal;font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url(fonts/mona-sans-latin-ext.a0893c7bf4.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Mona Sans";font-style:normal;font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url(fonts/mona-sans-latin.b23555dca8.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Roboto Serif";font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/roboto-serif-italic-latin-ext.bb3e07bbc8.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Roboto Serif";font-style:italic;font-weight:100 900;font-display:swap;src:url(fonts/roboto-serif-italic-latin.2a8fd7c903.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Roboto Serif";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-serif-latin-ext.f65a969ec1.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Roboto Serif";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-serif-latin.5b1ddc3c56.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
 :root{
   color-scheme:light dark;
   --ground:#d1d1ce; --sheet:#ffffff; --ink:#0c0c0c; --ink-2:#3a3a38; --ink-3:#555553; --rule:rgb(12 12 12 / .22);
@@ -410,6 +421,14 @@ dialog::backdrop{background:rgb(12 12 12 / .82)}
   .facts div{grid-template-columns:minmax(0,1fr)}
   .facts div dt{margin-bottom:-8px}
   .dir-key span:last-child{margin-left:0}
+  /* A phone reads the home page as one long column, so it carries less of it (2026-12-12, about 2,800 px of 29,900):
+     the Lab's 38-lesson outline gives way to its one line and the link to the course page, which lists them all, and
+     a plate is cut wider so a screenshot's top half, the part that says what the work is, still shows. */
+  .outline-cols{display:none}
+  .outline{padding-bottom:28px}
+  .outline-h{padding-bottom:0}
+  .plate img,.plate-type{aspect-ratio:2/1}
+  .plate{padding:8px}
 }
 @media (hover:none){.topbar kbd{display:none}}
 /* a phone held sideways has about 320 px of height: the bar scrolls away instead of keeping a sixth of it */
