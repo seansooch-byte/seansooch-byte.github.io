@@ -27,7 +27,7 @@ https://:version.:project.pages.dev/*
 # two hosts, for when it is switched on (on 2026-11-09 live HTML carried no
 # beacon: Cloudflare adds only a challenge script and a hidden link, both
 # from this origin), and 'wasm-unsafe-eval' for the WebAssembly physics in
-# /afterglow/ (it compiles wasm only; JavaScript eval stays blocked).
+# /vehicle-bench/ (it compiles wasm only; JavaScript eval stays blocked).
 # The edition's own pages (/, /two-stories/, /lab/, 404) hold no inline script or
 # style: 'unsafe-inline' stays for the tool pages and lessons, which do.
 # https://seansooch.dev is listed beside 'self' because the probes of the works
