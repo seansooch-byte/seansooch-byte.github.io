@@ -425,4 +425,4 @@ is checked against that work's own records when the edition is.
 
 ## Afterglow street racer
 
-`/afterglow/index.html` is a self-contained WebGL racing game built with Three.js. Its compressed vehicle meshes, shaders, styles, audio synthesis and model attribution dialog are embedded. It makes no runtime asset requests and stores only car customization and best race time in browser localStorage. The source build lives in the Codex racing workspace and the built HTML is copied into this site.
+`/afterglow/index.html` is a self-contained WebGL racing game built with Three.js. Its compressed vehicle meshes, shaders, styles, audio synthesis and model attribution dialog are embedded. It makes no runtime asset requests and stores only car customization and best race time in browser localStorage. The source build lives in the Codex racing workspace and the built HTML is copied into this site. It is a work in the record (`afterglow`, Machines), so the home page, the directory and the index list it like any other.

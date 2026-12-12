@@ -755,6 +755,48 @@
    "editions": []
   },
   {
+   "id": "afterglow",
+   "world": "mac",
+   "also": [],
+   "tier": "major",
+   "kind": "system",
+   "counted": false,
+   "name": "Afterglow",
+   "sub": "Street racing",
+   "url": "https://seansooch.dev/afterglow/",
+   "host": "seansooch.dev/afterglow",
+   "wake": false,
+   "note": "keyboard or touch",
+   "tech": "A street racer in one self-contained page, drawn with Three.js. Eleven cars: nine from attributed open 3D models, compressed with meshopt and embedded, and two modelled in code. A 2.7 km circuit round a lagoon with a suspension bridge and a tunnel, seven rivals, drift and nitrous, and engine sound synthesized in the browser. Nothing is requested after the page loads; paint, parts and the best time stay in localStorage.",
+   "plain": "A racing game that runs in the browser. Pick one of eleven cars, choose its paint, rims and wing, then race seven others for two laps round a neon bay: over the bridge, through the tunnel, drifting to refill the nitrous.",
+   "stats": [
+    [
+     "11",
+     "cars"
+    ],
+    [
+     "2.7",
+     "km a lap"
+    ],
+    [
+     "8",
+     "on the grid"
+    ]
+   ],
+   "go": "Race",
+   "index": "Afterglow",
+   "kw": "machines game racing street racer cars driving drift nitro three.js webgl afterglow meridian bay",
+   "editions": [
+    {
+     "n": 1,
+     "name": "Meridian Run",
+     "by": "GPT-6.3 Astra with Claude Fable 5.2",
+     "date": "2026-12-11",
+     "current": true
+    }
+   ]
+  },
+  {
    "id": "forge",
    "world": "mac",
    "also": [],
