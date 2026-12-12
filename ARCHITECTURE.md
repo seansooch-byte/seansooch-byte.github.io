@@ -46,7 +46,7 @@ flowchart LR
   T & FM & LD & EK & M -->|built output copied in| Repo
   Pipe["lab pipeline<br>(outside this repo)"] -->|"pull request per lesson: lab/ and the lab<br>lines of sitemap.xml, by build.py --lab"| Repo
   Repo -->|git push| GH["GitHub, private"]
-  Game["afterglow/index.html<br>self-contained street racer"] --> Repo
+  Game["vehicle-bench/index.html<br>self-contained driving game"] --> Repo
   Repo -->|"tools/stage.sh: runs lab-check and build.py --check,<br>then git archive minus export-ignore"| Bundle["/tmp/seansooch-bundle"]
   GH -->|"every pull request touching lab/:<br>tools/lab-check.mjs --base"| Gate["GitHub Actions<br>lab-check"]
   Bundle -->|tools/audit.sh| Check{"equal to live,<br>or only the intended diffs"}
@@ -423,6 +423,6 @@ working methods (agent workflows, reading, spaced repetition) and state no clini
 its foot. A claim on the home page about how a work was checked is a claim like any other: it is in the record, and it
 is checked against that work's own records when the edition is.
 
-## Need for Speed, the street racer at /afterglow/
+## Vehicle Bench
 
-`/afterglow/index.html` is a self-contained WebGL racing game built with Three.js. Its compressed vehicle meshes, shaders, styles, audio synthesis and model attribution dialog are embedded. It makes no runtime asset requests and stores only car customization and best race time in browser localStorage. The source build lives in the Codex racing workspace and the built HTML is copied into this site. The game is named Need for Speed (it shipped as Afterglow on 2026-12-11 and was renamed the same day); its address, its record id and its localStorage keys keep the first name, so links and saved times survive. Its plate is taken from this repo's own copy (`plate_url` is a path, so serve the repo at `--base` to retake it). It is a work in the record (`afterglow`, Machines), so the home page, the directory and the index list it like any other.
+`/vehicle-bench/index.html` is a self-contained WebGL driving game built with Three.js: a bench for vehicles, cars first, with other kinds (planes) planned. Its compressed vehicle meshes, shaders, styles, sound and model attribution dialog are embedded. It makes no runtime requests: the engine, the effects and the radio's three stations are synthesized in the browser from patterns in its source. It stores only each vehicle's design (paint, finish, decal, decal color, race number, rims, wing), the chosen vehicle, the radio station and the best race time in browser localStorage, under keys that begin `vb`. The source build lives in the Codex racing workspace (`work/main.js`, `work/index.html`, built by `work/build.sh`) and the built HTML is copied into this site. It is a work in the record (`vehiclebench`, Machines), so the home page, the directory and the index list it like any other; its plate is taken from this repo's own copy (`plate_url` is a path, so serve the repo at `--base` to retake it).

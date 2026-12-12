@@ -755,21 +755,21 @@
    "editions": []
   },
   {
-   "id": "afterglow",
+   "id": "vehiclebench",
    "world": "mac",
    "also": [],
    "tier": "major",
    "kind": "system",
    "counted": false,
-   "name": "Need for Speed",
-   "sub": "Street racing",
-   "url": "https://seansooch.dev/afterglow/",
-   "plate_url": "/afterglow/",
-   "host": "seansooch.dev/afterglow",
+   "name": "Vehicle Bench",
+   "sub": "Vehicles to drive, cars first",
+   "url": "https://seansooch.dev/vehicle-bench/",
+   "plate_url": "/vehicle-bench/",
+   "host": "seansooch.dev/vehicle-bench",
    "wake": false,
    "note": "keyboard or touch",
-   "tech": "A street racer in one self-contained page, drawn with Three.js. Eleven cars: nine from attributed open 3D models, compressed with meshopt and embedded, and two modelled in code. A 2.7 km circuit round a lagoon with a suspension bridge and a tunnel, seven rivals, drift and nitrous, and engine sound synthesized in the browser. Nothing is requested after the page loads; paint, parts and the best time stay in localStorage.",
-   "plain": "A racing game that runs in the browser. Pick one of eleven cars, choose its paint, rims and wing, then race seven others for two laps round a neon bay: over the bridge, through the tunnel, drifting to refill the nitrous.",
+   "tech": "A bench for vehicles you can drive, cars first, in one self-contained page drawn with Three.js. Eleven cars: nine from attributed open 3D models, compressed with meshopt and embedded, and two modelled in code. Each takes a design: any paint, three finishes, four decals in any color, a race number, rims and wing, drawn in the paint shader and kept in localStorage. A 2.7 km circuit round a lagoon with a suspension bridge and a tunnel, seven rivals that race by the player's rules, and an engine and a three-station radio synthesized in the browser. Nothing is requested after the page loads.",
+   "plain": "A driving game that runs in the browser, starting with cars; planes and more are planned. Pick one of eleven cars and make it yours: any paint color, gloss, matte or pearl, stripes or a race number. Then race seven others for two laps round a neon bay, over the bridge and through the tunnel, with the radio on.",
    "stats": [
     [
      "11",
@@ -780,13 +780,13 @@
      "km a lap"
     ],
     [
-     "8",
-     "on the grid"
+     "3",
+     "radio stations"
     ]
    ],
-   "go": "Race",
-   "index": "Need for Speed",
-   "kw": "machines game racing street racer cars driving drift nitro three.js webgl need for speed nfs afterglow meridian bay",
+   "go": "Drive",
+   "index": "Vehicle Bench",
+   "kw": "machines game vehicle bench vehicles cars racing street racer driving drift nitro customize paint decals livery radio three.js webgl meridian bay",
    "editions": [
     {
      "n": 1,
