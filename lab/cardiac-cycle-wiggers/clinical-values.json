@@ -1,0 +1,47 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "about": "Reference values: only the three figures whose cited location has been checked (resting heart rate, the length of one beat and systole's share of it, Guyton and Hall chapter 9). Every arrow cites the same section. Everything in modelBaseline is an illustrative setting of the teaching model, not a reference value, and is labelled as such on the page.",
+  "modelBaseline": {
+    "about": "Illustrative settings of the teaching model: one resting beat of the left heart. They are model settings, not reference values, and are not shown as reference values. hr is beats/min; edv and esv are mL; ps, pd and edp are mmHg (aortic peak, aortic low point, and the ventricle's pressure at the end of filling); systole, ivc, ivr and atrialDur are seconds; kickShare is the share of each beat's filling that atrial contraction adds. hr and systole are set to the cited reference values.",
+    "hr": 72, "edv": 118, "esv": 48, "ps": 120, "pd": 80, "edp": 6,
+    "systole": 0.3333, "ivc": 0.03, "ivr": 0.05, "atrialDur": 0.1, "kickShare": 0.2,
+    "curve": {
+      "about": "Illustrative settings for the shapes of the model's curves, not reference values. Seconds: tauFill (how quickly filling slows), notchFall and notchRecover (the dicrotic notch), lvFall and laFall (how quickly ventricular and atrial pressure settle after the mitral valve opens). mmHg: laGap (atrium above ventricle while blood flows between them), aWave, cWave, vWave and xDescent (the bumps and dip of the atrial curve), notchDip and notchRise (the notch), lateGap (how far the ventricle stays above the aorta late in ejection). esvSlope is mL of extra end-systolic volume per mmHg of extra aortic pressure at valve closure; diaStiff (per mL) is how steeply the relaxed ventricle's pressure rises with volume.",
+      "tauFill": 0.06, "notchFall": 0.015, "notchRecover": 0.045, "lvFall": 0.02, "laFall": 0.05,
+      "laGap": 0.6, "aWave": 4, "cWave": 1.2, "vWave": 4, "xDescent": 2.5, "notchDip": 5, "notchRise": 1.5, "lateGap": 1,
+      "esvSlope": 0.45, "diaStiff": 0.035
+    },
+    "scenarios": {
+      "about": "The settings each 'What changes it' step and the matching Clinical values choice apply to the model. hr is beats/min; preload and afterload are ratios to normal; atrial is 1 (the atrium squeezes) or 0 (it does not).",
+      "fast": { "label": "A faster heart rate (shorter diastole)", "settings": { "hr": 120 }, "note": "Model: heart rate raised; nothing else changed by hand (the model has no nerves or hormones)." },
+      "afterload": { "label": "A higher afterload", "settings": { "afterload": 1.25 }, "note": "Aortic pressure raised by a quarter at the same flow, in a single beat before the heart adapts. Used by the lesson's step and Explore freely only: no cited state with directions exists for it, so it is not offered in Clinical values." },
+      "preload": { "label": "A lower preload", "settings": { "preload": 0.85 }, "note": "Filling lowered; rate and strength of squeeze unchanged (no reflexes in the model). Used by the lesson's step and Explore freely only: no cited state with directions exists for it, so it is not offered in Clinical values." },
+      "noatrial": { "label": "Atrial contraction lost", "settings": { "atrial": 0 }, "note": "Atrial contraction switched off at the same steady rate; the irregular rhythm of atrial fibrillation is not modelled. Used by the lesson's step and Explore freely only: no cited state with directions exists for it, so it is not offered in Clinical values." }
+    }
+  },
+  "sources": {
+    "guyton": "Hall JE, Hall ME. Guyton and Hall Textbook of Medical Physiology. 14th edition. Philadelphia: Elsevier; 2021."
+  },
+  "values": [
+    { "id": "hr", "label": "Heart rate (resting)", "unit": "beats/min",
+      "low": null, "high": null, "typical": 72, "display": "about 72", "decimals": 0, "scale": [40, 160],
+      "source": "guyton", "where": "Chapter 9, Cardiac Muscle; The Heart as a Pump and Function of the Heart Valves: 'Increasing Heart Rate Decreases Duration of Cardiac Cycle' (a normal heart rate of 72 beats/min)",
+      "modelKey": "hr" },
+    { "id": "cycle", "label": "Length of one beat", "unit": "s",
+      "low": null, "high": null, "typical": 0.833, "display": "about 0.833", "decimals": 3, "scale": [0.3, 1.3],
+      "source": "guyton", "where": "Chapter 9, 'Cardiac Cycle', 'Diastole and Systole' (at 72 beats/min the cycle lasts about 0.833 second)",
+      "modelKey": "cycle", "note": "The beat's length is 1 divided by the heart rate." },
+    { "id": "systoleShare", "label": "Systole, share of the beat", "unit": "% of the beat",
+      "low": null, "high": null, "typical": 40, "display": "about 40", "decimals": 0, "scale": [25, 65],
+      "source": "guyton", "where": "Chapter 9, 'Increasing Heart Rate Decreases Duration of Cardiac Cycle' (systole is about 0.4 of the cycle at 72 beats/min)",
+      "modelKey": "systoleShare", "note": "The rest of the beat is diastole." }
+  ],
+  "states": [
+    { "id": "fast", "label": "A faster heart rate (shorter diastole)", "kind": "physiologic",
+      "summary": "Each beat is shorter, and diastole loses more time than systole, so systole takes up more of the beat.",
+      "context": "The cited sections give the beat's length as the reciprocal of the heart rate and state that when the rate rises, contraction shortens by a smaller percentage than relaxation, so systole takes a larger share of the cycle. Only those three directions are listed.",
+      "shifts": { "hr": "up", "cycle": "down", "systoleShare": "up" },
+      "scenario": "fast",
+      "source": "guyton", "where": "Chapter 9, 'Cardiac Cycle': 'Diastole and Systole' (the cycle's length is the reciprocal of the heart rate) and 'Increasing Heart Rate Decreases Duration of Cardiac Cycle' (systole shortens by a smaller percentage than diastole)" }
+  ]
+}

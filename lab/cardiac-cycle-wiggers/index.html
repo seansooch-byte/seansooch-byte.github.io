@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Cardiac Cycle in Time · The Lab · Sean Sooch</title>
+<meta name="description" content="A guided visual lesson: one heartbeat drawn against time, with atrial, ventricular and aortic pressure, ventricular volume, and the moments the mitral and aortic valves open and shut, then how a faster rate, a higher afterload, a lower preload and lost atrial contraction change it.">
+<link rel="canonical" href="https://seansooch.dev/lab/cardiac-cycle-wiggers/">
+<meta property="og:title" content="The Cardiac Cycle in Time">
+<meta property="og:description" content="Draw one heartbeat against time, one curve at a time: pressures, volume and the four valve events, then see what a faster rate, more afterload, less preload and lost atrial contraction do to it.">
+<meta property="og:url" content="https://seansooch.dev/lab/cardiac-cycle-wiggers/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/lab/kit/kit.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="site-top">
+  <div class="site-top-in">
+    <a class="site-brand" href="/" aria-label="Sean Sooch, home">Sean Sooch</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-nav-home" href="/#work">Work</a>
+      <a href="/#writing">Writing</a>
+      <a href="/#films">Films</a>
+      <a href="/#editions">Editions</a>
+      <a class="site-nav-lab" href="/lab/" aria-current="true">The Lab</a>
+    </nav>
+  </div>
+</header>
+<main id="main" data-slug="cardiac-cycle-wiggers">
+  <div class="intro">
+    <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#heart-and-vessels">Unit 10: Heart and vessels</a> / Lesson 40</p>
+    <h1>The cardiac cycle<br><span>in time.</span></h1>
+    <p class="lede">One heartbeat, drawn against time one curve at a time: the pressure in the atrium, the ventricle and the aorta, the blood inside the ventricle, and the moments the valves open and shut. Then see what a faster rate, more afterload, less preload and lost atrial contraction do to it.</p>
+    <p class="note">Educational, not for clinical use</p>
+    <div class="lx-plan" data-lx-plan></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Lesson views">
+    <button type="button" role="tab" id="tab-lesson" aria-controls="lesson" aria-selected="true">Lesson</button>
+    <button type="button" role="tab" id="tab-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1">Quiz</button>
+    <button type="button" role="tab" id="tab-summary" aria-controls="summary" aria-selected="false" tabindex="-1">Summary</button>
+    <button type="button" role="tab" id="tab-clinical" aria-controls="clinical" aria-selected="false" tabindex="-1">Clinical values</button>
+    <button type="button" role="tab" id="tab-explore" aria-controls="explore" aria-selected="false" tabindex="-1">Explore freely</button>
+  </div>
+
+  <section id="lesson" role="tabpanel" aria-labelledby="tab-lesson">
+    <article data-step="1" data-step-title="The left side of the heart" data-kind="heart">
+      <p class="eyebrow">The left heart</p>
+      <h2 tabindex="-1">The left side of the heart</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">This lesson follows one heartbeat on the left side of the heart. Blood from the lungs collects in the <dfn data-part="atrium">left atrium</dfn>, a thin-walled holding chamber. It passes into the <dfn data-part="ventricle">left ventricle</dfn>, the thick-walled pump, which squeezes it into the <dfn data-part="aorta">aorta</dfn>, the large artery that carries it to the body.</p>
+    </article>
+    <article data-step="2" data-step-title="Two valves, pushed by pressure" data-kind="valves" hidden>
+      <p class="eyebrow">The left heart</p>
+      <h2 tabindex="-1">Two valves, pushed by pressure</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Two one-way valves keep blood moving forward. The <dfn data-part="mitral">mitral valve</dfn> lies between atrium and ventricle; the <dfn data-part="aortic">aortic valve</dfn> between ventricle and aorta. Neither has muscle of its own: a valve is pushed open when the pressure behind it is higher than the pressure ahead, and pushed shut when that reverses. For two brief moments in each beat, both are shut.</p>
+    </article>
+    <article data-step="3" data-step-title="The ventricle's pressure over one beat" data-kind="lvp" hidden>
+      <p class="eyebrow">Draw the beat</p>
+      <h2 tabindex="-1">The ventricle's pressure over one beat</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Now draw the ventricle's <dfn data-part="lv">pressure</dfn>, the push of the blood inside it, against time, for one beat at a resting rate. Pressure climbs steeply while the muscle squeezes, a stretch called <dfn data-part="systole">systole</dfn>, then falls back near zero as it relaxes and refills, called <dfn data-part="diastole">diastole</dfn>. At rest diastole is the longer part, about three fifths of the beat.</p>
+    </article>
+    <article data-step="4" data-step-title="The aorta's pressure only sags" data-kind="aorta" hidden>
+      <p class="eyebrow">Draw the beat</p>
+      <h2 tabindex="-1">The aorta's pressure only sags</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Add the aorta's pressure, in red. Its stretchy wall stores some of each beat's push and gives it back while the heart relaxes, so between beats its pressure only sags instead of dropping near zero. Its highest point is the <dfn data-part="aosys">systolic pressure</dfn>; its lowest, reached just before the ventricle pushes blood out again, is the <dfn data-part="aodia">diastolic pressure</dfn>.</p>
+    </article>
+    <article data-step="5" data-step-title="The aortic valve opens and shuts where the curves cross" data-kind="aorticvalve" hidden>
+      <p class="eyebrow">Draw the beat</p>
+      <h2 tabindex="-1">The aortic valve opens and shuts where the curves cross</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The moments a valve opens or shuts, the <dfn data-part="aortic-events">valve events</dfn>, sit where two curves cross. Where the ventricle's pressure climbs above the aorta's, the aortic valve is pushed open (a ring) and blood flows out. Where it falls back below, the valve snaps shut (a dot). Blood briefly swinging back against the closing valve leaves a small dip in the aorta's curve, the <dfn data-part="notch">dicrotic notch</dfn>.</p>
+    </article>
+    <article data-step="6" data-step-title="The atrium's pressure, magnified" data-kind="atrial" hidden>
+      <p class="eyebrow">Draw the beat</p>
+      <h2 tabindex="-1">The atrium's pressure, magnified</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The <dfn data-part="la">atrium's pressure</dfn> is low, so a second panel magnifies the bottom of the scale. The <dfn data-part="mitral-events">mitral valve</dfn> follows the same rule. When the relaxing ventricle's pressure falls below the atrium's, the valve opens (amber ring) and blood flows in. When the squeezing ventricle's pressure rises above it, the valve shuts (amber dot), just before the aortic valve opens.</p>
+    </article>
+    <article data-step="7" data-step-title="The blood inside the ventricle" data-kind="volume" hidden>
+      <p class="eyebrow">Draw the beat</p>
+      <h2 tabindex="-1">The blood inside the ventricle</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The bottom panel tracks the <dfn data-part="volume">volume</dfn> of blood inside the ventricle. It is fullest just before the squeeze, the <dfn data-part="edv">end-diastolic volume</dfn>, and emptiest when blood stops leaving, the <dfn data-part="esv">end-systolic volume</dfn>: the ventricle never empties completely. The difference, the blood pushed out by one beat, is the <dfn data-part="sv">stroke volume</dfn>.</p>
+    </article>
+    <article data-step="8" data-step-title="Isovolumic contraction: both valves shut" data-kind="ivc" hidden>
+      <p class="eyebrow">Phase by phase</p>
+      <h2 tabindex="-1">Isovolumic contraction: both valves shut</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Between the mitral valve shutting and the aortic valve opening, both valves are shut. The ventricle squeezes a sealed chamber, so its pressure shoots up while its volume stays flat. This is <dfn data-part="ivc">isovolumic contraction</dfn> ("same volume"). It lasts only until the ventricle's pressure passes the aorta's: a few hundredths of a second.</p>
+    </article>
+    <article data-step="9" data-step-title="Ejection: most blood leaves early" data-kind="ejection" hidden>
+      <p class="eyebrow">Phase by phase</p>
+      <h2 tabindex="-1">Ejection: most blood leaves early</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Once the aortic valve opens, blood flows into the aorta: <dfn data-part="ejection">ejection</dfn>. The ventricle's pressure pulls ahead of the aorta's, so the outflow builds quickly to a peak, then tapers; in this model nearly two thirds of the stroke volume leaves in the <dfn data-part="early">first third of ejection</dfn>. As the muscle relaxes, the outflow slows; when the ventricle's pressure drops below the aorta's, the aortic valve shuts.</p>
+    </article>
+    <article data-step="10" data-step-title="Isovolumic relaxation: shut again" data-kind="ivr" hidden>
+      <p class="eyebrow">Phase by phase</p>
+      <h2 tabindex="-1">Isovolumic relaxation: shut again</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">When the aortic valve shuts, the mitral valve is still shut too. The ventricle relaxes with nothing coming in or going out, so its pressure falls steeply while its volume stays flat at its lowest: <dfn data-part="ivr">isovolumic relaxation</dfn>. It ends when the ventricle's pressure drops below the atrium's and the mitral valve opens.</p>
+    </article>
+    <article data-step="11" data-step-title="Filling: fast, then slow, then a top-up" data-kind="filling" hidden>
+      <p class="eyebrow">Phase by phase</p>
+      <h2 tabindex="-1">Filling: fast, then slow, then a top-up</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">When the mitral valve opens, blood that piled up in the atrium during the squeeze rushes in: <dfn data-part="rapid">rapid filling</dfn>. Then the pressures even out and filling slows to a trickle: <dfn data-part="slow">slow filling</dfn>. Last, the atrium squeezes, <dfn data-part="kick">atrial contraction</dfn>: a bump in atrial pressure and a final top-up, about a fifth of the filling at rest. The graph starts each beat with it.</p>
+    </article>
+    <article data-step="12" data-step-title="One beat, every event" data-kind="whole" hidden>
+      <p class="eyebrow">Phase by phase</p>
+      <h2 tabindex="-1">One beat, every event</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Put together, one beat runs: atrial contraction, mitral valve shuts, isovolumic contraction, aortic valve opens, ejection, aortic valve shuts, isovolumic relaxation, mitral valve opens, filling. Every valve event sits where two pressure curves cross. This time plot is called a <dfn>Wiggers diagram</dfn>. Drawn as pressure against volume instead, the same beat becomes the loop of <a href="/lab/pressure-volume-loop/">Lesson 1</a>.</p>
+    </article>
+    <article data-step="13" data-step-title="A faster heart rate: diastole shrinks most" data-kind="fast" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">A faster heart rate: diastole shrinks most</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn>Heart rate</dfn> is the number of beats in a minute. When it rises, each beat gets shorter, but unevenly: in this model a much faster rate cuts systole by a quarter and diastole by half. Slow filling goes first, then part of rapid filling and of the atrium's top-up, so the ventricle starts each squeeze less full and pumps less per beat. More beats a minute still raise the total pumped.</p>
+    </article>
+    <article data-step="14" data-step-title="A higher afterload" data-kind="afterload" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">A higher afterload</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn>Afterload</dfn> is the pressure the ventricle must push against to eject blood, set mostly by the pressure in the aorta. Raise it and the ventricle must build more pressure before the aortic valve opens, so isovolumic contraction lasts a little longer and ejection a little less. In this single beat it stops ejecting at a larger volume: more is left behind and less is pumped, as the loop of Lesson 1 shows.</p>
+    </article>
+    <article data-step="15" data-step-title="A lower preload" data-kind="preload" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">A lower preload</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn>Preload</dfn> is how much the ventricle is stretched by filling before it squeezes. Lower it, for example after losing blood, and less blood waits in the atrium: atrial and filling pressures sit lower, the ventricle fills less, and a less stretched ventricle pumps less per beat. Aortic pressure falls too. The valve events stay at about the same moments.</p>
+    </article>
+    <article data-step="16" data-step-title="Atrial contraction lost" data-kind="noatrial" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Atrial contraction lost</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">In <dfn>atrial fibrillation</dfn> the atria quiver instead of squeezing, so atrial contraction is lost; the rhythm also turns irregular, which this model leaves out. The bump in atrial pressure disappears, and so does the last top-up of filling, so the ventricle starts its squeeze less full and pumps less per beat. At rest the loss is often hardly noticed; it matters more during exercise.</p>
+    </article>
+
+    <div class="step-nav">
+      <button type="button" data-step-back disabled>← Back</button>
+      <span data-step-progress aria-live="polite">Step 1 of 16</span>
+      <button type="button" data-step-next>Next →</button>
+    </div>
+    <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. The graphs come from an illustrative teaching model; reference values are in the Clinical values tab.</p>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></section>
+
+  <section id="summary" role="tabpanel" aria-labelledby="tab-summary" hidden></section>
+
+  <section id="clinical" role="tabpanel" aria-labelledby="tab-clinical" hidden>
+    <h2>Reference values, beside the model.</h2>
+    <p id="disclaimer" class="disclaimer">Loading reference values…</p>
+    <div class="cv-top">
+      <div id="clinical-visual" class="visual"></div>
+      <div class="cv-controls">
+        <div>
+          <label for="clinical-state">Show a state</label>
+          <select id="clinical-state"><option value="normal">Normal resting beat</option></select>
+        </div>
+        <div>
+          <label for="clinical-hr">Heart rate (model) <output id="clinical-hr-label" for="clinical-hr"></output></label>
+          <input id="clinical-hr" type="range" min="50" max="150" step="2">
+        </div>
+        <div>
+          <button type="button" id="clinical-reset">Back to the normal beat</button>
+        </div>
+      </div>
+    </div>
+    <p id="state-summary" class="state-summary" aria-live="polite">Normal resting beat.</p>
+    <details class="lx-fine">
+      <summary>What the cited sections say about this state</summary>
+      <div id="state-evidence" class="model-note"></div>
+    </details>
+    <details class="lx-fine">
+      <summary>How to read these bars</summary>
+      <p>Grey-blue bands are the cited typical adult ranges; a black tick is a single cited typical value. The blue line is the lesson's teaching model: at its normal setting it sits on each cited value, and it moves when you pick a state here or change the settings in Explore freely. Its numbers are illustrative, never patient values, and these references are not decision rules. Each row names the textbook chapter and section it comes from. Only values whose cited location has been checked are listed; the model's volumes and pressures are its own illustrative settings, printed in Explore freely, not reference values. Only states with cited directions can be picked here; the lesson's other changes are in its last steps and in Explore freely. An arrow shows only where the cited section states the direction; a value without one shows the model's own direction instead.</p>
+    </details>
+    <div id="value-rows"></div>
+    <h3>Sources</h3>
+    <ul id="sources"></ul>
+    <p id="load-error" class="load-error" hidden></p>
+  </section>
+
+  <section id="explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
+    <h2>Change the beat. Watch the timing move.</h2>
+    <p class="model-intro">An illustrative teaching model of one beat of the left heart. Change the rate, the filling, the pressure the ventricle pushes against, and whether the atrium squeezes, and see every curve redrawn over a dashed grey ghost of the normal beat. The numbers under it are the model's own.</p>
+    <div class="explore-grid">
+      <div id="explore-visual" class="visual"></div>
+      <div class="controls">
+        <fieldset>
+          <legend>The beat</legend>
+          <label for="hr">Heart rate <output id="hr-out" for="hr"></output></label>
+          <input id="hr" type="range" min="50" max="150" step="2">
+          <label for="preload">Preload (filling) <output id="preload-out" for="preload"></output></label>
+          <input id="preload" type="range" min="70" max="115" step="5" value="100">
+          <label for="afterload">Afterload (aortic pressure) <output id="afterload-out" for="afterload"></output></label>
+          <input id="afterload" type="range" min="80" max="140" step="5" value="100">
+          <label class="check"><input id="atrial" type="checkbox" checked> The atrium squeezes</label>
+        </fieldset>
+        <button type="button" id="reset">Reset to normal</button>
+      </div>
+    </div>
+    <p id="model-results" class="model-results" aria-live="polite"></p>
+    <details>
+      <summary>How this teaching model works</summary>
+      <p>The normal beat's rate, volumes, pressures and phase lengths, and the sizes of the curves' bumps, are illustrative model settings kept in the Clinical values data file; only the rate, the beat's length and systole's share are reference values. Each beat starts as the atrium squeezes, then runs through isovolumic contraction, ejection, isovolumic relaxation and filling.</p>
+      <p>Systole is isovolumic contraction plus ejection. A faster rate shortens it a little and diastole a lot. Filling slows as the ventricle fills, so a short diastole loses the slow part first; the atrium's squeeze gets a shorter slot too.</p>
+      <p>What fills in diastole is what leaves in systole. Preload scales how full the ventricle can get. Aortic pressure follows the blood pumped per minute and the afterload setting; the higher the pressure at the end of ejection, the more blood stays behind. Isovolumic contraction lasts until the ventricle's pressure reaches the aorta's, so a higher aortic pressure lengthens it.</p>
+      <p>The model has no nerves, hormones or kidneys, so nothing compensates: it shows one steady beat at each setting, not what the body would do next.</p>
+    </details>
+  </section>
+
+  <footer>Lesson 40 of The Lab · Added 2026-12-13 · <a href="/lab/">All lessons</a></footer>
+</main>
+</body>
+</html>
