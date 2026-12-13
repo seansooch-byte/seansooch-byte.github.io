@@ -905,5 +905,20 @@
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
     }
+  },
+  {
+    "slug": "cardiac-cycle-wiggers",
+    "title": "The Cardiac Cycle in Time",
+    "date": "2026-12-13",
+    "description": "One heartbeat drawn against time: atrial, ventricular and aortic pressure, ventricular volume, and the moments the valves open and shut.",
+    "category": "medicine",
+    "builder": {
+      "tool": "Claude Code",
+      "model": "claude-opus-5-5"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]

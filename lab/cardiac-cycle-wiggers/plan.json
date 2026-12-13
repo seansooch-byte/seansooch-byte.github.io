@@ -1,0 +1,208 @@
+{
+  "minutes": 26,
+  "prerequisites": ["pressure-volume-loop", "frank-starling-cardiac-output"],
+  "objectives": [
+    "Trace one beat in order: atrial contraction, the four valve events and the phases between them.",
+    "Explain why each valve opens and shuts, from where two pressure curves cross.",
+    "Read end-diastolic volume, end-systolic volume and stroke volume from the volume curve, and name what each phase of filling adds.",
+    "Predict how a faster heart rate, a higher afterload, a lower preload and lost atrial contraction change the timing, the pressures and the volumes."
+  ],
+  "checks": {
+    "fast": {
+      "prompt": "The heart speeds up. Systole can shorten only a little, so most of the time saved comes out of diastole, when the ventricle fills. What happens to each beat?",
+      "choices": [
+        "The beat is shorter, mostly in diastole, so the ventricle starts each squeeze less full",
+        "Systole and diastole shorten equally, so filling is unchanged",
+        "Diastole grows longer to give the ventricle more time to fill",
+        "Only systole shortens, so the ventricle fills more than before"
+      ],
+      "answer": 0,
+      "why": "Diastole loses far more time than systole: in this model systole shortens by a quarter and diastole by half. The slow part of filling goes first, then part of rapid filling and of the atrium's top-up, so each beat starts less full and pumps less, even though more beats a minute still raise the total pumped."
+    },
+    "afterload": {
+      "prompt": "The pressure in the aorta is raised, so the ventricle must push harder before the aortic valve will open. The muscle squeezes no harder than before. What happens in this beat?",
+      "choices": [
+        "The aortic valve opens later and more blood is left in the ventricle when ejection ends",
+        "The aortic valve opens earlier and the ventricle empties further",
+        "Nothing changes in timing; only the aorta's curve moves up",
+        "The mitral valve stays open longer, so the ventricle fills more"
+      ],
+      "answer": 0,
+      "why": "The aortic valve opens only once the ventricle's pressure passes the aorta's, so a higher aortic pressure lengthens isovolumic contraction and delays the opening. Ejection stops at a larger volume: more is left behind and the stroke volume falls, as in the loop of Lesson 1."
+    },
+    "preload": {
+      "prompt": "Less blood is waiting to fill the ventricle, for example after blood loss, so atrial pressure is lower. What happens to the ventricle's volume curve?",
+      "choices": [
+        "It fills to a lower level and falls by less, so each beat pumps less",
+        "It fills to the same level, because the valves open at the same times",
+        "It fills higher, because the ventricle relaxes more",
+        "It stops at a higher end-systolic volume while filling is unchanged"
+      ],
+      "answer": 0,
+      "why": "Lower preload means less filling: the end-diastolic volume falls, and a less stretched ventricle pumps less per beat, so the stroke volume falls too. The valve events stay at about the same moments, because timing is set mostly by the rate and by the aorta's pressure."
+    },
+    "noatrial": {
+      "prompt": "In atrial fibrillation the atria quiver and no longer squeeze. Which part of the beat is lost?",
+      "choices": [
+        "The bump in atrial pressure and the last top-up of filling just before the ventricle squeezes",
+        "Rapid filling just after the mitral valve opens",
+        "Isovolumic contraction, so the aortic valve opens at once",
+        "The dicrotic notch on the aorta's curve"
+      ],
+      "answer": 0,
+      "why": "Atrial contraction makes the bump in atrial pressure and adds the final top-up, about a fifth of the filling at rest. Without it the ventricle starts its squeeze less full and pumps less. Rapid filling depends on the mitral valve opening, not on the atrium's squeeze, so it stays."
+    }
+  },
+  "quiz": [
+    {
+      "id": "after-mitral-closure",
+      "objective": 1,
+      "step": "ivc",
+      "stem": "The mitral valve has just shut at the start of systole. What happens next?",
+      "choices": [
+        "Isovolumic contraction: pressure rises steeply with both valves shut",
+        "Ejection begins at once, because the ventricle is full",
+        "Rapid filling, as blood rushes in from the atrium",
+        "Isovolumic relaxation: pressure falls with both valves shut"
+      ],
+      "answer": 0,
+      "why": "After the mitral valve shuts, the aortic valve stays shut until the ventricle's pressure passes the aorta's, so the ventricle squeezes a sealed chamber. Ejection comes only after that; isovolumic relaxation is the matching phase at the end of systole."
+    },
+    {
+      "id": "order-of-events",
+      "objective": 1,
+      "step": "whole",
+      "stem": "Which order of valve events is right, starting when the ventricle begins to squeeze?",
+      "choices": [
+        "Mitral shuts, aortic opens, aortic shuts, mitral opens",
+        "Aortic opens, mitral shuts, mitral opens, aortic shuts",
+        "Mitral shuts, aortic shuts, aortic opens, mitral opens",
+        "Mitral opens, aortic opens, mitral shuts, aortic shuts"
+      ],
+      "answer": 0,
+      "why": "The inflow valve shuts before the outflow valve opens, and the outflow valve shuts before the inflow valve opens again. That is why the two isovolumic phases exist: in each, both valves are shut."
+    },
+    {
+      "id": "aortic-opens",
+      "objective": 2,
+      "step": "aorticvalve",
+      "stem": "What opens the aortic valve?",
+      "choices": [
+        "The ventricle's pressure rising above the aorta's",
+        "A muscle in the valve that contracts with the ventricle",
+        "The mitral valve shutting, which pulls it open",
+        "The ventricle's volume reaching its highest point"
+      ],
+      "answer": 0,
+      "why": "Valves have no muscle of their own: blood pressure pushes them. The aortic valve opens when the ventricle's pressure is higher than the aorta's and shuts when it falls back below. The ventricle is fullest earlier, at the start of isovolumic contraction, while the valve is still shut."
+    },
+    {
+      "id": "mitral-opens",
+      "objective": 2,
+      "step": "atrial",
+      "stem": "On the close-up of low pressures, where does the mitral valve open?",
+      "choices": [
+        "Where the relaxing ventricle's pressure falls below the atrium's",
+        "Where the ventricle's pressure rises above the atrium's",
+        "At the dicrotic notch on the aorta's curve",
+        "At the top of the bump made by atrial contraction"
+      ],
+      "answer": 0,
+      "why": "The mitral valve opens when the pressure behind it, in the atrium, is higher than the pressure ahead, in the ventricle. That happens as the ventricle relaxes and its pressure drops below the atrium's. Where the ventricle rises above the atrium, the valve shuts."
+    },
+    {
+      "id": "dicrotic-notch",
+      "objective": 2,
+      "step": "aorticvalve",
+      "stem": "The small dip in the aorta's pressure curve, the dicrotic notch, marks which moment?",
+      "choices": [
+        "The aortic valve shutting",
+        "The aortic valve opening",
+        "The mitral valve opening",
+        "The atrium starting to squeeze"
+      ],
+      "answer": 0,
+      "why": "As the ventricle's pressure falls below the aorta's, blood briefly swings back against the aortic valve as it snaps shut, leaving a small dip. The valve opens earlier, where the aorta's curve starts to rise."
+    },
+    {
+      "id": "stroke-volume",
+      "objective": 3,
+      "step": "volume",
+      "stem": "How do you read the stroke volume from the volume curve?",
+      "choices": [
+        "End-diastolic volume minus end-systolic volume",
+        "The end-diastolic volume alone",
+        "The end-systolic volume alone",
+        "The volume added during atrial contraction"
+      ],
+      "answer": 0,
+      "why": "The stroke volume is the blood pushed out by one beat: the ventricle's fullest volume, at the end of filling, minus what is left when ejection ends. The ventricle never empties completely, so the end-diastolic volume alone overstates it."
+    },
+    {
+      "id": "most-filling",
+      "objective": 3,
+      "step": "filling",
+      "stem": "In a resting heart, when does most of the ventricle's filling happen?",
+      "choices": [
+        "Early in diastole, in rapid filling just after the mitral valve opens",
+        "In the middle of diastole, during slow filling",
+        "At the end of diastole, during atrial contraction",
+        "During isovolumic relaxation, while both valves are shut"
+      ],
+      "answer": 0,
+      "why": "Blood that piled up in the atrium during systole rushes in as soon as the mitral valve opens. Slow filling adds little, and atrial contraction adds the last fifth or so. No blood enters while both valves are shut."
+    },
+    {
+      "id": "fast-diastole",
+      "objective": 4,
+      "step": "fast",
+      "stem": "A person's heart rate rises a lot during exercise. Which part of each beat shortens the most?",
+      "choices": [
+        "Diastole",
+        "Systole",
+        "Both by the same share",
+        "Neither: only the number of beats changes"
+      ],
+      "answer": 0,
+      "why": "Systole shortens only a little, so most of the time saved comes out of diastole. In this model a much faster rate cuts systole by a quarter and diastole by half, which is why very fast rates leave less time to fill."
+    },
+    {
+      "id": "afterload-esv",
+      "objective": 4,
+      "step": "afterload",
+      "stem": "A drug narrows the small arteries, raising the pressure in the aorta, and the muscle squeezes no harder. In that beat, what happens to the end-systolic volume?",
+      "choices": [
+        "It rises: more blood is left behind",
+        "It falls: the ventricle empties further",
+        "It stays the same, because filling is unchanged",
+        "It falls to zero, because the ventricle squeezes longer"
+      ],
+      "answer": 0,
+      "why": "With a higher aortic pressure the ventricle stops ejecting at a larger volume, so more is left behind and less is pumped. The aortic valve also opens a little later, after a longer isovolumic contraction."
+    },
+    {
+      "id": "af-top-up",
+      "objective": 4,
+      "step": "noatrial",
+      "stem": "A patient develops atrial fibrillation. On the volume curve, what is missing?",
+      "choices": [
+        "The last small rise just before the ventricle squeezes",
+        "The steep fall during ejection",
+        "The flat stretch of isovolumic relaxation",
+        "The fast rise just after the mitral valve opens"
+      ],
+      "answer": 0,
+      "why": "Atrial contraction gives the final top-up of filling, just before the mitral valve shuts. In atrial fibrillation the atria only quiver, so that rise is lost and the ventricle starts its squeeze less full. Rapid filling, after the mitral valve opens, does not depend on the atrium's squeeze."
+    }
+  ],
+  "takeaways": [
+    "One beat runs: atrial contraction, mitral valve shuts, isovolumic contraction, aortic valve opens, ejection, aortic valve shuts, isovolumic relaxation, mitral valve opens, filling.",
+    "Valves have no muscle: each opens when the pressure behind it is higher than the pressure ahead and shuts when that reverses, so every valve event sits where two pressure curves cross.",
+    "In the two isovolumic phases both valves are shut: pressure shoots up or drops while volume stays flat.",
+    "The aorta's pressure only sags between beats; the dicrotic notch on its curve marks the aortic valve shutting.",
+    "Stroke volume is end-diastolic volume minus end-systolic volume; most of it leaves early in ejection, and most filling happens just after the mitral valve opens, with atrial contraction adding a last top-up.",
+    "A faster rate shortens diastole far more than systole, so each beat fills less, though more beats still raise the total pumped.",
+    "A higher afterload delays aortic valve opening and leaves more blood behind; a lower preload fills and pumps less with little change in timing.",
+    "Losing atrial contraction, as in atrial fibrillation, removes the atrial pressure bump and the last top-up of filling."
+  ]
+}

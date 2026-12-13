@@ -1,0 +1,4 @@
+/* Lesson 40: only what this lesson's own pictures and tabs need. Everything else is /lab/kit/kit.css. */
+#state-evidence p{margin:6px 0}
+#state-evidence span{color:var(--muted)}
+.controls label.check{display:flex;align-items:center;gap:8px;margin-top:14px}
