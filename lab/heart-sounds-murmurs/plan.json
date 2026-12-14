@@ -1,0 +1,220 @@
+{
+  "minutes": 24,
+  "prerequisites": ["frank-starling-cardiac-output", "cardiac-cycle-wiggers"],
+  "objectives": [
+    "Explain which valves shut to make the first and second heart sounds, and why the gap after S2 is the longer one at rest.",
+    "Tell a systolic murmur from a diastolic one on a sound trace, and name its shape: crescendo-decrescendo, holosystolic or decrescendo.",
+    "Name the four listening areas on the chest and the valve best heard at each.",
+    "Predict the murmur made by a narrowed valve, a leaking valve and extra flow across a normal valve.",
+    "Predict how a change in preload or afterload, and breathing in, make a murmur louder or softer."
+  ],
+  "checks": {
+    "stenosis": {
+      "prompt": "A stiff, thickened aortic valve can open only part of the way, so blood must squeeze through a smaller opening while the ventricle pushes it out in systole. What do you hear?",
+      "choices": [
+        "A murmur between S1 and S2 that grows louder, then softer",
+        "A murmur between S2 and the next S1",
+        "No murmur, because the same amount of blood still gets through",
+        "A louder S1 and nothing else"
+      ],
+      "answer": 0,
+      "why": "Forcing blood through a smaller opening makes it faster, and fast flow turns turbulent: that turbulence is the murmur. The aortic valve is open only during systole, and outflow builds then fades, so the murmur sits between S1 and S2 and is crescendo-decrescendo."
+    },
+    "regurgitation": {
+      "prompt": "A mitral valve no longer shuts fully. Through all of systole the ventricle's pressure is far above the atrium's, from the moment the valve should shut until the ventricle relaxes. When is the murmur heard, and what shape is it?",
+      "choices": [
+        "From S1 right through to S2, at about the same loudness",
+        "Only in the middle of systole, louder then softer",
+        "Only in diastole, as blood flows back into the ventricle",
+        "Not at all, because a leak backward makes no sound"
+      ],
+      "answer": 0,
+      "why": "The leak is driven by the pressure difference across the shut valve, and that difference is high from the start of systole to its end. So blood jets back the whole time and the murmur lasts from S1 to S2: holosystolic, a word for its timing. With a push that stays this steady, as in this lesson's model, its loudness stays about level too."
+    },
+    "highflow": {
+      "prompt": "During a fever the heart pumps more blood than usual each minute, so more blood moves across valves that are healthy. What can a stethoscope pick up?",
+      "choices": [
+        "A soft, short murmur early in systole",
+        "Nothing, because healthy valves never make a murmur",
+        "A loud murmur through all of diastole",
+        "S2 disappears"
+      ],
+      "answer": 0,
+      "why": "More blood through the same opening moves faster, so the fastest part of ejection can turn turbulent even across a normal valve. It is soft and short because only the peak of the outflow passes the speed at which flow swirls."
+    },
+    "loading": {
+      "prompt": "A patient with a stenosis murmur stands up quickly. Less blood returns to the heart, so the ventricle fills less and ejects less through the narrow valve. What happens to the murmur?",
+      "choices": [
+        "It gets softer",
+        "It gets louder",
+        "It moves into diastole",
+        "It stays exactly the same"
+      ],
+      "answer": 0,
+      "why": "A stenosis murmur comes from blood driven through the narrow valve. Less filling (lower preload) means less blood ejected, more slowly, so there is less turbulence and the murmur softens. More filling does the opposite."
+    },
+    "inspiration": {
+      "prompt": "Breathing in draws more blood back into the right side of the heart. A patient has a leaky tricuspid valve and a leaky mitral valve. Which murmur grows as they breathe in?",
+      "choices": [
+        "The tricuspid one",
+        "The mitral one",
+        "Both, by the same amount",
+        "Neither, because breathing does not reach the heart"
+      ],
+      "answer": 0,
+      "why": "The tricuspid valve is on the right side, which gets the extra blood when you breathe in, so more blood leaks back through it and its murmur grows. The mitral valve is on the left, whose filling changes little at that moment."
+    }
+  },
+  "quiz": [
+    {
+      "id": "first-sound",
+      "objective": 1,
+      "step": "s1",
+      "stem": "What makes the first heart sound, S1?",
+      "choices": [
+        "The mitral and tricuspid valves shutting as the ventricles begin to squeeze",
+        "The aortic and pulmonary valves opening as blood is pushed out",
+        "The aortic and pulmonary valves shutting as the ventricles relax",
+        "The atria squeezing blood into the ventricles"
+      ],
+      "answer": 0,
+      "why": "S1 comes from the atrioventricular valves, the mitral and tricuspid, shutting as the ventricles' pressure rises above the atria's. The vibration after they shut is the sound. Valves opening make no normal sound; the semilunar valves shutting make S2."
+    },
+    {
+      "id": "the-long-gap",
+      "objective": 1,
+      "step": "beat",
+      "stem": "At a resting heart rate, which gap is longer, and what are the ventricles doing in it?",
+      "choices": [
+        "S2 to the next S1: the ventricles relax and fill (diastole)",
+        "S1 to S2: the ventricles squeeze (systole)",
+        "Both gaps are always equal",
+        "S2 to the next S1: the ventricles squeeze (systole)"
+      ],
+      "answer": 0,
+      "why": "Systole runs from S1 to S2 and diastole from S2 to the next S1. At rest diastole is about three fifths of the beat, so the sounds come as lub-dub, then a pause. The gaps grow more alike as the rate rises."
+    },
+    {
+      "id": "when-is-it",
+      "objective": 2,
+      "step": "timing",
+      "stem": "A murmur is heard in the gap that starts with S1 and ends with S2. What kind is it?",
+      "choices": [
+        "A systolic murmur, heard while the ventricles squeeze",
+        "A diastolic murmur, heard while the ventricles fill",
+        "A third heart sound",
+        "A normal part of S1"
+      ],
+      "answer": 0,
+      "why": "The gap from S1 to S2 is systole, so a murmur there is systolic. A diastolic murmur sits in the other gap, from S2 to the next S1."
+    },
+    {
+      "id": "whole-systole",
+      "objective": 2,
+      "step": "shape",
+      "stem": "A murmur starts with S1 and lasts all the way to S2, filling the whole of systole. Which word describes it?",
+      "choices": [
+        "Holosystolic",
+        "Crescendo-decrescendo",
+        "Decrescendo",
+        "Mid-diastolic"
+      ],
+      "answer": 0,
+      "why": "Holosystolic is a timing word: the murmur lasts through all of systole, from S1 to S2, whatever its loudness does. A leak pushed by a pressure difference that stays high gives one, about level in this lesson's model. Crescendo-decrescendo grows then fades, usually starting after S1 and ending before S2; decrescendo starts loud and fades."
+    },
+    {
+      "id": "mitral-area",
+      "objective": 3,
+      "step": "areas",
+      "stem": "Where on the chest is the mitral area, where the mitral valve is best heard?",
+      "choices": [
+        "At the apex, the heart's lower tip, low on the left of the chest",
+        "Right of the breastbone, in the gap below the second rib",
+        "Left of the breastbone, in the gap below the second rib",
+        "Low on the left edge of the breastbone"
+      ],
+      "answer": 0,
+      "why": "The mitral area is at the apex. Right of the breastbone in the gap below the second rib is the aortic area, the same spot on the left is the pulmonary area, and low on the breastbone's left edge is the tricuspid area."
+    },
+    {
+      "id": "stiff-aortic",
+      "objective": 4,
+      "step": "stenosis",
+      "stem": "An older patient's aortic valve has become stiff and narrowed, so it no longer opens fully. Which murmur fits?",
+      "choices": [
+        "Systolic, louder then softer, loudest right of the breastbone at the top",
+        "Holosystolic, loudest at the apex",
+        "Diastolic, starting loud at S2 and fading",
+        "None, because the valve still shuts properly"
+      ],
+      "answer": 0,
+      "why": "A narrowed aortic valve makes blood speed through it while it is open, in systole, and outflow builds then fades: a crescendo-decrescendo systolic murmur, best heard at the aortic area. A holosystolic murmur at the apex fits a leaky mitral valve; a fading murmur from S2 fits a leaky aortic valve."
+    },
+    {
+      "id": "leaky-mitral",
+      "objective": 4,
+      "step": "regurgitation",
+      "stem": "A mitral valve fails to close fully. When is its murmur heard?",
+      "choices": [
+        "From S1 right through to S2, while the ventricle squeezes",
+        "Only between S2 and the next S1",
+        "Only just before S1, when the atrium squeezes",
+        "Only in the middle of systole"
+      ],
+      "answer": 0,
+      "why": "A shut mitral valve should hold back the ventricle's pressure all through systole. If it leaks, blood jets back into the atrium from the moment it should shut until the ventricle relaxes, so the murmur runs from S1 to S2."
+    },
+    {
+      "id": "pregnancy-murmur",
+      "objective": 4,
+      "step": "highflow",
+      "stem": "A pregnant patient has a soft, short murmur early in systole. An ultrasound of the heart shows normal valves. What best explains it?",
+      "choices": [
+        "More blood than usual crossing normal valves, so the fastest flow turns turbulent",
+        "A narrowed valve that the ultrasound missed",
+        "Blood leaking back through the mitral valve",
+        "A longer second heart sound"
+      ],
+      "answer": 0,
+      "why": "Pregnancy raises the amount of blood the heart pumps. Extra flow through a normal opening is faster, and at the peak of ejection it can swirl: a flow murmur, with no damage to any valve. Assuming every murmur means a damaged valve is the trap."
+    },
+    {
+      "id": "straining",
+      "objective": 5,
+      "step": "loading",
+      "stem": "A patient with a narrowed aortic valve strains, as if lifting something heavy, so less blood returns to the heart for a few beats. What happens to the murmur?",
+      "choices": [
+        "It softens, because less blood is driven through the narrow valve",
+        "It grows louder, because the heart works harder",
+        "It moves into diastole",
+        "It stops completely, because the valve closes"
+      ],
+      "answer": 0,
+      "why": "Straining lowers preload, how full the ventricle is before it squeezes. Less filling means less blood ejected through the narrowed valve, less turbulence and a softer murmur."
+    },
+    {
+      "id": "breath-in",
+      "objective": 5,
+      "step": "inspiration",
+      "stem": "A murmur gets louder every time the patient breathes in. Which side of the heart does it most likely come from?",
+      "choices": [
+        "The right side: the tricuspid or pulmonary valve",
+        "The left side: the mitral or aortic valve",
+        "Either side equally",
+        "Neither: breathing changes only the lungs' sounds"
+      ],
+      "answer": 0,
+      "why": "Breathing in lowers the pressure in the chest and draws more blood into the right heart, so more crosses the tricuspid and pulmonary valves and their murmurs grow. The left heart's filling changes little at that moment."
+    }
+  ],
+  "takeaways": [
+    "S1, the lub, is the mitral and tricuspid valves shutting as the ventricles begin to squeeze; S2, the dub, is the aortic and pulmonary valves shutting as they relax.",
+    "Systole runs from S1 to S2 and diastole from S2 to the next S1; at rest diastole is the longer gap, so the sounds come as lub-dub, pause.",
+    "A murmur is turbulence: blood swirling instead of sliding in smooth layers, because it is forced fast through a narrow gap or there is more of it than usual.",
+    "Describe a murmur by its timing (systolic or diastolic), its shape (crescendo-decrescendo, holosystolic, decrescendo), where it is loudest and how loud it is.",
+    "The aortic and pulmonary areas sit either side of the breastbone in the gap below the second rib; the tricuspid area is low on its left edge; the mitral area is at the apex. Many murmurs are loudest at their valve's area, but a leaky aortic valve is usually loudest low on the breastbone's left edge.",
+    "A narrowed valve murmurs while it is open, and a leaky valve while it is shut: a narrowed aortic valve makes a crescendo-decrescendo systolic murmur, a leaky mitral valve a holosystolic one.",
+    "Extra flow across a normal valve, as in fever, anemia, pregnancy or exercise, can make a soft, short systolic flow murmur.",
+    "Most murmurs grow with more blood driven through them: less preload softens a stenosis murmur, more afterload makes a leaky mitral one louder, and breathing in makes right-sided murmurs louder."
+  ]
+}

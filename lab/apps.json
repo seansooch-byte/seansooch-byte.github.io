@@ -920,5 +920,20 @@
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
     }
+  },
+  {
+    "slug": "heart-sounds-murmurs",
+    "title": "Heart Sounds and Murmurs",
+    "date": "2026-12-14",
+    "description": "Where the first and second heart sounds come from, and how the timing and shape of a murmur, and where it is loudest, point to a valve.",
+    "category": "medicine",
+    "builder": {
+      "tool": "Claude Code",
+      "model": "claude-opus-5-5"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]

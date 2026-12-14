@@ -1,0 +1,55 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "about": "Reference values: the resting heart rate, the length of one beat and systole's share of it (Guyton and Hall chapter 9, the same rows and locations as Lesson 40, The Cardiac Cycle in Time), and how long the first and second heart sounds last (Guyton and Hall 12th edition, chapter 23, quoted). The clinical scale used to grade a murmur's loudness is not given here, so the lesson names grading without its numbers. Murmurs have no reference range, so no murmur loudness is shown as a reference value: the murmurs, their shapes and their loudness are the teaching model's own, in model units. Everything in modelBaseline is an illustrative setting of the teaching model, not a reference value, and is labelled as such on the page.",
+  "modelBaseline": {
+    "about": "Illustrative settings of the teaching model: one resting beat. hr is beats/min; systole, ivc (isovolumic contraction), ivr (isovolumic relaxation), atrialDur (the atrium's squeeze), s1Dur and s2Dur are seconds. hr, systole, ivc, ivr and atrialDur are the settings Lesson 40's model uses, so the two lessons time a beat the same way; hr and systole sit on the cited heart rate and systole's cited share of the beat, and s1Dur and s2Dur on the cited lengths of the two sounds.",
+    "hr": 72, "systole": 0.3333, "ivc": 0.03, "ivr": 0.05, "atrialDur": 0.1, "s1Dur": 0.14, "s2Dur": 0.11,
+    "scenarios": {
+      "about": "The settings each 'What changes it' step applies to the model. severity is 0 (healthy) to 1 (the most severe the model draws); flow, preload and afterload are ratios to normal; breath is 0 (breathing out) to 1 (a full breath in). Used by the lesson's steps and Explore freely only: no cited state with directions exists for them, so they are not offered in Clinical values.",
+      "stenosis": { "label": "Stenosis of the aortic valve", "settings": { "valve": "aortic", "lesion": "stenosis", "severity": 0.65 } },
+      "regurgitation": { "label": "Regurgitation through the mitral valve", "settings": { "valve": "mitral", "lesion": "regurgitation", "severity": 0.65 } },
+      "highflow": { "label": "High flow across normal valves", "settings": { "flow": 1.6 } },
+      "lowPreload": { "label": "Aortic stenosis, preload lowered", "settings": { "valve": "aortic", "lesion": "stenosis", "severity": 0.65, "preload": 0.75 } },
+      "highAfterload": { "label": "Mitral regurgitation, afterload raised", "settings": { "valve": "mitral", "lesion": "regurgitation", "severity": 0.65, "afterload": 1.4 } },
+      "inspiration": { "label": "Tricuspid regurgitation, breathing in", "settings": { "valve": "tricuspid", "lesion": "regurgitation", "severity": 0.65, "breath": 1 } }
+    }
+  },
+  "sources": {
+    "guyton": "Hall JE, Hall ME. Guyton and Hall Textbook of Medical Physiology. 14th edition. Philadelphia: Elsevier; 2021.",
+    "guyton12": "Hall JE. Guyton and Hall Textbook of Medical Physiology. 12th edition. Philadelphia: Saunders Elsevier; 2011."
+  },
+  "values": [
+    { "id": "hr", "label": "Heart rate (resting)", "unit": "beats/min",
+      "low": null, "high": null, "typical": 72, "display": "about 72", "decimals": 0, "scale": [40, 160],
+      "source": "guyton", "where": "Chapter 9, Cardiac Muscle; The Heart as a Pump and Function of the Heart Valves: 'Increasing Heart Rate Decreases Duration of Cardiac Cycle' (a normal heart rate of 72 beats/min)",
+      "modelKey": "hr" },
+    { "id": "cycle", "label": "Length of one beat", "unit": "s",
+      "low": null, "high": null, "typical": 0.833, "display": "about 0.833", "decimals": 3, "scale": [0.3, 1.3],
+      "source": "guyton", "where": "Chapter 9, 'Cardiac Cycle', 'Diastole and Systole' (at 72 beats/min the cycle lasts about 0.833 second)",
+      "modelKey": "cycle", "note": "The beat's length is 1 divided by the heart rate. It runs from one S1 to the next." },
+    { "id": "systoleShare", "label": "Systole, share of the beat", "unit": "% of the beat",
+      "low": null, "high": null, "typical": 40, "display": "about 40", "decimals": 0, "scale": [25, 65],
+      "source": "guyton", "where": "Chapter 9, 'Increasing Heart Rate Decreases Duration of Cardiac Cycle' (systole is about 0.4 of the cycle at 72 beats/min)",
+      "modelKey": "systoleShare", "note": "On the sound trace, systole is the gap from S1 to S2; the rest of the beat, S2 to the next S1, is diastole." },
+    { "id": "s1Dur", "label": "First heart sound (S1), how long it lasts", "unit": "s",
+      "low": null, "high": null, "typical": 0.14, "display": "about 0.14", "decimals": 2, "scale": [0.05, 0.2],
+      "source": "guyton12", "where": "12th edition, Chapter 23, Heart Valves and Heart Sounds; Valvular and Congenital Heart Defects: 'Heart Sounds', 'Normal Heart Sounds', 'Duration and Pitch of the First and Second Heart Sounds'",
+      "excerpt": "The duration of each of the heart sounds is slightly more than 0.10 second - the first sound about 0.14 second, and the second about 0.11 second.",
+      "excerptNote": "The source's dash is written here as a hyphen.",
+      "modelKey": "s1Dur", "note": "The model draws S1 this long at every heart rate." },
+    { "id": "s2Dur", "label": "Second heart sound (S2), how long it lasts", "unit": "s",
+      "low": null, "high": null, "typical": 0.11, "display": "about 0.11", "decimals": 2, "scale": [0.05, 0.2],
+      "source": "guyton12", "where": "12th edition, Chapter 23, Heart Valves and Heart Sounds; Valvular and Congenital Heart Defects: 'Heart Sounds', 'Normal Heart Sounds', 'Duration and Pitch of the First and Second Heart Sounds'",
+      "excerpt": "The duration of each of the heart sounds is slightly more than 0.10 second - the first sound about 0.14 second, and the second about 0.11 second. The reason for the shorter second sound is that the semilunar valves are more taut than the A-V valves, so they vibrate for a shorter time than do the A-V valves.",
+      "excerptNote": "The source's dash is written here as a hyphen.",
+      "modelKey": "s2Dur", "note": "The model draws S2 this long at every heart rate." }
+  ],
+  "states": [
+    { "id": "fast", "label": "A faster heart rate (shorter diastole)", "kind": "physiologic",
+      "summary": "Each beat is shorter, and diastole loses more time than systole, so systole takes up more of the beat and the gap after S2 shrinks toward the gap before it.",
+      "context": "The cited sections give the beat's length as the reciprocal of the heart rate and state that when the rate rises, contraction shortens by a smaller percentage than relaxation, so systole takes a larger share of the cycle. Only those three directions are listed, as in Lesson 40. The cited sections give no direction for how long S1 and S2 last, so none is shown.",
+      "shifts": { "hr": "up", "cycle": "down", "systoleShare": "up" },
+      "scenario": { "hr": 120 },
+      "source": "guyton", "where": "Chapter 9, 'Cardiac Cycle': 'Diastole and Systole' (the cycle's length is the reciprocal of the heart rate) and 'Increasing Heart Rate Decreases Duration of Cardiac Cycle' (systole shortens by a smaller percentage than diastole)" }
+  ]
+}
