@@ -1,0 +1,204 @@
+{
+  "minutes": 24,
+  "prerequisites": ["pressure-volume-loop", "blood-pressure-regulation", "cell-adaptation", "cardiac-cycle-wiggers", "heart-sounds-murmurs"],
+  "objectives": [
+    "Explain how a narrowed aortic valve turns the outflow into a fast jet and forces the left ventricle to build a pressure far above the aorta's.",
+    "Explain why the ventricle thickens in concentric hypertrophy, what the thick wall costs in filling and oxygen, and why it can later fail.",
+    "Describe the slow-rising, low-volume pulse and trace it back to the narrowed valve.",
+    "Predict why widened arteries and atrial fibrillation are poorly tolerated when the aortic valve is narrowed."
+  ],
+  "checks": {
+    "obstruction": {
+      "prompt": "The cusps stiffen and the valve's opening shrinks to a small fraction of normal. The same amount of blood still has to leave the ventricle each beat. What has to change?",
+      "choices": [
+        "Blood leaves as a fast jet, and the ventricle builds a pressure far above the aorta's",
+        "The aorta's pressure rises to match the ventricle's, and the blood leaves slowly",
+        "Nothing much: the valve simply stays open a little longer at the same pressures",
+        "The ventricle squeezes more gently, because less blood can get through"
+      ],
+      "answer": 0,
+      "why": "The same blood through a smaller opening must go faster, and speeding it up takes a bigger pressure difference across the valve. So the ventricle's peak pressure climbs well above the aorta's, while the aorta's own pressure does not rise. Ejection does last a little longer, but that alone cannot carry the blood through."
+    },
+    "hypertrophy": {
+      "prompt": "For months the ventricle has had to build a much higher pressure, so its wall stress stays high. How does the heart muscle respond?",
+      "choices": [
+        "The wall thickens inward, so more muscle shares the load and wall stress comes back toward normal",
+        "The chamber stretches larger and its wall thins, so it holds more blood",
+        "The muscle shrinks, so it uses less oxygen",
+        "Nothing changes: wall stress stays high for good"
+      ],
+      "answer": 0,
+      "why": "Muscle cells under pressure add fibres side by side, so the wall thickens without the chamber growing: concentric hypertrophy. Wall stress falls with thickness, so it returns toward normal. A larger, thinner-walled chamber is the response to too much volume, not too much pressure."
+    },
+    "slowpulse": {
+      "prompt": "Blood now leaves the ventricle slowly through the narrowed valve instead of in a fast early rush. How does the pulse in the arteries change?",
+      "choices": [
+        "It rises slowly, peaks late and is small",
+        "It rises faster and higher, because the ventricle pushes harder",
+        "It does not change, because the narrowing is inside the heart",
+        "It peaks early and then collapses quickly"
+      ],
+      "answer": 0,
+      "why": "The pulse is the pressure wave the outflow sends into the arteries. A slow outflow through a narrow valve builds that wave slowly, so it peaks late and stays small. The ventricle's high pressure stays behind the valve: the arteries never see it."
+    },
+    "vasodilation": {
+      "prompt": "The arteries widen and their resistance falls. A healthy heart would answer by pumping more. Here the narrowed valve cannot open any further. What happens?",
+      "choices": [
+        "Output barely rises, so blood pressure falls, and the coronary driving pressure falls with it",
+        "Output rises enough to hold the pressure, just as in a healthy heart",
+        "Blood pressure rises, because the ventricle is already pushing hard",
+        "The heart muscle gets more blood, because the coronary arteries widen too"
+      ],
+      "answer": 0,
+      "why": "Pressure depends on output and resistance. With resistance down and output stuck behind a fixed narrowing, pressure falls. The aorta's diastolic pressure falls too, and in this lesson's simplified picture that is the main push driving blood into the left ventricle's muscle, so the thick muscle gets less push just when it needs more."
+    },
+    "afib": {
+      "prompt": "The atria stop squeezing and the heart speeds up. This thickened ventricle relied on the atrial kick for a big share of its filling. What happens?",
+      "choices": [
+        "It fills less, so each beat ejects less and output and blood pressure fall",
+        "Nothing much: most filling happens passively anyway",
+        "It fills more, because a faster rate gives more beats",
+        "Output rises, because the ventricle no longer waits for the atrium"
+      ],
+      "answer": 0,
+      "why": "The stiff ventricle fills slowly on its own and leans on the atrium's squeeze to finish. Losing the kick and losing filling time to a fast rate both cut its filling, so it ejects less each beat, and through a fixed narrowing it cannot make up the difference. In a supple ventricle the kick is only a top-up, so the loss matters less."
+    }
+  },
+  "quiz": [
+    {
+      "id": "hose",
+      "objective": 1,
+      "step": "narrow",
+      "stem": "You narrow a hose's nozzle while the same amount of water flows through it each second. What happens?",
+      "choices": [
+        "The water leaves faster, and a bigger pressure difference is needed across the nozzle",
+        "The water leaves more slowly, because the opening is smaller",
+        "The water leaves at the same speed, but less of it gets through",
+        "The pressure difference across the nozzle falls, because there is less room"
+      ],
+      "answer": 0,
+      "why": "The same flow through a smaller opening must move faster, and speeding fluid up takes more push. Less water getting through would happen only if the push stayed the same; here the flow is held, so speed and push both rise."
+    },
+    {
+      "id": "pressures-in-stenosis",
+      "objective": 1,
+      "step": "obstruction",
+      "stem": "In severe aortic stenosis, while blood is being ejected, how does the pressure inside the left ventricle compare with the aorta's?",
+      "choices": [
+        "Far higher than the aorta's",
+        "About the same as the aorta's, as in a healthy heart",
+        "Lower than the aorta's",
+        "Both are far higher than normal, and equal"
+      ],
+      "answer": 0,
+      "why": "A narrow valve needs a large pressure difference to drive blood through it as a fast jet, so the ventricle's pressure climbs well above the aorta's. The aorta's pressure is not raised: its pulse is small. A healthy open valve needs only a tiny difference."
+    },
+    {
+      "id": "fixed",
+      "objective": 1,
+      "step": "obstruction",
+      "stem": "Why is aortic stenosis called a fixed obstruction?",
+      "choices": [
+        "The stiff valve cannot open any wider when the body needs more flow",
+        "The narrowing never gets worse over the years",
+        "The valve is stuck shut and lets no blood through",
+        "The narrowing sits in the arteries, not in the heart"
+      ],
+      "answer": 0,
+      "why": "Thick, calcified cusps open only so far, whatever the demand, so output has almost no room to rise. The narrowing can still worsen over time, and blood does get through, as a fast jet."
+    },
+    {
+      "id": "why-thicken",
+      "objective": 2,
+      "step": "hypertrophy",
+      "stem": "Why does the left ventricle's wall thicken in aortic stenosis?",
+      "choices": [
+        "More muscle shares the high pressure, bringing wall stress back toward normal",
+        "It thickens to narrow the valve further",
+        "The chamber is overfilled, so the wall stretches",
+        "Thick walls relax faster, so filling improves"
+      ],
+      "answer": 0,
+      "why": "Wall stress rises with the pressure inside and falls with wall thickness. Adding fibres side by side thickens the wall and pulls stress back down. Filling actually gets harder, because a thick wall is stiff and relaxes slowly."
+    },
+    {
+      "id": "cost",
+      "objective": 2,
+      "step": "hypertrophy",
+      "stem": "Which is a cost of the thickened wall in aortic stenosis?",
+      "choices": [
+        "It is stiff, so it fills at a higher pressure, and its extra muscle needs more oxygen",
+        "It ejects blood faster, so the pulse becomes bounding",
+        "It lets blood leak back into the left atrium",
+        "It lowers the pressure the ventricle can build"
+      ],
+      "answer": 0,
+      "why": "A thick wall relaxes slowly and resists stretch, so filling needs more pressure and leans on the atrial kick. More muscle, working against a high pressure, needs more oxygen. In time the muscle can tire and fail."
+    },
+    {
+      "id": "chest-pain",
+      "objective": 2,
+      "step": "coronary",
+      "stem": "Someone with severe aortic stenosis gets chest pain on exertion although their coronary arteries are clear. What is the best explanation?",
+      "choices": [
+        "A thick wall working against high pressure needs more oxygen, while the push driving blood into it is lower",
+        "The fast jet blocks the openings of the coronary arteries",
+        "The heart muscle has stopped needing oxygen",
+        "Blood flows into the left ventricle's muscle only in systole, and systole is shorter"
+      ],
+      "answer": 0,
+      "why": "Demand rises with more muscle and more pressure. The left ventricle's muscle gets most of its blood in diastole; this lesson simplifies the push driving it to the aorta's diastolic pressure minus the pressure inside the ventricle, and a stiff ventricle's higher filling pressure eats into that gap. Some coronary flow does occur in systole, especially on the right side of the heart, but for the left ventricle the diastolic share is the larger one."
+    },
+    {
+      "id": "pulse-feel",
+      "objective": 3,
+      "step": "slowpulse",
+      "stem": "A patient's pulse at the neck feels weak and rises late after each heartbeat. Which valve problem fits best?",
+      "choices": [
+        "A narrowed aortic valve",
+        "An aortic valve that leaks backward",
+        "A healthy valve with a fever",
+        "A healthy valve in a fit athlete"
+      ],
+      "answer": 0,
+      "why": "A slow-rising, low-volume pulse is the mark of a narrowed aortic valve: blood leaves slowly, so the pressure wave builds late and stays small. A leaking aortic valve gives the opposite, a large pulse that falls away fast."
+    },
+    {
+      "id": "faint",
+      "objective": 4,
+      "step": "vasodilation",
+      "stem": "A person with severe aortic stenosis is given a drug that widens the arteries and feels faint. Why?",
+      "choices": [
+        "Output cannot rise through the fixed narrowing, so blood pressure falls",
+        "The drug narrows the aortic valve further",
+        "Blood pressure rises too high and the reflexes overcorrect",
+        "The heart rate stops, because the valve cannot open"
+      ],
+      "answer": 0,
+      "why": "Widened arteries lower resistance. A healthy heart would pump more to hold the pressure, but output is capped by the fixed valve, so blood pressure falls, and less blood reaches the brain and the heart muscle."
+    },
+    {
+      "id": "af-worse",
+      "objective": 4,
+      "step": "afib",
+      "stem": "Why does atrial fibrillation often make someone with aortic stenosis suddenly worse?",
+      "choices": [
+        "The stiff ventricle loses the atrial kick it relied on, and a fast rate shortens filling, so each beat ejects less",
+        "The quivering atria push extra blood through the narrowed valve",
+        "Atrial fibrillation opens the narrowed valve wider",
+        "The atria start to leak, raising the aorta's pressure"
+      ],
+      "answer": 0,
+      "why": "A thick, stiff ventricle depends on the atrium's squeeze for a bigger share of its filling. Without it, and with less time to fill, it fills and ejects less, and output cannot make up the loss through a fixed narrowing."
+    }
+  ],
+  "takeaways": [
+    "In aortic stenosis the cusps thicken, stiffen and calcify, so the valve's opening shrinks and cannot open wider on demand: a fixed obstruction.",
+    "The same blood through a smaller opening leaves as a fast jet, and the ventricle must build a pressure far above the aorta's to drive it.",
+    "Blood leaves slowly through the narrow valve, so the pulse in the arteries rises slowly, peaks late and stays small: a slow-rising, low-volume pulse.",
+    "The high pressure raises wall stress; the muscle adds fibres side by side, so the wall thickens inward (concentric hypertrophy) and stress comes back toward normal.",
+    "The thick wall is stiff and hungry: it fills at a higher pressure, leans on the atrial kick, and needs more oxygen, while most of its own blood arrives in diastole. In time it can fail.",
+    "Widened arteries lower resistance, but output cannot rise through a fixed narrowing, so blood pressure and the coronary driving pressure fall.",
+    "Atrial fibrillation removes the atrial kick, and a fast rate cuts filling time, so a stiff ventricle fills less and ejects less."
+  ]
+}
