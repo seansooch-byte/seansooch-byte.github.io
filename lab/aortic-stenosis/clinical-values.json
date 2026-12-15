@@ -1,0 +1,67 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "about": "Every reference value here rests on a short verbatim excerpt from an open source, quoted with the heading it sits under: OpenStax Anatomy and Physiology 2e, section 19.1 Heart Anatomy, and the StatPearls Left Ventricular Hypertrophy abstract. Only passages that could be checked word for word against a saved copy of the source are used, so rows such as jet speed, wall thickness, ventricular mass and blood pressures are not shown: the lesson's pictures and Explore freely give those as model numbers only. An arrow appears only where an excerpt names the value and its direction. Everything in modelBaseline is an illustrative setting of the teaching model, not a reference value.",
+  "modelBaseline": {
+    "about": "Illustrative settings of the teaching model: one resting beat of the left heart. They are model settings, not reference values, and none of them is shown as one. hr is beats/min; sv is mL; ps, pd, edp, atrialRise, notchDip and pushGap are mmHg (aortic peak and low point, the ventricle's filling pressure, the atrial squeeze's bump, the dip as the valve shuts, and the small push across a healthy open valve); vNormal is m/s (the jet speed through a healthy valve); bernoulli is mmHg per (m/s) squared (the simplified Bernoulli rule: extra push = bernoulli x speed squared); systole, ivc, ivr, eject, upstroke, tauFill, tauAorta and atrialDur are seconds; rwt is the wall's thickness as a share of the cavity's half-width; kick is percent of filling; heartWeight is grams. kick sits on its cited value and heartWeight on the edge the two cited ranges share. hr, systole, ivc and atrialDur are the settings Lesson 40 uses, so the lessons time a beat the same way.",
+    "hr": 72, "sv": 70, "ps": 120, "pd": 80, "edp": 6, "vNormal": 1.2, "bernoulli": 4,
+    "systole": 0.3333, "ivc": 0.03, "ivr": 0.06, "eject": 0.3, "upstroke": 0.09,
+    "tauFill": 0.08, "tauAorta": 0.35, "atrialDur": 0.1, "atrialRise": 3, "notchDip": 5, "pushGap": 3,
+    "rwt": 0.36, "kick": 20, "heartWeight": 300,
+    "scenarios": {
+      "about": "The settings each 'What changes it' step and the matching Clinical values choice apply to the model. sev (how narrowed the valve is), hyp (how far the wall has thickened), dil (how far the arteries have widened) and fail (how far the muscle has weakened) run from 0 to 1; af is 1 when the atrium no longer squeezes; hr is beats/min.",
+      "normal": { "label": "Healthy valve", "settings": { "sev": 0, "hyp": 0, "dil": 0, "fail": 0, "af": 0, "hr": 72 } },
+      "obstruction": { "label": "Narrowed valve, before the wall thickens", "settings": { "sev": 0.95, "hyp": 0, "dil": 0, "fail": 0, "af": 0, "hr": 72 } },
+      "hypertrophy": { "label": "Severe aortic stenosis, wall thickened", "settings": { "sev": 0.95, "hyp": 1, "dil": 0, "fail": 0, "af": 0, "hr": 72 } },
+      "vasodilation": { "label": "Severe aortic stenosis, arteries widened", "settings": { "sev": 0.95, "hyp": 1, "dil": 1, "fail": 0, "af": 0, "hr": 72 } },
+      "afib": { "label": "Severe aortic stenosis with atrial fibrillation", "settings": { "sev": 0.95, "hyp": 1, "dil": 0, "fail": 0, "af": 1, "hr": 100 } }
+    }
+  },
+  "sources": {
+    "openstax": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Section 19.1, Heart Anatomy.",
+    "sp-lvh": "Shams P, Pujari SH, Marwaha K. Left Ventricular Hypertrophy. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. NCBI Bookshelf, PMID 32491466 (abstract as indexed by Europe PMC)."
+  },
+  "sourceLinks": {
+    "openstax": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy"
+  },
+  "values": [
+    { "id": "kick", "label": "Atrial kick: share of filling from the atrium's squeeze", "unit": "% of filling",
+      "low": null, "high": null, "typical": 20, "display": "approximately 20", "decimals": 0, "scale": [0, 50],
+      "source": "openstax", "where": "Section 19.1 Heart Anatomy, 'Chambers and Circulation through the Heart', 'Left Atrium'",
+      "excerpt": "Most blood flows passively into the heart while both the atria and ventricles are relaxed, but toward the end of the ventricular relaxation period, the left atrium will contract, pumping blood into the ventricle. This atrial contraction accounts for approximately 20 percent of ventricular filling.",
+      "modelKey": "kick", "note": "The source gives one typical value for a healthy heart. The model's share grows as a thickened, stiff ventricle relies more on the atrium, and drops to zero with atrial fibrillation; those are the model's own." },
+    { "id": "heartWeightW", "label": "Heart weight, women", "unit": "g",
+      "low": 250, "high": 300, "typical": null, "display": "250 to 300", "decimals": 0, "scale": [200, 420],
+      "source": "openstax", "where": "Section 19.1 Heart Anatomy, 'Shape and Size of the Heart'",
+      "excerpt": "Given the size difference between most members of the sexes, the weight of a female heart is approximately 250-300 grams (9 to 11 ounces), and the weight of a male heart is approximately 300-350 grams (11 to 12 ounces).",
+      "excerptNote": "The source's en dashes are written here as hyphens.",
+      "modelKey": "heartWeight", "note": "The model starts on 300 g, the edge the two cited ranges share, and adds the left ventricle's extra muscle as its wall thickens (illustrative)." },
+    { "id": "heartWeightM", "label": "Heart weight, men", "unit": "g",
+      "low": 300, "high": 350, "typical": null, "display": "300 to 350", "decimals": 0, "scale": [200, 420],
+      "source": "openstax", "where": "Section 19.1 Heart Anatomy, 'Shape and Size of the Heart'",
+      "excerpt": "Given the size difference between most members of the sexes, the weight of a female heart is approximately 250-300 grams (9 to 11 ounces), and the weight of a male heart is approximately 300-350 grams (11 to 12 ounces).",
+      "excerptNote": "The source's en dashes are written here as hyphens.",
+      "modelKey": "heartWeight", "note": "The model has one heart, so the same marker sits on both rows." }
+  ],
+  "statesNote": "Only one state is offered: the saved, quotable passages give a direction for one displayed value (heart weight, through left ventricular mass) in one state, concentric hypertrophy from aortic stenosis. None names a direction for atrial fibrillation or vasodilation, which stay in the lesson's steps and Explore freely.",
+  "states": [
+    { "id": "as-lvh", "label": "Aortic stenosis with concentric hypertrophy", "kind": "disease",
+      "summary": "A rigid, calcifying aortic valve makes the heart work harder; the pressure overload thickens the left ventricle's wall symmetrically (concentric hypertrophy), adding left ventricular mass.",
+      "shifts": { "heartWeightW": "up", "heartWeightM": "up" },
+      "basis": "The arrows are for heart weight because the left ventricle's muscle is part of the heart's weight: the quoted definition says left ventricular hypertrophy is an increase in left ventricular mass, and the next quote places concentric hypertrophy in aortic stenosis. No quoted passage gives a direction for the atrial kick's share in this state, so that row has none.",
+      "scenario": "hypertrophy",
+      "source": "sp-lvh", "where": "StatPearls, Left Ventricular Hypertrophy, abstract (opening sentence, and the sentences on concentric and eccentric LVH)",
+      "evidence": [
+        { "source": "sp-lvh", "where": "StatPearls, Left Ventricular Hypertrophy, abstract", "excerpt": "Left ventricular hypertrophy (LVH) is a condition in which there is an increase in left ventricular mass, with or without an increase in chamber size" },
+        { "source": "sp-lvh", "where": "StatPearls, Left Ventricular Hypertrophy, abstract", "excerpt": "In concentric hypertrophy, wall thickness increases symmetrically, and the sarcomeres are added in parallel. Concentric LVH occurs in conditions of pressure overload, such as aortic stenosis." },
+        { "source": "openstax", "where": "Section 19.1 Heart Anatomy, 'Disorders of the... Heart Valves'", "excerpt": "Stenosis is a condition in which the heart valves become rigid and may calcify over time. The loss of flexibility of the valve interferes with normal function and may cause the heart to work harder to propel blood through the valve, which eventually weakens the heart." }
+      ] }
+  ],
+  "context": {
+      "label": "What the quoted sources say about aortic stenosis",
+      "evidence": [
+        { "source": "openstax", "where": "Section 19.1 Heart Anatomy, 'Disorders of the... Heart Valves'", "excerpt": "Stenosis is a condition in which the heart valves become rigid and may calcify over time. The loss of flexibility of the valve interferes with normal function and may cause the heart to work harder to propel blood through the valve, which eventually weakens the heart." },
+        { "source": "sp-lvh", "where": "StatPearls, Left Ventricular Hypertrophy, abstract", "excerpt": "In concentric hypertrophy, wall thickness increases symmetrically, and the sarcomeres are added in parallel. Concentric LVH occurs in conditions of pressure overload, such as aortic stenosis." },
+        { "source": "sp-lvh", "where": "StatPearls, Left Ventricular Hypertrophy, abstract", "excerpt": "If untreated, LVH can lead to heart failure, arrhythmias, ischemia, or stroke." }
+      ],
+      "note": "These passages describe the mechanism the model applies: a thicker left ventricular wall, which in the model also makes the heart heavier and the atrial kick's share larger. They do not state those values' directions, so no arrows are shown." }
+}
