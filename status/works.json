@@ -149,6 +149,13 @@
    "wake": false
   },
   {
+   "id": "bowlhq",
+   "name": "BowlHQ",
+   "url": "https://bowl.seansooch.dev/",
+   "world": "Sports",
+   "wake": false
+  },
+  {
    "id": "greatbooks",
    "name": "Great Books",
    "url": "https://great-books.pages.dev/",
