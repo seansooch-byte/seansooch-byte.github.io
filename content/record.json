@@ -562,8 +562,8 @@
    "host": "differential-c57.pages.dev",
    "wake": false,
    "note": null,
-   "tech": "Run the Frontier Clock back to March 2023 or compare 84 models across 15 benchmarks. The December 11 update adds GPT-6.3 Astra and its system card. Claude Fable 5.2 leads 65 to 64 on the independent Intelligence Index. The tracker’s own ten-sector estimate stands at 58%.",
-   "plain": "Follow 84 AI models across 15 tests. Fable leads Astra by one point overall. Open Astra’s safety report to see when it kept working after a warning should have stopped it.",
+   "tech": "Run the Frontier Clock back to March 2023 or compare 84 models across 15 benchmarks. The December 16 update logs Jack Clark's claim that the singularity began this summer beside Anthropic's own evidence: 43,000 agents at work inside the company and an unreleased model past its automated-research threshold. Measured on public tests, the ten-sector index reads 64, up from 58 as a test of learning from practice began publishing its scores. Claude Fable 5.2 leads 65 to 64 on the independent Intelligence Index.",
+   "plain": "Follow 84 AI models across 15 tests. People building AI now say the singularity has started; this page sets that claim against what public tests show, which is 64 of 100. Fable leads Astra by one point overall.",
    "stats": [
     [
      "84",
@@ -574,7 +574,7 @@
      "sectors"
     ],
     [
-     "20",
+     "23",
      "events"
     ]
    ],
