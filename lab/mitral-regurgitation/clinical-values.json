@@ -1,0 +1,88 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "sources": {
+    "bse": "Robinson S, Ring L, Augustine DX, Rekhraj S, Oxborough D, Harkness A, Lancellotti P, Rana B. The assessment of mitral valve disease: a guideline from the British Society of Echocardiography. Echo Research and Practice. 2021;8:G87-G136. https://doi.org/10.1530/ERP-20-0034",
+    "chamber": "Lang RM, Badano LP, Mor-Avi V, et al. Recommendations for cardiac chamber quantification by echocardiography in adults. Journal of the American Society of Echocardiography. 2015;28:1-39.e14. https://doi.org/10.1016/j.echo.2014.10.003"
+  },
+  "values": [
+    {
+      "id": "regurgitant-fraction",
+      "label": "Mitral regurgitant fraction",
+      "unit": "%",
+      "low": 30,
+      "high": 49,
+      "typical": null,
+      "source": "bse",
+      "where": "Table 4, regurgitant fraction (%): mild \"<30%\" and severe \">50%\"; moderate 30 to 49%.",
+      "modelKey": "back",
+      "note": "The low and high values describe the moderate severity category, not a normal reference range. The model fraction is illustrative; exactly 50% is not classified by these quoted boundaries.",
+      "categories": [
+        {
+          "label": "mild",
+          "upper": 30,
+          "upperInclusive": false
+        },
+        {
+          "label": "moderate",
+          "lower": 30,
+          "lowerInclusive": true,
+          "upper": 50,
+          "upperInclusive": false
+        },
+        {
+          "label": "severe",
+          "lower": 50,
+          "lowerInclusive": false
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "mild",
+      "label": "Mild regurgitation",
+      "kind": "disease",
+      "summary": "A smaller fraction of the ejected stroke returns to the atrium.",
+      "shifts": {
+        "regurgitant-fraction": "none"
+      },
+      "source": "bse",
+      "where": "Table 4, regurgitant fraction: mild \"<30%\"; moderate 30 to 49%.",
+      "modelValue": 20
+    },
+    {
+      "id": "moderate",
+      "label": "Moderate regurgitation",
+      "kind": "disease",
+      "summary": "A larger fraction of the ejected stroke returns to the atrium.",
+      "shifts": {
+        "regurgitant-fraction": "up"
+      },
+      "source": "bse",
+      "where": "Table 4, regurgitant fraction: mild \"<30%\"; moderate 30 to 49%.",
+      "modelValue": 40
+    }
+  ],
+  "modelBaseline": {
+    "back": 20
+  },
+  "comparisonBaseline": "the mild illustrative state (20% backward)",
+  "referenceValues": [
+    {
+      "label": "Left ventricular ejection fraction, biplane (men)",
+      "unit": "%",
+      "low": 52,
+      "high": 72,
+      "source": "chamber",
+      "where": "Table 4: LV EF (%) normal range, male: 52-72."
+    },
+    {
+      "label": "Left ventricular ejection fraction, biplane (women)",
+      "unit": "%",
+      "low": 54,
+      "high": 74,
+      "source": "chamber",
+      "where": "Table 4: LV EF (%) normal range, female: 54-74."
+    }
+  ]
+}
