@@ -950,5 +950,20 @@
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
     }
+  },
+  {
+    "slug": "mitral-regurgitation",
+    "title": "Mitral Regurgitation",
+    "date": "2026-12-16",
+    "description": "A mitral valve that leaks into the atrium while the ventricle is ejecting, so part of each stroke goes backward and the atrium and ventricle enlarge.",
+    "category": "medicine",
+    "builder": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]

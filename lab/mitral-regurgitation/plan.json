@@ -1,0 +1,189 @@
+{
+  "minutes": 22,
+  "prerequisites": [
+    "pressure-volume-loop",
+    "frank-starling-cardiac-output",
+    "cardiac-cycle-wiggers",
+    "heart-sounds-murmurs"
+  ],
+  "objectives": [
+    "Explain the normal valve and the backward route of a leak.",
+    "Trace the volume returning to the heart and its chronic effects.",
+    "Distinguish primary from secondary regurgitation.",
+    "Predict the effect of afterload and a sudden leak."
+  ],
+  "checks": {
+    "primary": {
+      "prompt": "A damaged valve no longer seals during a squeeze. Where does some blood go?",
+      "choices": [
+        "Back into the atrium",
+        "Only into the aorta",
+        "Into the lungs directly"
+      ],
+      "answer": 0,
+      "why": "A gap in the valve lets blood go back into the atrium during ejection."
+    },
+    "secondary": {
+      "prompt": "The ventricle dilates and pulls otherwise normal leaflets apart. What happens?",
+      "choices": [
+        "The valve leaks backward",
+        "The valve seals more tightly",
+        "Blood stops entering the atrium"
+      ],
+      "answer": 0,
+      "why": "The changed ventricle prevents leaflet closure and allows backward flow."
+    },
+    "vasodilation": {
+      "prompt": "Arteries relax, reducing resistance to forward ejection. How does the split change?",
+      "choices": [
+        "More forward and less backward",
+        "Less forward and more backward",
+        "Both directions stop"
+      ],
+      "answer": 0,
+      "why": "In this controlled model, a lower afterload favors forward ejection."
+    },
+    "afterload": {
+      "prompt": "Arterial resistance rises while the leak remains. How does the split change?",
+      "choices": [
+        "More backward and less forward",
+        "More forward and less backward",
+        "No blood moves"
+      ],
+      "answer": 0,
+      "why": "In this controlled model, higher afterload favors the backward route."
+    },
+    "acute": {
+      "prompt": "A sudden leak sends blood into an atrium that has not had time to enlarge. What rises?",
+      "choices": [
+        "Atrial pressure",
+        "The time available for adaptation",
+        "Valve closure"
+      ],
+      "answer": 0,
+      "why": "The small, unadapted atrium accepts the extra blood with a sharp pressure rise."
+    }
+  },
+  "quiz": [
+    {
+      "id": "route",
+      "objective": 1,
+      "step": "leak",
+      "stem": "During ventricular ejection where does the leak go?",
+      "choices": [
+        "Into the left atrium",
+        "Into the right ventricle",
+        "From the aorta into the ventricle",
+        "Into the coronary arteries"
+      ],
+      "answer": 0,
+      "why": "The leak goes from ventricle to atrium, not from the aorta."
+    },
+    {
+      "id": "valve",
+      "objective": 1,
+      "step": "normal",
+      "stem": "What does the mitral valve normally do during ejection?",
+      "choices": [
+        "Closes to limit backflow",
+        "Opens to the atrium",
+        "Opens into the aorta",
+        "Pumps blood itself"
+      ],
+      "answer": 0,
+      "why": "The mitral valve closes during ejection; the aortic valve is the outlet."
+    },
+    {
+      "id": "return",
+      "objective": 2,
+      "step": "return",
+      "stem": "Why does the ventricle receive extra blood on the next filling?",
+      "choices": [
+        "The leaked blood returns along with blood from the lungs",
+        "The aorta empties into the atrium",
+        "The valve makes new blood",
+        "The lungs stop supplying blood"
+      ],
+      "answer": 0,
+      "why": "Blood that leaked back returns to the ventricle with incoming blood from the lungs."
+    },
+    {
+      "id": "chronic",
+      "objective": 2,
+      "step": "remodel",
+      "stem": "What can sustained volume overload do?",
+      "choices": [
+        "Enlarge the atrium and ventricle",
+        "Immediately shrink both chambers",
+        "Close the aorta",
+        "Prevent any filling"
+      ],
+      "answer": 0,
+      "why": "Chronic extra volume can enlarge both chambers; this takes time."
+    },
+    {
+      "id": "primary",
+      "objective": 3,
+      "step": "primary",
+      "stem": "A torn leaflet causes a leak. Which mechanism is this?",
+      "choices": [
+        "Primary regurgitation",
+        "Secondary regurgitation from dilation",
+        "Aortic stenosis",
+        "Normal filling"
+      ],
+      "answer": 0,
+      "why": "The valve apparatus itself is abnormal, which is primary disease."
+    },
+    {
+      "id": "secondary",
+      "objective": 3,
+      "step": "secondary",
+      "stem": "A dilated ventricle pulls normal leaflets apart. Which mechanism is this?",
+      "choices": [
+        "Secondary regurgitation",
+        "Primary leaflet damage",
+        "Normal closure",
+        "Aortic regurgitation"
+      ],
+      "answer": 0,
+      "why": "Ventricular geometry disrupts closure, making this secondary regurgitation."
+    },
+    {
+      "id": "pressure",
+      "objective": 4,
+      "step": "afterload",
+      "stem": "With the same leak, what does higher arterial resistance favor in this model?",
+      "choices": [
+        "More backward flow",
+        "More forward flow",
+        "No ejection",
+        "An immediately larger atrium"
+      ],
+      "answer": 0,
+      "why": "Higher resistance favors backward flow in this simplified comparison."
+    },
+    {
+      "id": "acute",
+      "objective": 4,
+      "step": "acute",
+      "stem": "Why can a sudden leak cause a sharp atrial pressure rise?",
+      "choices": [
+        "The atrium has not had time to enlarge",
+        "The atrium has adapted over years",
+        "The valve is perfectly sealed",
+        "All blood goes forward"
+      ],
+      "answer": 0,
+      "why": "An unadapted atrium has little time to accommodate the added volume."
+    }
+  ],
+  "takeaways": [
+    "The mitral valve normally closes while the left ventricle ejects blood.",
+    "Mitral regurgitation sends some of that stroke backward into the left atrium.",
+    "Leaked blood returns to the ventricle with blood from the lungs, creating extra volume work.",
+    "Over time the atrium and ventricle can enlarge; a sudden leak can sharply raise pressure in an unadapted atrium.",
+    "Primary disease starts in the valve apparatus; secondary disease follows changed chamber geometry.",
+    "In the teaching model, lower afterload favors forward flow and higher afterload favors backward flow."
+  ]
+}
