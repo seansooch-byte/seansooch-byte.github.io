@@ -1,0 +1,43 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "sources": {
+    "ms": "Haleem SM, Ahmed I, Kanmanthareddy A. Catheter-Based Management of Mitral Stenosis. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2026 Jan. Updated 2025 Sep 16. NCBI Bookshelf NBK538483. https://www.ncbi.nlm.nih.gov/books/NBK538483/."
+  },
+  "values": [
+    {
+      "id": "area",
+      "label": "Mitral valve orifice area",
+      "unit": "cm\u00b2",
+      "low": 4,
+      "high": 6,
+      "typical": null,
+      "source": "ms",
+      "where": "Anatomy and Physiology: \"The normal mitral valve orifice area is 4 to 6 cm2\"",
+      "modelKey": "area"
+    }
+  ],
+  "states": [
+    {
+      "id": "normal",
+      "label": "Normal opening",
+      "kind": "physiologic",
+      "summary": "The open valve offers little resistance to filling.",
+      "shifts": {
+        "area": "none"
+      },
+      "source": "ms",
+      "where": "Anatomy and Physiology: \"The normal mitral valve orifice area is 4 to 6 cm2\""
+    },
+    {
+      "id": "stenosis",
+      "label": "Mitral stenosis",
+      "kind": "disease",
+      "summary": "A narrowed valve resists forward filling.",
+      "shifts": {
+        "area": "down"
+      },
+      "source": "ms",
+      "where": "Anatomy and Physiology: \"a reduction in the mitral valve opening during diastole\""
+    }
+  ]
+}

@@ -965,5 +965,20 @@
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
     }
+  },
+  {
+    "slug": "mitral-stenosis",
+    "title": "Mitral Stenosis",
+    "date": "2026-12-19",
+    "description": "A narrowed mitral valve that holds blood in the left atrium, raises pressure back into the lungs, and leaves the left ventricle underfilled.",
+    "category": "medicine",
+    "builder": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]
