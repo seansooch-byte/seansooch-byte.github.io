@@ -1,0 +1,189 @@
+{
+  "minutes": 22,
+  "prerequisites": [
+    "cardiac-cycle-wiggers",
+    "heart-sounds-murmurs",
+    "mitral-regurgitation"
+  ],
+  "objectives": [
+    "Trace blood through the mitral valve during filling.",
+    "Explain how obstruction raises pressure in the atrium and lungs.",
+    "Predict how faster rhythm and atrial fibrillation affect filling.",
+    "Describe right-heart strain and distinguish stenosis from regurgitation."
+  ],
+  "checks": {
+    "obstruction": {
+      "prompt": "A fixed narrow opening resists flow during filling. What happens upstream?",
+      "choices": [
+        "Left atrial pressure rises",
+        "Left atrial pressure falls",
+        "The valve widens"
+      ],
+      "answer": 0,
+      "why": "Blood needs a larger pressure difference to cross the narrow opening."
+    },
+    "pulmonary": {
+      "prompt": "Raised left atrial pressure reaches the lung veins. What happens there?",
+      "choices": [
+        "Pressure rises",
+        "Pressure falls",
+        "Pressure stays isolated"
+      ],
+      "answer": 0,
+      "why": "The lung veins drain into the left atrium, so pressure is transmitted backward."
+    },
+    "fast": {
+      "prompt": "The heart beats faster, shortening filling time through the narrowed valve. What happens to filling per beat?",
+      "choices": [
+        "It falls",
+        "It rises",
+        "It stays fixed"
+      ],
+      "answer": 0,
+      "why": "Less time is available for blood to cross the narrowed valve."
+    },
+    "af": {
+      "prompt": "The atrium no longer contracts in a coordinated way. What happens to its final push?",
+      "choices": [
+        "It is lost",
+        "It grows",
+        "It closes the aortic valve"
+      ],
+      "answer": 0,
+      "why": "Atrial fibrillation removes the coordinated atrial contribution to filling."
+    },
+    "right": {
+      "prompt": "Longstanding high lung artery pressure makes the right ventricle work harder. What happens to its workload?",
+      "choices": [
+        "It rises",
+        "It falls",
+        "It vanishes"
+      ],
+      "answer": 0,
+      "why": "The right ventricle must pump against a higher pressure."
+    }
+  },
+  "quiz": [
+    {
+      "id": "route",
+      "objective": 1,
+      "step": "route",
+      "stem": "Where does blood go after the left atrium?",
+      "choices": [
+        "Through the mitral valve into the left ventricle",
+        "Into the right atrium",
+        "Directly into the aorta",
+        "Into the lung artery"
+      ],
+      "answer": 0,
+      "why": "The mitral valve is the inlet to the left ventricle."
+    },
+    {
+      "id": "opening",
+      "objective": 1,
+      "step": "valve",
+      "stem": "When does the mitral valve normally open?",
+      "choices": [
+        "During ventricular filling",
+        "During ventricular ejection",
+        "Only when the atrium relaxes",
+        "Never"
+      ],
+      "answer": 0,
+      "why": "The valve opens when atrial pressure exceeds ventricular pressure during filling."
+    },
+    {
+      "id": "gradient",
+      "objective": 2,
+      "step": "obstruction",
+      "stem": "A narrowed valve makes which pressure higher during filling?",
+      "choices": [
+        "Left atrial pressure relative to left ventricular pressure",
+        "Left ventricular pressure relative to aortic pressure",
+        "Right atrial pressure relative to lung artery pressure",
+        "Aortic pressure relative to left ventricular pressure"
+      ],
+      "answer": 0,
+      "why": "The upstream atrium must maintain a pressure difference to drive blood across the opening."
+    },
+    {
+      "id": "lungs",
+      "objective": 2,
+      "step": "pulmonary",
+      "stem": "Why can breathlessness develop?",
+      "choices": [
+        "Pressure backs into lung veins and promotes fluid accumulation",
+        "The mitral valve sends blood directly to the airways",
+        "The aortic valve narrows immediately",
+        "The lungs stop receiving blood"
+      ],
+      "answer": 0,
+      "why": "High pressure reaches lung vessels and can promote congestion."
+    },
+    {
+      "id": "rate",
+      "objective": 3,
+      "step": "fast",
+      "stem": "Why can a fast heart rate worsen filling?",
+      "choices": [
+        "It shortens time for blood to cross the valve",
+        "It makes the fixed opening wider",
+        "It adds an atrial contraction",
+        "It lowers the resistance of the valve"
+      ],
+      "answer": 0,
+      "why": "Diastole shortens, leaving less time for filling through the obstruction."
+    },
+    {
+      "id": "afib",
+      "objective": 3,
+      "step": "af",
+      "stem": "What contribution is lost in atrial fibrillation?",
+      "choices": [
+        "Coordinated atrial contraction",
+        "Ventricular relaxation",
+        "Pulmonary venous return",
+        "The aortic opening"
+      ],
+      "answer": 0,
+      "why": "The atrium no longer supplies a coordinated final push; passive filling still occurs."
+    },
+    {
+      "id": "right",
+      "objective": 4,
+      "step": "right",
+      "stem": "What can prolonged pulmonary hypertension eventually strain?",
+      "choices": [
+        "The right ventricle",
+        "The left atrium alone",
+        "The aortic valve alone",
+        "The lung veins alone"
+      ],
+      "answer": 0,
+      "why": "The right ventricle pumps into the pulmonary arteries and faces a greater load."
+    },
+    {
+      "id": "difference",
+      "objective": 4,
+      "step": "compare",
+      "stem": "Which statement distinguishes stenosis from regurgitation?",
+      "choices": [
+        "Stenosis obstructs forward filling; regurgitation leaks backward",
+        "Both describe the same leak",
+        "Stenosis is a leak during ejection",
+        "Regurgitation always narrows the opening"
+      ],
+      "answer": 0,
+      "why": "Stenosis restricts forward flow; regurgitation is backward leakage."
+    }
+  ],
+  "takeaways": [
+    "The mitral valve opens during filling, allowing blood to pass from the left atrium to the left ventricle.",
+    "Mitral stenosis is a fixed narrowing that resists forward filling.",
+    "The left atrium develops higher pressure to push blood through the narrow opening.",
+    "Pressure can travel backward into lung veins and promote lung congestion.",
+    "A faster rate shortens filling time, and atrial fibrillation removes the coordinated atrial push.",
+    "Longstanding pulmonary hypertension can strain the right ventricle.",
+    "Stenosis obstructs forward flow; regurgitation allows backward leakage."
+  ]
+}
