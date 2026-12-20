@@ -980,5 +980,20 @@
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
     }
+  },
+  {
+    "slug": "aortic-regurgitation",
+    "title": "Aortic Regurgitation",
+    "date": "2026-12-20",
+    "description": "An aortic valve that leaks back into the ventricle during diastole, so the ventricle fills from two directions and the pulse pressure widens.",
+    "category": "medicine",
+    "builder": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]

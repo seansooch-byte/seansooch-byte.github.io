@@ -1,0 +1,189 @@
+{
+  "minutes": 22,
+  "prerequisites": [
+    "cardiac-cycle-wiggers",
+    "heart-sounds-murmurs",
+    "pressure-volume-loop"
+  ],
+  "objectives": [
+    "Trace blood through the aortic valve during the heartbeat.",
+    "Explain the two sources of ventricular filling and the difference between total and forward flow.",
+    "Distinguish acute from chronic volume loading.",
+    "Predict how rate and arterial pressure change the leak."
+  ],
+  "checks": {
+    "chronic": {
+      "prompt": "An ongoing leak adds blood to each filling cycle. What happens to the ventricle over time?",
+      "choices": [
+        "It enlarges to accommodate the extra volume.",
+        "It stays unchanged in this model.",
+        "It moves in the opposite direction."
+      ],
+      "answer": 0,
+      "why": "The ventricle adapts to repeated volume loading by enlarging."
+    },
+    "acute": {
+      "prompt": "A sudden leak fills a ventricle that has not enlarged. What happens to its filling pressure?",
+      "choices": [
+        "It rises sharply.",
+        "It stays unchanged in this model.",
+        "It moves in the opposite direction."
+      ],
+      "answer": 0,
+      "why": "The unadapted ventricle has little time to accommodate the extra blood, so filling pressure rises."
+    },
+    "dilate": {
+      "prompt": "If arterial pressure falls with vasodilation, what happens to the backward driving pressure?",
+      "choices": [
+        "It falls, reducing the leak.",
+        "It stays unchanged in this model.",
+        "It moves in the opposite direction."
+      ],
+      "answer": 0,
+      "why": "A lower arterial pressure reduces the pressure driving blood backward, all else equal."
+    },
+    "slow": {
+      "prompt": "A slower heart rate leaves more time for filling. What happens to the leak per beat?",
+      "choices": [
+        "More blood can leak back.",
+        "It stays unchanged in this model.",
+        "It moves in the opposite direction."
+      ],
+      "answer": 0,
+      "why": "Longer diastole gives blood more time to return through the faulty valve."
+    },
+    "pulse": {
+      "prompt": "In chronic regurgitation a larger stroke enters the aorta and blood runs back during relaxation. What happens to pulse pressure?",
+      "choices": [
+        "It widens.",
+        "It stays unchanged in this model.",
+        "It moves in the opposite direction."
+      ],
+      "answer": 0,
+      "why": "The higher systolic and lower diastolic pressures widen their difference."
+    }
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "objective": 1,
+      "step": "route",
+      "stem": "Where does the aortic valve sit?",
+      "choices": [
+        "Between the left ventricle and aorta",
+        "Between the atrium and ventricle",
+        "Between the lungs and atrium",
+        "Inside a vein"
+      ],
+      "answer": 0,
+      "why": "It guards the outlet from the left ventricle, not the inlet from the atrium."
+    },
+    {
+      "id": "q2",
+      "objective": 1,
+      "step": "leak",
+      "stem": "When does blood leak backward in aortic regurgitation?",
+      "choices": [
+        "During diastole",
+        "During ventricular systole only",
+        "Only during atrial contraction",
+        "Only between heartbeats when the heart is stopped"
+      ],
+      "answer": 0,
+      "why": "The valve fails to seal during relaxation, allowing aortic blood to return."
+    },
+    {
+      "id": "q3",
+      "objective": 2,
+      "step": "two",
+      "stem": "What two sources fill the ventricle during the leak?",
+      "choices": [
+        "The atrium and aorta",
+        "The lungs and the right ventricle",
+        "The aorta and a vein directly",
+        "The atrium alone"
+      ],
+      "answer": 0,
+      "why": "Blood arrives normally from the atrium and returns abnormally from the aorta."
+    },
+    {
+      "id": "q4",
+      "objective": 2,
+      "step": "forward",
+      "stem": "Why can total ejected blood exceed useful forward flow?",
+      "choices": [
+        "Some ejected blood had leaked back earlier",
+        "All ejected blood stays in the ventricle",
+        "The aorta has no blood",
+        "The atrium ejects directly into the body"
+      ],
+      "answer": 0,
+      "why": "The ventricle pumps recirculated blood as well as blood newly entering the circulation."
+    },
+    {
+      "id": "q5",
+      "objective": 3,
+      "step": "acute",
+      "stem": "A sudden severe leak enters an unadapted ventricle. What is expected?",
+      "choices": [
+        "Filling pressure rises rapidly",
+        "The ventricle has already enlarged over years",
+        "A wide pulse pressure must appear",
+        "Filling pressure falls to zero"
+      ],
+      "answer": 0,
+      "why": "The unadapted chamber cannot accommodate the extra volume easily; a wide pulse pressure is not obligatory."
+    },
+    {
+      "id": "q6",
+      "objective": 3,
+      "step": "chronic",
+      "stem": "What adaptation can follow a longstanding volume load?",
+      "choices": [
+        "Ventricular enlargement",
+        "Immediate valve repair",
+        "No extra filling",
+        "A completely blocked aorta"
+      ],
+      "answer": 0,
+      "why": "The ventricle enlarges over time; this does not repair the valve."
+    },
+    {
+      "id": "q7",
+      "objective": 4,
+      "step": "slow",
+      "stem": "With other factors fixed, what does slower rate do to leak per beat?",
+      "choices": [
+        "Increases it by lengthening diastole",
+        "Eliminates the leak",
+        "Shortens diastole",
+        "Closes the defective valve"
+      ],
+      "answer": 0,
+      "why": "A longer relaxation period gives the leak more time, not less."
+    },
+    {
+      "id": "q8",
+      "objective": 4,
+      "step": "dilate",
+      "stem": "What can arterial vasodilation do to backward flow?",
+      "choices": [
+        "Reduce it by lowering the driving pressure",
+        "Increase it by raising the driving pressure",
+        "Make diastole disappear",
+        "Repair the valve leaflets"
+      ],
+      "answer": 0,
+      "why": "Lower arterial pressure reduces the backward pressure difference in this simplified comparison."
+    }
+  ],
+  "takeaways": [
+    "The aortic valve normally closes during diastole.",
+    "A leaking aortic valve allows blood to return from the aorta to the left ventricle during diastole.",
+    "The ventricle fills from the atrium and the aorta, then ejects some blood that had leaked back.",
+    "Chronic volume loading can enlarge the ventricle; sudden severe leakage can rapidly raise filling pressure.",
+    "A slower rate allows more time for backward flow per beat, holding other factors fixed.",
+    "Arterial vasodilation can reduce the pressure driving the leak.",
+    "Chronic regurgitation can produce a wide pulse pressure, but acute severe regurgitation may not."
+  ]
+}
