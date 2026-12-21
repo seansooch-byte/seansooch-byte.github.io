@@ -995,5 +995,20 @@
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
     }
+  },
+  {
+    "slug": "coronary-flow-oxygen-demand",
+    "title": "Coronary Flow and Oxygen Demand",
+    "date": "2026-12-21",
+    "description": "Why heart muscle receives its blood in diastole, what raises its need for oxygen, and how nitrates, beta-blockers and calcium channel blockers change the demand or the supply.",
+    "category": "medicine",
+    "builder": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]
