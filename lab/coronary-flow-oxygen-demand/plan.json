@@ -1,0 +1,198 @@
+{
+  "minutes": 25,
+  "prerequisites": [
+    "cardiac-cycle-wiggers",
+    "oxygen-hemoglobin-dissociation"
+  ],
+  "objectives": [
+    "Explain when and why blood reaches the heart muscle.",
+    "Predict how rate, filling and squeeze strength change oxygen demand.",
+    "Compare how nitrates, beta-blockers and calcium channel blockers alter supply or demand.",
+    "Explain how reduced oxygen carrying affects delivery."
+  ],
+  "checks": {
+    "nitrates": {
+      "prompt": "Veins relax and the ventricle fills less. What happens to wall tension?",
+      "choices": [
+        "It falls",
+        "It rises",
+        "It stays fixed"
+      ],
+      "answer": 0,
+      "why": "Less filling reduces stretch and wall tension."
+    },
+    "beta": {
+      "prompt": "A medicine slows the heart and weakens its squeeze. What happens to oxygen demand?",
+      "choices": [
+        "It falls",
+        "It rises",
+        "It stays fixed"
+      ],
+      "answer": 0,
+      "why": "Both fewer beats and a weaker squeeze reduce demand."
+    },
+    "dhp": {
+      "prompt": "A medicine widens coronary and peripheral arteries. What changes?",
+      "choices": [
+        "The coronary route opens and resistance to ejection falls",
+        "The coronary route narrows",
+        "The heart must squeeze against more resistance"
+      ],
+      "answer": 0,
+      "why": "Wider arteries reduce resistance; coronary dilation can improve supply."
+    },
+    "nondhp": {
+      "prompt": "A medicine slows the heart and reduces squeeze strength. What happens to demand?",
+      "choices": [
+        "It falls",
+        "It rises",
+        "It cannot change"
+      ],
+      "answer": 0,
+      "why": "A slower and less forceful heart needs less oxygen."
+    },
+    "fast": {
+      "prompt": "The heart beats faster. What happens to relaxation time per beat?",
+      "choices": [
+        "It shortens",
+        "It lengthens",
+        "It stays fixed"
+      ],
+      "answer": 0,
+      "why": "A faster cycle leaves less time in relaxation."
+    },
+    "oxygen": {
+      "prompt": "Blood carries less oxygen because of anemia or low blood oxygen. What reaches the muscle?",
+      "choices": [
+        "Less oxygen for the same blood flow",
+        "More oxygen for the same blood flow",
+        "The same oxygen regardless of blood content"
+      ],
+      "answer": 0,
+      "why": "Less oxygen carried means less delivery at the same flow."
+    }
+  },
+  "quiz": [
+    {
+      "id": "coronary",
+      "objective": 1,
+      "step": "supply",
+      "stem": "What do coronary arteries supply?",
+      "choices": [
+        "Heart muscle",
+        "Only the lungs",
+        "Only the brain",
+        "The heart valves alone"
+      ],
+      "answer": 0,
+      "why": "Coronary arteries feed heart muscle, rather than only other organs."
+    },
+    {
+      "id": "relax",
+      "objective": 1,
+      "step": "diastole",
+      "stem": "When does most left ventricular coronary flow occur?",
+      "choices": [
+        "During relaxation",
+        "Only during a squeeze",
+        "Only between heartbeats when the heart stops",
+        "Equally in every part of the beat"
+      ],
+      "answer": 0,
+      "why": "Relaxation releases compressed vessels; flow is restricted during the squeeze."
+    },
+    {
+      "id": "rate",
+      "objective": 2,
+      "step": "rate",
+      "stem": "What does a faster heart rate generally do to oxygen demand?",
+      "choices": [
+        "Raises it",
+        "Lowers it",
+        "Leaves it unchanged",
+        "Stops the heart using oxygen"
+      ],
+      "answer": 0,
+      "why": "More beats mean more work; it does not save energy."
+    },
+    {
+      "id": "fill",
+      "objective": 2,
+      "step": "tension",
+      "stem": "What does less ventricular filling generally do to wall tension?",
+      "choices": [
+        "Reduces it",
+        "Raises it",
+        "Makes it independent of the wall",
+        "Always increases contractility"
+      ],
+      "answer": 0,
+      "why": "Less filling means less stretch and lower tension, not more."
+    },
+    {
+      "id": "nitrate",
+      "objective": 3,
+      "step": "nitrates",
+      "stem": "How do nitrates reduce heart oxygen demand?",
+      "choices": [
+        "They reduce filling and wall tension",
+        "They make the heart beat faster",
+        "They increase wall tension",
+        "They remove hemoglobin"
+      ],
+      "answer": 0,
+      "why": "Venous relaxation reduces filling and tension; it does not remove hemoglobin."
+    },
+    {
+      "id": "beta",
+      "objective": 3,
+      "step": "beta",
+      "stem": "A beta-blocker slows the heart and weakens its squeeze. What is its direct effect on demand?",
+      "choices": [
+        "Demand falls",
+        "Demand rises",
+        "Demand is unchanged",
+        "Blood carries no oxygen"
+      ],
+      "answer": 0,
+      "why": "Slower and weaker contractions lower demand; oxygen carrying is a separate factor."
+    },
+    {
+      "id": "dilation",
+      "objective": 3,
+      "step": "dhp",
+      "stem": "What is a direct effect of a dihydropyridine calcium channel blocker?",
+      "choices": [
+        "Arterial dilation",
+        "Loss of hemoglobin",
+        "Increased filling",
+        "Compression of coronary vessels"
+      ],
+      "answer": 0,
+      "why": "These drugs dilate arteries, rather than compress them."
+    },
+    {
+      "id": "anemia",
+      "objective": 4,
+      "step": "oxygen",
+      "stem": "At unchanged blood flow, what can anemia do to oxygen delivery?",
+      "choices": [
+        "Reduce it",
+        "Increase it",
+        "Leave it necessarily unchanged",
+        "Stop every coronary beat"
+      ],
+      "answer": 0,
+      "why": "Less hemoglobin carries less oxygen; flow alone does not determine delivery."
+    }
+  ],
+  "takeaways": [
+    "Coronary arteries bring blood to heart muscle.",
+    "Left ventricular coronary flow is greatest in relaxation because contraction compresses small vessels.",
+    "Faster beats, greater wall tension and stronger squeezes raise oxygen demand.",
+    "Nitrates reduce filling and wall tension; beta-blockers slow and weaken the squeeze.",
+    "Dihydropyridines dilate arteries; non-dihydropyridines slow and weaken the heart.",
+    "Faster heart rate shortens relaxation and can limit time for coronary flow.",
+    "Anemia or low blood oxygen can reduce oxygen delivery even when blood flow is unchanged."
+  ]
+}

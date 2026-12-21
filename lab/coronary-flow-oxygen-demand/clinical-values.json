@@ -1,0 +1,155 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "modelBaseline": {
+    "rate": 75,
+    "modelMin": 40,
+    "modelMax": 140,
+    "squeezeSeconds": 0.3
+  },
+  "sources": {
+    "anatomy": "Betts JG, Young KA, Wise JA, Johnson E, Poe B, Kruse DH, Korol O, Johnson JE, Womble M, DeSaix P. Anatomy and Physiology 2e. Houston: OpenStax, Rice University; 2022. Section 19.4, Cardiac Physiology.",
+    "pharm": "Barbour-Taylor T, Mueller (Sabato) L, Paris D, Weaver D. Pharmacology for Nurses. Houston: OpenStax, Rice University; 2024. Section 18.5, Calcium Channel Blockers.",
+    "beta": "Barbour-Taylor T, Mueller (Sabato) L, Paris D, Weaver D. Pharmacology for Nurses. Houston: OpenStax, Rice University; 2024. Section 18.4, Beta-Adrenergic Blockers.",
+    "nursing": "Bowen C, Carey B, Palozie J, Reinholdt M. Medical-Surgical Nursing. Houston: OpenStax, Rice University; 2024. Section 11.1, Concepts of Oxygenation and Perfusion.",
+    "nitrate": "Barbour-Taylor T, Mueller (Sabato) L, Paris D, Weaver D. Pharmacology for Nurses. Houston: OpenStax, Rice University; 2024. Section 18.7, Nitrates.",
+    "venous": "Bowen C. Clinical Nursing Skills. Houston: OpenStax, Rice University; 2024. Section 18.4, Management of Impaired Cardiopulmonary Functioning.",
+    "oxygen": "Betts JG, Young KA, Wise JA, Johnson E, Poe B, Kruse DH, Korol O, Johnson JE, Womble M, DeSaix P. Anatomy and Physiology 2e. Houston: OpenStax, Rice University; 2022. Section 22.5, Transport of Gases.",
+    "pulse": "Bowen C, Draper L, Moore H. Fundamentals of Nursing. Houston: OpenStax, Rice University; 2024. Section 7.2, How to Perform Vital Signs.",
+    "emergency": "Barbour-Taylor T, Mueller (Sabato) L, Paris D, Weaver D. Pharmacology for Nurses. Houston: OpenStax, Rice University; 2024. Section 22.2, Cardiac Emergency Drugs."
+  },
+  "values": [
+    {
+      "id": "rate",
+      "label": "Resting heart rate",
+      "unit": "bpm",
+      "low": 60,
+      "high": 100,
+      "modelMin": 40,
+      "modelMax": 140,
+      "source": "pulse",
+      "where": "Section 7.2, Normal Pulse Ranges",
+      "excerpt": "The normal adult pulse rate (heart rate) at rest is 60 to 100 bpm with different ranges according to age (Table 7.5).",
+      "modelKey": "rate"
+    }
+  ],
+  "states": [
+    {
+      "id": "baseline",
+      "label": "Normal",
+      "kind": "physiologic",
+      "summary": "Resting rate is the model starting point.",
+      "shifts": {
+        "rate": "none"
+      },
+      "source": "anatomy",
+      "where": "Section 19.4, Resting Cardiac Output",
+      "excerpt": "An average resting HR would be approximately 75 bpm",
+      "model": {
+        "rate": 75
+      }
+    },
+    {
+      "id": "nitrates",
+      "label": "Nitrates",
+      "kind": "drug",
+      "summary": "Nitrates dilate veins and reduce preload and oxygen demand. Less filling reduces wall tension.",
+      "shifts": {},
+      "source": "nitrate",
+      "where": "Section 18.7, Introduction and Use",
+      "excerpt": "Vasodilation improves oxygen supply to the heart, decreases oxygen demand within the body, reduces cardiac workload (preload and afterload), and lowers blood pressure.",
+      "model": {
+        "rate": 75
+      },
+      "additionalExcerpts": [
+        {
+          "source": "venous",
+          "where": "Section 18.4, Cardiac Medications, Table 18.7, Nitroglycerin",
+          "excerpt": "Arterial and venous vasodilation increases perfusion and decreases O₂ demand"
+        },
+        {
+          "source": "anatomy",
+          "where": "Section 19.4, Preload",
+          "excerpt": "With increasing ventricular filling, both EDV or preload increase, and the cardiac muscle itself is stretched to a greater degree."
+        }
+      ]
+    },
+    {
+      "id": "beta",
+      "label": "Beta-blockers",
+      "kind": "drug",
+      "summary": "Slower rate and less contractility reduce demand.",
+      "shifts": {
+        "rate": "down"
+      },
+      "source": "beta",
+      "where": "Section 18.4",
+      "excerpt": "Beta blockers decrease heart rate, decrease myocardial contractility",
+      "model": {
+        "rate": 60
+      }
+    },
+    {
+      "id": "dhp",
+      "label": "Dihydropyridine calcium channel blockers",
+      "kind": "drug",
+      "summary": "Peripheral arterial dilation reduces resistance to ejection.",
+      "shifts": {},
+      "source": "pharm",
+      "where": "Section 18.5",
+      "excerpt": "Dihydropyridines are peripheral vasodilators",
+      "model": {
+        "rate": 75
+      }
+    },
+    {
+      "id": "nondhp",
+      "label": "Non-dihydropyridine calcium channel blockers",
+      "kind": "drug",
+      "summary": "Slower rate and less contractility reduce demand.",
+      "shifts": {
+        "rate": "down"
+      },
+      "source": "emergency",
+      "where": "Section 22.2, Diltiazem",
+      "excerpt": "Nondihydropyridine calcium channel blockers inhibit calcium flow into cardiac myocytes, which results in decreased force of contractions and decreased heart rate.",
+      "model": {
+        "rate": 60
+      }
+    },
+    {
+      "id": "fast",
+      "label": "Faster heart rate",
+      "kind": "physiologic",
+      "summary": "A faster rate shortens relaxation per beat.",
+      "shifts": {
+        "rate": "up"
+      },
+      "source": "anatomy",
+      "where": "Section 19.4, Preload",
+      "excerpt": "One of the primary factors to consider is filling time, or the duration of ventricular diastole during which filling occurs. The more rapidly the heart contracts, the shorter the filling time becomes, and the lower the EDV and preload are.",
+      "model": {
+        "rate": 120
+      }
+    },
+    {
+      "id": "oxygen",
+      "label": "Less oxygen carried",
+      "kind": "disease",
+      "summary": "Less hemoglobin or low blood oxygen reduces oxygen delivery.",
+      "shifts": {},
+      "source": "nursing",
+      "where": "Section 11.1, Factors That Affect Oxygenation and Ventilation",
+      "excerpt": "a decreased volume of red blood cells reduces hemoglobin levels and limits the body’s oxygen-carrying capability.",
+      "model": {
+        "rate": 75
+      },
+      "additionalExcerpts": [
+        {
+          "source": "oxygen",
+          "where": "Section 22.5, Oxygen Dissociation from Hemoglobin",
+          "excerpt": "the lower the partial pressure of oxygen, the fewer oxygen molecules are bound to heme."
+        }
+      ]
+    }
+  ]
+}
