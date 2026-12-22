@@ -1010,5 +1010,20 @@
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
     }
+  },
+  {
+    "slug": "atherosclerosis-plaque-rupture",
+    "title": "Atherosclerosis and Plaque Rupture",
+    "date": "2026-12-22",
+    "description": "How a plaque grows inside an artery wall, what tears its cap, and how that tear becomes a clot that narrows or blocks the lumen.",
+    "category": "medicine",
+    "builder": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]

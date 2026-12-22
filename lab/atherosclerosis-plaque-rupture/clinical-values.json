@@ -1,0 +1,55 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "modelBaseline": {
+    "ldl": 120,
+    "statinLdl": 80,
+    "where": "ATP III Classification of LDL, Total, and HDL Cholesterol, page 1",
+    "excerpt": "100-129 Near optimal/above optimal"
+  },
+  "sources": {
+    "nhlbi": "National Heart, Lung, and Blood Institute. ATP III Guidelines At-A-Glance Quick Desk Reference. National Institutes of Health; 2001.",
+    "statpearls": "Sizar O, Khare S, Patel P, Talati R. Statin Medications. Updated February 29, 2024. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2024. NCBI Bookshelf NBK430940."
+  },
+  "values": [
+    {
+      "id": "ldl",
+      "label": "LDL cholesterol",
+      "unit": "mg/dL",
+      "low": 0,
+      "high": 100,
+      "typical": null,
+      "source": "nhlbi",
+      "where": "ATP III Classification of LDL, Total, and HDL Cholesterol, page 1",
+      "excerpt": "<100 Optimal",
+      "modelKey": "ldl",
+      "note": "The upper boundary is exclusive: less than 100 is optimal.",
+      "scaleMax": 160
+    }
+  ],
+  "states": [
+    {
+      "id": "baseline",
+      "label": "No statin",
+      "kind": "physiologic",
+      "summary": "Illustrative baseline is in the near optimal/above optimal category.",
+      "shifts": {
+        "ldl": "none"
+      },
+      "source": "nhlbi",
+      "where": "ATP III Classification of LDL, Total, and HDL Cholesterol, page 1",
+      "excerpt": "100-129 Near optimal/above optimal"
+    },
+    {
+      "id": "statin",
+      "label": "Statin",
+      "kind": "drug",
+      "summary": "Statins lower LDL cholesterol.",
+      "shifts": {
+        "ldl": "down"
+      },
+      "source": "statpearls",
+      "where": "Statin Medications, Introduction",
+      "excerpt": "Hydroxymethylglutaryl-CoA (HMG-CoA) reductase inhibitors, or statins, lower total cholesterol, low-density lipoprotein (LDL), and triglyceride concentrations while increasing high-density lipoprotein (HDL) concentrations."
+    }
+  ]
+}
