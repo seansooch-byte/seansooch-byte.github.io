@@ -7,6 +7,8 @@
 What it holds the edition to:
   - Census: every work, edition, paper, film, volume, view and lesson in the record and the Lab's ledger
     reaches a page, with its link. A dataset cannot drop out of the site silently.
+  - Chapters: every work, paper and film is in exactly one room of one chapter, with its picture, its figures and a way
+    in; an address to anything on the front page names the chapter that holds it.
   - Derived counts: every count a page prints is computed from the record, so two pages cannot disagree.
   - Hygiene: no em dash, unique ids, every in-page link lands, legacy anchors still land, shared assets are
     asked for by their current stamp, no inline script or style, every outside link is to a host the
@@ -17,10 +19,9 @@ What it holds the edition to:
   - The ledger moves without this repo's say: a lesson shipped tomorrow changes only the pages that list
     lessons, and an entry that is not a lesson, minutes that are not a number or a unit id that cannot be
     an address never reaches a page as markup.
-  - The check a deploy runs (build.py --check) is walked through what really happens: a lesson's own deploy
-    leaves the home page behind and nothing stale; a revised lesson or a module added to the syllabus does
-    not touch the home page at all; an edited record, an edited sheet, a page edited by hand, a renamed or a
-    withdrawn lesson is stale however the Lab's build is run.
+  - The check a deploy runs (build.py --check) is walked through what really happens: a lesson that ships, is
+    renamed, revised or withdrawn never touches the home page; an edited record, an edited sheet or a page
+    edited by hand is stale however the Lab's build is run.
   - A record that could not be set safely (an id that is not plain, an address that is not https, a film
     from somewhere else, two things wanting one anchor) stops the build, with the unbroken record as the
     control.
@@ -97,6 +98,28 @@ def jpeg_size(data):
     return None
 
 
+def lum(h):
+    c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    c = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def ratio(a, b):
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def tokens(css, selector):
+    """The colours a sheet's first rule for this selector sets: {name: hex}."""
+    start = css.index(selector + '{')
+    return dict(re.findall(r'--([a-z0-9-]+):\s*(#[0-9a-fA-F]{6})', css[start:css.index('}', start)]))
+
+
+def wears(path):
+    """The dress a page is in: the Astra view keeps Vol. 04's, every other page has the edition's own."""
+    return build.DRESS['v4' if path.startswith('astra/') else 'v5']
+
+
 def squash(s):
     """Text with every space removed: for comparing words across different markup."""
     return re.sub(r'\s+', '', html.unescape(re.sub(r'<[^>]+>', '', s)))
@@ -131,7 +154,6 @@ class Astra(Base):
         for item in self.rec['papers'] + self.rec['films']:
             self.assertIn(item['id'], d.attr('id'))
         self.assertIn('href="/astra/"', self.home)
-        self.assertNotIn('class="mast pair"', page)
         self.assertNotIn('class="topbar"', page)
 
 
@@ -204,8 +226,8 @@ class Census(Base):
                 for voice in ('tech', 'plain'):
                     said = build.fill(self.site, w[voice])
                     self.assertIn(squash(build.inline(said)), self.flat, f'its {voice} telling')
-                stats = self.site['lab']['stats'] if w['stats'] == 'ledger' else w['stats']
-                for figure, label in stats:
+                room = next(x for c in self.rec['chapters'] for x in c['rooms'] if x.get('of') == w['id'])
+                for figure, label in [] if w['stats'] == 'ledger' else w['stats'][:room.get('figures', 3)]:
                     self.assertIn(squash(html.escape(figure, quote=False)), self.flat)
                     if label:
                         self.assertIn(squash(html.escape(label, quote=False)), self.flat)
@@ -216,17 +238,16 @@ class Census(Base):
                         self.assertIn(squash(html.escape(e['name'], quote=False)), self.flat)
 
     def test_every_address_is_asked(self):
-        for d in (self.doc, self.rdoc):
-            probes = json.loads(d.data['probes'])
-            self.assertEqual([p['id'] for p in probes], [w['id'] for w in self.rec['works']])
-            for p, w in zip(probes, self.rec['works']):
-                self.assertEqual(p['url'], w['url'])
-                self.assertEqual(bool(p.get('wake')), bool(w['wake']))
-        for w in self.rec['works']:
-            self.assertIn(w['id'], self.rdoc.attr('data-state'), f"{w['id']}: a row in the record's status table")
-        dots = self.doc.attr('data-dot')
-        for w in self.rec['works']:
-            self.assertGreaterEqual(dots.count(w['id']), 2, f"{w['id']}: a dot in the directory and one at the work")
+        """Once, by the record page, which prints the answers. The front page asks nothing."""
+        probes = json.loads(self.rdoc.data['probes'])
+        self.assertEqual([p['id'] for p in probes], [w['id'] for w in self.rec['works']])
+        for p, w in zip(probes, self.rec['works']):
+            self.assertEqual(p['url'], w['url'])
+            self.assertEqual(bool(p.get('wake')), bool(w['wake']))
+            for hook in ('data-state', 'data-dot', 'data-ms'):
+                self.assertIn(w['id'], self.rdoc.attr(hook), f"{w['id']}: {hook} in the record's status table")
+        for data in ('probes', 'status'):
+            self.assertNotIn(data, self.doc.data, f'the front page carries #{data}, which nothing on it reads')
 
     def test_every_work_has_thirty_days_on_the_status_page(self):
         """/status/ has a row for every work, /status/works.json is the list the status Worker asks (the record's
@@ -238,12 +259,11 @@ class Census(Base):
             self.assertEqual((item['url'], item['wake']), (w['url'], bool(w['wake'])))
             self.assertIn(f"s-{w['id']}", page.attr('id'), f"{w['id']}: a row on the status page")
             self.assertIn(w['id'], page.attr('data-spark'), f"{w['id']}: thirty days on the status page")
-            self.assertIn(w['id'], self.doc.attr('data-up'), f"{w['id']}: its history beside its dot on the home page")
             self.assertIn(w['id'], self.rdoc.attr('data-up-pct'), f"{w['id']}: a 30-day column in the record's table")
-        for path in ('index.html', 'record/index.html', 'status/index.html'):
+        for path in ('record/index.html', 'status/index.html'):
             data = json.loads(Doc(self.out[path]).data['status'])
             self.assertEqual(data['api'], self.rec['status']['api'], path)
-        self.assertIn('/status/', self.doc.attr('href'), 'the directory links the status page')
+        self.assertIn('/status/', self.doc.attr('href'), 'the foot links the status page')
         self.assertIn('<loc>https://seansooch.dev/status/</loc>', self.out['sitemap.xml'])
 
     def test_the_status_api_is_allowed_by_the_policy(self):
@@ -272,8 +292,8 @@ class Census(Base):
         """The guidance section: the issuer's own figure (held here, sized, stamped, credited, linked to the
         source), every question with this site's answer, and the line that the issuer has not reviewed the site."""
         g = self.rec['guidance']
-        section = re.search(r'<section class="sec" id="guidance".*?</section>', self.home, flags=re.S)
-        self.assertTrue(section, 'the home page has a guidance section')
+        section = re.search(r'<section class="sec" id="guidance".*?</section>', self.record, flags=re.S)
+        self.assertTrue(section, 'the record page has a guidance section')
         part, hrefs = section.group(0), Doc(section.group(0)).attr('href')
         flat = squash(part)
         for s in ('title', 'name', 'issuer', 'rights', 'reviewed'):
@@ -302,7 +322,7 @@ class Census(Base):
         """Two tabs: the framework, open, and the timeline beside it. Each entry is dated, says what it answers,
         lists its checks, and prints a score counted from them, never typed. Without scripts both panels show."""
         g = self.rec['guidance']
-        part = re.search(r'<section class="sec" id="guidance".*?</section>', self.home, flags=re.S).group(0)
+        part = re.search(r'<section class="sec" id="guidance".*?</section>', self.record, flags=re.S).group(0)
         flat, d = squash(part), Doc(part)
         self.assertIn(squash(html.escape(g['note'], quote=False)), flat, 'the note that future guidance is tracked')
         tabs = [a for t, a in d.els if a.get('role') == 'tab']
@@ -359,20 +379,21 @@ class Census(Base):
 
     def test_the_home_page_is_the_work_and_the_record_page_is_the_site(self):
         home, record = set(self.doc.attr('id')), set(self.rdoc.attr('id'))
-        for part in ('work', 'writing', 'guidance', 'films'):
+        for part in ('top', 'work', 'writing', 'films', *(c['id'] for c in self.rec['chapters'])):
             self.assertIn(part, home)
-            self.assertNotIn(part, record)
-        for part in ('editions', 'record', 'about', 'index'):
+            if part != 'top':
+                self.assertNotIn(part, record)
+        for part in ('editions', 'record', 'about', 'index', 'guidance'):
             self.assertIn(part, record)
             self.assertNotIn(part, home, f'#{part} is still on the home page')
 
-    def test_every_lesson_reaches_the_home_page_and_the_course_page(self):
+    def test_every_lesson_reaches_the_course_page_and_none_is_typed_into_the_home_page(self):
         lab = Doc(self.out['lab/index.html'])
         for a in self.site['lab']['apps']:
             with self.subTest(lesson=a['slug']):
-                self.assertIn(f"/lab/{a['slug']}/", self.doc.attr('href'))
                 self.assertIn(f"/lab/{a['slug']}/", lab.attr('href'))
                 self.assertIn(a['slug'], lab.attr('data-slug'))
+                self.assertNotIn(f"/lab/{a['slug']}/", self.home)
         self.assertTrue(self.site['lab']['apps'], 'the ledger was read')
 
     def test_the_index_lists_everything(self):
@@ -408,6 +429,7 @@ class Census(Base):
 
     def test_every_sentence_of_the_record_is_set(self):
         everything = squash(''.join(text for path, text in self.out.items() if path.endswith('.html')))
+        everything += squash(''.join(a.get('content') or '' for t, a in self.doc.els if t == 'meta'))       # a page's description is said there
         for key, sentence in self.rec['text'].items():
             want = squash(build.inline(build.fill(self.site, sentence)))
             # lab_newest is the line under "Added since the units were set". It is printed only
@@ -420,76 +442,107 @@ class Census(Base):
             if path.endswith('.html'):
                 self.assertNotRegex(Doc(text).words, r'\{[A-Za-z_]+\}', f'{path}: a brace was printed instead of filled')
 
-    def test_reading_rooms_are_the_works_the_record_marks(self):
-        rooms = [w for w in self.rec['works'] if w.get('room')]
-        self.assertTrue(rooms)
-        line = norm(re.search(r'<h2 id="writing-h">.*?</header>', self.home, flags=re.S).group(0))
-        self.assertIn(f"{build.word(len(rooms)).capitalize()} reading room", line)
-        for w in rooms:
-            self.assertIn(w['name'], line)
+class Chapters(Base):
+    """The front page: an index of seven chapters, and in each chapter a room for everything it holds."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.sections = {m.group(1): m.group(0) for m in re.finditer(r'<section class="chapter wrap" id="([IVX]+)".*?</section>', cls.home, flags=re.S)}
+        cls.rooms = {m.group(1): m.group(0) for m in re.finditer(r'<li id="([a-z0-9-]+)"(?: class="is-on")?>\s*<a class="room".*?(?=<li id="[a-z0-9-]+"(?: class="is-on")?>\s*<a class="room"|</section>)', cls.home, flags=re.S)}
+
+    def test_the_index_lists_every_chapter_in_order(self):
+        nav = re.search(r'<nav aria-label="Chapters">(.*?)</nav>', self.home, flags=re.S).group(1)
+        want = [(c['id'], c['id'], c['name']) for c in self.rec['chapters']]
+        self.assertEqual([tuple(map(html.unescape, m)) for m in re.findall(r'<a href="#([IVX]+)"><b>([IVX]+)</b>([^<]+)<svg', nav)], want)
+        self.assertEqual(list(self.sections), [c['id'] for c in self.rec['chapters']])
+        for c in self.rec['chapters']:
+            self.assertIn(f'<i>{c["id"]}</i>{html.escape(c["name"])}</h2>', self.sections[c['id']])
+            self.assertIn(f'data-name="{html.escape(c["name"])}"', self.sections[c['id']], 'the page title is read from here')
+
+    def test_everything_has_one_room_and_a_number_that_says_its_chapter(self):
+        everything = [x['id'] for k in ('works', 'papers', 'films') for x in self.rec[k]]
+        own = [x['id'] for c in self.rec['chapters'] for x in c['rooms'] if not x.get('of')]
+        self.assertEqual(sorted(self.rooms), sorted(everything + own))
+        for n, c in enumerate(self.rec['chapters'], 1):
+            numbers = re.findall(r'<a class="room"[^>]*><small>(\d+)</small>', self.sections[c['id']])
+            self.assertEqual(numbers, [str(n * 100 + i + 1) for i in range(len(c['rooms']))], c['name'])
+
+    def test_a_room_says_what_it_opens_and_opens_it(self):
+        links = {**{w['id']: w['url'] for w in self.rec['works']}, **{p['id']: p['links'][0]['href'] for p in self.rec['papers']},
+                 **{x['id']: x['url'] for c in self.rec['chapters'] for x in c['rooms'] if not x.get('of')}}
+        for c in self.rec['chapters']:
+            for i, x in enumerate(c['rooms']):
+                wid = x.get('of') or x['id']
+                with self.subTest(room=wid):
+                    block, on = self.rooms[wid], i == 0
+                    self.assertIn(f'href="#{wid}" aria-expanded="{str(on).lower()}" aria-controls="{wid}-show"', block, 'one room is open, the first')
+                    self.assertEqual(block.startswith(f'<li id="{wid}" class="is-on">'), on)
+                    for k in ('do', 'line'):
+                        if x.get(k):
+                            self.assertIn(squash(html.escape(x[k], quote=False)), squash(block))
+                    if wid in links:
+                        ways = [a for t, a in Doc(block).els if t == 'a' and a.get('href') == links[wid] and a.get('class') in ('shot', 'open')]
+                        self.assertEqual([a['class'] for a in ways], ['shot', 'open'], 'the picture and the button both open it')
+                    else:
+                        self.assertIn('data-film=', block)
+
+    def test_a_room_shows_the_work_and_every_kept_edition_there_is_a_picture_of(self):
+        plates, pairs = self.site['plates'], 0
+        for w in self.rec['works']:
+            block = self.rooms[w['id']]
+            shot = re.search(r'<a class="shot".*?</a>', block, flags=re.S).group(0)
+            self.assertEqual(f'/plates/{w["id"]}-720.webp' in shot, w['id'] in plates, f"{w['id']}: its picture")
+            self.assertEqual('class="sheet"' in shot, w['id'] not in plates, f"{w['id']}: a title page where there is no picture")
+            can = [str(e['n']) for e in w['editions'][:-1] if e.get('url') and f"{w['id']}-e{e['n']}" in plates]
+            self.assertEqual(sorted(re.findall(r'<figure data-ed="(\d+)"', block)), sorted(can), w['id'])
+            pairs += bool(can)
+        self.assertGreater(pairs, 10, 'CONTROL: many works have an earlier edition to show')
+        self.assertLess(pairs, sum(1 for w in self.rec['works'] if len(w['editions']) > 1),
+                        'CONTROL: the record holds a work whose earlier edition was not kept, so counting editions would overcount')
+        for t, a in self.doc.els:
+            if t == 'img':
+                self.assertEqual(a.get('loading'), 'lazy', f"{a.get('src')}: a chapter nobody opened would be downloaded")
+
+    def test_every_place_on_the_page_names_its_chapter(self):
+        """boot.js opens the chapter that holds what an address names, so the list it reads holds every place in every
+        chapter, each once."""
+        listed = [c.split(' ') for c in re.search(r'<html [^>]*data-chapters="([^"]*)"', self.home).group(1).split(',')]
+        self.assertEqual([c[0] for c in listed], list(self.sections))
+        flat = [i for c in listed for i in c]
+        self.assertEqual(len(flat), len(set(flat)))
+        for c in listed:
+            ids = Doc(self.sections[c[0]]).attr('id')
+            for i in c:
+                self.assertIn(i, ids, f'{i} is not in chapter {c[0]}')
+            for i in ids:
+                if not i.endswith('-show') and i != c[0] + '-h':
+                    self.assertIn(i, c, f'an address to #{i} would open the index, not chapter {c[0]}')
+        for old in ('ch4', 'appb', 'writing', 'films', *('world-' + w['slug'] for w in self.rec['worlds'] if any(x['world'] == w['id'] for x in self.rec['works']))):
+            self.assertIn(old, flat, f'#{old}, an address earlier editions used, opens no chapter')
+        sheet, boot = ((ROOT / 'v5' / f).read_text(encoding='utf-8') for f in ('site.css', 'boot.js'))
+        for numeral in self.sections:
+            self.assertIn(f'html[data-at={numeral}] #{numeral}', sheet, 'the sheet does not show the chapter boot.js names')
+        self.assertIn("setAttribute('data-at'", boot)
+
+    def test_the_medical_chapter_says_what_it_is_for(self):
+        self.assertIn('for studying, not for patient care', norm(self.sections['I']))
+        self.assertIn('Flagged for clinician review', norm(self.rooms['tccc']))
 
 
 class Derived(Base):
     def test_the_page_counts_the_work_one_way(self):
-        """How many works there are is printed in the lede, the directory, the filter and each world's heading. A work
-        is counted once, in its own world, everywhere: the lede once said fifteen (the works whose lines are counted)
-        beside a directory of twenty-three and a filter that counted a work in each world it is also shown in."""
+        """How many works there are is the number of addresses, on every page. The lede once said fifteen (the works whose
+        lines are counted) beside a directory of twenty-three."""
         n, counted = len(self.rec['works']), sum(1 for w in self.rec['works'] if w['counted'])
         self.assertNotEqual(n, counted, 'CONTROL: some works are not in the line count, so the two numbers differ')
-        self.assertIn(squash(f'{build.word(n).capitalize()} live works'), self.flat)
-        self.assertIn(squash(f'{build.word(n).capitalize()} working projects'), self.flat)
-        self.assertIn(squash(f'in {build.word(counted)} of them'), self.flat, 'the line count says which works it counts')
-        self.assertNotRegex(self.flat, rf'(?i){build.word(counted)} (working|live) ', 'the count of works whose lines are counted is given as the count of works')
-        groups = re.findall(r'<div class="dir-g"><h3><a href="#world-([a-z]+)">[^<]*</a><span>(\d+)</span></h3>', self.home)
-        own = {x['slug']: sum(1 for w in self.rec['works'] if w['world'] == x['id']) for x in self.rec['worlds']}
-        self.assertEqual({slug: int(k) for slug, k in groups}, {s: k for s, k in own.items() if k})
-        self.assertEqual(sum(int(k) for _s, k in groups), n)
-        for world in self.rec['worlds']:
-            mine = own[world['slug']]
-            if mine:
-                note = norm(re.search(rf'<h3 id="world-{world["id"]}">.*?</header>', self.home, flags=re.S).group(0))
-                self.assertIn(f"{build.word(mine)} work", note.lower(), world['name'])
-
-    def test_the_filter_shows_what_it_says_and_counts_only_the_whole(self):
-        chips = re.findall(r'<button class="btn" type="button" data-filter="([a-z]+)"[^>]*>(.*?)</button>', self.home, flags=re.S)
-        self.assertEqual([c for c, _l in chips], ['all'] + [x['id'] for x in self.rec['worlds']])
-        for world, label in chips:
-            counts = re.findall(r'<span class="n">(\d+)</span>', label)
-            self.assertEqual(counts, [str(len(self.rec['works']))] if world == 'all' else [],
-                             f'{world}: a world counted in the filter, where a work shown in two worlds counts twice')
-        for world in self.rec['worlds']:
-            shown = sum(1 for w in self.rec['works'] if world['id'] == w['world'] or world['id'] in w['also'])
-            tagged = sum(1 for t, a in self.doc.els if t == 'article' and world['id'] in a.get('data-worlds', '').split())
-            self.assertEqual(tagged, shown, f"{world['name']}: rows the filter would show")
-
-    def test_side_by_side_counts_what_can_be_set_side_by_side(self):
-        plates = self.site['plates']
-        can = [w['id'] for w in self.rec['works'] if any(e.get('url') and f"{w['id']}-e{e['n']}" in plates for e in w['editions'][:-1])]
-        said = re.search(r'data-view="beside"[^>]*>Side by side <span class="n">(\d+)</span>', self.home)
-        self.assertEqual(int(said.group(1)), len(can), 'the switch counts the works it can set side by side')
-        self.assertEqual(sorted(re.findall(r'<div class="prior" id="([a-z0-9]+)-prior"', self.home)), sorted(can))
-        self.assertLess(len(can), sum(1 for w in self.rec['works'] if len(w['editions']) > 1),
-                        'CONTROL: the record holds a work whose earlier edition was not kept, so counting editions would overcount')
-
-    def test_each_world_counts_the_editions_it_kept(self):
-        for world in self.rec['worlds']:
-            mine = [w for w in self.rec['works'] if w['world'] == world['id']]
-            if not mine:
-                continue
-            kept = sum(1 for w in mine if any(e.get('url') for e in w['editions'][:-1]))
-            note = norm(re.search(rf'<h3 id="world-{world["id"]}">.*?</header>', self.home, flags=re.S).group(0))
-            if kept:
-                self.assertIn(f'{build.word(kept)} with an earlier edition kept', note, world['name'])
-            else:
-                self.assertNotIn('earlier edition', note, world['name'])
+        self.assertIn(f'All {n} are open.', norm(self.home))
+        self.assertNotRegex(self.flat + self.rflat, rf'(?i){build.word(counted)} (working|live) ', 'the count of works whose lines are counted is given as the count of works')
         self.assertEqual(self.site['n']['kept'], build.word(sum(1 for w in self.rec['works'] if any(e.get('url') for e in w['editions'][:-1]))))
 
     def test_a_volume_is_addressed_by_its_number(self):
         self.assertEqual(build.vol_key({'vol': 'Vol. 04'}), 'vol4')
         self.assertEqual(build.vol_key({'vol': 'Vol. 10'}), 'vol10')
-
-    def test_the_directory_says_how_many_it_asks(self):
-        self.assertIn(f"of {len(self.rec['works'])}", self.home)
 
     def test_lab_figures_come_from_the_ledger(self):
         lab = self.site['lab']
@@ -503,25 +556,19 @@ class Derived(Base):
         self.assertIn('To work through ' + build.duration(sum(p.get('minutes', 0) for p in plans)).replace('about ', ''), course)
 
     def test_the_home_page_says_of_the_lab_only_what_an_added_lesson_keeps_true(self):
-        """Hours and question counts move with every lesson and every revision, and a lesson's own deploy does not
-        rebuild this page: so it prints neither, and its lesson count sits where the browser can bring it up to date."""
-        lab = self.site['lab']
-        hooked = re.findall(r'<(?:span|dd) data-lab-n>(\d+)</(?:span|dd)>', self.home)
-        self.assertEqual(hooked, [str(lab['n_lessons'])] * 2, 'the Lab row and its outline each print the lesson count, hooked')
-        self.assertNotIn('data-lab-n', self.record, 'the record page prints a lesson count: a lesson shipped tomorrow would leave it stale')
-        plans = [json.loads(p.read_text(encoding='utf-8')) for p in sorted((ROOT / 'lab').glob('*/plan.json'))]
-        questions = sum(len(p.get('quiz', [])) + len(p.get('checks', {})) for p in plans)
-        outline = re.search(r'<div class="outline".*?</div>\s*</div>', self.home, flags=re.S).group(0)
-        self.assertIn('data-lab-new', outline, 'CONTROL: the whole outline was found')
-        block = ' '.join(norm(part) for part in (re.search(r'<article class="work[^"]*" id="lab".*?</article>', self.home, flags=re.S).group(0), outline))
-        for said in ('to work through', 'practice questions', f' {questions} ', 'coming'):
-            self.assertNotIn(said, block + ' ', f'the home page prints "{said.strip()}" of the Lab')
-        self.assertNotRegex(block, r'about (an hour|\d+( and a half)? hours|\d+ min)|\b\d+ min\b', 'the home page prints how long the course or a lesson takes')
-        self.assertNotIn('to work through', norm(self.home))
+        """Lessons, hours and question counts move with every lesson, and a lesson's own deploy does not rebuild this
+        page: so it prints none of them, and the browser reads how many lessons there are when the room is opened."""
+        room = re.search(r'<li id="lab">.*?(?=<li id="anatomy">)', self.home, flags=re.S).group(0)
+        self.assertIn('<ul class="figures" data-lessons hidden></ul>', room)
+        self.assertNotRegex(norm(room), r'\d+ (lessons|questions|hours|min|units)')
+        self.assertNotIn('data-lessons', self.record)
         for brace in ('{lessons}', '{Lessons}', '{practice}', '{lab_time}'):
             with self.assertRaises(ValueError, msg=f'{brace} can be asked for by a sentence'):
                 build.fill(self.site, brace)
-        self.assertNotRegex(outline, r'<ol|start=', 'the outline numbers its lessons: a module added to the syllabus would move the numbers')
+
+    def test_every_brace_the_builder_knows_is_asked_for(self):
+        text = ''.join((ROOT / 'content' / f).read_text(encoding='utf-8') for f in ('record.json', 'two-stories.json'))
+        self.assertEqual(sorted(self.site['n']), sorted(set(re.findall(r'\{([A-Za-z_]+)\}', text))))
 
     def test_no_count_is_typed_into_a_sentence(self):
         text = (ROOT / 'content' / 'record.json').read_text(encoding='utf-8')
@@ -540,8 +587,8 @@ class Hygiene(Base):
     def test_no_em_dash_anywhere(self):
         for path, text in self.out.items():
             self.assertNotIn(EM, text, path)
-        for p in list((ROOT / 'v4').glob('*')):
-            if p.suffix in ('.css', '.js'):
+        for p in [*(ROOT / 'v4').glob('*'), *(ROOT / 'v5').glob('*')]:
+            if p.suffix in ('.css', '.js', '.json'):
                 self.assertNotIn(EM, p.read_text(encoding='utf-8'), p.name)
 
     def test_ids_are_unique_and_links_land(self):
@@ -587,7 +634,7 @@ class Hygiene(Base):
 
     def test_an_address_to_what_moved_is_sent_on_to_the_record(self):
         """Every lesson's bar links /#editions, and Vol. 03 and earlier pages linked /#record, /#index and each volume.
-        The server never sees an anchor, so the home page names the ones it gave up and /v4/boot.js sends a reader on
+        The server never sees an anchor, so the home page names the ones it gave up and boot.js sends a reader on
         before the first paint. Every anchor of the record page's own parts is named, and none the home page keeps."""
         home, moved = set(self.doc.attr('id')), self.moved()
         record = set(self.rdoc.attr('id'))
@@ -597,8 +644,8 @@ class Hygiene(Base):
         for a in ('editions', 'record', 'about', 'index', 'indexsec', 'ch1', 'ch2', 'appa') + tuple(build.vol_key(v) for v in self.rec['volumes'] if v['status'] != 'awaiting'):
             self.assertIn(a, moved)
             self.assertIn(a, record)
-        boot = (ROOT / 'v4' / 'boot.js').read_text(encoding='utf-8')
-        self.assertIn("getAttribute('data-moved')", boot)
+        boot = (ROOT / 'v5' / 'boot.js').read_text(encoding='utf-8')
+        self.assertIn("names('data-moved')", boot)
         self.assertIn("location.replace('/record/#'", boot)
         for path, text in self.out.items():
             if path.endswith('.html'):
@@ -616,34 +663,54 @@ class Hygiene(Base):
                 refs = [a.get('src')] if tag in ('script', 'img') else [a.get('href')] if tag == 'link' and a.get('rel') == 'stylesheet' else []
                 refs += [part.split()[0] for part in a.get('srcset', '').split(',') if part.strip()] if tag == 'img' else []
                 for ref in refs:
-                    if ref and ref.startswith('/v4/'):
+                    if ref and ref.startswith(('/v4/', '/v5/')):
                         asset, _, stamp = ref.partition('?v=')
                         now = hashlib.md5((ROOT / asset.lstrip('/')).read_bytes()).hexdigest()[:10]
                         self.assertEqual(stamp, now, f'{path} asks for {asset} by {stamp or "no stamp"}; the file is {now}')
                         seen.add(asset)
-        fonts = ROOT / 'v4' / 'fonts'
-        self.assertEqual(seen, {'/' + p.relative_to(ROOT).as_posix() for p in (ROOT / 'v4').rglob('*') if p.is_file() and fonts not in p.parents}, 'a file in v4/ that no page asks for, or the reverse')
+        held = {'/' + p.relative_to(ROOT).as_posix() for v in ('v4', 'v5') for p in (ROOT / v).rglob('*') if p.is_file() and p.parent.name not in ('fonts', 'stone')}
+        self.assertEqual(seen, held, 'a file in v4/ or v5/ that no page asks for, or the reverse')
+        self.assertTrue({'/v4/site.css', '/v5/site.css'} <= seen, 'CONTROL: both dresses are worn')
 
-    def test_faces_are_served_from_this_origin(self):
-        """The edition's faces are files in /v4/fonts/, named by the first ten hex of their MD5 and declared in site.css,
-        and no edition page asks Google Fonts (or any other host) for a face. Each preload names a face site.css declares."""
-        css = (ROOT / 'v4' / 'site.css').read_text()
-        declared = set(re.findall(r'url\(fonts/([^)]+)\)', css))
-        files = {p.name for p in (ROOT / 'v4' / 'fonts').iterdir()}
-        self.assertTrue(files, 'no faces in v4/fonts/')
-        self.assertEqual(declared, files, 'a face site.css declares that is not in v4/fonts/, or the reverse')
-        for name in files:
-            stamp = name.rsplit('.', 2)[1]
-            self.assertEqual(stamp, hashlib.md5((ROOT / 'v4' / 'fonts' / name).read_bytes()).hexdigest()[:10], f'{name} is not named by its stamp')
+    def test_faces_are_served_from_this_origin_or_are_the_readers_own(self):
+        """A dress that brings faces keeps them beside its sheet, named by the first ten hex of their MD5 and declared in
+        it. This edition brings none: it names faces a device already has. No page asks another host for one."""
+        self.assertIsNone(build.DRESS['v5']['fonts'])
+        self.assertNotIn('@font-face', (ROOT / 'v5' / 'site.css').read_text(encoding='utf-8'))
+        for wear in (w for w in build.DRESS.values() if w['fonts']):
+            folder = ROOT / wear['fonts']
+            files = {p.name for p in folder.iterdir()}
+            self.assertTrue(files, f'no faces in {folder.name}')
+            self.assertEqual(set(re.findall(r'url\(fonts/([^)]+)\)', (folder.parent / 'site.css').read_text())), files, f'a face {wear["sheets"][0]} declares that is not held, or the reverse')
+            for name in files:
+                self.assertEqual(name.rsplit('.', 2)[1], hashlib.md5((folder / name).read_bytes()).hexdigest()[:10], f'{name} is not named by its stamp')
         for path, text in self.out.items():
             if path.endswith('.html'):
                 self.assertNotIn('fonts.googleapis.com', text, f'{path} still asks Google Fonts')
                 self.assertNotIn('fonts.gstatic.com', text, f'{path} still asks Google Fonts')
-                preloads = re.findall(r'<link rel="preload" href="/v4/fonts/([^"]+)" as="font" type="font/woff2" crossorigin>', text)
-                if path != 'sitemap.xml':
-                    self.assertEqual(len(preloads), 2, f'{path} should preload the two latin uprights')
-                for name in preloads:
-                    self.assertIn(name, files, f'{path} preloads {name}, which is not in v4/fonts/')
+                wear = wears(path)
+                preloads = re.findall(r'<link rel="preload" href="/([^"]+)/([^"/]+)" as="font" type="font/woff2" crossorigin>', text)
+                self.assertEqual([folder for folder, _n in preloads], [wear['fonts']] * len(wear['faces']), path)
+                self.assertEqual([n.split('.')[0] for _f, n in preloads], list(wear['faces']), path)
+                for folder, name in preloads:
+                    self.assertTrue((ROOT / folder / name).is_file(), f'{path} preloads {name}, which is not held')
+
+    def test_the_stone_is_asked_for_by_its_stamp(self):
+        """The sheet names every drawing of the stone by a hash of its bytes, one wide and one tall for each ground."""
+        sheet = (ROOT / 'v5' / 'site.css').read_text(encoding='utf-8')
+        asked = dict(re.findall(r'url\(stone/([a-z-]+\.webp)\?v=([0-9a-f]{10})\)', sheet))
+        held = {p.name: hashlib.md5(p.read_bytes()).hexdigest()[:10] for p in (ROOT / 'v5' / 'stone').iterdir()}
+        self.assertEqual(asked, held, 'a drawing is not held, not asked for, or asked for by an old stamp')
+        self.assertEqual(set(held), {'grain.webp'} | {f'{g}-{shape}.webp' for g in ('ivory', 'night', 'usa') for shape in ('wide', 'tall')})
+        self.assertEqual(sheet.count('url('), len(re.findall(r'url\(stone/[a-z-]+\.webp\?v=[0-9a-f]{10}\)', sheet)), 'the sheet asks for something without a stamp')
+
+    def test_what_is_stamped_may_be_kept_for_a_year(self):
+        """The folders of faces and stone have their rule in _headers: the browser need not ask again."""
+        rules = (ROOT / '_headers').read_text(encoding='utf-8')
+        for folder in ['v5/stone'] + [w['fonts'] for w in build.DRESS.values() if w['fonts']]:
+            rule = re.search(rf"^/{folder}/\*\n((?:  .*\n?)+)", rules, flags=re.M)
+            self.assertTrue(rule and 'immutable' in rule.group(1), folder)
+            self.assertTrue((ROOT / folder).is_dir(), f'_headers names {folder}, which is not here')
 
     def test_plates_are_asked_for_by_their_stamp(self):
         """A plate is retaken under the same name, and the host keeps an image four hours: so every plate a page shows,
@@ -665,27 +732,27 @@ class Hygiene(Base):
         self.assertGreater(seen, 50, 'CONTROL: the pages show plates')
 
     def test_every_class_is_styled_or_read(self):
-        """A class on a page is in a sheet that page loads or in a script that reads it: a typed-wrong class, or a
-        sheet from another edition, shows here before it shows on a screen."""
-        site_css, lab_css = (ROOT / 'v4' / 'site.css').read_text(encoding='utf-8'), (ROOT / 'v4' / 'lab.css').read_text(encoding='utf-8')
-        scripts = (ROOT / 'v4' / 'site.js').read_text(encoding='utf-8') + (ROOT / 'lab' / 'kit' / 'course.js').read_text(encoding='utf-8')
+        """A class on a page is in a sheet that page loads or in a script it runs: a typed-wrong class, or a class only
+        another edition's sheet knows, shows here before it shows on a screen."""
         for path, text in self.out.items():
             if not path.endswith('.html'):
                 continue
-            known = site_css + (ROOT / "astra" / "notebook.css").read_text() + scripts + (lab_css if path == 'lab/index.html' else '')
-            if path == 'astra/record/index.html': known += (ROOT / 'astra' / 'record.css').read_text()
-            for cls in sorted({c for a in Doc(text).attr('class') for c in a.split()}):
-                self.assertRegex(known, r'\.' + re.escape(cls) + r'(?![\w-])', f'{path}: nothing styles or reads the class "{cls}"')
+            d = Doc(text)
+            asked = [a['href'] for t, a in d.els if t == 'link' and a.get('rel') == 'stylesheet'] + [a['src'] for t, a in d.els if t == 'script' and a.get('src', '').startswith('/')]
+            known = ''.join((ROOT / ref.split('?')[0].lstrip('/')).read_text(encoding='utf-8') for ref in asked)
+            self.assertIn(wears(path)['sheets'][0], ' '.join(asked), path)
+            for cls in sorted({c for a in d.attr('class') for c in a.split()}):
+                self.assertRegex(known, r'\.' + re.escape(cls) + r'(?![\w-])', f'{path}: nothing it loads styles or reads the class "{cls}"')
 
     def test_every_address_the_page_asks_is_allowed_by_the_policy(self):
         """Each probe is a fetch, so the policy's connect-src names its origin, and names no origin the record dropped."""
         policy = next(line for line in (ROOT / '_headers').read_text(encoding='utf-8').splitlines() if 'Content-Security-Policy' in line)
         allowed = re.search(r'connect-src ([^;]+)', policy).group(1).split()
-        probes = json.loads(self.doc.data['probes'])
+        probes = json.loads(self.rdoc.data['probes'])
         self.assertEqual(len(probes), len(self.rec['works']), 'CONTROL: every work is asked')
         asked = {re.match(r'^https://[^/]+', p['url']).group(0) for p in probes}
         for origin in sorted(asked):
-            self.assertIn(origin, allowed, f'_headers: connect-src does not allow {origin}, which the home page asks')
+            self.assertIn(origin, allowed, f'_headers: connect-src does not allow {origin}, which the record page asks')
         # Besides the probes: this origin (absolute on the *.pages.dev aliases), the host one address redirects to,
         # and Cloudflare Web Analytics' collector, which the policy has always allowed.
         others = {"'self'", 'https://seansooch.dev', 'https://www.admissionsacademy.org', 'https://cloudflareinsights.com'}
@@ -705,16 +772,17 @@ class Hygiene(Base):
         noted = [w for w in self.rec['works'] if w.get('plate_note')]
         self.assertIn('handoff', [w['id'] for w in noted], 'the handoff tracker shows a board of patients: its plates must say they are made up')
         for w in noted:
-            block = re.search(rf'<article class="work[^"]*" id="{w["id"]}".*?</article>', self.home, flags=re.S).group(0)
+            block = re.search(rf'<div class="show" id="{w["id"]}-show">.*?</li>\s*<li id=', self.home, flags=re.S).group(0)
             alts = re.findall(rf'<img src="/plates/{w["id"]}(?:-e\d+)?-720\.webp(?:\?v=[0-9a-f]{{10}})?"[^>]*alt="([^"]*)"', block)
             captions = re.findall(r'<figcaption.*?</figcaption>', block, flags=re.S)
             self.assertGreaterEqual(len(alts), 2, f"{w['id']}: CONTROL: the current plate and an earlier one")
+            self.assertGreaterEqual(len(captions), 1, w['id'])
             for said in alts + [norm(c) for c in captions]:
                 self.assertIn(w['plate_note'], html.unescape(said), w['id'])
 
     def test_plates_are_dated_by_the_manifest(self):
         taken = sorted({p['taken'] for p in self.site['plates'].values()})
-        self.assertIn(f'Plates captured {build.day(taken[0])}', norm(self.home))
+        self.assertIn(f'Pictures taken {build.day(taken[0])}', norm(self.record))
         w = next(w for w in self.rec['works'] if w['id'] in self.site['plates'])
         self.assertIn(f"as it looked on {build.day(self.site['plates'][w['id']]['taken'])}", self.home)
         self.assertNotIn('captured', self.rec['edition'], 'the day a plate was taken is the manifest\'s to say')
@@ -777,60 +845,55 @@ class Hygiene(Base):
         self.assertEqual(ld['@type'], 'Person')
         self.assertEqual(ld['name'], self.rec['site']['name'])
 
-    def test_every_ink_reads_on_both_grounds(self):
-        """The edition has no colour, so contrast is its whole palette: each ink must clear 4.5 to 1 on the ground and on the sheet, in both themes."""
-        css = (ROOT / 'v4' / 'site.css').read_text(encoding='utf-8')
+    def test_every_ink_reads_on_every_ground(self):
+        """Ivory, night and USA each set the same tokens. Ink, soft and the red clear 4.5 to 1 on the ground and on a
+        mount, and the words on a button clear it at rest and under the pointer. (The walk reads the stone itself.)"""
+        css = (ROOT / 'v5' / 'site.css').read_text(encoding='utf-8')
+        day = tokens(css, ':root')
+        self.assertLessEqual({'ground', 'ink', 'soft', 'mark', 'rule', 'hard', 'mount', 'edge', 'press', 'turn', 'on'}, set(day))
+        for name, selector in (('light', ':root'), ('dark', ':root[data-theme=dark]'), ('usa', ':root[data-theme=usa]')):
+            pal = tokens(css, selector)
+            self.assertEqual(set(day) - set(pal), set() if name == 'light' else {'on'}, f'{name}: a token is left as ivory has it')
+            pal = {**day, **pal}
+            for ink in ('ink', 'soft', 'mark'):
+                for on in ('ground', 'mount'):
+                    self.assertGreaterEqual(ratio(pal[ink], pal[on]), 4.5, f'{name}: {ink} on {on}')
+            for on in ('press', 'turn'):
+                self.assertGreaterEqual(ratio(pal['on'], pal[on]), 4.5, f'{name}: a button, {on}')
+            self.assertGreaterEqual(ratio(pal['hard'], pal['ground']), 3, name)
+        self.assertEqual(day['ground'], build.DRESS['v5']['light'], 'the browser\'s own bar is told another colour')
+        self.assertNotIn('prefers-color-scheme', css, 'the ground is ivory until a reader picks another')
 
-        def tokens(block):
-            return dict(re.findall(r'--(ground|sheet|ink|ink-2|ink-3):\s*(#[0-9a-fA-F]{6})', block))
-
-        def lum(h):
-            c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-            c = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
-            return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
-
-        light = tokens(css[css.index(':root{'):css.index('}', css.index(':root{'))])
-        dark = tokens(css[css.index(':root[data-theme=dark]{'):css.index('}', css.index(':root[data-theme=dark]{'))])
-        auto = tokens(css[css.index(':root:not([data-theme=light]){'):css.index('}', css.index(':root:not([data-theme=light]){'))])
-        self.assertEqual(dark, auto, 'the chosen dark theme and the device dark theme are one palette')
-        for name, pal in (('light', light), ('dark', dark)):
-            self.assertEqual(set(pal), {'ground', 'sheet', 'ink', 'ink-2', 'ink-3'}, name)
-            for ink in ('ink', 'ink-2', 'ink-3'):
-                for ground in ('ground', 'sheet'):
-                    a, b = sorted((lum(pal[ink]), lum(pal[ground])), reverse=True)
-                    ratio = (a + 0.05) / (b + 0.05)
-                    self.assertGreaterEqual(ratio, 4.5, f'{name}: {ink} on {ground} is {ratio:.2f} to 1')
-            hues = {max(int(h[i:i + 2], 16) for i in (1, 3, 5)) - min(int(h[i:i + 2], 16) for i in (1, 3, 5)) for h in pal.values()}
-            self.assertLessEqual(max(hues), 4, f'{name}: a token has a colour; the page has none of its own')
+    def test_the_sheet_has_no_colour_but_its_tokens(self):
+        """A colour is written once, as a token. Black, for a shadow, a film and what a dialog covers, is the only other."""
+        for name in ('site.css', 'lab.css'):
+            css = re.sub(r'/\*.*?\*/', '', (ROOT / 'v5' / name).read_text(encoding='utf-8'), flags=re.S)
+            css = re.sub(r':root[^{]*\{[^}]*\}', '', css, flags=re.S)
+            self.assertEqual(set(re.findall(r'#[0-9a-fA-F]{3,8}\b(?=[^{]*\})', css)) - {'#000'}, set(), name)
+            self.assertNotRegex(css, r'(?i)\brgba?\(|\bhsla?\(', name)
 
     def test_the_usa_theme_is_red_white_and_blue_and_reads(self):
-        """The one palette with colour. Every ink clears 4.5 to 1 on the ground, the sheet and the bar; the rule clears
-        3 to 1 on the ground; and no token is anything but red, white or blue (Sean: no yellow)."""
+        """The colors, posted: every ink clears 4.5 to 1 on the ground, the red clears 3 to 1, and no token is
+        anything but red, white or blue (Sean: no yellow). In the edition's sheet and in the one the Astra view wears."""
         import colorsys
-        css = (ROOT / 'v4' / 'site.css').read_text(encoding='utf-8')
-        start = css.index(':root[data-theme=usa]{')
-        pal = dict(re.findall(r'--([a-z0-9-]+):\s*(#[0-9a-fA-F]{6})', css[start:css.index('}', start)]))
-        self.assertLessEqual({'ground', 'sheet', 'ink', 'ink-2', 'ink-3', 'union', 'on-union', 'on-union-2', 'stripe'}, set(pal))
-
-        def lum(h):
-            c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
-            c = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
-            return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
-
-        def ratio(a, b):
-            hi, lo = sorted((lum(pal[a]), lum(pal[b])), reverse=True)
-            return (hi + 0.05) / (lo + 0.05)
-        for ink, grounds in (('ink', ('ground', 'sheet')), ('ink-2', ('ground', 'sheet')), ('ink-3', ('ground', 'sheet')),
-                             ('on-union', ('union',)), ('on-union-2', ('union',))):
-            for g in grounds:
-                self.assertGreaterEqual(ratio(ink, g), 4.5, f'usa: {ink} on {g} is {ratio(ink, g):.2f} to 1')
-        self.assertGreaterEqual(ratio('stripe', 'ground'), 3, f"usa: the rule on the ground is {ratio('stripe', 'ground'):.2f} to 1")
-        self.assertLess(lum(pal['ground']), 0.02, 'usa: the ground is dark')
-        for name, h in pal.items():
-            hue, light, sat = colorsys.rgb_to_hls(*(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)))
-            if sat > 0.12 and 0.03 < light < 0.97:
-                self.assertTrue(hue * 360 >= 335 or hue * 360 <= 8 or 205 <= hue * 360 <= 235, f'usa: --{name} {h} is neither red, white nor blue')
-        self.assertTrue(any(colorsys.rgb_to_hls(*(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)))[0] * 360 >= 335 for h in pal.values()), 'CONTROL: the palette holds a red')
+        for folder, need, line in (('v5', {'ground', 'mount', 'ink', 'soft', 'mark', 'rule', 'edge', 'press', 'turn'}, 'mark'),
+                                   ('v4', {'ground', 'sheet', 'ink', 'ink-2', 'ink-3', 'union', 'on-union', 'on-union-2', 'stripe'}, 'stripe')):
+            css = (ROOT / folder / 'site.css').read_text(encoding='utf-8')
+            pal = tokens(css, ':root[data-theme=usa]')
+            self.assertLessEqual(need, set(pal), folder)
+            for ink in ('ink', 'ink-2', 'ink-3'):
+                for g in ('ground', 'sheet'):
+                    if ink in pal and g in pal:
+                        self.assertGreaterEqual(ratio(pal[ink], pal[g]), 4.5, f'{folder}: {ink} on {g}')
+            for ink in ('on-union', 'on-union-2'):
+                if ink in pal:
+                    self.assertGreaterEqual(ratio(pal[ink], pal['union']), 4.5, f'{folder}: {ink} on the bar')
+            self.assertGreaterEqual(ratio(pal[line], pal['ground']), 3, f'{folder}: the red on the ground')
+            for name, h in pal.items():
+                hue, light, sat = colorsys.rgb_to_hls(*(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)))
+                if sat > 0.12 and 0.03 < light < 0.97:
+                    self.assertTrue(hue * 360 >= 335 or hue * 360 <= 8 or 205 <= hue * 360 <= 235, f'{folder}: --{name} {h} is neither red, white nor blue')
+            self.assertTrue(any(colorsys.rgb_to_hls(*(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)))[0] * 360 >= 335 for h in pal.values()), f'CONTROL: {folder} holds a red')
 
     def test_one_h1_and_a_title_per_page(self):
         for path, text in self.out.items():
@@ -842,16 +905,16 @@ class Hygiene(Base):
 
 
 class Theme(Base):
-    """The USA theme: a fourth appearance a reader can post from the bar of every page."""
+    """The USA theme: a ground a reader can post from the foot of every page, with two Air Force photographs."""
 
-    def test_every_page_offers_it_in_the_bar_and_in_the_colophon(self):
+    def test_every_page_offers_it_beside_the_other_grounds(self):
         for path, text in self.out.items():
             if not path.endswith('.html'):
                 continue
-            flips = re.findall(r'<button[^>]*data-theme-flip="usa"[^>]*>(.*?)</button>', text, flags=re.S)
-            self.assertEqual(len(flips), 1, f'{path}: one button in the bar posts the theme')
-            self.assertIn(self.rec['theme']['label'], norm(flips[0]), path)
-            self.assertEqual(len(re.findall(r'data-theme-set="usa"', text)), 1, f'{path}: the colophon offers it beside light and dark')
+            choices = re.findall(r'<button[^>]*data-theme-set="([a-z]+)"[^>]*>(.*?)</button>', text, flags=re.S)
+            want = {'astra/index.html': ['usa', 'auto'], 'astra/record/index.html': ['auto', 'light', 'dark', 'usa']}
+            self.assertEqual([c for c, _l in choices], want.get(path, ['light', 'dark', 'usa']), path)
+            self.assertIn(self.rec['theme']['label'], dict(choices)['usa'], path)
 
     def test_each_photograph_is_held_sized_credited_and_named(self):
         held = set(tracked(ROOT))
@@ -1029,10 +1092,11 @@ class Tree(Base):
         out = build.pages(bare)
         for path, text in out.items():
             self.assertNotIn('/plates/', text, path)
-        self.assertEqual(out['index.html'].count('plate-type'), len(self.rec['works']), 'every work has its name set in type where its plate would be')
+        self.assertNotIn('class="before"', out['index.html'], 'with no picture to show, one is still offered')
+        self.assertEqual(out['index.html'].count('class="sheet"'), sum(1 for c in self.rec['chapters'] for x in c['rooms']) - len(self.rec['films']),
+                         'every room but a film has a title page in place of its picture')
         self.assertEqual(out['record/index.html'].count('plate-type'), sum(1 for v in self.rec['volumes'] if v['status'] != 'awaiting') + sum(len(v.get('views', [])) for v in self.rec['volumes']),
                          'every volume and view has its name set in type where its plate would be')
-        self.assertNotIn('data-view=', out['index.html'], 'with nothing to set side by side, the switch is still offered')
         self.assertNotIn('og:image', out['index.html'])
 
     def test_plates_exist_at_both_sizes(self):
@@ -1099,46 +1163,26 @@ class Ledger(Base):
         site = build.load(tmp)
         self.assertEqual(site['lab']['n_lessons'], self.site['lab']['n_lessons'] + 1, 'CONTROL: the moved ledger was read')
         out = build.pages(site)
-        self.assertEqual(sorted(p for p in out if out[p] != self.out[p]), sorted(build.LAB_PAGES + (build.LEDGER_FED,)))
+        self.assertEqual(sorted(p for p in out if out[p] != self.out[p]), sorted(build.LAB_PAGES))
 
-    def test_a_lessons_own_deploy_leaves_the_home_page_behind_and_nothing_stale(self):
-        tmp = self.tree()
-        self.assertEqual(self.run_build(tmp, '--check'), (0, ''), 'CONTROL: the copy starts as built')
-        self.ship(tmp)
-        code, said = self.run_build(tmp, '--check')
-        self.assertEqual(code, 1)
-        for line in ('stale: lab/index.html', 'stale: sitemap.xml', 'behind: index.html', 'run: python3 tools/build.py --lab, then commit'):
-            self.assertIn(line, said)
-        self.assertNotIn('stale: index.html', said)
-        self.assertEqual(self.run_build(tmp, '--lab')[0], 0)                 # what node tools/lab-index.mjs runs
-        self.assertEqual((tmp / 'index.html').read_text(encoding='utf-8'), self.home, 'the Lab\'s build wrote the home page')
-        code, said = self.run_build(tmp, '--check')
-        self.assertEqual(code, 0, said)
-        self.assertEqual([line.split(':')[0] for line in said.splitlines()], ['behind'], said)
-        self.assertEqual(self.run_build(tmp)[0], 0)                          # the next full build catches the home page up
-        self.assertEqual(self.run_build(tmp, '--check'), (0, ''))
-        self.assertIn('/lab/a-new-lesson/', (tmp / 'index.html').read_text(encoding='utf-8'))
-
-    def test_a_withdrawn_or_renamed_lesson_makes_the_home_page_stale_not_behind(self):
-        gone = self.site['lab']['apps'][-1]['slug']
-        self.assertIn(f'data-lesson="{gone}"', self.home, 'CONTROL: the home page lists the lesson about to change')
-        changes = {'withdrawn': lambda apps: apps.pop(), 'renamed': lambda apps: apps[-1].update(title=apps[-1]['title'] + ', revised')}
+    def test_a_lessons_own_deploy_is_the_labs_build_and_nothing_else(self):
+        """A lesson ships or is withdrawn: the Lab's build (node tools/lab-index.mjs) is all it takes, and the home page,
+        which names no lesson, is not touched. One the syllabus has placed is renamed there, so its ledger title is on no page."""
+        changes = {'shipped': self.ship, 'withdrawn': lambda tmp: self.edit(tmp / 'lab' / 'apps.json', lambda apps: apps.pop()),
+                   'renamed': lambda tmp: self.edit(tmp / 'lab' / 'syllabus.json', lambda syl: syl['modules'][0].update(title=syl['modules'][0]['title'] + ', revised'))}
         for what, change in changes.items():
             with self.subTest(what):
                 tmp = self.tree()
-                self.edit(tmp / 'lab' / 'apps.json', change)
-                self.run_build(tmp, '--lab')
+                self.assertEqual(self.run_build(tmp, '--check'), (0, ''), 'CONTROL: the copy starts as built')
+                change(tmp)
                 code, said = self.run_build(tmp, '--check')
-                self.assertEqual(code, 1, f'a home page that lists a {what} lesson passed')
-                self.assertIn('stale: index.html', said)
-                self.assertIn('run: python3 tools/build.py, then commit', said)
-                self.run_build(tmp)
+                self.assertEqual(code, 1)
+                self.assertIn('stale: lab/index.html', said)
+                self.assertIn('run: python3 tools/build.py --lab, then commit', said)
+                self.assertNotIn('stale: index.html', said)
+                self.assertEqual(self.run_build(tmp, '--lab')[0], 0)
                 self.assertEqual(self.run_build(tmp, '--check'), (0, ''))
-        tmp = self.tree()          # both at once: a lesson ships and another is renamed
-        self.ship(tmp)
-        self.edit(tmp / 'lab' / 'apps.json', lambda apps: apps[0].update(title=apps[0]['title'] + ', revised'))
-        self.run_build(tmp, '--lab')
-        self.assertIn('stale: index.html', self.run_build(tmp, '--check')[1], 'a renamed lesson hid behind a new one')
+                self.assertEqual((tmp / 'index.html').read_text(encoding='utf-8'), self.home)
 
     def test_a_revised_lesson_or_a_new_module_does_not_touch_the_home_page(self):
         """What the pipeline does most days after shipping: it revises a lesson's plan, or the syllabus gains modules
@@ -1173,7 +1217,6 @@ class Ledger(Base):
                 self.assertEqual(code, 1, f'CONTROL: {what} changes the course page')
                 self.assertIn('stale: lab/index.html', said)
                 self.assertNotIn('index.html (the record', said)
-                self.assertNotIn('behind', said, f'{what} is on the home page')
                 self.run_build(tmp, '--lab')
                 self.assertEqual(self.run_build(tmp, '--check'), (0, ''), f'after {what}, the Lab\'s build is not all it takes')
                 self.assertEqual((tmp / 'index.html').read_text(encoding='utf-8'), self.home)
@@ -1193,15 +1236,14 @@ class Ledger(Base):
                 code, said = self.run_build(tmp, '--check')
                 self.assertEqual(code, 1, 'the Lab\'s build passed a record the home page was not built from')
                 self.assertIn('stale: index.html', said)
-                self.assertNotIn('behind', said)
                 self.run_build(tmp)
                 self.assertEqual(self.run_build(tmp, '--check'), (0, ''))
 
     def test_an_edited_sheet_cannot_be_passed_by_the_labs_build(self):
         tmp = self.tree()
-        (tmp / 'v4').unlink()
-        shutil.copytree(ROOT / 'v4', tmp / 'v4')
-        (tmp / 'v4' / 'site.css').write_text('/* a sheet from another edition */\n.lesson{color:red}\n', encoding='utf-8')
+        (tmp / 'v5').unlink()
+        shutil.copytree(ROOT / 'v5', tmp / 'v5')
+        (tmp / 'v5' / 'site.css').write_text('/* a sheet from another edition */\n.lesson{color:red}\n', encoding='utf-8')
         self.assertEqual(self.run_build(tmp, '--check')[0], 1)
         self.run_build(tmp, '--lab')
         code, said = self.run_build(tmp, '--check')
@@ -1212,12 +1254,14 @@ class Ledger(Base):
 
     def test_the_course_pages_sheet_is_the_editions_not_the_labs(self):
         """A lesson's own deploy may change only lab/, and the pipeline has synced an older lab/lab.css over this
-        repo's before: so the sheet lives in v4/, where such a sync cannot reach it and the audit would see it."""
+        repo's before: so the sheet lives in the edition's own folder, where such a sync cannot reach it and the audit would see it."""
         self.assertFalse((ROOT / 'lab' / 'lab.css').exists())
-        self.assertIn('href="/v4/lab.css?v=', self.out['lab/index.html'])
+        self.assertIn('href="/v5/lab.css?v=', self.out['lab/index.html'])
         self.assertNotIn('/lab/lab.css', self.out['lab/index.html'])
         check = (ROOT / 'tools' / 'lab-check.mjs').read_text(encoding='utf-8')
         self.assertIn("exists('lab/lab.css')", check, 'the Lab\'s own check no longer names a lab/lab.css that comes back')
+        self.assertIn('v5/lab.css', check, 'the Lab\'s own check names the sheet of an edition that has gone')
+        self.assertIn('v5/lab.css', (ROOT / 'lab' / 'FORMAT.md').read_text(encoding='utf-8'))
 
     def test_a_page_edited_by_hand_is_stale(self):
         for page in ('index.html', 'record/index.html', 'two-stories/index.html', '404.html', 'lab/index.html'):
@@ -1234,9 +1278,8 @@ class Ledger(Base):
         text = (tmp / 'index.html').read_text(encoding='utf-8')
         (tmp / 'index.html').write_text(text.replace('</h1>', '!</h1>', 1), encoding='utf-8')
         code, said = self.run_build(tmp, '--check')
-        self.assertEqual(code, 1, 'a home page edited by hand passed as only behind the ledger')
+        self.assertEqual(code, 1, 'a home page edited by hand passed because a lesson shipped')
         self.assertIn('stale: index.html', said)
-        self.assertNotIn('behind', said)
 
     def test_a_course_page_from_somewhere_else_is_put_right_by_the_labs_build(self):
         tmp = self.tree()
@@ -1329,6 +1372,9 @@ class Hostile(unittest.TestCase):
         def kept(r):
             return next(e for w in r['works'] for e in w['editions'][:-1] if e.get('url'))
 
+        def own(r):
+            return next(x for c in r['chapters'] for x in c['rooms'] if not x.get('of'))
+
         build.validate(*broken(lambda r, e, p: None))    # CONTROL: the record as it stands can be built
         cases = {
             'a work id that is not plain': lambda r, e, p: r['works'][0].update(id='x" onclick="1'),
@@ -1379,6 +1425,17 @@ class Hostile(unittest.TestCase):
             'a paper path that ends in a line break': lambda r, e, p: r['papers'][0]['links'][0].update(href='/two-stories/\n'),
             'a work with no stats': lambda r, e, p: r['works'][0].pop('stats'),
             'a plate taken on markup': lambda r, e, p: p[next(iter(p))].update(taken='<b>'),
+            'no chapters': lambda r, e, p: r.pop('chapters'),
+            'chapters out of order': lambda r, e, p: r['chapters'].reverse(),
+            'a chapter whose numeral is markup': lambda r, e, p: r['chapters'][0].update(id='I"><b>'),
+            'a chapter with nothing in it': lambda r, e, p: r['chapters'][0].update(rooms=[]),
+            'a work in no chapter': lambda r, e, p: r['chapters'][0]['rooms'].pop(),
+            'a work in two chapters': lambda r, e, p: r['chapters'][1]['rooms'].append(r['chapters'][0]['rooms'][0]),
+            'a room for a work there is not': lambda r, e, p: r['chapters'][0]['rooms'][0].update(of='ghost'),
+            'a room that shows four figures': lambda r, e, p: r['chapters'][0]['rooms'][0].update(figures=4),
+            'a room of its own that is a script': lambda r, e, p: own(r).update(url='javascript:alert(1)'),
+            'a room of its own that takes a work anchor': lambda r, e, p: own(r).update(id='step2'),
+            'a room of its own that is part of nothing': lambda r, e, p: own(r).update(part='ghost'),
         }
         for name, change in cases.items():
             with self.subTest(name):
@@ -1395,15 +1452,20 @@ class Hostile(unittest.TestCase):
 
     def test_nothing_can_take_the_id_of_one_of_the_pages_own_parts(self):
         """The page's script finds its data by id. A film called index-data would be found in its place."""
+        def rename(site, group, to):
+            was = site['record'][group][0]['id']
+            site['record'][group][0]['id'] = to
+            next(x for c in site['record']['chapters'] for x in c['rooms'] if x.get('of') == was)['of'] = to
+
         site = build.load(ROOT)
         build.pages(site)                                           # CONTROL: the record as it stands builds
         slipped = build.load(ROOT)
-        slipped['record']['films'][0]['id'] = 'index-data'
+        rename(slipped, 'films', 'index-data')
         build.validate(slipped['record'], slipped['essay'], slipped['plates'])     # CONTROL: this one is a slug like any other; only the page knows
-        for group, own in (('films', 'index-data'), ('films', 'palette-list'), ('papers', 'film-dialog'), ('films', 'probes')):
+        for group, own in (('films', 'index-data'), ('films', 'palette-list'), ('papers', 'film-dialog'), ('films', 'ld')):
             with self.subTest(group=group, id=own):
                 broken = build.load(ROOT)
-                broken['record'][group][0]['id'] = own
+                rename(broken, group, own)
                 with self.assertRaises(ValueError):       # some are refused as anchors the page keeps; the rest as a second id
                     build.validate(broken['record'], broken['essay'], broken['plates'])
                     build.pages(broken)
@@ -1481,11 +1543,16 @@ class Hostile(unittest.TestCase):
         w = site['record']['works'][0]
         w['name'] = '<img src=x onerror=alert(1)>'
         w['tech'] = 'a <script>alert(1)</script> b'
-        w['stats'] = [['"><b>1', 'x']]
+        w['stats'] = [['"><b>hostile', 'x']]
+        room = site['record']['chapters'][0]['rooms'][0]
+        self.assertEqual(room['of'], w['id'], 'CONTROL: this is the room of that work')
+        room['do'] = room['line'] = '"><img src=x onerror=alert(2)>'
+        site['record']['chapters'][0]['name'] = site['record']['chapters'][0]['note'] = '"><b>hostile'
         out = build.pages(site)['index.html']
         self.assertNotIn('<img src=x', out)
         self.assertNotIn('<script>alert', out)
-        self.assertNotIn('"><b>1', out)
+        self.assertNotIn('"><b>hostile', out)
+        self.assertIn('&lt;img src=x onerror=alert(2)&gt;', out, 'CONTROL: the hostile sentence is on the page, as words')
 
     def test_a_lesson_title_cannot_become_markup(self):
         site = build.load(ROOT)

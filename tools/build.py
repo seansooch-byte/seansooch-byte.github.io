@@ -4,28 +4,31 @@
     python3 tools/build.py            write every edition page
     python3 tools/build.py --lab      write only the Lab course page and sitemap.xml (what a new lesson changes)
     python3 tools/build.py --check    write nothing; say which pages are not what the builder writes; exit 1 if
-                                      any is stale (the home page merely behind the Lab's ledger is not: see verdicts)
+                                      any is stale
 
 Expected behaviour:
-  - Reads content/record.json (works, papers, films, volumes, prose), content/two-stories.json (the paper),
+  - Reads content/record.json (works, papers, films, chapters, volumes, prose), content/two-stories.json (the paper),
     the Lab's ledger (lab/syllabus.json, lab/apps.json, each lesson's plan.json and index.html) and
-    plates/manifest.json (which captures exist). Writes index.html, two-stories/index.html, lab/index.html,
-    404.html and sitemap.xml. Nothing else is written, and a second run changes nothing.
+    plates/manifest.json (which captures exist). Writes index.html, record/, status/, two-stories/, lab/index.html,
+    404.html, sitemap.xml and the Astra view (astra/, astra/record/). Nothing else is written, no address is asked, and
+    a second run changes nothing.
   - Every count a page prints is computed here. A sentence in the record asks for one with {braces}.
   - Every string from the record or the ledger is escaped. The only markup a sentence can carry is **bold**;
     a paragraph of the paper may also carry <b> and <a href>.
-  - The pages hold no inline script and no inline style: behaviour is /v4/boot.js and /v4/site.js, looks are
-    /v4/site.css, each asked for by a stamp of its bytes (tools/stage.sh refuses a stale one).
+  - The pages hold no inline script and no inline style: behaviour is /v5/boot.js and /v5/site.js, looks are
+    /v5/site.css, each asked for by a stamp of its bytes (tools/stage.sh refuses a stale one).
   - Both tellings of a sentence (technical and plain) are in the page; <html data-voice> shows one.
-  - A work with no capture gets a set title in place of a plate, so a missing image never breaks a page.
+  - The front page is an index and its chapters. Every work, paper and film has one room in one chapter, numbered from it
+    (101, 102); the build stops if one has none or two. Every place an earlier edition's address could name still leads
+    somewhere: to a chapter, to a room, or on to the record page.
+  - A work with no capture has a title page in its place, and a volume with none has its name set in type.
   - The record, the plates manifest and the ledger can be changed by a pull request or by a pipeline outside
     this repo, so nothing in them is trusted to be well formed: an id that is not plain lowercase words, an
     address that is not https, a film that is not under /videos/, a unit id that is not a slug, or two things
     wanting one anchor stops the build with a sentence saying which. A lesson whose slug or date is not what
     it should be is left out, as the Lab's own generator always did.
-  - The home page prints only what stays true of the Lab when a lesson is added: the lessons it lists, by unit,
-    and how many. Hours and question counts are the course page's to print. So a lesson's own deploy, which
-    rewrites only the Lab's pages, leaves a home page that is behind and never wrong.
+  - Only the Lab's own pages read the Lab's ledger, so a lesson's own deploy, which rewrites only those, leaves every
+    other page exactly as the builder would write it. The browser reads the ledger for the Lab's room and the search.
 
 tools/edition_test.py holds the build to this.
 """
@@ -47,8 +50,6 @@ from pathlib import Path         # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ORIGIN = 'https://seansooch.dev'
-# The faces live in /v4/fonts/ and site.css declares them. The head preloads the two every page paints first.
-PRELOAD_FONTS = ('mona-sans-latin', 'roboto-serif-latin')
 SLUG = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*\Z')
 ID = re.compile(r'^[a-z][a-z0-9]*\Z')
 # An address on another host, and a path on this one. A browser reads "//host", "/\\host" and a path with a tab or a
@@ -59,9 +60,8 @@ PATH = re.compile(r'^/(?![/\\])[^\\\x00-\x20]*\Z')
 DAY = re.compile(r'^\d{4}(-\d{2}){0,2}\Z')
 # Anchors the pages use for themselves: no work, paper or film may take one.
 RESERVED = {'top', 'name', 'work', 'writing', 'guidance', 'films', 'editions', 'record', 'index', 'about', 'course', 'review', 'more',
-            'palette', 'ld', 'probes', 'ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'appa', 'appb', 'indexsec'}
+            'palette', 'ld', 'probes', 'status', 'ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'appa', 'appb', 'indexsec'}
 LAB_PAGES = ('lab/index.html', 'sitemap.xml')    # what a lesson's own deploy rewrites (--lab)
-LEDGER_FED = 'index.html'                        # the one other page that lists lessons: it may be behind the ledger
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 WORDS = ('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen '
          'seventeen eighteen nineteen').split()
@@ -136,7 +136,7 @@ def fill(site, s):
 
 
 def said(site, item, cls='say', tag='p'):
-    """Both tellings of one sentence. /v4/site.css shows the one <html data-voice> asks for."""
+    """Both tellings of one sentence. /v5/site.css shows the one <html data-voice> asks for."""
     return (f'<{tag} class="{cls}"><span class="t">{inline(fill(site, item["tech"]))}</span>'
             f'<span class="p">{inline(fill(site, item["plain"]))}</span></{tag}>')
 
@@ -149,11 +149,6 @@ def breakable(name):
 def has_kept(w):
     """A work with an earlier edition that is still online at its own address."""
     return any(e.get('url') for e in w['editions'][:-1])
-
-
-def comparable(site, w):
-    """A work whose earlier edition can be set beside it: kept, and captured."""
-    return any(e.get('url') and site['plates'].get(f"{w['id']}-e{e['n']}") for e in w['editions'][:-1])
 
 
 def told(site, key):
@@ -236,7 +231,6 @@ def validate(record, essay, plates):
         wid = str(w.get('id', ''))
         need(ID.match(wid), f'work id {wid!r} is not plain lowercase letters and digits')
         claim(wid, f'work {wid}')
-        claim(wid + '-prior', f'work {wid}')
         need(w.get('world') in worlds and set(w.get('also', [])) <= worlds - {w.get('world')}, f'{wid}: unknown world')
         need(w.get('tier') in ('major', 'minor'), f'{wid}: tier is major or minor')
         need(HTTPS.match(str(w.get('url', ''))), f'{wid}: its address must be https')
@@ -276,6 +270,23 @@ def validate(record, essay, plates):
         for view in v.get('views', []):
             need(re.match(r'^[A-Z]\Z', str(view.get('siglum', ''))) and re.match(r'^([a-z]+/)*\Z', str(view.get('path', 'x'))), f"{v['vol']}: a view needs a one-letter siglum and a plain path")
             claim(f"{vol_key(v)}-{view['siglum'].lower()}", f"view {view['siglum']}")
+    # The front page: every work, paper and film in one room of one chapter, and nothing in two.
+    chs, shown = record.get('chapters') or [], Counter()
+    need(chs and all(re.match(r'^[IVX]+\Z', str(c.get('id', ''))) and str(c.get('name', '')).strip() and c.get('rooms') for c in chs), 'a chapter needs a Roman numeral, a name and rooms')
+    need([c['id'] for c in chs] == ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][:len(chs)], 'the chapters are numbered in order from I')
+    all_items = {x['id'] for k in ('works', 'papers', 'films') for x in record[k]}
+    for c in chs:
+        for room in c['rooms']:
+            if room.get('of'):
+                need(room['of'] in all_items, f"chapter {c['id']}: there is no work, paper or film called {room['of']!r}")
+                shown[room['of']] += 1
+                need(type(room.get('figures', 3)) is int and 0 <= room.get('figures', 3) <= 3, f"{room['of']}: a room shows up to three figures")
+            else:
+                need(ID.match(str(room.get('id', ''))) and HTTPS.match(str(room.get('url', ''))) and all(isinstance(room.get(k), str) and room[k].strip() for k in ('name', 'do', 'line')),
+                     f"chapter {c['id']}: a room of its own needs a plain id, a name, what a reader does there, a sentence and an https address")
+                need(room.get('part') in {w['id'] for w in record['works']}, f"{room['id']}: a room of its own names the work it is part of")
+                claim(room['id'], f"room {room['id']}")
+    need(all(shown[x] == 1 for x in all_items), 'every work, paper and film has one room: ' + ', '.join(sorted(x for x in all_items if shown[x] != 1)) + ' does not')
     theme = record['theme']
     need(ID.match(str(theme.get('id', ''))) and all(isinstance(theme.get(k), str) and theme[k].strip() for k in ('label', 'hint', 'note', 'notice')), 'the theme needs a plain id, a label, a hint, a note and the imagery notice')
     for photo in theme['photos']:
@@ -290,15 +301,13 @@ def validate(record, essay, plates):
         need('rows' in part or re.match(r'^[A-Z]+\Z', str(part.get('mark', ''))), f"the paper: {part['id']} needs a mark of capital letters")
 
 
-def read_lab(root, only=None):
+def read_lab(root):
     """The Lab's ledger and what each lesson's own files say. The ledger is written by a pipeline outside
-    this repo, so nothing in it is trusted: a slug must be plain words, a date a real day. `only` cuts the ledger
-    down to those lessons, as if the others had not shipped yet."""
+    this repo, so nothing in it is trusted: a slug must be plain words, a date a real day."""
     lab = root / 'lab'
     apps = [a for a in json.loads((lab / 'apps.json').read_text(encoding='utf-8'))
             if isinstance(a, dict) and SLUG.match(str(a.get('slug', ''))) and real_day(a.get('date'))
-            and isinstance(a.get('title'), str) and a['title'].strip() and (lab / a['slug'] / 'index.html').is_file()
-            and (only is None or a['slug'] in only)]
+            and isinstance(a.get('title'), str) and a['title'].strip() and (lab / a['slug'] / 'index.html').is_file()]
     syl = json.loads((lab / 'syllabus.json').read_text(encoding='utf-8'))
     mods = [m for m in syl.get('modules', []) if isinstance(m, dict) and SLUG.match(str(m.get('slug', '')))]
     units = syl.get('units', [])
@@ -341,57 +350,65 @@ def read_lab(root, only=None):
         'number': number, 'facts': facts, 'n_lessons': len(apps), 'n_units': len(groups), 'minutes': minutes,
         'n_quiz': n_quiz, 'n_checks': n_checks, 'first': dates[0] if dates else None, 'latest': dates[-1] if dates else None,
     }
-    # What the home page says of the course: only what stays true when a lesson is added. Units are the ones with a
-    # lesson shipped; hours and question counts move with every lesson and every revision, so the course page has them.
-    out['units_shown'] = sum(1 for g in groups if any(m['slug'] in by for m in g['mods']))
-    since = [[f"{MONTHS[int(dates[0][5:7]) - 1][:3]} {dates[0][:4]}", 'first lesson']] if dates else []
-    out['stats'] = [[str(len(apps)), 'lessons'], [str(out['units_shown']), 'units']] + since
     return out
 
 
-def load(root=ROOT, only=None):
+def load(root=ROOT):
     record = json.loads((root / 'content' / 'record.json').read_text(encoding='utf-8'))
     essay = json.loads((root / 'content' / 'two-stories.json').read_text(encoding='utf-8'))
     manifest = root / 'plates' / 'manifest.json'
     plates = json.loads(manifest.read_text(encoding='utf-8')) if manifest.is_file() else {}
     validate(record, essay, plates)
-    lab = read_lab(root, only)
+    lab = read_lab(root)
     c = record['counts']
     first = record['site']['first_deploy'].split('-')
     counted = record['edition']['counted'].split('-')
     months = (int(counted[0]) - int(first[0])) * 12 + int(counted[1]) - int(first[1])
-    systems = sum(1 for w in record['works'] if w['counted'])
     kept = sum(1 for w in record['works'] if has_kept(w))
     views = next((len(v['views']) for v in record['volumes'] if v.get('views')), 0)
     n = {
-        # One count of the work: every work, once. {systems} is only the works whose lines are counted, and says so where it is used.
-        'works': word(len(record['works'])), 'Works': word(len(record['works'])).capitalize(), 'systems': word(systems),
+        # One count of the work: every work, once. Every brace here is asked for by a sentence of the record.
+        # No brace for lessons, hours or units: they move with every lesson shipped, and only the Lab's pages are rebuilt then.
+        'works': word(len(record['works'])), 'Works': word(len(record['works'])).capitalize(),
         'addresses': len(record['works']), 'lines': f"{c['lines']:,}", 'files': f"{c['files']:,}", 'test_lines': f"{c['test_lines']:,}",
         'previous_lines': f"{c['previous']['lines']:,}", 'previous_files': f"{c['previous']['files']:,}",
-        'months': word(months), 'Months': word(months).capitalize(),
-        'units': word(lab['units_shown']),      # no brace for lessons, hours or questions: see read_lab
-        'questions': f"{c['questions']:,}", 'banks': word(c['banks']), 'subjects': word(c['subjects']),
-        'kept': word(kept), 'Kept': word(kept).capitalize(),
+        'months': word(months),
+        'banks': word(c['banks']), 'subjects': word(c['subjects']),
+        'kept': word(kept),
         'first': month(record['site']['first_deploy']), 'now': month(record['edition']['counted']),
         'designer': record['edition']['by'], 'issued': month(record['edition']['issued']), 'name': record['site']['name'],
-        'views': word(views), 'views_more': word(max(views - 1, 0)),
+        'chapters': word(len(record['chapters'])),
+        'views_more': word(max(views - 1, 0)),
     }
     return {'root': root, 'record': record, 'essay': essay, 'lab': lab, 'plates': plates, 'n': n, 'months': months}
 
 
 # ---------------------------------------------------------------- shared parts
 
-def head(site, title, description, path, kind='website', more='', moved=()):
+# What a page is dressed in. The edition's own pages wear 'v5'. The Astra view (/astra/, Eclipse) was drawn on Vol. 04's
+# sheet and scripts and still wears them: they are its files now, and nothing of this edition asks for them.
+DRESS = {
+    # Its faces are the reader's own (Bodoni 72, Georgia, Helvetica Neue), so it holds no font files; and it is ivory by
+    # day and by night until the reader picks another ground, so both of the browser's bars are told the one colour.
+    'v5': {'sheets': ['/v5/site.css'], 'boot': '/v5/boot.js', 'script': '/v5/site.js', 'fonts': None, 'faces': (),
+           'light': '#f6efe3', 'dark': '#f6efe3'},
+    'v4': {'sheets': ['/v4/site.css', '/astra/notebook.css'], 'boot': '/v4/boot.js', 'script': '/v4/site.js', 'fonts': 'v4/fonts',
+           'faces': ('mona-sans-latin', 'roboto-serif-latin'), 'light': '#d1d1ce', 'dark': '#1b1b1a'},
+}
+
+
+def head(site, title, description, path, kind='website', more='', data='', dress='v5'):
     """The head every edition page shares. A page with no address of its own (the not-found page) passes path=None;
-    a page with a sheet or script of its own passes them as `more`. The home page passes the anchors it gave up to
-    the record page as `moved`: /v4/boot.js sends an address to one of them on before the first paint."""
-    root = site['root']
+    a page with a sheet or script of its own passes them as `more`, and what boot.js must know before the first paint
+    as `data`, the attributes of <html>."""
+    root, wear = site['root'], DRESS[dress]
     where = (f'\n<link rel="canonical" href="{ORIGIN}{path}">', f'\n<meta property="og:url" content="{ORIGIN}{path}">') if path else ('', '')
     card = site['plates'].get('card')
     share = (f'\n<meta property="og:image" content="{ORIGIN}/plates/card.jpg?v={stamp(root, "/plates/card.jpg")}">\n<meta property="og:image:width" content="{card["w"]}">\n'
              f'<meta property="og:image:height" content="{card["h"]}">\n<meta name="twitter:card" content="summary_large_image">') if card else ''
+    sheets = '\n'.join(f'<link rel="stylesheet" href="{s}?v={stamp(root, s)}">' for s in wear['sheets'])
     return f'''<!doctype html>
-<html lang="en" data-voice="tech"{f' data-moved="{" ".join(moved)}"' if moved else ''}>
+<html lang="en" data-voice="tech"{data}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -400,56 +417,103 @@ def head(site, title, description, path, kind='website', more='', moved=()):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:type" content="{kind}">{where[1]}{share}
-<meta name="theme-color" content="#d1d1ce" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b1b1a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="{wear['light']}" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="{wear['dark']}" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-{preload_fonts(root)}
-<link rel="stylesheet" href="/v4/site.css?v={stamp(root, '/v4/site.css')}">
-<link rel="stylesheet" href="/astra/notebook.css?v={stamp(root, '/astra/notebook.css')}">
-<script src="/v4/boot.js?v={stamp(root, '/v4/boot.js')}"></script>
-<script src="/v4/site.js?v={stamp(root, '/v4/site.js')}" defer></script>{more}'''
+{preload_fonts(root, wear)}{sheets}
+<script src="{wear['boot']}?v={stamp(root, wear['boot'])}"></script>
+<script src="{wear['script']}?v={stamp(root, wear['script'])}" defer></script>{more}'''
 
 
-
-def preload_fonts(root):
-    """The preload links for the faces named in PRELOAD_FONTS. Each file is named <face>.<hash>.woff2; exactly one per face."""
+def preload_fonts(root, wear):
+    """The preload links for the faces a dress paints first. Each file is named <face>.<hash>.woff2; exactly one per face."""
     links = []
-    for face in PRELOAD_FONTS:
-        found = sorted((root / 'v4' / 'fonts').glob(f'{face}.*.woff2'))
+    for face in wear['faces']:
+        found = sorted((root / wear['fonts']).glob(f'{face}.*.woff2'))
         if len(found) != 1:
-            raise SystemExit(f'v4/fonts/ should hold exactly one {face}.*.woff2, not {len(found)}')
-        links.append(f'<link rel="preload" href="/v4/fonts/{found[0].name}" as="font" type="font/woff2" crossorigin>')
-    return ''.join(links)
+            raise SystemExit(f'{wear["fonts"]}/ should hold exactly one {face}.*.woff2, not {len(found)}')
+        links.append(f'<link rel="preload" href="/{wear["fonts"]}/{found[0].name}" as="font" type="font/woff2" crossorigin>')
+    return ''.join(link + '\n' for link in links)
 
 
-def bar(site, here=None, voices=False):
+def bar(site, home='/'):
+    """The head of every page but the index itself: the name, and the way back to the index."""
+    return f'<header class="bar"><a href="{home}">{esc(site["record"]["site"]["name"])}</a><a href="{home}">↑ &nbsp; Index</a></header>'
+
+
+def foot(site, dated=False):
+    """The foot of every page: where the rest is, how the page looks, and who made it. The theme's photographs hang above
+    it, on the page only while the theme is posted."""
+    r = site['record']
+    ed, theme = r['edition'], r['theme']
+    taken = sorted(p['taken'] for p in site['plates'].values())
+    plates = f' Pictures taken {day(taken[0])}.' if taken and taken[0] == taken[-1] else f' Pictures taken {day(taken[0])} to {day(taken[-1])}.' if taken else ''
+    when = f' Counts recounted {day(ed["counted"])}.{plates}' if dated else ''
+    looks = ' '.join(f'<button class="link" type="button" data-theme-set="{k}" aria-pressed="{"true" if k == "light" else "false"}">{esc(v)}</button>'
+                     for k, v in (('light', 'Ivory'), ('dark', 'Night'), (theme['id'], theme['label'])))
+    return f'''{posted(site)}
+<footer class="foot wrap">
+  <nav aria-label="About this site"><button class="link js-only" type="button" data-palette-open aria-haspopup="dialog">Search</button> <a href="/status/">Is everything up?</a> <a href="/record/">How this site is made</a> <a href="/record/#editions">Older versions</a> <a href="/astra/" data-edition="astra">Astra view</a></nav>
+  <p class="js-only" role="group" aria-label="Appearance">{looks} <button class="link" type="button" data-voice-toggle aria-pressed="false">Plain language</button></p>
+  <p class="soft">{told(site, 'colophon')} {esc(ed['vol'])}, {esc(ed['name'])}.{when} © 2026 {esc(r['site']['name'])}.</p>
+  <p class="soft when-posted">{esc(theme['note'])} {esc(theme['notice'])}</p>
+</footer>'''
+
+
+def bar_v4(site):
+    """Vol. 04's bar, on the Astra view's record page."""
     ed, theme = site['record']['edition'], site['record']['theme']
     links = [('work', '/#work', 'Work'), ('lab', '/lab/', 'The Lab'), ('writing', '/#writing', 'Writing'),
              ('films', '/#films', 'Films'), ('record', '/record/', 'Record')]
-    nav = ''.join(f'<a href="{h}"{" aria-current=" + chr(34) + "page" + chr(34) if key == here else ""}>{esc(label)}</a>' for key, h, label in links)
+    nav = ''.join(f'<a href="{h}"{" aria-current=" + chr(34) + "page" + chr(34) if key == 'record' else ""}>{esc(label)}</a>' for key, h, label in links)
     return f'''<header class="topbar">
   <div class="wrap topbar-in">
-    <a class="mark" href="/" aria-label="{esc(site['record']['site']['name'])}, home">{esc(site['record']['site']['name'])}<span class="mark-vol">{esc(ed['vol'])}</span></a>
+    <a class="mark" href="/" aria-label="{esc(site['record']['site']['name'])}, home">{esc(site['record']['site']['name'])} <span class="mark-vol">{esc(ed['vol'])}</span></a>
     <nav class="topbar-nav" aria-label="Sections">{nav}</nav>
     <div class="topbar-ctl js-only">
-      {'<button class="btn" type="button" data-voice-toggle aria-pressed="false">Plain language</button>' if voices else ''}
-      <button class="btn flip" type="button" data-theme-flip="{theme['id']}" aria-pressed="false" title="{esc(theme['hint'])}"><i class="star" aria-hidden="true"></i><span class="flip-w">{esc(theme['label'])}</span></button>
+      <button class="btn" type="button" data-voice-toggle aria-pressed="false">Plain language</button>
+      <button class="btn" type="button" data-theme-flip="{theme['id']}" aria-pressed="false" title="{esc(theme['hint'])}">{esc(theme['label'])}</button>
       <button class="btn" type="button" data-palette-open aria-haspopup="dialog">Index<kbd aria-hidden="true">/</kbd></button>
     </div>
   </div>
 </header>
-<nav class="edition-choice" aria-label="Design view"><a href="/astra/" data-edition="astra">Astra view ↗</a><a href="?view=fable" data-edition="fable">Fable view ↗</a></nav>
-{posted(site)}'''
+{posted(site, 'v4')}'''
 
 
-def posted(site):
-    """What the theme adds under the bar: its photographs, side by side. /v4/site.css shows it only while the theme is
-    posted, and the images are lazy, so a reader who never posts it downloads nothing."""
+def colophon_v4(site, by):
+    """Vol. 04's foot, on the Astra view's record page. It says who drew that view."""
+    r = site['record']
+    ed = r['edition']
+    taken = sorted(p['taken'] for p in site['plates'].values())
+    plates = f' Plates captured {day(taken[0])}.' if taken and taken[0] == taken[-1] else f' Plates captured {day(taken[0])} to {day(taken[-1])}.' if taken else ''
+    when = f'\n      <p class="lbl">Counts recounted {day(ed["counted"])}.{plates} Round trips measured in your browser, now.</p>'
+    return f'''<footer class="colophon">
+  <div class="wrap pair">
+    <div>
+      <p class="colophon-name">{esc(ed['vol'])}, {esc(ed['name'])}</p>
+      <p class="say-s">{esc(by)}</p>
+      <p class="say-s when-posted">{esc(r['theme']['note'])}</p>
+      <p class="lbl when-posted">{esc(r['theme']['notice'])}</p>
+    </div>
+    <div class="colophon-facts">
+      {when}
+      <p class="lbl js-only" role="group" aria-label="Appearance">Appearance: <button class="link" type="button" data-theme-set="auto" aria-pressed="true">as your device</button> <button class="link" type="button" data-theme-set="light" aria-pressed="false">light</button> <button class="link" type="button" data-theme-set="dark" aria-pressed="false">dark</button> <button class="link" type="button" data-theme-set="{r['theme']['id']}" aria-pressed="false">{esc(r['theme']['label'])}</button></p>
+      <p class="lbl">© 2026 {esc(r['site']['name'])} · <a href="/record/#editions">Earlier volumes are kept</a> · <a href="#top">Top</a></p>
+      <nav class="edition-choice" aria-label="Design view"><a href="/astra/" data-edition="astra">Astra view ↗</a><a href="?view=opus" data-edition="opus">Opus view ↗</a></nav>
+    </div>
+  </div>
+</footer>'''
+
+
+def posted(site, dress='v5'):
+    """What the theme adds: its photographs, side by side, above the foot (on the Astra view, under its bar). The sheet
+    shows it only while the theme is posted, and the images are lazy, so a reader who never posts it downloads nothing. Vol. 04's sheet, which the Astra
+    view wears, frames each aircraft by its name."""
     root, figs = site['root'], []
     for p in site['record']['theme']['photos']:
         full, small = f"/v4/{site['record']['theme']['id']}/{p['id']}.webp", f"/v4/{site['record']['theme']['id']}/{p['id']}-800.webp"
         w, h = webp_size(root / full.lstrip('/'))
-        figs.append(f'''<figure class="jet jet-{p['id']}">
+        figs.append(f'''<figure class="jet{f" jet-{p['id']}" if dress == 'v4' else ''}">
     <img src="{small}?v={stamp(root, small)}" srcset="{small}?v={stamp(root, small)} 800w, {full}?v={stamp(root, full)} {w}w" sizes="(max-width: 860px) 100vw, 50vw" width="{w}" height="{h}" alt="{esc(p['alt'])}" loading="lazy" decoding="async">
     <figcaption><b class="craft">{esc(p['craft'])}</b><span class="lbl">{esc(p['name'])} · {esc(p['where'])}, {day(p['taken'])} · <a href="{esc(p['source'])}" target="_blank" rel="noopener">{esc(p['credit'])}</a></span></figcaption>
   </figure>''')
@@ -458,32 +522,8 @@ def posted(site):
 </div>'''
 
 
-def colophon(site, dated=False):
-    r = site['record']
-    ed = r['edition']
-    taken = sorted(p['taken'] for p in site['plates'].values())
-    plates = f' Plates captured {day(taken[0])}.' if taken and taken[0] == taken[-1] else f' Plates captured {day(taken[0])} to {day(taken[-1])}.' if taken else ''
-    when = (f'\n      <p class="lbl">Counts recounted {day(ed["counted"])}.{plates} Round trips measured in your browser, now.</p>'
-            if dated else '')
-    return f'''<footer class="colophon">
-  <div class="wrap pair">
-    <div>
-      <p class="colophon-name">{esc(ed['vol'])}, {esc(ed['name'])}</p>
-      <p class="say-s">{told(site, 'colophon')}</p>
-      <p class="say-s when-posted">{esc(r['theme']['note'])}</p>
-      <p class="lbl when-posted">{esc(r['theme']['notice'])}</p>
-    </div>
-    <div class="colophon-facts">
-      <p class="lbl">Set in {esc(ed['faces'])}.</p>{when}
-      <p class="lbl js-only" role="group" aria-label="Appearance">Appearance: <button class="link" type="button" data-theme-set="auto" aria-pressed="true">as your device</button> <button class="link" type="button" data-theme-set="light" aria-pressed="false">light</button> <button class="link" type="button" data-theme-set="dark" aria-pressed="false">dark</button> <button class="link" type="button" data-theme-set="{r['theme']['id']}" aria-pressed="false">{esc(r['theme']['label'])}</button></p>
-      <p class="lbl">© 2026 {esc(r['site']['name'])} · <a href="/record/#editions">Earlier volumes are kept</a> · <a href="#top">Top</a></p>
-    </div>
-  </div>
-</footer>'''
-
-
-def palette(site, entries):
-    """The index as a dialog, opened with "/". Its entries are data; /v4/site.js draws and filters them, and adds the
+def palette(entries):
+    """The index as a dialog, opened with "/". Its entries are data; /v5/site.js draws and filters them, and adds the
     lessons from the Lab's ledger when the index is first opened."""
     data = json.dumps(entries, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     return f'''<dialog class="palette" id="palette" aria-label="Index">
@@ -497,7 +537,7 @@ def palette(site, entries):
 <script type="application/json" id="index-data">{data}</script>'''
 
 
-def plate_img(site, name, alt, sizes, eager=False):
+def plate_img(site, name, alt, sizes):
     """A capture as a matted plate, or None when it has not been taken."""
     p = site['plates'].get(name)
     if not p:
@@ -508,259 +548,142 @@ def plate_img(site, name, alt, sizes, eager=False):
     small = f'/plates/{name}-720.webp?v={stamp(root, f"/plates/{name}-720.webp")}'
     full = f'/plates/{name}.webp?v={stamp(root, f"/plates/{name}.webp")}'
     return (f'<img src="{small}" srcset="{small} 720w, {full} {p["w"]}w" sizes="{sizes}" width="{p["w"]}" height="{p["h"]}" '
-            f'alt="{esc(alt)}" decoding="async"{"" if eager else " loading=" + chr(34) + "lazy" + chr(34)}>')
+            f'alt="{esc(alt)}" decoding="async" loading="lazy">')
 
 
-HALF = '(max-width: 860px) 92vw, 46vw'
-QUARTER = '(max-width: 860px) 92vw, 23vw'
+QUARTER = '(max-width: 800px) 45vw, 23vw'
 
 
-# ---------------------------------------------------------------- the home page
+# ---------------------------------------------------------------- the front page: an index, and its chapters
 
-def directory(site):
+ARROW = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2V22M3 13L12 22L21 13"/></svg>'
+SHOT = '(max-width: 800px) 90vw, min(48vw, 783px)'
+# Names of places on the front page that earlier editions used, and where each leads now. Lesson pages and old links ask
+# for them. The worlds are the record's own grouping (the Astra view is still set by them); a chapter takes theirs over.
+WORK_ALIASES = ('work', 'ch3', 'ch5')
+CHAPTER_ALIASES = {'I': ('world-medicine',), 'II': ('world-military',), 'III': ('world-machines',), 'IV': ('world-sports',),
+                   'V': ('world-humanities', 'world-music'), 'VI': ('writing', 'ch4'), 'VII': ('films', 'appb')}
+
+
+def outside(href):
+    """What a link needs to open another site, or a file, beside this one."""
+    return '' if href.startswith(('/', '#')) else ' target="_blank" rel="noopener"'
+
+
+def rooms(site, chapter, n):
+    """A chapter's rooms in order: what each is called, what a reader does there, and the thing in the record it shows. A
+    work's figures are the record's; a room may ask for fewer, where the later ones mean something only to a builder."""
     r = site['record']
-    groups = []
-    for world in r['worlds']:
-        works = [w for w in r['works'] if w['world'] == world['id']]
-        rows = ''.join(
-            f'<a class="dir-row" href="#{w["id"]}"><i class="dot" data-dot="{w["id"]}"></i><span>{breakable(w["name"])}</span>'
-            f'<span class="ms" data-ms="{w["id"]}"></span></a>' for w in works)
-        groups.append(f'<div class="dir-g"><h3><a href="#world-{world["slug"]}">{esc(world["name"])}</a><span>{len(works)}</span></h3>{rows}</div>')
-    return f'''<aside class="dir sheet" aria-labelledby="dir-h">
-      <div class="dir-h"><h2 id="dir-h">Every address on this page</h2><p class="lbl" data-tally aria-live="polite">{len(r['works'])} addresses, asked from your browser when the page loads</p></div>
-      <div class="dir-cols">{''.join(groups)}</div>
-      <p class="lbl dir-key"><span><i class="dot is-yes"></i>answered</span><span><i class="dot is-wake"></i>waking</span><span><i class="dot is-no"></i>no answer</span><span>of {len(r['works'])}, in milliseconds</span></p>
-      <p class="lbl dir-more"><a class="go" href="/status/">Thirty days of answers, asked every {esc(r['status']['every'])}</a></p>
-    </aside>'''
+    held = {x['id']: (kind, x) for kind in ('works', 'papers', 'films') for x in r[kind]}
+    for i, room in enumerate(chapter['rooms']):
+        kind, item = held[room['of']] if room.get('of') else ('part', room)
+        yield {'no': n * 100 + i + 1, 'id': item['id'], 'kind': kind, 'item': item, 'name': item['name'], 'do': room.get('do') or item['name'],
+               'sub': item['name'] if room.get('do') else item['length'], 'line': room.get('line') or item['plain'],
+               'figures': room.get('figures', 3)}
 
 
-def mast(site):
-    r = site['record']
-    ed = r['edition']
-    name = esc(r['site']['name']).replace(' ', '<br>')
-    return f'''<section class="mast pair" aria-labelledby="name">
-    <div>
-      <p class="lbl">{esc(r['site']['worlds_line'])}</p>
-      <h1 id="name">{name}</h1>
-      <p class="roles">{esc(r['site']['roles'])}</p>
-      {said(site, r['prose']['lede'], 'lede')}
-      <nav class="lbl mast-nav" aria-label="Sections"><a href="#work">Work</a><a href="/lab/">The Lab</a><a href="#writing">Writing</a><a href="#films">Films</a><a href="/record/">Record</a></nav>
-      <p class="lbl mast-ed"><span>{esc(ed['vol'])}, {esc(ed['name'])} · {month(ed['issued'])}</span><span>Designed by {esc(ed['by'])}</span><a href="/record/#editions">{word(len([v for v in r['volumes'] if v['status'] == 'retired'])).capitalize()} earlier volumes are kept</a></p>
-    </div>
-    {directory(site)}
-  </section>'''
+def sheet(name, foot):
+    """A title page, for what has no picture of its own: a paper, or a work that is not captured."""
+    return f'<span class="sheet"><span>{breakable(name)}</span><small>{esc(foot)}</small></span>'
 
 
-def lineage(site, w):
-    """What edition a work is on, which earlier ones are kept, and a button that sets the last of them beside it."""
+def lineage(w):
+    """What edition a work is on, and a link to each earlier one that is kept."""
     eds = w['editions']
     if not eds:
         return ''
     cur = eds[-1]
+    bits = [esc(edition_label(cur))] + ([f'by {esc(cur["by"])}'] if cur.get('by') else []) + ([day(cur['date'])] if cur.get('date') else [])
+    line = f'<span>{", ".join(bits)}.</span>'
     kept = [e for e in eds[:-1] if e.get('url')]
-    bits = [esc(edition_label(cur))]
-    if cur.get('by'):
-        bits.append(esc(cur['by']))
-    if cur.get('date'):
-        bits.append(day(cur['date']))
-    line = f'<span>{" · ".join(bits)}</span>'
     if kept:
-        links = ', '.join(f'<a href="{esc(e["url"])}" target="_blank" rel="noopener">{esc(edition_label(e))}</a>' for e in reversed(kept))
-        line += f'<span>Kept: {links}</span>'
+        line += ' <span>Kept: ' + ', '.join(f'<a href="{esc(e["url"])}" target="_blank" rel="noopener">{esc(edition_label(e))}</a>' for e in reversed(kept)) + '.</span>'
     if w.get('editions_note'):
-        line += f'<span>{esc(w["editions_note"])}</span>'
-    if comparable(site, w):
-        line += (f'<button class="link js-only" type="button" data-beside="{w["id"]}" aria-expanded="false" aria-controls="{w["id"]}-prior">'
-                 f'Set beside {esc(edition_label(kept[-1]))}</button>')
-    return f'<p class="lin lbl">{line}</p>'
+        line += f' <span>{esc(w["editions_note"])}</span>'
+    return f'<p class="soft">{line}</p>'
 
 
-def prior(site, w, sizes):
-    """The earlier editions' plates. Hidden until a reader sets them beside the current one."""
-    kept = [e for e in w['editions'][:-1] if e.get('url') and site['plates'].get(f'{w["id"]}-e{e["n"]}')]
-    if not kept:
-        return ''
+def before(site, w):
+    """The pictures of a work's kept editions, newest first. Lazy, inside a closed summary, so nobody downloads one unasked."""
     figs = []
-    for i, e in enumerate(reversed(kept)):
-        img = plate_img(site, f'{w["id"]}-e{e["n"]}', f'{w["name"]}, {edition_label(e)}, as it is kept{plate_note(w, ". ")}', sizes)
-        by = f' · {esc(e["by"])}' if e.get('by') else ''
-        when = f' · {day(e["date"])}' if e.get('date') else ''
-        figs.append(f'<figure class="prior-ed" data-ed="{e["n"]}"{"" if i == 0 else " hidden"}><div class="plate">{img}</div>'
-                    f'<figcaption class="lbl"><span><b>Before.</b> {esc(edition_label(e))}{by}{when}{esc(plate_note(w, " · "))}</span>'
-                    f'<a href="{esc(e["url"])}" target="_blank" rel="noopener">Open it<span aria-hidden="true"> ↗</span></a></figcaption></figure>')
-    pick = ''
-    if len(kept) > 1:
-        pick = '<p class="lbl prior-pick">' + ''.join(
-            f'<button class="link" type="button" data-prior-ed="{e["n"]}" aria-pressed="{"true" if i == 0 else "false"}">{esc(edition_label(e))}</button>'
-            for i, e in enumerate(reversed(kept))) + '</p>'
-    return f'<div class="prior" id="{w["id"]}-prior" hidden>{pick}{"".join(figs)}</div>'
+    for e in reversed(w['editions'][:-1]):
+        img = plate_img(site, f'{w["id"]}-e{e["n"]}', f'{w["name"]}, {edition_label(e)}, as it is kept{plate_note(w, ". ")}', QUARTER) if e.get('url') else None
+        if img:
+            facts = ', '.join([esc(edition_label(e))] + ([day(e['date'])] if e.get('date') else []))
+            figs.append(f'<figure data-ed="{e["n"]}"><a href="{esc(e["url"])}" target="_blank" rel="noopener">{img}</a><figcaption class="soft">{facts}{esc(plate_note(w, ". "))}</figcaption></figure>')
+    return f'<div class="before">{"".join(figs)}</div>' if figs else ''
 
 
-def back(site, w):
-    """The way back from side by side: shown in the work's header only while its earlier edition is beside it."""
-    if not prior(site, w, HALF):
-        return ''
-    return f'<button class="link beside-back lbl" type="button" data-beside-back="{w["id"]}" hidden>Back to the description</button>'
+def show(site, room):
+    """What a room holds: its picture, its name, one sentence, its figures, the way in, and the rest behind a summary."""
+    x, kind = room['item'], room['kind']
+    note, figures, more = '', '', ''
+    if kind == 'films':
+        go, label = '', f'Watch, {x["length"]}'
+        press = f'type="button" data-film="{esc(x["src"])}" data-title="{esc(x["title"])}" data-poster="{esc(x["poster"])}"'
+        picture = (f'<button class="shot" {press} aria-label="Play {esc(x["name"])}, {esc(x["length"])}"><img src="{esc(x["poster"])}" width="1280" height="720" alt="" loading="lazy" decoding="async">'
+                   '<span class="play" aria-hidden="true"></span></button>')
+        way = f'<button class="open js-only" {press}>{esc(label)}</button><noscript><a class="open" href="{esc(x["src"])}">{esc(label)}</a></noscript>'
+        more = said(site, x, 'say') + f'<p class="soft">Made with: {esc(x["made_with"])}.</p>'
+    else:
+        if kind == 'papers':
+            go, label = x['links'][0]['href'], x['links'][0]['label']
+            drawn = sheet(x['name'], f"{site['record']['site']['name']}, {x['when']}")
+            note = ''.join(f' <a href="{esc(k["href"])}"{outside(k["href"])}>{esc(k["label"])}</a>' for k in x['links'][1:])
+            note = f'<p class="also">{note.strip()}</p>' if note else ''
+            more = said(site, x, 'say') + '<ol class="points">' + ''.join(f'<li><b>{esc(a)}</b> <span>{esc(b)}</span></li>' for a, b in x['points']) + '</ol>'
+        else:
+            go, label = x['url'], x.get('go') or 'Open'
+            taken = site['plates'].get(x['id'], {}).get('taken')
+            drawn = plate_img(site, x['id'], (f'{x["name"]}, as it looked on {day(taken)}' if taken else x['name']) + plate_note(x, '. '), SHOT)
+            drawn = drawn or sheet(x['name'], f"{site['record']['site']['name']}, {x['when']}" if x.get('when') else x.get('sub') or '')
+        if kind == 'works':
+            rows = [] if x['stats'] == 'ledger' else x['stats'][:room['figures']]
+            # The Lab's lessons ship without this page being rebuilt, so their count is not printed: the browser reads it.
+            figures = ('<ul class="figures" data-lessons hidden></ul>' if x['stats'] == 'ledger' else
+                       '<ul class="figures">' + ''.join(f'<li><b>{esc(a)}</b> {esc(b)}</li>' for a, b in rows) + '</ul>' if rows else '')
+            more = said(site, x) + lineage(x) + before(site, x)
+        picture = f'<a class="shot" href="{esc(go)}"{outside(go)}>{drawn}</a>'
+        way = f'<a class="open" href="{esc(go)}"{outside(go)}>{esc(label)}</a>'
+    aside = f' <span class="soft">{esc(x["note"][0].upper() + x["note"][1:])}.</span>' if x.get('note') else ''
+    more = f'<details class="more"><summary>More about it</summary>{more}</details>' if more else ''
+    return f'''<div class="show" id="{room['id']}-show">
+          {picture}
+          <div class="cap"><div><h3>{breakable(room['name'])}</h3><p>{esc(room['line'])}{aside}</p></div>{way}</div>
+          {figures}{note}{more}
+        </div>'''
 
 
-def stats(site, w):
-    rows = site['lab']['stats'] if w['stats'] == 'ledger' else w['stats']
-    if not rows:
-        return ''
-    live = ' data-lab-n' if w['stats'] == 'ledger' else ''      # the first figure of the Lab's row is its lesson count
-    return '<dl class="stats">' + ''.join(f'<div><dt>{esc(label)}</dt><dd{live if i == 0 else ""}>{esc(figure)}</dd></div>' for i, (figure, label) in enumerate(rows)) + '</dl>'
+def chapters(site):
+    """The seven chapters, every room of every one in the page. boot.js says which chapter shows before the first paint;
+    without scripts they follow one another, each room under its name."""
+    chs = site['record']['chapters']
+    out = []
+    for i, c in enumerate(chs):
+        nxt = chs[(i + 1) % len(chs)]
+        rows = ''.join(f'''<li id="{x['id']}"{' class="is-on"' if j == 0 else ''}>
+        <a class="room" href="#{x['id']}" aria-expanded="{'true' if j == 0 else 'false'}" aria-controls="{x['id']}-show"><small>{x['no']}</small><span>{esc(x['do'])}<em>{breakable(x['sub'])}</em></span>{ARROW}</a>
+        {show(site, x)}
+      </li>''' for j, x in enumerate(rooms(site, c, i + 1)))
+        aliases = ''.join(f'<span class="alias" id="{a}"></span>' for a in CHAPTER_ALIASES.get(c['id'], ()))
+        note = f'<p class="note">{esc(c["note"])}</p>' if c.get('note') else ''
+        out.append(f'''<section class="chapter wrap" id="{c['id']}" data-name="{esc(c['name'])}" aria-labelledby="{c['id']}-h">
+    {aliases}{bar(site, '#top')}
+    <h2 id="{c['id']}-h" tabindex="-1"><i>{c['id']}</i>{esc(c['name'])}</h2>
+    <ol class="rooms" role="list">{rows}</ol>
+    {note}<p class="turn"><a href="#top">↑ Index</a><a href="#{nxt['id']}">{nxt['id']} &nbsp; {esc(nxt['name'])} →</a></p>
+  </section>''')
+    return '\n  '.join(out)
 
 
-def worlds_of(w):
-    return ' '.join([w['world']] + w['also'])
-
-
-def label_of(site, w):
-    world = next(x['name'] for x in site['record']['worlds'] if x['id'] == w['world'])
-    return esc(world) + (f' · {esc(w["sub"])}' if w.get('sub') else '')
-
-
-def live(w):
-    note = f'<span class="note">{esc(w["note"])}</span>' if w.get('note') else ''
-    return (f'<span class="live"><i class="dot" data-dot="{w["id"]}"></i><span data-ms="{w["id"]}">not asked yet</span>{note}'
-            f'<a class="up" href="/status/#s-{w["id"]}" data-up="{w["id"]}" hidden><span class="spark" data-spark="{w["id"]}" aria-hidden="true"></span>'
-            f'<span data-up-pct="{w["id"]}"></span></a></span>')
-
-
-def the_plate(site, w, sizes):
-    cur = w['editions'][-1] if w['editions'] else None
-    taken = site['plates'].get(w['id'], {}).get('taken')
-    img = plate_img(site, w['id'], (f'{w["name"]}, as it looked on {day(taken)}' if taken else w['name']) + plate_note(w, '. '), sizes)
-    if img:
-        tab = f'<figcaption class="lbl now"><b>Now.</b> {esc(edition_label(cur))}{esc(plate_note(w, " · "))}</figcaption>' if cur and comparable(site, w) else ''
-        return (f'<figure class="plate-fig"><a class="plate" href="{esc(w["url"])}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{img}</a>{tab}</figure>')
-    return f'<figure class="plate-fig"><div class="plate plate-type" aria-hidden="true"><span>{breakable(w["name"])}</span></div></figure>'
-
-
-def major(site, w):
-    extra = lab_outline(site) if w['kind'] == 'course' else ''
-    return f'''<article class="work pair" id="{w['id']}" data-worlds="{worlds_of(w)}">
-      {the_plate(site, w, HALF)}
-      <header class="work-h">
-        <p class="cap-top lbl"><span>{label_of(site, w)}</span>{live(w)}</p>
-        <h4>{breakable(w['name'])}</h4>
-        {back(site, w)}
-      </header>
-      <div class="cap">
-        {said(site, w)}
-        {stats(site, w)}
-        {lineage(site, w)}
-        <p class="cap-foot"><a class="go" href="{esc(w['url'])}" target="_blank" rel="noopener">{esc(w['go'])}<span aria-hidden="true"> ↗</span></a><span class="lbl host">{esc(w['host'])}</span></p>
-      </div>
-      {prior(site, w, HALF)}
-    </article>{extra}'''
-
-
-def minor(site, w):
-    return f'''<article class="work minor" id="{w['id']}" data-worlds="{worlds_of(w)}">
-        {the_plate(site, w, QUARTER)}
-        <header class="work-h">
-          <p class="cap-top lbl"><span>{label_of(site, w)}</span>{live(w)}</p>
-          <h4>{breakable(w['name'])}</h4>
-          {back(site, w)}
-        </header>
-        <div class="cap">
-          {said(site, w)}
-          {stats(site, w)}
-          {lineage(site, w)}
-          <p class="cap-foot"><a class="go" href="{esc(w['url'])}" target="_blank" rel="noopener">{esc(w['go'])}<span aria-hidden="true"> ↗</span></a><span class="lbl host">{esc(w['host'])}</span></p>
-        </div>
-        {prior(site, w, QUARTER)}
-      </article>'''
-
-
-def lab_outline(site):
-    """The course in outline under the Lab's row: every unit that has a lesson, and every lesson, each a link. It
-    lists what has shipped and counts it, and nothing else: no lesson numbers (a module added to the syllabus moves
-    them), no lessons to come, no hours. A lesson shipped after this was built is added by /v4/site.js from the ledger."""
-    lab = site['lab']
-    cols = []
-    for i, g in enumerate(lab['groups']):
-        items = ''.join(f'<li><a href="/lab/{m["slug"]}/" data-lesson="{m["slug"]}">{esc(lab["by"][m["slug"]]["title"])}</a></li>'
-                        for m in g['mods'] if m['slug'] in lab['by'])
-        if items:
-            cols.append(f'<div class="unit-col"><h5><span class="lbl">Unit {i + 1}</span>{esc(g["unit"]["title"])}</h5><ul>{items}</ul></div>')
-    more = ''.join(f'<li><a href="/lab/{a["slug"]}/" data-lesson="{a["slug"]}">{esc(a["title"])}</a></li>' for a in lab['extra'])
-    cols.append(f'<div class="unit-col" data-lab-more{"" if more else " hidden"}><h5><span class="lbl">Added since</span>Newest lessons</h5><ul data-lab-new>{more}</ul></div>')
-    return f'''
-    <div class="outline" data-worlds="med" aria-label="The course in outline">
-      <p class="lbl outline-h"><span><span data-lab-n>{lab['n_lessons']}</span> lessons in {word(lab['units_shown'])} units. Educational only, not for clinical use.</span><a href="/lab/">The course page keeps your place<span aria-hidden="true"> →</span></a></p>
-      <div class="outline-cols">{''.join(cols)}</div>
-    </div>'''
-
-
-def work(site):
+def front(site):
     r = site['record']
-    chips = [f'<button class="btn" type="button" data-filter="all" aria-pressed="true">All <span class="n">{len(r["works"])}</span></button>']
-    sections = []
-    for world in r['worlds']:
-        mine = [w for w in r['works'] if w['world'] == world['id']]
-        # A world's button carries no count. It also shows works that live in another world, so a count there would
-        # disagree with the directory and the world's own heading, which count each work once, in its own world.
-        chips.append(f'<button class="btn" type="button" data-filter="{world["id"]}" aria-pressed="false">{esc(world["name"])}</button>')
-        if not mine:
-            continue
-        majors = ''.join(major(site, w) for w in mine if w['tier'] == 'major')
-        minors = ''.join(minor(site, w) for w in mine if w['tier'] == 'minor')
-        has = sorted({x for w in mine for x in [w['world']] + w['also']})
-        kept = sum(1 for w in mine if has_kept(w))
-        note = f"{word(len(mine)).capitalize()} {'work' if len(mine) == 1 else 'works'}" + (f", {word(kept)} with an earlier edition kept" if kept else '')
-        sections.append(f'''<section class="world" id="world-{world['slug']}" data-has="{' '.join(has)}" aria-labelledby="world-{world['id']}">
-      <header class="world-h"><h3 id="world-{world['id']}">{esc(world['name'])}</h3><p class="lbl">{note}</p></header>
-      {majors}
-      {f'<div class="minors">{minors}</div>' if minors else ''}
-    </section>''')
-    n_kept = sum(1 for w in r['works'] if comparable(site, w))
-    # The switch is offered only when there is an earlier edition's plate to set beside something.
-    switch = f'''<div class="switch js-only" role="group" aria-label="How each work is shown">
-          <button class="btn" type="button" data-view="described" aria-pressed="true">Described</button><button class="btn" type="button" data-view="beside" aria-pressed="false">Side by side <span class="n">{n_kept}</span></button>
-        </div>''' if n_kept else ''
-    return f'''<section class="sec" id="work" data-filter="all" aria-labelledby="work-h">
-    <span class="alias" id="ch3"></span><span class="alias" id="ch5"></span>
-    <header class="sec-h">
-      <h2 id="work-h">Work</h2>
-      <div class="sec-ctl">
-        <div class="chips js-only" role="group" aria-label="Show one world">{''.join(chips)}</div>
-        {switch}
-      </div>
-    </header>
-    {''.join(sections)}
-  </section>'''
-
-
-def writing(site):
-    r = site['record']
-    papers = []
-    for i, p in enumerate(r['papers']):
-        points = ''.join(f'<li><b>{esc(a)}</b><span>{esc(b)}</span></li>' for a, b in p['points'])
-        links = ''.join(
-            f'<a class="go" href="{esc(l["href"])}"{"" if l["href"].startswith("/") else " target=" + chr(34) + "_blank" + chr(34) + " rel=" + chr(34) + "noopener" + chr(34)}>{esc(l["label"])}'
-            f'<span aria-hidden="true">{" →" if l["href"].startswith("/") else " ↗"}</span></a>' for l in p['links'])
-        papers.append(f'''<article class="paper pair" id="{p['id']}">
-      <div>
-        <p class="cap-top lbl"><span>{esc(p['tag'])}</span><span>{esc(p['when'])}</span></p>
-        <h3>{esc(p['name'])}</h3>
-        {said(site, p)}
-        <p class="paper-links">{links}</p>
-      </div>
-      <div class="paper-parts sheet">
-        <p class="lbl">The argument, in six parts</p>
-        <ol>{points}</ol>
-      </div>
-    </article>''')
-    rooms = [w for w in r['works'] if w.get('room')]
-    world = next((x['name'] for x in r['worlds'] if rooms and x['id'] == rooms[0]['world']), '')
-    also = ' and '.join(f'<a href="#{w["id"]}">{esc(w["name"])}</a>' for w in rooms)
-    more = f" {word(len(rooms)).capitalize()} reading room{'' if len(rooms) == 1 else 's'} {'is' if len(rooms) == 1 else 'are'} under {esc(world)}: {also}." if rooms else ''
-    return f'''<section class="sec" id="writing" aria-labelledby="writing-h">
-    <span class="alias" id="ch4"></span>
-    <header class="sec-h"><h2 id="writing-h">Writing</h2><p class="lbl">{word(len(r['papers'])).capitalize()} papers.{more}</p></header>
-    {''.join(papers)}
+    rows = ''.join(f'<a href="#{c["id"]}"><b>{c["id"]}</b>{esc(c["name"])}{ARROW}</a>' for c in r['chapters'])
+    first, last = r['site']['name'].split(' ')
+    aliases = ''.join(f'<span class="alias" id="{a}"></span>' for a in WORK_ALIASES)
+    return f'''<section class="front wrap">
+    {aliases}<div><h1>{esc(first)}<br> {esc(last)}</h1><p>{'<br>'.join(told(site, 'front').split(chr(10)))}</p></div>
+    <nav aria-label="Chapters">{rows}</nav>
   </section>'''
 
 
@@ -774,7 +697,7 @@ def guidance(site):
     entries = []
     for i, e in enumerate(g['timeline']):
         met = sum(1 for c in e['checks'] if c[2] is True)
-        checks = ''.join(f'<li class="{"is-met" if ok else "is-open"}"><b>{esc(area)}</b><span>{esc(check)}</span>'
+        checks = ''.join(f'<li{"" if ok else ' class="is-open"'}><b>{esc(area)}</b><span>{esc(check)}</span>'
                          f'<span class="g-mark">{"Met" if ok else "Open"}</span></li>' for area, check, ok in e['checks'])
         entries.append(f'''<li class="g-entry">
             <p class="cap-top lbl"><span>{i + 1:02d} · {esc(e['kind'])}</span><span>Published <time datetime="{e['published']}">{day(e['published'])}</time> · checked <time datetime="{e['checked']}">{day(e['checked'])}</time></span></p>
@@ -790,7 +713,7 @@ def guidance(site):
       <button class="btn" type="button" role="tab" id="guidance-timeline-tab" aria-controls="guidance-timeline" aria-selected="false" tabindex="-1" data-gtab>Timeline</button>
     </div>
     <article class="guide pair g-panel is-open" id="guidance-framework" role="tabpanel" aria-labelledby="guidance-framework-tab">
-      <figure class="guide-fig sheet">
+      <figure class="guide-fig">
         <a href="{esc(g['href'])}" target="_blank" rel="noopener"><img src="{esc(fig['src'])}?v={stamp(root, fig['src'])}" width="{fig['w']}" height="{fig['h']}" alt="{esc(fig['alt'])}" loading="lazy" decoding="async"></a>
         <figcaption class="lbl">{esc(g['rights'])}</figcaption>
       </figure>
@@ -799,7 +722,7 @@ def guidance(site):
         <h3>{esc(g['name'])}</h3>
         {said(site, g)}
         <p class="guide-note">{esc(g['reviewed'])}</p>
-        <div class="paper-parts sheet">
+        <div class="paper-parts">
           <p class="lbl">Its questions, and this site's answers</p>
           <ol class="guide-qs">{points}</ol>
         </div>
@@ -808,29 +731,8 @@ def guidance(site):
     </article>
     <div class="g-panel" id="guidance-timeline" role="tabpanel" aria-labelledby="guidance-timeline-tab">
       <p class="lbl g-panel-h">Timeline: the site's alignment with each AMA publication, newest last</p>
-      <ol class="g-timeline">{''.join(entries)}</ol>
+      <ol>{''.join(entries)}</ol>
     </div>
-  </section>'''
-
-
-def films(site):
-    r = site['record']
-    items = []
-    for f in r['films']:
-        poster = f['poster']
-        img = (f'<img src="{esc(poster)}" width="1280" height="720" alt="" loading="lazy" decoding="async">' if poster
-               else f'<span class="plate-type"><span>{esc(f["name"])}</span></span>')
-        items.append(f'''<article class="film" id="{f['id']}">
-        <button class="plate film-plate" type="button" data-film="{esc(f['src'])}" data-title="{esc(f['title'])}"{' data-poster="' + esc(poster) + '"' if poster else ''} aria-label="Play {esc(f['name'])}, {esc(f['length'])}">{img}<span class="play" aria-hidden="true"></span></button>
-        <p class="cap-top lbl"><span>{esc(f['made_with'])}</span><span>{esc(f['length'])}</span></p>
-        <h3>{esc(f['name'])}</h3>
-        {said(site, f, 'say-s')}
-      </article>''')
-    return f'''<section class="sec" id="films" aria-labelledby="films-h">
-    <span class="alias" id="appb"></span>
-    <header class="sec-h"><h2 id="films-h">Films</h2><p class="lbl">{told(site, 'films')}</p></header>
-    <div class="strip films">{''.join(items)}</div>
-    <noscript><p class="lbl">Without scripts the films open as files: {', '.join(f'<a href="{esc(f["src"])}">{esc(f["name"])}</a>' for f in r['films'])}.</p></noscript>
   </section>'''
 
 
@@ -888,7 +790,7 @@ def editions(site):
     <header class="sec-h"><h2 id="editions-h">Editions</h2><p class="lbl">{told(site, 'editions')}</p></header>
     <div class="pair">
       <div>{said(site, r['prose']['practice'], 'say lead')}</div>
-      <dl class="facts sheet">
+      <dl class="facts">
         <div><dt>This volume</dt><dd>{esc(ed['vol'])}, {esc(ed['name'])}</dd></div>
         <div><dt>Designed by</dt><dd>{esc(ed['by'])}</dd></div>
         <div><dt>Issued</dt><dd>{month(ed['issued'])}</dd></div>
@@ -897,12 +799,12 @@ def editions(site):
       </dl>
     </div>
     <h3 class="sub-h">The volumes, side by side</h3>
-    <div class="strip vols">{''.join(vols)}</div>
+    <div class="vols">{''.join(vols)}</div>
     <h3 class="sub-h">{esc(v3['vol'])} was {word(len(v3['views']))} views of one text</h3>
     <p class="say-s wide">{told(site, 'vol3_story')}</p>
-    <div class="strip views">{''.join(views)}</div>
+    <div class="views">{''.join(views)}</div>
     <h3 class="sub-h">The apps keep editions too</h3>
-    <div class="table-wrap sheet"><table class="eds">
+    <div class="table-wrap"><table class="eds">
       <thead><tr><th scope="col">App</th><th scope="col">Current edition</th><th scope="col">Designed by</th><th scope="col">Issued</th><th scope="col">Kept</th></tr></thead>
       <tbody>{''.join(rows)}</tbody>
     </table></div>
@@ -916,12 +818,12 @@ def record_section(site):
     ed = r['edition']
     note = {k: fill(site, v) for k, v in c['notes'].items()}
     counted = [
-        ('Lines of source', f"{c['lines']:,}", note['lines'], ''),
-        ('Source files', f"{c['files']:,}", note['files'], ''),
-        ('Board-style questions', f"{c['questions']:,}", note['questions'], ''),
-        ('Months since first deploy', str(site['months']), note['months'], ''),
+        ('Lines of source', f"{c['lines']:,}", note['lines']),
+        ('Source files', f"{c['files']:,}", note['files']),
+        ('Board-style questions', f"{c['questions']:,}", note['questions']),
+        ('Months since first deploy', str(site['months']), note['months']),
     ]      # no lesson count: the record page reads nothing from the Lab's ledger, so a lesson shipped tomorrow leaves it as it is
-    left = ''.join(f'<div><dt>{esc(k)}</dt><dd{live}>{esc(v)}</dd><dd class="std lbl">{esc(s)}</dd></div>' for k, v, s, live in counted)
+    left = ''.join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd><dd class="std lbl">{esc(s)}</dd></div>' for k, v, s in counted)
     world = {w['id']: w['name'] for w in r['worlds']}
     rows = ''.join(
         f'<tr><th scope="row"><a href="/#{w["id"]}">{breakable(w["name"])}</a></th><td><a href="{esc(w["url"])}" target="_blank" rel="noopener">{esc(w["host"])}</a></td>'
@@ -937,7 +839,7 @@ def record_section(site):
       </div>
       <div>
         <h3 class="sub-h first">Measured <span class="lbl" data-asked>in your browser, when this page loaded</span></h3>
-        <dl class="ledger" data-measured>
+        <dl class="ledger">
           <div><dt>Addresses answering</dt><dd><span data-answered>…</span> <span class="of">of {len(r['works'])}</span></dd><dd class="std lbl">each asked once, from this tab</dd></div>
           <div><dt>Median round trip</dt><dd><span data-median>…</span></dd><dd class="std lbl">milliseconds, the server that has to wake left out</dd></div>
           <div><dt>Slowest answer</dt><dd><span data-slowest>…</span></dd><dd class="std lbl" data-slowest-name>of the addresses that answered</dd></div>
@@ -946,21 +848,21 @@ def record_section(site):
         <noscript><p class="lbl">The measurement needs scripts. Without them every dot stays open: nothing was asked.</p></noscript>
       </div>
     </div>
-    <div class="table-wrap sheet"><table class="eds status">
+    <div class="table-wrap"><table class="eds status">
       <thead><tr><th scope="col">Work</th><th scope="col">Address</th><th scope="col">World</th><th scope="col">Answer</th><th scope="col" class="num">Round trip</th><th scope="col" class="num">30 days</th></tr></thead>
       <tbody>{rows}</tbody>
     </table></div>
     {said(site, r['prose']['caution'], 'say-s wide')}
     <h3 class="sub-h">How it was made, and how it is checked</h3>
-    <div class="pair about" id="about">
+    <div class="pair" id="about">
       <div>{said(site, r['prose']['purpose'])}{said(site, r['prose']['scope'])}</div>
-      <div>{said(site, r['prose']['method'])}{said(site, r['prose']['note'], 'say note')}</div>
+      <div>{said(site, r['prose']['method'])}{said(site, r['prose']['note'])}</div>
     </div>
   </section>'''
 
 
 def status_data(site):
-    """Where /v4/site.js reads the status Worker's answer, on each page that prints it."""
+    """Where /v5/site.js reads the status Worker's answer, on each page that prints it."""
     st = site['record']['status']
     data = json.dumps({'api': st['api'], 'days': st['days']}, separators=(',', ':')).replace('<', '\\u003c')
     return f'<script type="application/json" id="status">{data}</script>'
@@ -996,15 +898,15 @@ def render_status(site):
 </head>
 <body>
 <a class="skip" href="#top">Skip to the page</a>
-{bar(site, voices=True)}
 <main class="wrap" id="top">
+  {bar(site)}
   <section class="mast pair" aria-labelledby="status-top">
     <div>
       <p class="lbl">{esc(r['site']['name'])} · {esc(r['edition']['vol'])}</p>
       <h1 id="status-top">Status</h1>
       <p class="lede">{told(site, 'status_page')}</p>
     </div>
-    <aside class="sheet lost">
+    <aside>
       <dl class="ledger">
         <div><dt>Up now</dt><dd><span data-up-now>…</span> <span class="of">of {len(r['works'])}</span></dd><dd class="std lbl" data-checked>waiting for the record</dd></div>
         <div><dt>Thirty-day uptime</dt><dd><span data-overall>…</span></dd><dd class="std lbl">every check of every address</dd></div>
@@ -1015,11 +917,10 @@ def render_status(site):
   </section>
   <section class="sec" id="history" aria-labelledby="history-h">
     <header class="sec-h"><h2 id="history-h">Every address, {word(n)} days</h2><p class="lbl">{told(site, 'status_key')}</p></header>
-    <div class="table-wrap sheet"><table class="eds uptime">
+    <div class="table-wrap"><table class="eds uptime">
       <thead><tr><th scope="col">Work</th><th scope="col">Each day</th><th scope="col" class="num">24 hours</th><th scope="col" class="num">7 days</th><th scope="col" class="num">{n} days</th><th scope="col" class="num">Answer, 24 h</th></tr></thead>
       {''.join(groups)}
     </table></div>
-    <p class="lbl dir-key"><span><i class="spark-key is-up"></i>every check answered</span><span><i class="spark-key is-dip"></i>at least 95 percent</span><span><i class="spark-key is-down"></i>under 95 percent</span><span><i class="spark-key"></i>not yet checked</span></p>
     {said(site, r['prose']['status_method'], 'say-s wide')}
   </section>
   <section class="sec" id="failures" aria-labelledby="failures-h">
@@ -1027,8 +928,8 @@ def render_status(site):
     <ol class="fails" data-fails><li class="lbl">…</li></ol>
   </section>
 </main>
-{colophon(site)}
-{palette(site, index_entries(site))}
+{foot(site)}
+{palette(index_entries(site))}
 {status_data(site)}
 </body>
 </html>
@@ -1036,7 +937,7 @@ def render_status(site):
 
 
 def probes(site):
-    """The addresses /v4/site.js asks, on each page that prints their answers."""
+    """The addresses /v5/site.js asks, on each page that prints their answers."""
     data = json.dumps([{'id': w['id'], 'url': w['url'], 'wake': bool(w['wake'])} for w in site['record']['works']], separators=(',', ':')).replace('<', '\\u003c')
     return f'<script type="application/json" id="probes">{data}</script>'
 
@@ -1045,7 +946,7 @@ def index_entries(site):
     """Everything a reader can look up: its title, the address of the page and the place that hold it, and the words it
     answers to. Every entry is addressed as a path, so the same index works from any page. No lesson is typed into it:
     the browser reads them from the ledger (into the index a reader searches when it first opens, and into the printed
-    one on the record page), so a lesson shipped tomorrow leaves every page but the Lab's and the home page as it is."""
+    one on the record page), so a lesson shipped tomorrow leaves every page but the Lab's as it is."""
     r = site['record']
     out = []
     for w in r['works']:
@@ -1053,8 +954,8 @@ def index_entries(site):
     for p in r['papers']:
         out.append({'t': p['index'], 'h': f'/#{p["id"]}', 'k': p['kw'], 's': 'Writing'})
     out.append({'t': 'The two stories, side by side (table)', 'h': '/two-stories/#table43', 'k': 'paper cosmology comparison big bang', 's': 'Writing'})
-    out.append({'t': r['guidance']['index'], 'h': '/#guidance', 'k': r['guidance']['kw'], 's': 'Writing'})
-    out.append({'t': 'AMA guidance: the alignment timeline', 'h': '/#guidance-timeline', 'k': 'ama alignment timeline correspondence checks', 's': 'Writing'})
+    out.append({'t': r['guidance']['index'], 'h': '/record/#guidance', 'k': r['guidance']['kw'], 's': 'Writing'})
+    out.append({'t': 'AMA guidance: the alignment timeline', 'h': '/record/#guidance-timeline', 'k': 'ama alignment timeline correspondence checks', 's': 'Writing'})
     for f in r['films']:
         out.append({'t': f['index'], 'h': f'/#{f["id"]}', 'k': f['kw'], 's': 'Films'})
     for v in r['volumes']:
@@ -1064,8 +965,7 @@ def index_entries(site):
         out.append({'t': f'{v["vol"]}, {v["name"]}' + (' (archive)' if v['status'] == 'retired' else ''), 'h': f'/record/#{key}', 'k': v.get('kw', 'editions'), 's': 'Editions'})
         for view in v.get('views', []):
             out.append({'t': f'{view["name"]} ({v["vol"]}, view {view["siglum"]})', 'h': f'/record/#{key}-{view["siglum"].lower()}', 'k': f'editions archive view {view["by"]}', 's': 'Editions'})
-    for t, h, k in [('Work', '/#work', 'section apps systems'), ('Writing', '/#writing', 'section papers'), ('Films', '/#films', 'section video'),
-                    ('Every address on the front page (directory)', '/#dir-h', 'status reachability live hosts'),
+    for t, h, k in [(f'{c["id"]}. {c["name"]}', f'/#{c["id"]}', 'chapter section ' + c['name'].lower()) for c in r['chapters']] + [
                     ('Status: thirty days of every address', '/status/', 'status uptime history outages down monitor'),
                     ('Record: how this site is made and kept', '/record/', 'section record colophon about'),
                     ('Editions', '/record/#editions', 'section volumes archive'),
@@ -1077,7 +977,7 @@ def index_entries(site):
     return sorted(out, key=lambda e: re.sub(r'^(the|a) ', '', e['t'].lower()))
 
 
-def index_section(site, entries):
+def index_section(entries):
     letters = {}
     for e in entries:
         key = re.sub(r'^(the|a) ', '', e['t'].lower())[0].upper()
@@ -1107,10 +1007,12 @@ def anchors(fragment):
 
 
 def record_parts(site):
-    """What the record page holds below its title: the editions, what is counted and measured, and the index."""
+    """What the record page holds below its title: the editions, what is counted and measured, how the site stands beside
+    the AMA's guidance, and the index."""
     return f'''{editions(site)}
   {record_section(site)}
-  {index_section(site, index_entries(site))}'''
+  {guidance(site)}
+  {index_section(index_entries(site))}'''
 
 
 def render_notebook(site):
@@ -1130,7 +1032,7 @@ def render_notebook(site):
             number += 1
             capture = plate_img(site, w['id'], w['name'] + plate_note(w, '. '), '(max-width:620px) 92vw, (max-width:960px) 45vw, 30vw')
             archives = ' · '.join(f'<a href="{esc(e["url"])}">{esc(edition_label(e))}</a>' for e in w['editions'][:-1] if e.get('url'))
-            url = '/lab/?view=astra' if w['id'] == 'lab' else esc(w['url'])
+            url = '/lab/' if w['id'] == 'lab' else esc(w['url'])
             rows.append(f'''<article class="object" id="{w['id']}" data-entry="{w['id']}">
               <a href="{url}" class="exposure">{capture or '<strong>AdmissionsAcademy</strong>'}
               <span><small>{number:02}</small>{breakable(w['name'])} <i aria-hidden="true">↗</i></span></a>
@@ -1145,12 +1047,12 @@ def render_notebook(site):
     for f in r['films']:
         poster = f'<img src="{esc(f["poster"])}" width="1280" height="720" alt="" loading="lazy">' if f['poster'] else ''
         movies.append(f'''<a class="reel" id="{f['id']}" href="{esc(f['src'])}"><span>{poster}<i aria-hidden="true">▶</i></span>{esc(f['name'])}<small>{esc(f['length'])}</small></a>''')
-    return f'''{head(site, 'Sean Sooch · Eclipse / GPT-6.3 Astra', 'Explore Sean Sooch’s projects in medicine, military service, AI, sports, humanities and music.', '/astra/')}
+    return f'''{head(site, 'Sean Sooch · Eclipse / GPT-6.3 Astra', 'Explore Sean Sooch’s projects in medicine, military service, AI, sports, humanities and music.', '/astra/', dress='v4')}
 </head><body class="atlas"><a class="skip" href="#work">Skip to projects</a>
 <header class="observatory"><a class="signature" href="/astra/"><i aria-hidden="true">✦</i> Astra <small>6.3</small></a>
-<nav aria-label="Sections"><a href="#work">Work</a><a href="#writing">Writing</a><a href="#films">Films</a><a href="/lab/?view=astra">Lab</a><a href="/astra/record/">Record</a></nav>
-<button class="js-only" type="button" data-theme-flip="usa">USA</button><button class="js-only" type="button" data-palette-open>Search <kbd>/</kbd></button><a class="switch" data-edition="fable" href="/?view=fable">Fable view ↗</a></header>
-{posted(site)}
+<nav aria-label="Sections"><a href="#work">Work</a><a href="#writing">Writing</a><a href="#films">Films</a><a href="/lab/">Lab</a><a href="/astra/record/">Record</a></nav>
+<button class="js-only" type="button" data-theme-flip="usa">USA</button><button class="js-only" type="button" data-palette-open>Search <kbd>/</kbd></button><a class="switch" data-edition="opus" href="/?view=opus">Opus view ↗</a></header>
+{posted(site, 'v4')}
 <aside class="when-posted"><p>{esc(r['theme']['note'])}</p><p>{esc(r['theme']['notice'])}</p></aside>
 <main id="top">
 <section class="totality">
@@ -1173,38 +1075,36 @@ def render_notebook(site):
 <button type="button" class="js-only" data-voice-toggle>Plain language</button>
 <button type="button" class="js-only" data-theme-set="usa">USA</button>
 <button type="button" class="js-only" data-theme-set="auto">Device appearance</button></nav></footer>
-{palette(site,index_entries(site))}
+{palette(index_entries(site))}
 </body></html>'''
 
 
 def render_home(site):
     r = site['record']
-    description = re.sub(r'\*\*', '', fill(site, r['prose']['lede']['tech']))
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'Person', 'name': r['site']['name'], 'url': ORIGIN + '/',
                      'description': r['site']['roles']}, ensure_ascii=False).replace('<', '\\u003c')
-    main = f'''{mast(site)}
-  {work(site)}
-  {writing(site)}
-  {guidance(site)}
-  {films(site)}'''
-    # Anchors an older page or a lesson's bar may still ask of the home page, now on the record page.
-    moved = sorted(set(anchors(record_parts(site))) - set(anchors(main)))
-    notebook_ids = ['top', 'work', 'writing', 'films'] + [item['id'] for collection in ('works', 'papers', 'films') for item in r[collection]] + ['world-' + world['slug'] for world in r['worlds']]
-    first = head(site, r['site']['title'], description, '/', moved=moved).replace('<html ', f'<html data-notebook-anchors="{" ".join(notebook_ids)}" ', 1)
-    return f'''{first}
+    main = f'''{front(site)}
+  {chapters(site)}'''
+    here = set(anchors(main))
+    # What boot.js needs before the first paint. Every place in a chapter, so an address to one opens that chapter; the
+    # places the front page gave up to the record page, which older pages and the lessons still ask for; and the places
+    # the Astra view also has.
+    inside = ','.join(' '.join([c['id']] + [a for a in anchors(part) if a != c['id'] and not a.endswith(('-h', '-show'))])
+                      for c, part in zip(r['chapters'], re.split(r'(?=<section class="chapter)', main)[1:]))
+    moved = sorted(set(anchors(record_parts(site))) - here)
+    notebook = ['top', 'work', 'writing', 'films'] + [x['id'] for k in ('works', 'papers', 'films') for x in r[k]] + ['world-' + w['slug'] for w in r['worlds']]
+    data = f' data-chapters="{inside}" data-moved="{" ".join(moved)}" data-notebook-anchors="{" ".join(notebook)}"'
+    return f'''{head(site, r['site']['title'], told(site, 'description'), '/', data=data)}
 <script type="application/ld+json" id="ld">{ld}</script>
 </head>
 <body>
-<a class="skip" href="#work">Skip to the work</a>
-{bar(site, voices=True)}
-<main class="wrap" id="top">
+<a class="skip" href="#top">Skip to the page</a>
+<main id="top">
   {main}
 </main>
-{colophon(site, dated=True)}
+{foot(site)}
 {film_dialog()}
-{palette(site, index_entries(site))}
-{probes(site)}
-{status_data(site)}
+{palette(index_entries(site))}
 </body>
 </html>
 '''
@@ -1217,12 +1117,12 @@ def render_astra_record(site):
     spines = ''.join(f'''<a href="#{vol_key(v)}"><small>{esc(v['vol'])}</small>
       <span>{esc(v['name'])}</span><i aria-hidden="true">✳</i></a>''' for v in reversed(volumes))
     sheet = stamp(site['root'], '/astra/record.css')
-    return f'''{head(site, 'The Record · Sean Sooch / GPT-6.3 Astra', fill(site, r['text']['record_page']), '/astra/record/')}
+    return f'''{head(site, 'The Record · Sean Sooch / GPT-6.3 Astra', fill(site, r['text']['record_page']), '/astra/record/', dress='v4')}
 <link rel="stylesheet" href="/astra/record.css?v={sheet}">
 </head>
 <body class="page-record bindings">
 <a class="skip" href="#top">Skip to the archive</a>
-{bar(site, here='record', voices=True).replace('href="?view=fable"', 'href="/record/?view=fable"')}
+{bar_v4(site)}
 <main class="wrap" id="top">
   <section class="bookcase" aria-labelledby="record-top">
     <div><a class="shelfmark" href="/astra/">✳ &nbsp; Eclipse &nbsp; / &nbsp; Astra 6.3</a>
@@ -1233,8 +1133,8 @@ def render_astra_record(site):
   <nav class="contents-line" aria-label="In this volume"><a href="#editions">Editions</a><a href="#record">Measurements</a><a href="#about">Making the site</a><a href="#index">Index</a></nav>
   {record_parts(site)}
 </main>
-{colophon(site, dated=True)}
-{palette(site, index_entries(site))}
+{colophon_v4(site, 'Eclipse, designed by OpenAI GPT-6.3 Astra: another view of the same record.')}
+{palette(index_entries(site))}
 {probes(site)}
 {status_data(site)}
 </body></html>'''
@@ -1246,25 +1146,25 @@ def render_record(site):
     r = site['record']
     return f'''{head(site, 'Record · ' + r['site']['name'], fill(site, r['text']['record_page']), '/record/')}
 </head>
-<body class="page-record">
+<body>
 <a class="skip" href="#top">Skip to the page</a>
-{bar(site, here='record', voices=True)}
 <main class="wrap" id="top">
+  {bar(site)}
   <section class="mast pair" aria-labelledby="record-top">
     <div>
       <p class="lbl">{esc(r['site']['name'])} · {esc(r['edition']['vol'])}</p>
       <h1 id="record-top">Record</h1>
       <p class="lede">{told(site, 'record_page')}</p>
     </div>
-    <aside class="sheet lost">
+    <aside>
       <p class="lbl">On this page</p>
-      <p class="lost-links"><a class="go" href="#editions">Editions</a><a class="go" href="#record">Counted and measured</a><a class="go" href="#about">How it was made</a><a class="go" href="#index">Index</a></p>
+      <p class="lost-links"><a class="go" href="#editions">Editions</a><a class="go" href="#record">Counted and measured</a><a class="go" href="#about">How it was made</a><a class="go" href="#guidance">AMA guidance</a><a class="go" href="#index">Everything, A to Z</a></p>
     </aside>
   </section>
   {record_parts(site)}
 </main>
-{colophon(site, dated=True)}
-{palette(site, index_entries(site))}
+{foot(site, dated=True)}
+{palette(index_entries(site))}
 {probes(site)}
 {status_data(site)}
 </body>
@@ -1307,7 +1207,7 @@ def render_essay(site):
             headcells = ''.join(f'<th scope="col">{esc(h)}</th>' if h else '<td></td>' for h in part['head'])
             parts.append(f'''<section class="part" id="{part['id']}" aria-labelledby="{part['id']}-h">
     <header class="sec-h"><h2 id="{part['id']}-h">{esc(part['title'])}</h2><p class="lbl">{esc(part['label'])} · {esc(part['meta'])}</p></header>
-    <div class="table-wrap sheet"><table class="two">
+    <div class="table-wrap"><table class="two">
       <thead><tr>{headcells}</tr></thead>
       <tbody>{body}</tbody>
     </table></div>
@@ -1315,7 +1215,7 @@ def render_essay(site):
   </section>''')
             continue
         paras = ''.join(
-            f'<div class="para{" key" if p["key"] else ""}" id="{part["mark"].lower()}-{i + 1}"><span class="no lbl">{esc(part["mark"])}.{i + 1}</span><p>{essay_inline(p["html"])}</p></div>'
+            f'<div class="para{" key" if p["key"] else ""}" id="{part["mark"].lower()}-{i + 1}"><span class="lbl">{esc(part["mark"])}.{i + 1}</span><p>{essay_inline(p["html"])}</p></div>'
             for i, p in enumerate(part['paras']))
         parts.append(f'''<section class="part" id="{part['id']}" aria-labelledby="{part['id']}-h">
     <header class="sec-h"><h2 id="{part['id']}-h">{esc(part['title'])}</h2><p class="lbl">{esc(part['label'])} · {esc(part['meta'])}</p></header>
@@ -1328,15 +1228,15 @@ def render_essay(site):
 </head>
 <body>
 <a class="skip" href="#part1">Skip to the argument</a>
-{bar(site, 'writing')}
 <main class="wrap" id="top">
+  {bar(site)}
   <header class="mast pair essay-mast">
     <div>
       <p class="lbl"><a href="/#writing">Writing</a> · {esc(e['tag'])} · {esc(e['when'])}</p>
       <h1>{esc(e['title'])}</h1>
       <p class="lede">{essay_inline(e['standfirst'])}</p>
     </div>
-    <aside class="sheet abstract" aria-labelledby="abstract-h">
+    <aside class="abstract" aria-labelledby="abstract-h">
       <h2 class="lbl" id="abstract-h">Abstract</h2>
       {abstract}
       <dl class="facts">{facts}</dl>
@@ -1345,11 +1245,11 @@ def render_essay(site):
   </header>
   {''.join(parts)}
   <section class="part">
-    <p class="say note wide">{essay_inline(e['note'])}</p>
+    <p class="say wide">{essay_inline(e['note'])}</p>
   </section>
 </main>
-{colophon(site)}
-{palette(site, index_entries(site))}
+{foot(site)}
+{palette(index_entries(site))}
 </body>
 </html>
 '''
@@ -1429,13 +1329,13 @@ def render_lab(site):
     description = (f"The Lab: a course in core medicine in {word(lab['n_units'])} units, taught one picture at a time. Step-by-step visual lessons in plain "
                    'language, each with goals, predictions, a quiz and a summary. Educational only, not for clinical use.')
     page_head = head(site, title, description, '/lab/', more=(
-        f'\n<link rel="stylesheet" href="/v4/lab.css?v={stamp(root, "/v4/lab.css")}">\n<script type="module" src="/lab/kit/course.js"></script>'))
+        f'\n<link rel="stylesheet" href="/v5/lab.css?v={stamp(root, "/v5/lab.css")}">\n<script type="module" src="/lab/kit/course.js"></script>'))
     return f'''{page_head}
 </head>
-<body class="page-lab">
+<body>
 <a class="skip" href="#course">Skip to the lessons</a>
-{bar(site, 'lab')}
 <main class="wrap" id="top">
+  {bar(site)}
   <header class="mast pair lab-mast">
     <div>
       <p class="lbl">A course in core medicine · since {month(lab['first'])}</p>
@@ -1443,7 +1343,7 @@ def render_lab(site):
       <p class="lede">{told(site, 'lab_lede')}</p>
       <p class="say-s">{told(site, 'lab_rules')}</p>
     </div>
-    <aside class="sheet lab-facts">
+    <aside class="lab-facts">
       <dl class="facts">
         <div><dt>Lessons</dt><dd>{total}</dd></div>
         <div><dt>Units</dt><dd>{lab['n_units']}</dd></div>
@@ -1456,7 +1356,7 @@ def render_lab(site):
   </header>
   <nav class="map sec" aria-label="The course at a glance">
     <ol>{course_map}</ol>
-    <p class="lbl map-key"><span><i class="dot is-no"></i>not started</span><span><i class="dot is-wake"></i>started</span><span><i class="dot is-yes"></i>every step seen</span></p>
+    <p class="lbl map-key"><span><i class="dot"></i>not started</span><span><i class="dot is-wake"></i>started</span><span><i class="dot is-yes"></i>every step seen</span></p>
   </nav>
   <div id="course">
   {''.join(units)}
@@ -1470,8 +1370,8 @@ def render_lab(site):
   </section>
   <script type="application/json" id="lab-steps">{steps}</script>
 </main>
-{colophon(site)}
-{palette(site, index_entries(site))}
+{foot(site)}
+{palette(index_entries(site))}
 </body>
 </html>
 '''
@@ -1481,30 +1381,30 @@ def render_lab(site):
 
 def render_404(site):
     r = site['record']
-    worlds = ''.join(f'<a class="go" href="/#world-{w["slug"]}">{esc(w["name"])}</a>' for w in r['worlds'])
+    worlds = ''.join(f'<a class="go" href="/#{c["id"]}">{c["id"]}. {esc(c["name"])}</a>' for c in r['chapters'])
     return f'''{head(site, 'Nothing at this address · ' + r['site']['name'], 'There is no page at this address on seansooch.dev.', None)}
 <meta name="robots" content="noindex">
 </head>
-<body class="page-404">
+<body>
 <a class="skip" href="#top">Skip to the page</a>
-{bar(site)}
 <main class="wrap" id="top">
+  {bar(site)}
   <section class="mast pair">
     <div>
       <p class="lbl">404</p>
       <h1>Nothing at this address</h1>
       <p class="lede">{told(site, 'lost')}</p>
     </div>
-    <aside class="sheet lost">
+    <aside>
       <p class="lbl">Where things are</p>
-      <p class="lost-links"><a class="go" href="/">The front page</a><a class="go" href="/lab/">The Lab</a><a class="go" href="/#writing">Writing</a><a class="go" href="/record/#editions">Editions</a></p>
-      <p class="lbl">The work, by world</p>
+      <p class="lost-links"><a class="go" href="/">The front page</a><a class="go" href="/lab/">The Lab</a><a class="go" href="/record/#editions">Editions</a></p>
+      <p class="lbl">The chapters</p>
       <p class="lost-links">{worlds}</p>
     </aside>
   </section>
 </main>
-{colophon(site)}
-{palette(site, index_entries(site))}
+{foot(site)}
+{palette(index_entries(site))}
 </body>
 </html>
 '''
@@ -1555,31 +1455,13 @@ def pages(site):
     return out
 
 
-def behind(site, on_disk):
-    """Is this home page only behind the ledger? Yes if it is, byte for byte, what the builder writes from this record,
-    this design and a ledger cut down to the lessons the page lists: nothing has happened to it but lessons shipping
-    since. A lesson it lists that was withdrawn or renamed, a record or sheet that changed, an edit by hand: all no."""
-    listed = set(re.findall(r'data-lesson="([^"]+)"', on_disk))
-    if not listed < {a['slug'] for a in site['lab']['apps']}:      # every lesson it lists still shipped, and more besides
-        return False
-    return render_home(load(site['root'], only=listed)) == on_disk
-
-
 def verdicts(site, out):
     """Each page on disk that is not what the builder writes, and what puts it right:
-      'lab'      one of the Lab's pages: a lesson's own deploy rewrites those (--lab);
-      'behind'   the home page, when lessons shipping is all that has happened since it was built (see behind). A
-                 lesson's own deploy rewrites only the Lab's pages, and the reader's browser adds the new lessons to
-                 this one, so it is correct as it stands: a note, not a fault;
-      'edition'  anything else: the record, the design or the builder has changed since, a lesson the home page lists
-                 was renamed or withdrawn, or a page was edited by hand or came from somewhere else. Only a full build
-                 puts that right, so the Lab's build cannot pass any of it."""
-    found = {}
-    for p, text in out.items():
-        on_disk = (site['root'] / p).read_text(encoding='utf-8') if (site['root'] / p).is_file() else ''
-        if on_disk != text:
-            found[p] = 'lab' if p in LAB_PAGES else 'behind' if p == LEDGER_FED and behind(site, on_disk) else 'edition'
-    return found
+      'lab'      one of the Lab's pages: a lesson's own deploy rewrites those (--lab), and no other page reads the ledger;
+      'edition'  anything else: the record, the design or the builder has changed since, or a page was edited by hand or
+                 came from somewhere else. Only a full build puts that right, so the Lab's build cannot pass any of it."""
+    return {p: 'lab' if p in LAB_PAGES else 'edition' for p, text in out.items()
+            if not (site['root'] / p).is_file() or (site['root'] / p).read_text(encoding='utf-8') != text}
 
 
 def main(argv, root=ROOT):
@@ -1594,14 +1476,12 @@ def main(argv, root=ROOT):
     found = verdicts(site, out)
     if '--check' in argv:
         says = {'lab': "stale: {} (not what the builder writes from the Lab's ledger)",
-                'edition': 'stale: {} (the record, the design or the builder has changed since it was written, a lesson it lists was renamed or withdrawn, or it was edited by hand)',
-                'behind': "behind: {} (correct; a reader's browser adds the lessons shipped since, and the next full build catches it up)"}
+                'edition': 'stale: {} (the record, the design or the builder has changed since it was written, or it was edited by hand)'}
         for p, why in found.items():
             print(says[why].format(p))
-        stale = {why for why in found.values() if why != 'behind'}
-        if stale:
-            print('run: python3 tools/build.py --lab, then commit' if stale == {'lab'} else 'run: python3 tools/build.py, then commit')
-        return 1 if stale else 0
+        if found:
+            print('run: python3 tools/build.py --lab, then commit' if set(found.values()) == {'lab'} else 'run: python3 tools/build.py, then commit')
+        return 1 if found else 0
     for p in found:
         (root / p).parent.mkdir(parents=True, exist_ok=True)
         (root / p).write_text(out[p], encoding='utf-8')

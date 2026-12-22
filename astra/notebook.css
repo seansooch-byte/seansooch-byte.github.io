@@ -1,5 +1,5 @@
 .edition-choice{display:flex;justify-content:flex-end;max-width:1480px;margin:auto;padding:5px var(--pad);font:600 13px/1.6 var(--meas)}
-.edition-choice [data-edition=fable],html[data-edition=astra] .edition-choice [data-edition=astra]{display:none}
+.edition-choice [data-edition=opus],html[data-edition=astra] .edition-choice [data-edition=astra]{display:none}
 /* Eclipse · GPT-6.3 Astra */
 :root[data-edition=astra],:root:has(body.atlas){--sun:#ffc78f;--dial:ui-monospace,'SFMono-Regular',monospace}
 :root[data-edition=astra]:not([data-theme=usa]),:root:has(body.atlas):not([data-theme=usa]){

@@ -1,4 +1,6 @@
-// seansooch.dev, Vol. 04 "Side by Side". Behaviour for every edition page; the pages are written by tools/build.py.
+// seansooch.dev, Vol. 04 "Side by Side". Since Vol. 05 only the two Astra pages load it; they are
+// written by tools/build.py. The parts about worlds, side by side and the Lab's outline served Vol. 04's own home page,
+// which is kept in its archive, and find nothing to act on here.
 //
 // Expected behaviour:
 //   - Telling: "Plain language" switches every sentence that has two tellings, on every page, and is remembered.
@@ -43,7 +45,7 @@
       }
       if (!destination.pathname.startsWith('/astra/')) destination.searchParams.set('view', next);
       var shared = (root.dataset.notebookAnchors || '').split(' ');
-      if (!home || next === 'fable' || shared.includes(location.hash.slice(1))) destination.hash = location.hash;
+      if (!home || next === 'opus' || shared.includes(location.hash.slice(1))) destination.hash = location.hash;
       link.href = destination.href;
     });
   }

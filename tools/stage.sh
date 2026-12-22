@@ -13,7 +13,7 @@
 #     directory must be new or empty: this script never clears a directory it
 #     was only pointed at.
 #   - Refuses a commit in which a page asks for an asset by a stale stamp. The
-#     edition's shared assets (/v4/*.css and *.js) are requested as
+#     edition's shared assets (/v5/*.css and *.js, and /v4/ for the Astra view) are requested as
 #     /<asset>?v=<first 10 hex of its MD5> and served with max-age=14400, so an
 #     asset edited without restamping its pages reaches new visitors while any
 #     browser holding the old copy keeps it for four hours (2026-10-27: returning
@@ -23,17 +23,14 @@
 #     writes. The builder says which page and prints the one command that puts
 #     it right. On 2026-11-07 a sync from outside the repo replaced the Lab's
 #     course page with an older copy and it went live: units, course map and
-#     progress gone, and every lesson's link back to its unit dead. The one
-#     exception is the home page after a lesson's own deploy, which rewrites
-#     only the Lab's pages: the builder rebuilds the home page from a ledger cut
-#     down to the lessons it lists, and if that is byte for byte the page, the
-#     page is only behind. It is still correct, and it catches up in the
-#     reader's browser, so that is a note and not a refusal. An edited record or
-#     sheet, a renamed or withdrawn lesson, or a page edited by hand is never
-#     that exception.
-#   - Refuses a bundle whose _redirects sends readers to an address on another
-#     host that does not answer. A retired edition is deployed to its archive
-#     first; the redirects to it ship after. (Needs the network, as the audit
+#     progress gone, and every lesson's link back to its unit dead. A
+#     lesson's own deploy rewrites only the Lab's pages and that is all it
+#     needs: no other page names a lesson. An edited record or sheet, or a page
+#     edited by hand, is refused.
+#   - Refuses a bundle that sends readers to an archive that does not answer:
+#     every address on another host in _redirects, and every retired volume the
+#     record links to (content/record.json). A retired edition is deployed to its
+#     archive first; the redirects and links to it ship after. (Needs the network, as the audit
 #     and the deploy that follow do.)
 #     With STAGE_CHALLENGE_OK=1 (set only by the GitHub deploy workflow), an
 #     address on seansooch.dev or one of its subdomains that answers with
@@ -107,8 +104,10 @@ if ! built=$(python3 -I tools/build.py --check 2>&1); then
 fi
 [ -z "$built" ] || echo "$built" | sed 's/^/note:  /'
 
-# A redirect to another host must lead somewhere: a retired edition's archive is deployed before the redirects to it.
-dead=$({ git show HEAD:_redirects 2>/dev/null || true; } | awk '!/^#/ && tolower($2) ~ /^https?:\/\// { sub(/:splat.*$/, "", $2); print $2 }' | sort -u | while IFS= read -r to; do
+# An earlier edition's address must lead somewhere: its archive is deployed before the redirects and the links to it.
+kept='import json, sys; [print(v["href"]) for v in json.load(sys.stdin)["volumes"] if v["status"] == "retired"]'
+dead=$({ { git show HEAD:_redirects 2>/dev/null || true; } | awk '!/^#/ && tolower($2) ~ /^https?:\/\// { sub(/:splat.*$/, "", $2); print $2 }'
+  git show HEAD:content/record.json | python3 -I -c "$kept"; } | sort -u | while IFS= read -r to; do
   # -g: the address is asked as written; curl would otherwise expand [1-100] in it into a hundred requests.
   got=$(curl -g -s -o /dev/null -L --max-time 60 -w '%{http_code} %header{cf-mitigated}' "$to" || true)
   code=${got%% *}; mitigated=${got#"$code"}; mitigated=${mitigated# }
@@ -123,7 +122,7 @@ dead=$({ git show HEAD:_redirects 2>/dev/null || true; } | awk '!/^#/ && tolower
   esac
 done)
 if [ -n "$dead" ]; then
-  echo "refusing to stage: _redirects sends readers to an address that does not answer (deploy the archive first)" >&2
+  echo "refusing to stage: this commit sends readers to an address that does not answer (deploy the archive first)" >&2
   echo "$dead" >&2
   exit 1
 fi

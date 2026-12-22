@@ -14,13 +14,13 @@
   "every": "five minutes"
  },
  "edition": {
-  "n": 4,
-  "vol": "Vol. 04",
-  "name": "Side by Side",
-  "by": "Claude Fable 5.2",
-  "issued": "2026-11-09",
-  "counted": "2026-11-23",
-  "faces": "Roboto Serif, by Greg Gazdowicz of Commercial Type, and Mona Sans, by GitHub"
+  "n": 5,
+  "vol": "Vol. 05",
+  "name": "Travertine",
+  "by": "Claude Opus 5.6",
+  "issued": "2026-12-21",
+  "counted": "2026-12-22",
+  "faces": "Bodoni 72, Georgia and Helvetica Neue, where your device has them"
  },
  "theme": {
   "id": "usa",
@@ -76,7 +76,7 @@
     "contrast": 0.5
    }
   ],
-  "note": "The colors are posted: red, white and blue on a dark ground, with the blue above. The two photographs are the Air Force's, cropped and set in black and white for this page; nothing is drawn on them and nothing is taken out.",
+  "note": "The colors are posted: red, white and blue. The two photographs are the Air Force's, cropped and set in black and white for this page; nothing is drawn on them and nothing is taken out.",
   "notice": "The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement."
  },
  "worlds": [
@@ -112,17 +112,13 @@
   }
  ],
  "prose": {
-  "lede": {
-   "tech": "**{Works} live works** where medicine, the military and frontier AI meet, built by a **medical student** and **military officer** with AI as the engineering tool. **{lines} lines** across {files} files in {systems} of them. Every one is live, and this page asks each address to answer while you read.",
-   "plain": "{Works} working projects, built by one person in spare time. I'm a **medical student** and **military officer**, and AI wrote most of the code with me. **Everything here is live**, and this page checks that for you the moment it loads."
-  },
   "purpose": {
    "tech": "This site documents {months} months of learning and building in spare hours. These projects were made possible by tools that lowered the technical barrier between an idea and working software. Others will bring different experience and build better things.",
    "plain": "This site documents {months} months of learning and building {works} working projects in spare time. New tools made it easier to turn ideas into software. Other people will bring different experience and build better things."
   },
   "scope": {
-   "tech": "Everything listed is deployed and public. The site does not take that on faith: when a page loads, your browser asks every address to answer, and records what came back beside its name. The front page sets out the work by world, then the writing and the films. This page is the change record for the site itself.",
-   "plain": "Everything here is online and public. When a page loads, it checks each app from your own browser and shows the result beside its name. The front page has the apps, then the writing and the videos. This page explains why the site keeps getting rebuilt."
+   "tech": "Everything listed is deployed and public. The site does not take that on faith: a status page asks every address all day, and this page has your own browser ask them as you read. The front page sets out the work, the writing and the films in {chapters} numbered chapters. This page is the change record for the site itself.",
+   "plain": "Everything here is online and public. A status page checks each app all day, and this page checks them again from your own browser. The front page has the apps, the writing and the videos in {chapters} numbered chapters. This page explains why the site keeps getting rebuilt."
   },
   "method": {
    "tech": "Every system was specified by the author and written with Claude, then verified the way a clinician verifies a lab: against a source, by a second reader, and against the live deployment rather than the local copy. Medical content carries its citations. Scoring tables cite the governing publication. Where a source deck was wrong, the question was corrected and the correction logged.",
@@ -133,16 +129,16 @@
    "plain": "The study tools here are for exam practice and are not medical advice. The calculators and references are teaching aids: check the official guideline before using one on a patient."
   },
   "caution": {
-   "tech": "The probe is an opaque cross-origin fetch, so it can only report that a host answered, not that the answer was the right page. Treat a filled dot as \"the lights are on\", and click through for anything that matters.",
-   "plain": "The check only proves that each site answered, not that the page it sent back was the right one. A filled dot means the lights are on. Click through for anything that matters."
+   "tech": "The probe is an opaque cross-origin fetch, so it can only report that a host answered, not that the answer was the right page. Treat an answer as \"the lights are on\", and click through for anything that matters.",
+   "plain": "The check only proves that each site answered, not that the page it sent back was the right one. An answer means the lights are on. Click through for anything that matters."
   },
   "practice": {
-   "tech": "This site is rebuilt from the ground up at every new Anthropic model class, as a personal benchmark of frontier capability. Each edition is designed end to end by the model it is named for, then **retired, not deleted**, when its successor arrives. The archive is the measurement: put two volumes side by side and you can see, in typography and judgment rather than benchmark scores, how far the frontier moved. Vol. 01 wore the newsroom, Vol. 02 wore the clinic, and Vol. 03 wore the uniform, then four more costumes at once. Vol. 04 wears nothing: it sets each work beside its own earlier edition and lets you look.",
-   "plain": "Every time a new class of Claude comes out, I have it redesign this entire site. The old version gets retired and archived, not deleted. Compare any two editions side by side and you can see how much better the models are getting: **taste is harder to fake than a test score**. This edition does the comparing for you."
+   "tech": "This site is rebuilt from the ground up at every new Anthropic model class, as a personal benchmark of frontier capability. Each edition is designed end to end by the model it is named for, then **retired, not deleted**, when its successor arrives. The archive is the measurement: put two volumes side by side and you can see, in typography and judgment rather than benchmark scores, how far the frontier moved. Vol. 01 wore the newsroom, Vol. 02 wore the clinic, and Vol. 03 wore the uniform, then four more costumes at once. Vol. 04 wore nothing, and set each work beside its own earlier edition. Vol. 05 is an index cut in stone, and it began as a prototype drawn by the author.",
+   "plain": "Every time a new class of Claude comes out, I have it redesign this entire site. The old version gets retired and archived, not deleted. Compare any two editions side by side and you can see how much better the models are getting: **taste is harder to fake than a test score**. The last edition set old and new side by side. This one is an index on stone, and it started from a prototype I made."
   },
   "since": {
-   "tech": "What changed since Vol. 03 was issued in September, beyond the design. The five views are retired together and the site is one edition again, built from one record, so a count can no longer disagree with itself between pages. Great Books, AdmissionsAcademy, the music, Monitoring the Situation and Force Multipliers joined the work, and the Lab opened in October. {Kept} apps now have an earlier edition kept at its own address, most of them redesigned from a blank page by Claude Opus 5.5 in September. Every description was checked again on 9 November 2026 against the source and the live app, and corrected where the app had moved on or the claim was more than the record supports. The lines were recounted from source: {lines} in {files} files, up from {previous_lines} in {previous_files}. Two things this edition adds that no earlier volume had: the work itself, shown as it looks today, and each earlier edition set beside it.",
-   "plain": "Since the last edition: the five switchable designs were retired and the site is one design again. A medicine course was added, along with a tracker of what the internet is talking about, a set of how-to cards and a music page. Most of the apps were redesigned, and their old versions are still online. Every description was checked again against the real app. This edition also shows you a picture of every app, and can put the old version next to the new one."
+   "tech": "What changed since Vol. 04 was issued in November, beyond the design. Open Campus, Vehicle Bench and BowlHQ joined the work. The AGI tracker, Monitoring the Situation and Edge Draft Terminal were each redesigned, and {kept} apps now have an earlier edition kept at its own address. A status page began asking every address around the clock, a section now sets this site against the AMA's guidance on AI, and GPT-6.3 Astra drew a second view of the front page. The lines were recounted from source: {lines} in {files} files, up from {previous_lines} in {previous_files}. What this edition adds is order: {chapters} numbered chapters, and in each one a list on one side and one large picture on the other.",
+   "plain": "Since the last edition: an online college that is still being built, a driving and flying game and a bowl pick'em were added. Three of the apps were redesigned, and their old versions are still online. A status page now checks every app all day long, and a new section measures this site against the AMA's guidance on AI. In this edition, everything sits in {chapters} numbered chapters, and each app has one large picture, one sentence and its main numbers."
   },
   "status_method": {
    "tech": "A Cloudflare Worker on a five-minute cron sends a GET to each address, follows redirects, and counts the address up if a status below 400 arrives within a quarter of a minute (a full minute for a server that has to wake). Unlike the probe in your browser it sees the real status code, so an error page counts as down. Each answer is one row in D1; thirty-five days are kept.",
@@ -150,8 +146,7 @@
   }
  },
  "text": {
-  "colophon": "Designed and built by {designer} in {issued}, for {name}, who specified and built everything it describes. The page has no color of its own: every color on it belongs to the work. Nothing on it is a mockup.",
-  "films": "Rendered from code, captured from live sites. Sound on.",
+  "colophon": "Designed and built by {designer} in {issued}, from a prototype by {name}, who specified and built everything it describes.",
   "editions": "One redesign per model class. Nothing is deleted.",
   "record": "What is counted, beside what your browser just measured.",
   "record_page": "How this site is made and kept, apart from the work: every edition it has had, what is counted from source, what your browser measures as you read, and an index of everything on it.",
@@ -161,8 +156,10 @@
   "lab_rules": "Every lesson opens with what you will be able to do and how long it takes, ends with a quiz and a one-page summary, and has a Clinical values tab: typical adult reference ranges from standard textbooks and guidelines, each one cited, drawn against the lesson as it runs. Educational only and not for clinical use; no drug doses. Your progress stays in this browser: no accounts, no trackers, and it works on a phone and with a keyboard.",
   "lab_review": "Ten questions drawn from the lessons you have started, shuffled together, each with its answer explained and a link back to the step that teaches it. Mixing topics is harder than one lesson's quiz, which is what makes it stick.",
   "lab_newest": "Shipped lessons that the syllabus does not place in a unit yet.",
-  "status_page": "Every address on the front page, asked every five minutes from Cloudflare's network, with thirty days of answers kept. This is the long view of the dots: your browser asks once when a page loads, and this record asks all day.",
-  "status_key": "Each square is one day, in UTC. Today is the last square."
+  "status_page": "Every address on the front page, asked every five minutes from Cloudflare's network, with thirty days of answers kept. This is the long view: your browser asks once when the record page loads, and this page asks all day.",
+  "status_key": "Thirty days in UTC, and today is the last on the right. A full mark is a day every check answered, a short one is a day some did not, and a gap is a day with no record.",
+  "description": "Sean Sooch is a medical student and military officer who builds apps. {Works} of them are open here, for medicine, the military, AI, sports, books and music, with papers and films.",
+  "front": "Medical student. Military officer.\nI build apps. All {addresses} are open."
  },
  "works": [
   {
@@ -410,7 +407,7 @@
    "also": [],
    "tier": "major",
    "kind": "course",
-   "counted": false,
+   "counted": true,
    "name": "The Lab",
    "sub": "Course",
    "url": "https://seansooch.dev/lab/",
@@ -433,7 +430,7 @@
    "also": [],
    "tier": "major",
    "kind": "organization",
-   "counted": true,
+   "counted": false,
    "name": "AdmissionsAcademy",
    "sub": "Education",
    "url": "https://admissionsacademy.org/",
@@ -470,7 +467,7 @@
    ],
    "tier": "minor",
    "kind": "system",
-   "counted": false,
+   "counted": true,
    "name": "Hospital and Field Toolkit",
    "sub": "Reference and TCCC",
    "url": "https://seansooch.dev/toolkit/",
@@ -562,11 +559,11 @@
    "host": "differential-c57.pages.dev",
    "wake": false,
    "note": null,
-   "tech": "Run the Frontier Clock back to March 2023 or compare 84 models across 15 benchmarks. The December 16 update logs Jack Clark's claim that the singularity began this summer beside Anthropic's own evidence: 43,000 agents at work inside the company and an unreleased model past its automated-research threshold. Measured on public tests, the ten-sector index reads 64, up from 58 as a test of learning from practice began publishing its scores. Claude Fable 5.2 leads 65 to 64 on the independent Intelligence Index.",
-   "plain": "Follow 84 AI models across 15 tests. People building AI now say the singularity has started; this page sets that claim against what public tests show, which is 64 of 100. Fable leads Astra by one point overall.",
+   "tech": "Run the Frontier Clock back to March 2023 or compare 87 models across 15 benchmarks. The December 21 update moves the lead to Claude Opus 5.6, 65 to Fable 5.2's 62 on version 5.1 of the independent Intelligence Index, and prints what it lost beside what it won: 57.8 on PhysicianBench, where Opus 5.5 scored 68.8. The ten-sector index of public tests reads 66, up from 64, set against Jack Clark's claim that the singularity began this summer.",
+   "plain": "Follow 87 AI models across 15 tests. People building AI now say the singularity has started; this page sets that claim against what public tests show, which is 66 of 100. Claude Opus 5.6 leads by three points overall, and the page also shows where it got worse.",
    "stats": [
     [
-     "84",
+     "87",
      "models"
     ],
     [
@@ -574,7 +571,7 @@
      "sectors"
     ],
     [
-     "23",
+     "26",
      "events"
     ]
    ],
@@ -814,7 +811,7 @@
    "also": [],
    "tier": "minor",
    "kind": "system",
-   "counted": false,
+   "counted": true,
    "name": "Forge",
    "sub": "Claude API, vision",
    "url": "https://forge-8ce.pages.dev/",
@@ -850,7 +847,7 @@
    "also": [],
    "tier": "minor",
    "kind": "system",
-   "counted": false,
+   "counted": true,
    "name": "Space Explorer",
    "sub": "NASA, live APIs",
    "url": "https://cic-dashboard.pages.dev/",
@@ -886,7 +883,7 @@
    "also": [],
    "tier": "minor",
    "kind": "system",
-   "counted": false,
+   "counted": true,
    "name": "Force Multipliers",
    "sub": "Methods, AI agents",
    "url": "https://seansooch.dev/force-multipliers/",
@@ -1195,7 +1192,7 @@
    "also": [],
    "tier": "minor",
    "kind": "system",
-   "counted": false,
+   "counted": true,
    "name": "Reading Room",
    "sub": "Annotated reading",
    "url": "https://reading-room.pages.dev/",
@@ -1228,8 +1225,7 @@
      "date": "2026-09-22",
      "current": true
     }
-   ],
-   "room": true
+   ]
   },
   {
    "id": "philosophy",
@@ -1237,7 +1233,7 @@
    "also": [],
    "tier": "minor",
    "kind": "system",
-   "counted": false,
+   "counted": true,
    "name": "Philosophy Room",
    "sub": "Essays",
    "url": "https://philosophy-room.pages.dev/",
@@ -1278,8 +1274,7 @@
      "date": "2026-09-22",
      "current": true
     }
-   ],
-   "room": true
+   ]
   },
   {
    "id": "music",
@@ -1287,7 +1282,7 @@
    "also": [],
    "tier": "major",
    "kind": "collection",
-   "counted": false,
+   "counted": true,
    "name": "Music",
    "sub": null,
    "url": "https://seansooch.dev/music/",
@@ -1513,7 +1508,7 @@
    [
     "The flywheel",
     "Deploy, monitor, learn, reassess.",
-    "This page asks every address to answer while you read, every description was checked again against its live app for this edition, and the next model class rebuilds the site from a blank page."
+    "A status page asks every address to answer all day, this page asks again while you read, and the next model class rebuilds the site from a blank page."
    ]
   ],
   "index": "AMA guidance on agentic AI in medicine",
@@ -1587,7 +1582,7 @@
    "name": "Vol. 04 launch film",
    "title": "Vol. 04 launch film",
    "tech": "Vol. 04 in motion: one work set beside its earlier edition, all sixteen pairs on the beat, the four volumes, the directory answering, the colors posted from the bar.",
-   "plain": "This version of the site, shown in motion in 48 seconds.",
+   "plain": "The November 2026 version of this site, shown in motion in 48 seconds.",
    "length": "0:48",
    "made_with": "Edition film",
    "src": "/videos/vol4-launch-film.mp4",
@@ -1600,7 +1595,7 @@
    "name": "Vol. 03 launch film",
    "title": "Vol. 03 launch film",
    "tech": "Vol. 03 in motion: the cover, the topology answering, the roll call, the record, the index.",
-   "plain": "The previous version of this site, shown in motion in 80 seconds.",
+   "plain": "The September 2026 version of this site, shown in motion in 80 seconds.",
    "length": "1:20",
    "made_with": "Edition film",
    "src": "/videos/vol3-launch-film.mp4",
@@ -1743,11 +1738,24 @@
     "Claude Fable 5.2"
    ],
    "issued": "November 2026",
-   "status": "current",
-   "kw": "editions current fable 5.2"
+   "status": "retired",
+   "kw": "editions archive fable 5.2 side by side",
+   "retired": "December 2026",
+   "href": "https://seansooch-vol4.pages.dev/"
   },
   {
    "vol": "Vol. 05",
+   "name": "Travertine",
+   "design": "an index cut in stone: seven numbered chapters, a list on one side and one large picture on the other",
+   "by": [
+    "Claude Opus 5.6"
+   ],
+   "issued": "December 2026",
+   "status": "current",
+   "kw": "editions current opus 5.6 stone travertine chapters roman numerals"
+  },
+  {
+   "vol": "Vol. 06",
    "name": null,
    "design": "To be designed",
    "by": [
@@ -1758,18 +1766,18 @@
   }
  ],
  "counts": {
-  "lines": 179404,
-  "files": 504,
-  "test_lines": 34459,
+  "lines": 216360,
+  "files": 656,
+  "test_lines": 38201,
   "questions": 12972,
   "banks": 7,
   "subjects": 8,
   "tracked": null,
   "previous": {
-   "vol": "Vol. 03",
-   "counted": "14 September 2026",
-   "lines": 150906,
-   "files": 247
+   "vol": "Vol. 04",
+   "counted": "23 November 2026",
+   "lines": 179404,
+   "files": 504
   },
   "notes": {
    "lines": "unique source files, generated pages and data left out; {test_lines} of these are tests",
@@ -1777,5 +1785,242 @@
    "questions": "{banks} question banks, {subjects} subjects; every item checked against its source card, most read again by an independent reviewer",
    "months": "{first} to {now}, evenings and weekends"
   }
- }
+ },
+ "chapters": [
+  {
+   "id": "I",
+   "name": "Medicine",
+   "note": "The medical tools are for studying, not for patient care.",
+   "rooms": [
+    {
+     "of": "step2",
+     "do": "Practice for Step 2",
+     "line": "Practice questions and study guides for the Step 2 CK boards."
+    },
+    {
+     "of": "ekg",
+     "do": "Read an EKG",
+     "line": "Learn to read heart tracings and chest X-rays the same way every time."
+    },
+    {
+     "of": "lab",
+     "do": "Learn how the heart works",
+     "line": "Short visual lessons on how the body works, starting with the heart."
+    },
+    {
+     "of": "anatomy",
+     "do": "Take apart a 3D body",
+     "line": "A body you can turn, cut through and quiz yourself on.",
+     "figures": 2
+    },
+    {
+     "of": "microtd",
+     "do": "Fight infections with real antibiotics",
+     "line": "A tower defense game where every tower is a real antibiotic."
+    },
+    {
+     "of": "toolkit",
+     "do": "Look up a lab value",
+     "line": "Lab values, calculators, antibiotics and likely causes in one place."
+    },
+    {
+     "of": "handoff",
+     "do": "Try a safer patient handoff",
+     "line": "A checklist for passing patients between shifts. Made-up patients only.",
+     "figures": 0
+    },
+    {
+     "of": "admissions",
+     "do": "Prepare for medical school",
+     "line": "A free premed course, guides and MCAT help. Founded by Paul Clancy."
+    }
+   ]
+  },
+  {
+   "id": "II",
+   "name": "Military",
+   "rooms": [
+    {
+     "of": "warrior",
+     "do": "Score a fitness test",
+     "line": "Enter your numbers, see your score. Covers every U.S. military branch.",
+     "figures": 1
+    },
+    {
+     "do": "Study battlefield first aid",
+     "line": "A tactical combat casualty care study aid. Flagged for clinician review.",
+     "id": "tccc",
+     "name": "TCCC study aid",
+     "url": "https://seansooch.dev/tccc/",
+     "part": "toolkit",
+     "go": "Open the study aid"
+    }
+   ]
+  },
+  {
+   "id": "III",
+   "name": "AI and machines",
+   "rooms": [
+    {
+     "of": "agi",
+     "do": "See how far AI has come",
+     "line": "What the leading AI models can do on public tests, and what is still missing."
+    },
+    {
+     "of": "situation",
+     "do": "Catch up on yesterday's internet",
+     "line": "Yesterday's biggest stories, checked and explained like a newspaper."
+    },
+    {
+     "of": "sims",
+     "do": "Run an AI lab or practice CPR",
+     "line": "An AI lab, CPR, caffeine and tonight's sky."
+    },
+    {
+     "of": "campus",
+     "do": "Take a free college course",
+     "line": "A free university planned for 60 majors. Just getting started."
+    },
+    {
+     "of": "vehiclebench",
+     "do": "Race a car or fly a jet",
+     "line": "Cars and jets to drive and fly, right in the browser."
+    },
+    {
+     "of": "forge",
+     "do": "Make a web page by describing it",
+     "line": "Type what you want and Claude writes the page."
+    },
+    {
+     "of": "space",
+     "do": "Look at space, live",
+     "line": "Today's astronomy picture, the space station, launches and asteroids."
+    },
+    {
+     "of": "multipliers",
+     "do": "Learn to organize AI agents",
+     "line": "Three short explainers: AI agents, Obsidian and Anki."
+    }
+   ]
+  },
+  {
+   "id": "IV",
+   "name": "Sports",
+   "rooms": [
+    {
+     "of": "bowlhq",
+     "do": "Track bowl season",
+     "line": "Pick every college bowl game with your friends.",
+     "figures": 2
+    },
+    {
+     "of": "edge",
+     "do": "Plan a fantasy draft",
+     "line": "A draft assistant that values every player and flags bargains.",
+     "figures": 2
+    },
+    {
+     "of": "detroit",
+     "do": "Follow Detroit's teams",
+     "line": "Detroit's teams on one board, with full Lions, Tigers and Pistons pages.",
+     "figures": 2
+    },
+    {
+     "of": "ncaat",
+     "do": "Replay March Madness 2026",
+     "line": "Every game of the 2026 tournament, and how the predictions did.",
+     "figures": 2
+    },
+    {
+     "of": "masters",
+     "do": "Look back at the 2026 Masters",
+     "line": "The finished scoreboard, every player, hole by hole.",
+     "figures": 2
+    }
+   ]
+  },
+  {
+   "id": "V",
+   "name": "Books and music",
+   "rooms": [
+    {
+     "of": "greatbooks",
+     "do": "Browse the shelves",
+     "line": "Major books, from one sentence to full chapter maps."
+    },
+    {
+     "of": "reading",
+     "do": "Read AI research in plain words",
+     "line": "AI papers and posts, each explained twice: technical and plain."
+    },
+    {
+     "of": "philosophy",
+     "do": "Think about the big questions",
+     "line": "Short essays, from the origin of the universe to consciousness."
+    },
+    {
+     "of": "music",
+     "do": "Hear songs made with AI",
+     "line": "Songs and music videos made with AI.",
+     "figures": 0
+    }
+   ]
+  },
+  {
+   "id": "VI",
+   "name": "Writing",
+   "rooms": [
+    {
+     "do": "Parallel and series agents",
+     "line": "How the order of work shapes an AI system.",
+     "id": "graph",
+     "name": "Graph vs Loop",
+     "url": "https://seansooch.dev/force-multipliers/graph-vs-loop/",
+     "when": "October 2026",
+     "part": "multipliers",
+     "go": "Read it"
+    },
+    {
+     "of": "the-frontier-ai-risk-stack",
+     "do": "Understand the risks of AI",
+     "line": "AI risk is six problems stacked on each other."
+    },
+    {
+     "of": "three-roads-from-here",
+     "do": "Compare three futures for AI",
+     "line": "Build carefully, go faster, or pause: all three argued fairly."
+    },
+    {
+     "of": "two-stories-about-the-beginning",
+     "do": "Ask how the universe began",
+     "line": "The same start and the same rules, told two ways."
+    }
+   ]
+  },
+  {
+   "id": "VII",
+   "name": "Films",
+   "rooms": [
+    {
+     "of": "vol-04-launch-film"
+    },
+    {
+     "of": "vol-03-launch-film"
+    },
+    {
+     "of": "vol-02-launch-film"
+    },
+    {
+     "of": "edge-product-demo"
+    },
+    {
+     "of": "pika-ai-meeting-agent"
+    },
+    {
+     "of": "skubal-farewell"
+    }
+   ],
+   "note": "Every film has sound."
+  }
+ ]
 }

@@ -14,7 +14,7 @@
   var notebook = path === '/astra/' || path === '/astra/record/';
   var selected = notebook ? 'astra' : choice;
   try {
-    if (selected === 'astra' || selected === 'fable') localStorage.setItem('edition-view', selected);
+    if (selected === 'astra' || selected === 'opus') localStorage.setItem('edition-view', selected);
     else selected = localStorage.getItem('edition-view');
   } catch (e) { /* Explicit links work without storage. */ }
   if (selected === 'astra') d.dataset.edition = 'astra';
