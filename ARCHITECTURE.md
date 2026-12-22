@@ -1,17 +1,18 @@
 # Architecture
 
 seansooch.dev is a static site: HTML, CSS, JavaScript and media, served as files. There is no server, and nothing to
-install to serve it. Branch `main` is the site. The edition's own pages (the home page, the Two Stories paper, the
-Lab's course page and the not-found page) are written by one script, `python3 tools/build.py` (standard library only),
+install to serve it. Branch `main` is the site. The edition's own pages (the home page, the record, the status
+page, the Two Stories paper, the Lab's course page, the not-found page and the Astra view) are written by one script, `python3 tools/build.py` (standard library only),
 from one record, and their output is committed like every other file.
 
 **What the tools need.** Building, checking and staging need `python3` (3.9 or later), `git`, `bash` and `curl`; the
 lab pipeline needs `python3` too, because `node tools/lab-index.mjs` runs the builder. The browser walks
 (`tools/edition-walk.mjs`, `tools/lab-walk.mjs`) and the captures (`tools/plates.mjs`) need Node, an installed Chrome
 and `playwright-core`, which they look for in `~/aa-main/node_modules` (set `PLAYWRIGHT_FROM` to another
-`node_modules` folder to look elsewhere); the captures also need `cwebp` on the PATH. None of it ships.
+`node_modules` folder to look elsewhere); the captures also need `cwebp` on the PATH.
+Drawing the stone again (`node tools/stone.mjs`) needs Node and `cwebp`. None of it ships.
 
-The Astra homepage has its own renderer and route at `/astra/`. Eclipse (GPT-6.3 Astra, December 11) builds its orbital subject links, project gallery, writing and films from the edition record. The cover artwork is astra/eclipse.webp. v4/site.js previews subject counts on hover or focus. Each link works without scripts. The Astra Record at `/astra/record/` binds the same archive sections and anchors to a bookshelf generated from the volume list. Its styles live in `astra/record.css`. The notebook stylesheet also supplies a reading layout on the shared essay, course and record pages when Astra is selected. An explicit view link takes precedence over the saved preference.
+The Astra homepage has its own renderer and route at `/astra/`. Eclipse (GPT-6.3 Astra, December 11) builds its orbital subject links, project gallery, writing and films from the edition record. The cover artwork is astra/eclipse.webp. v4/site.js previews subject counts on hover or focus. Each link works without scripts. It was drawn on Vol. 04's sheet and scripts and still wears them: `v4/` stays in the tree for these two pages, and `v4/usa/` (the USA theme's photographs) for every page. The Astra Record at `/astra/record/` binds the same archive sections and anchors to a bookshelf generated from the volume list. Its styles live in `astra/record.css`. A reader who chose Astra is sent to its front page and record; the paper, the course and the status page are the current edition's for everyone (Astra's reading layout of those three is kept in the Vol. 04 archive). An explicit view link (`?view=astra`, `?view=opus`) takes precedence over the saved preference, and a saved name of an earlier edition means the current one.
 
 ## How it ships
 
@@ -22,8 +23,10 @@ flowchart LR
     L["lab/: syllabus, ledger,<br>lessons, kit"]
     P["plates/: captures,<br>their manifest, the share card"]
     B["tools/build.py"]
-    E["index.html (the work), record/ (the site),<br>two-stories/, lab/index.html, 404.html, sitemap.xml"]
-    V["v4/: site.css, lab.css,<br>boot.js, site.js"]
+    E["index.html (the index and its seven chapters),<br>record/ (the site), status/,<br>two-stories/, lab/index.html, 404.html, sitemap.xml"]
+    V["v5/: site.css, lab.css,<br>boot.js, site.js, stone/"]
+    St["tools/stone.mjs<br>the prototype's stone, drawn once"] --> V
+    V4["v4/: Vol. 04's sheet, scripts and faces,<br>and the theme's photographs"]
     R --> B
     L --> B
     P -->|"the manifest: which plates<br>exist, their size and day"| B
@@ -31,11 +34,14 @@ flowchart LR
     B --> E
     B --> A["/astra/: Eclipse and project gallery"]
     B --> AR["/astra/record/ and its volume links"]
-    A --> |shares search, voice and appearance controls| V
+    AS["astra/: notebook.css, record.css, eclipse.webp"] -->|"a stamp of each file's bytes"| B
+    V4 -->|"a stamp of each file's bytes,<br>the photographs' sizes"| B
+    A & AR -->|"wear its sheet, scripts and faces"| V4
+    V4 -->|"the photographs"| E
   end
   R -->|"which addresses<br>to capture"| Cap["tools/plates.mjs<br>installed Chrome"]
   Cap -->|"every work, kept edition<br>and volume, 1440 by 900"| P
-  E -.->|"this edition's own pages, served locally:<br>the plates named vol4, lab and card"| Cap
+  E -.->|"this edition's own pages, served locally:<br>the plates named vol5, lab and card"| Cap
   subgraph Outside["Sources outside this repo (Sean's laptop)"]
     T["~/app-redesign/work/toolkit<br>seven tool pages"]
     FM["~/app-redesign/work/force-multipliers<br>hub and three briefing cards"]
@@ -66,9 +72,9 @@ flowchart LR
   Bundle -->|tools/audit.sh| Check{"equal to live,<br>or only the intended diffs"}
   Check -->|"wrangler pages deploy<br>direct upload"| CF["Cloudflare Pages<br>project sean-sooch-portfolio"]
   CF --> Live["https://seansooch.dev"]
-  Live -.->|"in the reader's browser:<br>one opaque fetch per address"| Hosts["the addresses on the home page:<br>dots, round trips, the tally"]
-  Live -.->|"in the reader's browser:<br>/lab/apps.json"| Fresh["lessons for the index on every page, and<br>those shipped since the home page was built"]
-  Live -.->|"links from Editions;<br>/designs/* answers 301"| Old["retired editions, each its own Pages project:<br>seansooch-vol1, seansooch-vol2, seansooch-vol3"]
+  Live -.->|"in the reader's browser:<br>one opaque fetch per address"| Hosts["every work's address, asked by /record/:<br>answered or not, round trips, the tally"]
+  Live -.->|"in the reader's browser:<br>/lab/apps.json"| Fresh["lessons for the index on every page, and<br>how many the Lab's room says there are"]
+  Live -.->|"links from Editions;<br>/designs/* answers 301"| Old["retired editions, each its own Pages project:<br>seansooch-vol1, seansooch-vol2, seansooch-vol3, seansooch-vol4"]
 ```
 
 - **Hosting.** Cloudflare Pages project `sean-sooch-portfolio`, production branch `main`, deployed by direct upload with
@@ -83,9 +89,8 @@ flowchart LR
   `tools/stage.sh` refuses to stage from an uncommitted working tree, from a commit that holds a symlink, from a commit
   in which a page asks for an asset by a stale `?v=` stamp, from a commit in which an edition page is not what
   `tools/build.py` writes (it runs `python3 -I tools/build.py --check`, which prints what is wrong and the command that
-  fixes it), and from a commit whose `_redirects` sends readers to an address on another host that does not answer. It
-  notes, and does not refuse, the one thing that is expected: the home page behind the ledger after a lesson's own
-  deploy (see "The edition" below).
+  fixes it), and from a commit whose `_redirects` or record sends readers to an address on another host that does not
+  answer.
 - **The audit.** `tools/audit.sh` compares every served file in the bundle with the live site by hash (`_headers` and
   `_redirects` are consumed by Pages, not served, so their effect is checked by behaviour; `404.html` is compared with
   the answer to a made-up path). Before a deploy its DIFF list should be exactly the files you meant to change; after,
@@ -94,8 +99,9 @@ flowchart LR
   from that tag. (3) Create the archive's Pages project and check the host it was given: a `pages.dev` name goes to
   whoever asks first, and a taken name comes back with a suffix, so the record and `_redirects` must name the host that
   was actually assigned. (4) Deploy the archive and verify it by content, with `X-Robots-Tag: noindex` on every path.
-  (5) Only then deploy the new edition, whose `_redirects` and home page point at the archive. `tools/stage.sh` enforces
-  the order: it will not stage while a redirect target does not answer. (6) Push `main` and the tag.
+  (5) Only then deploy the new edition, whose record page (and `_redirects`, where addresses moved) points at the archive.
+  `tools/stage.sh` enforces the order: it will not stage while a redirect target, or any retired volume the record links
+  to, does not answer. Until step 4 is done, a pull request for the new edition fails for that reason and no other. (6) Push `main` and the tag.
 
 ## Deploying
 
@@ -130,25 +136,44 @@ one ship the same commit, so either may land first. GitHub Pages stays off; this
 ## The edition: one record, one builder
 
 The site is redesigned at every new model class, and each edition is designed end to end by the model it is named for.
-The current edition is **Vol. 04, "Side by Side"** (Claude Fable 5.2, November 2026). An edition is a renderer; the
-record it renders outlives it.
+The current edition is **Vol. 05, "Travertine"** (Claude Opus 5.6, December 2026), built from a prototype Sean made
+(`~/app-redesign/work/home-vol5/ivory/Ivory.html`). An edition is a renderer; the record it renders outlives it.
+
+**The front page is an index of seven chapters.** Each chapter is a list of rooms, and a room is one work, paper or film
+(or, twice, a part of a work with an address of its own: the TCCC study aid and Graph vs Loop).
+
+- `chapters` in the record says which room is where, what a reader does there (`do`) and one sentence (`line`). The
+  builder refuses a record in which any work, paper or film has no room or two. `figures` (0 to 3) is how many of the
+  work's own figures the room shows; the default is all three.
+- One grid holds both views: the list at the right, and at the left the name (the index) or the chosen room (a chapter).
+  Under 800 px the room opens beneath its own line instead. A room shows a dated capture of the work, a paper's title
+  page or a film's poster; its name, sentence and figures; the way in; and the rest (both tellings, the edition, each
+  kept edition's picture) folded under "More about it".
+- Every chapter and room is in the page, so it reads in full without scripts. `<html data-chapters>` lists every place
+  in every chapter; `v5/boot.js` reads it before the first paint and sets `<html data-at>` to `top` or a numeral, and
+  the sheet shows that one. An address to a room, or to a name an earlier edition used (`#world-military`, `#ch4`),
+  therefore opens the chapter that holds it.
+- **The stone** is the prototype's own drawing (computed pixel by pixel on a canvas at every load), run
+  once by `tools/stone.mjs` and kept as pictures in `v5/stone/`: a wide and a tall one for each ground, and one tile of
+  grain laid over all of them. The sheet asks for each by a stamp of its bytes, which is written by hand. `_headers` lets a browser keep them
+  for a year, so a missed stamp would leave returning readers on the old stone; a test fails until it is right.
+- **The faces are the reader's own**: Bodoni 72 for names, Georgia for numerals, Helvetica Neue for the rest. Nothing is
+  downloaded. Where a device has no Bodoni 72 or Didot (Windows, Android) the name falls back to Bodoni MT or Times.
 
 - **`content/record.json` is the record**: every work (name, world, address, both tellings, figures, the editions it
   has had and where each is kept), the papers, the films, the volumes of this site with Vol. 03's five views, the
   sentences that have two tellings, and the counts. Edit it by hand, then run `python3 tools/build.py`.
   `content/two-stories.json` is the paper, word for word. Neither is served.
 - **Counts are computed, never typed.** A sentence in the record asks for one with braces (`{Works}`, `{lines}`,
-  `{units}`); the builder fills it from the record and the Lab's ledger, so two pages cannot disagree. An unknown
-  brace stops the build. **The work is counted one way**: every work once, in its own world, in the lede, the directory
-  and each world's heading. `{systems}` is only the works whose lines are counted (`counted: true`), and a sentence
-  that uses it says so ("{lines} lines ... in {systems} of them"). The filter's world buttons carry no count, because
-  a work shown in a second world (`also`) would be counted twice there. The counts that cannot be computed here (lines, files, questions) are recounted at each
-  edition and kept in `counts`, each with a sentence saying what it is a count of.
+  `{chapters}`); the builder fills it from the record and the Lab's ledger, so two pages cannot disagree. An unknown
+  brace stops the build. **The work is counted one way**: every work once, as an address. The counts that
+  cannot be computed here (lines, files, questions; of the works marked `counted: true`) are recounted at each edition and kept in `counts`, each with a sentence saying what it is a count of.
 - **Two tellings.** Every sentence that has a technical and a plain telling is in the page twice; the `data-voice`
   attribute on `<html>` shows one. Nothing is swapped by script, so the page reads the same with scripts off. A sentence
   with one telling lives in the record's `text` block; no sentence a reader sees is typed in the builder.
-- **`tools/build.py` writes the edition's six files**: `index.html`, `record/index.html`, `two-stories/index.html`,
-  `lab/index.html`, `404.html` and `sitemap.xml`. A second run changes nothing, on any Python from 3.9. `--lab` writes only the Lab page and the
+- **`tools/build.py` writes the edition's files**: `index.html`, `record/index.html`, `status/index.html`,
+  `status/works.json`, `two-stories/index.html`, `lab/index.html`, `404.html` and `sitemap.xml`, and the Astra view's
+  `astra/index.html` and `astra/record/index.html`. `DRESS` in the builder says which sheet, scripts and faces a page wears. A second run changes nothing, on any Python from 3.9. `--lab` writes only the Lab page and the
   sitemap (what a lesson's own deploy changes). The sitemap's lines for sections built outside this repo are typed in
   the builder (`ELSEWHERE`).
 - **What the builder refuses.** The record, the plates manifest, the syllabus, the ledger and each lesson's plan can be
@@ -166,93 +191,91 @@ record it renders outlives it.
   the standard library. A ledger entry that is not a lesson (a slug that is
   not plain words, a day that does not exist, a title that is not text, no folder) is left out, and a plan's minutes,
   lists and goals are used only if they are what they should be.
-- **`--check`: stale, or only behind.** `python3 tools/build.py --check` writes nothing, prints each page that is not
-  what the builder writes, and exits 1 if any is stale. A Lab page or the sitemap that differs is put right by `--lab`.
-  The home page is allowed one difference: lessons that shipped after it was built, because a lesson's own deploy
-  rewrites only the Lab's pages. The check does not guess at that. It builds the home page again from this record,
-  this design and a ledger cut down to the lessons the page on disk lists, and calls the page **behind** only if the
-  result is byte for byte what is on disk. Such a page is correct as it stands, the reader's browser adds the newer
-  lessons, and the next full build catches it up, so it is a note. Anything else is stale and needs a full build: an
-  edited record or sheet, a changed builder, a page edited by hand, a lesson the page lists that was renamed or
-  withdrawn. The Lab's build can never pass any of those.
-- **The home page is the work; `/record/` is the site.** The home page holds the mast and its directory, Work,
-  Writing, the AMA guidance and Films. The record page holds what is about the site itself: Editions, Counted and
-  measured (with the status table), How it was made, and the printed Index. The bar names it as Record. The record page
-  reads nothing from the Lab's ledger (no lesson count, no lesson typed into its index; `v4/site.js` adds every lesson
+- **`--check`** writes nothing, prints each page that is not what the builder writes, and exits 1 if any is stale. A Lab
+  page or the sitemap that differs because of the ledger is put right by `--lab`, which is all a lesson's own deploy
+  needs. Anything else needs a full build: an edited record or sheet, a changed builder, a page edited by hand. The
+  Lab's build can never pass any of those.
+- **The home page is the work; `/record/` is the site.** The home page holds the index and the seven chapters. The record
+  page holds what is about the site itself: Editions, Counted and measured (with the status table), How it was made, the
+  AMA guidance, and the printed Index. The foot of every page links it. The record page
+  reads nothing from the Lab's ledger (no lesson count, no lesson typed into its index; `v5/site.js` adds every lesson
   to its printed index from the ledger), so a lesson's deploy never touches it. Anchors the home page gave up
   (`#editions`, `#record`, `#index`, `#about`, each volume and view, `#appa`, `#ch1`, `#ch2`, `#indexsec`) are listed
-  in the home page's `<html data-moved>`, computed as the record page's anchors less the home page's: `v4/boot.js`
-  sends a fresh load of `/#editions` on to `/record/#editions` before the first paint, and `v4/site.js` does the same
-  when the hash changes on a home page already open. Every index entry, searched or printed, is addressed as a path
+  in the home page's `<html data-moved>`, computed as the record page's anchors less the home page's: `v5/boot.js`
+  sends a fresh load of `/#editions` on to `/record/#editions` before the first paint, and `v5/site.js` does the same
+  when the hash changes on a home page already open. `data-notebook-anchors`, beside it, lists the places the Astra front
+  page has too: a reader who chose Astra and asks for one of those is sent there. Every index entry, searched or printed, is addressed as a path
   (`/#work`, `/record/#vol3`), so the same index works from every page.
-- **What the home page says of the Lab** is, for the same reason, only what stays true when a lesson is added: the
-  lessons that have shipped, by unit, and how many (a number the reader's browser brings up to date). Hours, question
-  counts, lesson numbers and lessons still to come are on the course page, which every lesson's deploy rebuilds. A
-  revised lesson plan or a module added to the syllabus therefore does not touch the home page at all, and no sentence
-  in the record can ask for a lesson count (`{lessons}` is not a brace the builder knows).
-- **`v4/` is the edition's sheets and scripts**, hand-written: `site.css`, `lab.css` (only what the course page adds),
-  `boot.js` (runs before the first paint so a returning reader's telling and theme never flash) and `site.js` (asking
-  the addresses, the world chips, side by side, the films, the index, the Lab's ledger). The pages hold no inline style
+- **What the home page says of the Lab** is only what stays true when a lesson is added: no lesson, count, hour or
+  question is printed, and the reader's browser reads how many lessons there are from the ledger when the Lab's room is
+  opened. So no lesson's deploy, revision or withdrawal touches the home page, and no sentence in the record can ask for
+  a lesson count (`{lessons}` is not a brace the builder knows).
+- **`v5/` is the edition's sheets and scripts**, hand-written: `site.css`, `lab.css` (only what the course page adds),
+  `boot.js` (runs before the first paint so the chapter an address names, and a returning reader's telling and ground,
+  never flash) and `site.js` (the chapters and rooms, asking the addresses, the films, the index, the Lab's ledger). The pages hold no inline style
   and no inline script that runs: the only inline blocks are JSON data (the addresses to ask, the index, the Lab's
-  step table, the structured data). Each asset is asked for as `/v4/<file>?v=<first 10 hex of its MD5>`; the builder
-  writes the stamp and `tools/stage.sh` refuses a stale one. The next edition gets `v5/`, so an archive of this one
+  step table, the structured data). Each asset is asked for as `/v5/<file>?v=<first 10 hex of its MD5>`; the builder
+  writes the stamp and `tools/stage.sh` refuses a stale one. The next edition gets `v6/`, so an archive of this one
   keeps working paths.
-- **The USA theme.** A fourth appearance beside "as your device", light and dark: `data-theme="usa"` on `<html>`, kept
-  under the same storage key. It is a set of tokens in `v4/site.css` (a dark ground, Old Glory blue for the bar, one
-  red for the rule over each section, white ink) plus one strip under the bar that only shows while it is posted: two
-  U.S. Air Force photographs, an F-22A and an F-35A, set side by side. The button in the bar posts it and, pressed
-  again, gives back the theme the reader had; the colophon lists it with the others and, while it is posted, prints
-  the theme's note and the imagery notice word for word. The photographs are named in the record (`theme.photos`: the
+- **Three grounds.** Ivory, Night and USA, chosen in the foot of every page (`data-theme` on `<html>`, none for ivory)
+  and kept in the browser. Each is one set of the same tokens at the top of `v5/site.css`. Until a reader picks, the
+  ground is ivory whatever the device prefers: the stone is the design. USA (white stone, navy ink, a flag's red, no
+  yellow) also hangs two U.S. Air Force photographs above the foot, an F-22A and an F-35A, and prints the theme's note
+  and the imagery notice word for word while it is posted. The photographs are named in the record (`theme.photos`: the
   Commons file, the part of the frame kept, the filter, the credit) and made by `python3 tools/photos.py` (Pillow,
-  numpy, cwebp) into `v4/usa/`; they are lazy, so a reader who never posts the theme downloads nothing. Aircraft only:
+  numpy, cwebp) into `v4/usa/`, where both views find them; they are lazy, so a reader who never posts the theme downloads nothing. Aircraft only:
   no photograph shows a person.
 - **Plates.** Every capture on the page is taken by `node tools/plates.mjs` from the record's addresses with the
   installed Chrome (1440 by 900, light, reduced motion, naming itself as the ordinary Chrome it is, because some feeds
   refuse a headless one) and written twice as WebP into `plates/`, with `plates/manifest.json` saying which exist,
   from what address and on what day. The builder only uses plates the manifest lists, and dates each on the page from
-  the manifest; a work without one has its name set in type instead. It opens only an `https://` address or one of
+  the manifest; a work or a volume without one has its name set in type. A picture on the home page is lazy: it loads when its
+  chapter is opened, or when a reader comes near its line, and a kept edition's only when "More about it" is opened. A room
+  that is a part of a work is captured under its own id (`tccc`). The tool opens only an `https://` address or one of
   this edition's own pages under `--base`. A retired volume and its views are captured from its archive, never from
-  the live site. Three plates are of this edition's own pages (`vol4`, `lab` and the share image `plates/card.jpg`,
+  the live site. Three plates are of this edition's own pages (`vol5`, `lab` and the share image `plates/card.jpg`,
   which every page names as its `og:image`), so retake those last, after any visible change, and build again.
 - **A plate that needs a note carries it.** A work's `plate_note` is drawn across the foot of each of its captures and
   printed in every caption and description of them. The handoff tracker has one ("Synthetic patients, no real data"):
-  its plates show a board of patients, all of them seeded demo data, and side by side hides the sentence that says so.
-- **Asking the addresses.** On load, the reader's browser sends one opaque `no-cors` request to each work's address,
-  stops it as soon as the host answers, and prints the round trip wherever that work is named. It proves a host
-  answered, not that the page was right, and the page says so. The request carries no cookies and no referrer. A new
+  its plates show a board of patients, all of them seeded demo data, and a picture travels without the sentence that says so.
+- **Asking the addresses.** When the record page (or Astra's, through `v4/site.js`) loads, the reader's browser sends one
+  opaque `no-cors` request to each work's address, stops it as soon as the host answers, and prints the round trip in the
+  status table. The home page asks nobody anything. An answer proves a host answered, not that the page was right, and the page says so. The request carries no cookies and no referrer. A new
   address needs a `connect-src` entry in `_headers`, and a test fails until it has one.
 - **Checks.** `python3 -I tools/edition_test.py` (standard library) holds the build to this: a census that every work,
-  kept edition, paper, film, volume, view, lesson and sentence of the record reaches a page; derived counts (the chips,
-  "side by side", each world's kept editions, no count typed into a sentence); no em dash; unique ids and links that
+  kept edition, paper, film, volume, view, lesson and sentence of the record reaches a page; the chapters (one room for
+  everything, each with its picture, figures and way in, and every place named to `boot.js`); derived counts (no count
+  typed into a sentence); no em dash; unique ids and links that
   land; legacy anchors; every asset asked for by its stamp; every class styled or read; no inline script or style;
   outside links only to hosts the record names, and none to a host this site must never link (kept as hashes); every
-  address the page asks allowed by the policy; contrast of every ink on both grounds in both themes; the paper word for
+  address the page asks allowed by the policy; contrast of every ink on every ground; the paper word for
   word; the tree built, by any process. It also breaks things on purpose, in a copy of the tree: a record that cannot be
   set safely must stop the build (with the unbroken record as the control); a ledger, syllabus or plan that is not what
   it should be must put no markup on a page; and `--check` is walked through a lesson's own deploy, a revised lesson, a
   module added to the syllabus, an edited record, an edited sheet, a renamed or withdrawn lesson and a page edited by
   hand. `node tools/edition-walk.mjs <served base>` walks the pages in installed
   Chrome at 1280 x 900, 393 x 659 and 375 x 553: no script errors, no sideways scroll, every control doing what it
-  says, a ledger that has moved on and is not to be trusted, and a planted defect to prove it can fail. Run both before
-  an edition change ships.
+  says, every room of every chapter opened, the inks read against the stone as it is drawn, a ledger that has moved on
+  and is not to be trusted, and a planted defect to prove it can fail. Run both before an edition change ships. (Serve
+  the tree with something that takes many connections at once; the walk names any file its server drops.)
 
-To add a work: one entry in `works` (and a `connect-src` entry in `_headers`), `node tools/plates.mjs <id>`,
+To add a work: one entry in `works`, one room in `chapters` (and a `connect-src` entry in `_headers`), `node tools/plates.mjs <id>`,
 `python3 tools/build.py`, `python3 -I tools/edition_test.py`. Nothing else names a work, and no count needs editing.
 
 ### Status: thirty days of answers
 
-The probe in the reader's browser asks each address once, when a page loads. The status Worker asks all day.
+The probe in the reader's browser asks each address once, when the record page loads. The status Worker asks all day.
 `workers/status/` is a Cloudflare Worker (its own deploy, never in the bundle: `/workers` is `export-ignore`) that,
 every five minutes, reads `/status/works.json` from the live site, sends a GET to each work's address, and writes one
 row per address to D1, keeping 35 days. It answers `GET /api/status` (the address is `status.api` in the record) with,
 for each work, the last check, uptime over 24 hours, 7 and 30 days, and one `[up, checks]` pair per UTC day.
 
-- `tools/build.py` writes `status/index.html` (a row per work, grouped by world, with thirty empty day cells) and
+- `tools/build.py` writes `status/index.html` (a row per work, grouped by world, with an empty place for its thirty days) and
   `status/works.json` (the record's works and addresses, which is the Worker's list) and puts the API's address in a
-  `<script type="application/json" id="status">` block on the home, record and status pages.
-- `v4/site.js` fetches the API and fills the status page, a 30-day column in the record's status table, and a short
-  history with its percentage beside each dot on the home page. If the API does not answer, the status page says so
-  and the home page's history stays hidden; the probe is not affected.
+  `<script type="application/json" id="status">` block on the record, status and Astra record pages.
+- `v5/site.js` fetches the API and fills the status page (thirty marks an address, one a day, full height when every
+  check answered and shorter, in red, when some did not) and a 30-day column in the record's status table. If the API
+  does not answer, the status page says so; the probe is not affected.
 - Up means a status below 400 in time, so unlike the probe, an error page counts as down.
 - `workers/status/README.md` has the first deploy (create the D1 database, apply `schema.sql`, `wrangler deploy`).
 
@@ -261,7 +284,8 @@ for each work, the last check, uptime over 24 hours, 7 and 30 days, and one `[up
 Retired editions are kept, each frozen in its own Pages project with `X-Robots-Tag: noindex` on every path and no
 `rel="canonical"` to the live site: `seansooch-vol1` (The Magazine, Claude Opus 4.7), `seansooch-vol2` (Triad × Vitals,
 Claude Fable 5) and `seansooch-vol3` (five views of one text: Claude Fable 5.1, OpenAI Astra, Claude Opus 5.5, Cursor
-Composer 2.5, Grok 4.7; retired 2026-11-09). The Vol. 03 archive holds the fifteen view pages, the switcher, and the
+Composer 2.5, Grok 4.7; retired 2026-11-09) and `seansooch-vol4` (Side by Side, Claude Fable 5.2, with the Astra view as
+it stood; retired December 2026, from the commit tagged `vol-04`). The Vol. 03 archive holds the fifteen view pages, the switcher, and the
 films, papers and ledger they load; app and lesson addresses there redirect to the live site. In this repo the five
 views, the switcher, `lab-course.js` and the two view builders were removed when Vol. 04 was built; they are in history
 at the commit tagged `vol-03`, and the sources of views A, F and O stay on Sean's laptop
@@ -273,8 +297,14 @@ build record. `_redirects` sends every `/designs/...` address to the same path i
 | Path | What | Edit here? |
 |---|---|---|
 | `content/` | The record and the paper (see above) | Yes. Then run `tools/build.py` |
-| `index.html`, `record/index.html`, `two-stories/index.html`, `lab/index.html`, `404.html`, `sitemap.xml` | The edition's pages | No. Written by `tools/build.py` |
-| `v4/` | The edition's stylesheets and scripts, the course page's sheet among them | Yes. Then run `tools/build.py` for the stamps |
+| `index.html`, `record/index.html`, `status/`, `two-stories/index.html`, `lab/index.html`, `404.html`, `sitemap.xml`, `astra/index.html`, `astra/record/index.html` | The edition's pages and the Astra view | No. Written by `tools/build.py` |
+| `v5/` | The edition's stylesheets and scripts, the course page's sheet among them | Yes. Then run `tools/build.py` for the stamps |
+| `v5/stone/` | The travertine every page stands on | No. Written by `tools/stone.mjs`; then restamp `v5/site.css` |
+| `v4/` | Vol. 04's sheet, scripts and faces, worn by the Astra view, and the USA theme's photographs (`v4/usa/`) | Only for the Astra view. Then run `tools/build.py` |
+| `astra/notebook.css`, `astra/record.css`, `astra/*.webp` | The Astra view's own sheets and art | Yes. Then run `tools/build.py` for the stamps |
+| `figures/` | The figure in the AMA guidance section | Yes |
+| `vehicle-bench/` | Vehicle Bench, one bundled page (see below) | No. Built elsewhere |
+| `workers/status/` | The status Worker (see above) | Yes. Its own deploy |
 | `plates/` | Captures of every work, kept edition and volume, and the share image `card.jpg` | No. Retake with `tools/plates.mjs` |
 | `antibiotic-coverage/`, `calculators/`, `clinical-calculators/`, `differentials/`, `lab-values/index.html`, `tccc/`, `toolkit/` | Field Toolkit, Edition 2 "Pocket Cards" | No. Generated. |
 | `force-multipliers/` | Force Multipliers: a hub and three briefing cards (Graph vs Loop, Obsidian Reader, Anki), with their own stylesheet and script | No. Generated. |
@@ -315,7 +345,7 @@ To change one of those from a pull request, describe the change and name the pag
 
 `lab/` is a course in core medicine: guided lessons in units, each a lesson plan with moving pictures. It is written
 here, by hand or by the lab pipeline (which runs outside this repo and opens a pull request for each lesson). This repo,
-not the pipeline, is the source of truth for the course page, its sheet (`v4/lab.css`), its generator and this section:
+not the pipeline, is the source of truth for the course page, its sheet (`v5/lab.css`), its generator and this section:
 the pipeline's bootstrap copies must be refreshed from here before it syncs again. On 2026-11-07 a sync from an older
 bootstrap replaced the course page on the live site. Now `tools/stage.sh` refuses to stage a Lab page that is not the
 builder's, the course page's sheet lives outside `lab/`, and `tools/lab-check.mjs` names what such a sync leaves behind
@@ -339,11 +369,10 @@ builder's, the course page's sheet lives outside `lab/`, and `tools/lab-check.mj
   `.lesson[data-slug][data-steps][data-quiz]` row with a `.no` (the lesson's number, two digits), an `h3` and a
   `[data-lab-progress]` holding `.bar i` and `.state`; a `[data-lab-dot]` per lesson, with a `title`;
   `[data-lab-resume]`; `[data-lab-review]` holding `[data-lab-review-start]`, inside `#review`; and the `#lab-steps`
-  table. `v4/lab.css` styles only what the course page adds to the edition's sheet.
-- **The ledger is an interface, and it is not trusted.** The home page's Lab outline is written at build time, and
-  `v4/site.js` then reads `/lab/apps.json` in the reader's browser and adds any lesson shipped since (to the outline
-  and to each place the lesson count is printed), so a lesson the pipeline ships shows on the home page without a
-  rebuild. The printed index on `/record/` has no lesson typed into it: the same script adds every lesson there, in its
+  table. `v5/lab.css` styles only what the course page adds to the edition's sheet.
+- **The ledger is an interface, and it is not trusted.** The home page types no lesson and no lesson count. When the Lab's
+  room is opened `v5/site.js` reads `/lab/apps.json` in the reader's browser and says how many there are, so a lesson the
+  pipeline ships is counted without a rebuild. The printed index on `/record/` has no lesson typed into it: the same script adds every lesson there, in its
   alphabetical place. The index a reader searches (the "/" palette on every page) has no lesson
   typed into it at all: it reads the same ledger the first time it opens, which is why a new lesson leaves the paper
   and the not-found page byte for byte as they were. Both the builder and the script take only a slug that is plain
@@ -384,7 +413,7 @@ builder's, the course page's sheet lives outside `lab/`, and `tools/lab-check.mj
   rewrites it to `max-age=14400` for scripts and styles, so until that setting is "Respect Existing Headers" an edited
   lesson script can reach a returning reader up to four hours late. Lessons ask for `style.css?v=2`, `app.js?v=2` and
   `model.js?v=2` to retire older copies; bump the number when one changes. The course page's own sheet is
-  `/v4/lab.css`, stamped like the edition's other assets.
+  `/v5/lab.css`, stamped like the edition's other assets.
 - **Checks.** `node tools/lab-check.mjs` checks every lesson against the format (structure, the plan's schema, answer
   keys, that every goal is tested and every change has a prediction, no em dashes, nothing that looks like a dose).
   `node tools/lab-walk.mjs <served base> [slug ...]` walks every step of every lesson in installed Chrome at 1280 x 900
@@ -401,14 +430,11 @@ builder's, the course page's sheet lives outside `lab/`, and `tools/lab-check.mj
   later rebuilds, each with its date, what changed, builder and reviewer). `lab/rejected.json` lists lessons Sean turned
   down and why. A withdrawn lesson is deleted from `lab/` and the ledger in the same pull request that records it there,
   and the next build drops it from the course page and the sitemap, so the pipeline never proposes it, or anything like
-  it, again. A few lab changes are not lab-only, because the home page prints what they change: withdrawing a lesson,
-  renaming one, moving one to another unit (placing a lesson the syllabus had not placed is that), and renaming a
-  unit. Each needs a full build (`python3 tools/build.py`) and is deployed by hand; `tools/stage.sh` refuses until it
-  has one.
+  it, again. Withdrawing a lesson, renaming one, moving one to another unit and renaming
+  a unit are lab-only changes too: no page outside the Lab prints any of them, so `python3 tools/build.py --lab` is enough.
 - Lab lessons are deployed automatically after checks (Sean approved this for `lab/` only): a lab deploy is cut from a
   pushed commit on `main` with `tools/stage.sh`, and is aborted if `tools/audit.sh` reports a difference outside `lab/`
-  and the lab lines of `sitemap.xml`. That is why a lesson's own deploy never rebuilds the home page: `tools/stage.sh`
-  notes that it is behind the ledger, the reader's browser adds the lesson, and the next full build catches it up.
+  and the lab lines of `sitemap.xml`. No other page names a lesson, so a lesson's own deploy leaves nothing else to rebuild.
 - The Lab is medicine only. Anything else that ships gets its own section of the site.
 - Lab lessons are never AI-themed (no AI opponents, no "learns your habits", no frontier-AI topics, no machine learning
   as the gimmick), and games are optional rather than the default.
@@ -459,7 +485,7 @@ the old page had answers with a 301 to the new site.
   Content-Security-Policy (report-only until 2026-12-12; no report endpoint, so a blocked load shows only in the
   console). A new third-party script, style, font, image or fetch must be added to it or the browser blocks it;
   `'wasm-unsafe-eval'` is there for `/vehicle-bench/`. Its `connect-src` names every host the
-  home page asks: a new address needs an entry there. The policy also allows Cloudflare Web Analytics' two hosts, for
+  record pages ask: a new address needs an entry there. The policy also allows Cloudflare Web Analytics' two hosts, for
   when it is switched on; on 2026-11-09 live HTML carried no beacon (Cloudflare adds only a challenge script and a
   hidden link to each page, both from this origin, and `tools/audit.sh` removes them before it compares).
 - `www.seansooch.dev` redirects to the apex by a Cloudflare Redirect Rule, not by anything in this repo.
@@ -469,18 +495,16 @@ the old page had answers with a 301 to the new site.
 ## Third-party requests at runtime
 
 Google Fonts on most pages outside the edition, and `hls.js` from cdn.jsdelivr.net (pinned by integrity hash) on `/music/`,
-`/music/last-light/` and `/music/three-roads/`. Nothing else is loaded from another origin (the home page's requests to
-each address are opaque and never read), and no page posts data anywhere.
+`/music/last-light/` and `/music/three-roads/`. Nothing else is loaded from another origin (the record page's requests
+to each address are opaque and never read), and no page posts data anywhere.
 
 The edition's own pages (everything `tools/build.py` writes, Astra included) ask no other host for type since
-2026-12-12: Mona Sans and Roboto Serif are variable woff2 files in `/v4/fonts/`, latin and latin-ext only, declared at
-the top of `/v4/site.css` and named by the first ten hex of their MD5 so `_headers` can cache them for a year. Each
-page preloads the two latin uprights (`PRELOAD_FONTS` in `build.py`); `edition_test.py` fails if a page asks Google
-Fonts again or a file and its name disagree. To refresh a face, fetch the same Google Fonts CSS, keep the latin and
-latin-ext files, rename them by stamp and rewrite the `@font-face` block. Lessons, the toolkit and the other
-laptop-built pages still use Google Fonts; their sources are outside this repo. On a phone (520 px and under) the
-home page leaves out the Lab's lesson outline (its line and the course link stay) and cuts plates to 2:1, which takes
-about 2,900 px off a 29,900 px page.
+2026-12-12. The current edition names faces a device already has and downloads none. The two Astra pages wear Vol. 04's:
+Mona Sans and Roboto Serif, variable woff2 in `/v4/fonts/`, latin and latin-ext only, declared at the top of
+`v4/site.css` and named by the first ten hex of their MD5 so `_headers` can cache them for a year. Those pages preload
+the latin uprights their dress names (`DRESS` in `build.py`); `edition_test.py` fails if a page asks Google Fonts again
+or a file and its name disagree. Lessons, the toolkit and the other
+laptop-built pages still use Google Fonts; their sources are outside this repo.
 
 ## Other hosts
 
@@ -500,7 +524,7 @@ is checked against that work's own records when the edition is.
 
 ## Vehicle Bench
 
-`/vehicle-bench/index.html` is a self-contained WebGL racing game built with Three.js. Cars and original USAF and Navy display jets share a garage, circuit spline, minimap, controls and race clock. The route query selects a world at load time. Cars compete against seven rivals. Jets fly a gate trial over the same road. Its compressed vehicle meshes, shaders, styles, sound and model attribution dialog are embedded. The engine and effects are synthesized in the browser. The radio plays the sound files its build finds in `work/radio/`: the build lists them in the page and writes them to `outputs/radio/`, which is copied here as `/vehicle-bench/radio/`, and the page streams them from that folder, its only runtime requests. Today that is eight MP3 instrumentals made with Suno on a paid plan (Neon Mile, Drift Club, Bay Bridge, Bayside Bounce, Sunbreak, Redline, Freedom Flight, Tunnel Run; about 32 MB together, each fetched only when its station plays), credited in the game's credits dialog from `work/radio/credit.txt`. In the air (a jet chosen, or Sunbreak Pass open) the radio turns to Freedom Flight and, on landing, back to the road's station; only the road's station is stored, and a radio that is off stays off. A build with no files ships no folder, makes no requests, and plays three stations synthesized from patterns in its source instead. It stores only each vehicle's design (paint, finish, decal, decal color, race number, rims, wing), the chosen vehicle, the radio station, the camera, the sound setting and difficulty and best times by event, circuit and difficulty in browser localStorage, under keys that begin `vb`. The source build lives in the Codex racing workspace (`work/main.js`, `work/airframe.js`, `work/index.html`, built by `work/build.sh`) and the built HTML is copied into this site. It is a work in the record (`vehiclebench`, Machines), so the home page, the directory and the index list it like any other; its plate is taken from this repo's own copy (`plate_url` is a path, so serve the repo at `--base` to retake it).
+`/vehicle-bench/index.html` is a self-contained WebGL racing game built with Three.js. Cars and original USAF and Navy display jets share a garage, circuit spline, minimap, controls and race clock. The route query selects a world at load time. Cars compete against seven rivals. Jets fly a gate trial over the same road. Its compressed vehicle meshes, shaders, styles, sound and model attribution dialog are embedded. The engine and effects are synthesized in the browser. The radio plays the sound files its build finds in `work/radio/`: the build lists them in the page and writes them to `outputs/radio/`, which is copied here as `/vehicle-bench/radio/`, and the page streams them from that folder, its only runtime requests. Today that is eight MP3 instrumentals made with Suno on a paid plan (Neon Mile, Drift Club, Bay Bridge, Bayside Bounce, Sunbreak, Redline, Freedom Flight, Tunnel Run; about 32 MB together, each fetched only when its station plays), credited in the game's credits dialog from `work/radio/credit.txt`. In the air (a jet chosen, or Sunbreak Pass open) the radio turns to Freedom Flight and, on landing, back to the road's station; only the road's station is stored, and a radio that is off stays off. A build with no files ships no folder, makes no requests, and plays three stations synthesized from patterns in its source instead. It stores only each vehicle's design (paint, finish, decal, decal color, race number, rims, wing), the chosen vehicle, the radio station, the camera, the sound setting and difficulty and best times by event, circuit and difficulty in browser localStorage, under keys that begin `vb`. The source build lives in the Codex racing workspace (`work/main.js`, `work/airframe.js`, `work/index.html`, built by `work/build.sh`) and the built HTML is copied into this site. It is a work in the record (`vehiclebench`, Machines), so the home page and the index list it like any other; its plate is taken from this repo's own copy (`plate_url` is a path, so serve the repo at `--base` to retake it).
 
 Road racing runs entirely in the page. `work/race.mjs` samples the selected course, builds a racing line and braking references, and advances the eight cars on a fixed simulation clock. Seven local drivers choose controls from the road and nearby traffic. The player and rivals share acceleration, steering, contact, slipstream and nitro rules. Difficulty changes driver decisions. Road position comes from distance and line crossings. The display in `work/timing.mjs` reads the running order for road races only. The garage, controls, camera, audio, personal bests and rendering stay in `work/main.js`. Flight trials keep their own scoring and timing.
 

@@ -1,0 +1,82 @@
+/* The Lab's course page (/lab/), set in the site's current edition. Loaded after /v5/site.css. This file is only what
+   the course page adds: the facts, the resume card, the course map, the units and the mixed review. The page is written
+   by tools/build.py; lab/kit/course.js draws a reader's progress into it. Lessons have their own sheet (lab/kit). */
+
+.lab-mast .say-s{margin-top:1em}
+.lab-facts .facts div{grid-template-columns:minmax(0,1fr) auto}
+.lab-facts .facts dd{font:400 34px/1.1 var(--name);letter-spacing:-.02em}
+.tally{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-top:10px}
+
+/* resume card: drawn by course.js */
+.resume:empty{display:none}
+.resume .card{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 20px;align-items:center;padding:16px 18px;background:var(--veil);border-left:3px solid var(--edge)}
+.resume :is(.label,.sub){font-size:15px;color:var(--soft)}
+.resume .label{grid-column:1/-1}
+.resume .what{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.resume .sub{grid-column:1}
+.resume .go{grid-column:2;grid-row:2/span 2}
+
+/* the course at a glance */
+.map>ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 24px}
+.map>ol>li{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:12px}
+.map-unit{display:block;text-decoration:none}
+.map-no{display:block}
+.map-title{display:block;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.map-lessons{display:flex;flex-wrap:wrap;gap:8px;align-content:start;padding-top:12px;border-top:1px solid var(--rule)}
+.map-lessons :is(a,.soon){display:block;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);background:var(--mount)}
+.map-lessons .soon{border-color:var(--rule);background:none}
+.map-lessons a.is-started{background:linear-gradient(90deg,var(--ink) 50%,var(--mount) 50%)}
+.map-lessons a.is-done{background:var(--ink)}
+.map-lessons a:hover{border-color:var(--mark);outline:2px solid var(--mark)}
+.map-key{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:22px}
+
+/* units */
+.unit{margin-top:clamp(56px,6vw,92px);padding-top:26px;border-top:4px double var(--hard);grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.unit-head{position:sticky;top:24px}
+.unit-head h2{margin:.12em 0 .35em}
+.lesson{display:grid;grid-template-columns:3em minmax(0,1fr);padding:18px 0;border-bottom:1px solid var(--rule)}
+.lessons>li:first-child{padding-top:0}
+.lesson .no{font:14px/2.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.07em;color:var(--mark)}
+.lesson h3{font-size:22px;font-weight:600;letter-spacing:-.022em;line-height:1.25}
+.lesson h3 a{text-decoration:none}
+.lesson .desc{margin-top:.35em;max-width:40em}
+.lesson .meta{margin-top:.35em}
+.lesson.soon :is(h3,.desc,.no){color:var(--soft)}
+.goals{margin-top:.35em;font-size:16px}
+.goals ol{list-style:decimal;padding-left:1.4em;margin-top:8px;display:grid;gap:4px;max-width:44em}
+.progress{display:flex;align-items:center;gap:14px;margin-top:.7em}
+.track{flex:0 1 220px}
+.track .bar{display:block;height:6px;padding:0;border:0;background:var(--rule)}
+.track .bar i{display:block;height:100%;width:0;background:var(--mark)}
+.lesson.is-done .state{color:var(--ink);font-weight:600}
+
+/* mixed review: drawn by course.js */
+.review{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.review .unit-head{position:static}
+.review-box .rv-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.rv-from,.rv-score,.rv-link,.rv-foot p{font-size:15px;color:var(--soft)}
+.rv-score b{font:400 32px var(--name);color:var(--ink)}
+.rv-qs{counter-reset:q}
+.rv-qs>li{counter-increment:q;display:grid;grid-template-columns:3em minmax(0,1fr);padding:22px 0;border-bottom:1px solid var(--rule)}
+.rv-qs>li::before{content:counter(q);font:14px/2 ui-monospace,Menlo,Consolas,monospace;color:var(--mark)}
+.rv-stem{font-size:19px;line-height:1.4;font-weight:600;margin:4px 0 12px}
+.lx-choices{display:grid;gap:8px}
+.lx-choices button{display:grid;grid-template-columns:1.8em minmax(0,1fr);width:100%;text-align:left;line-height:1.4;background:var(--veil);border:1px solid var(--rule);padding:12px 14px;cursor:pointer}
+.lx-choices button::before{content:attr(data-mark);font-weight:600}
+.lx-choices button:hover:not(:disabled){border-color:var(--mark)}
+.lx-choices button:disabled{cursor:default;color:inherit}
+/* right and wrong are said by a mark as well as a ground */
+.lx-choices button.is-right{background:var(--turn);color:var(--on);border-color:var(--turn)}
+.lx-choices button.is-right::before{content:"✓"}
+.lx-choices button.is-wrong{border-color:var(--mark);text-decoration:line-through}
+.lx-choices button.is-wrong::before{content:"✕"}
+.lx-choices button.is-dim{color:var(--soft)}
+.rv-verdict{font-weight:600;margin-top:12px}
+.rv-why{margin-top:4px;max-width:40em}
+.rv-link{margin-top:8px}
+.rv-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding-top:18px}
+
+@media (max-width:1100px){.map>ol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:800px){.unit,.review{grid-template-columns:minmax(0,1fr)}.unit-head{position:static}.map>ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.lesson,.rv-qs>li{grid-template-columns:2.4em minmax(0,1fr)}}
+@media print{.map,.review,.progress,.resume{display:none}}

@@ -1,8 +1,8 @@
 # seansooch-status
 
 A Cloudflare Worker that asks every work on seansooch.dev every five minutes, keeps 35 days of answers in D1, and
-serves `GET /api/status` for the `/status/` page, the 30-day column on `/record/`, and the short history beside each
-dot on the home page. It is not part of the site bundle (`/workers` is `export-ignore`) and is deployed on its own.
+serves `GET /api/status` for the `/status/` page and the 30-day column on `/record/`. It is not part of the site
+bundle (`/workers` is `export-ignore`) and is deployed on its own.
 
 ## How it fits
 
@@ -45,6 +45,6 @@ curl http://localhost:8787/api/status
 
 ## Cost and side effects
 
-25 addresses every 5 minutes is 7,200 rows and 288 cron runs a day: inside the Workers and D1 free tiers. One side
+26 addresses every 5 minutes is 7,488 rows and 288 cron runs a day: inside the Workers and D1 free tiers. One side
 effect: asking the Render server every five minutes keeps it awake, which uses its free instance hours all month
 (about 720 of the 750 Render gives).

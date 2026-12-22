@@ -6,7 +6,7 @@
 //              A work marked `wake` (a free server that sleeps) gets sixty seconds; the rest get fifteen.
 //              "Up" means a status below 400 arrived in time. Rows older than KEEP_DAYS are deleted hourly.
 //
-//   fetch      GET /api/status answers JSON for the /status/ page and the home page: for every work, the
+//   fetch      GET /api/status answers JSON for the /status/ page and the record pages: for every work, the
 //              last check, uptime over 24 hours, 7 days and 30 days, and one [up, checks] pair per UTC day
 //              for the last 30 days. It is cached at the edge for 60 seconds and readable from any origin.
 //

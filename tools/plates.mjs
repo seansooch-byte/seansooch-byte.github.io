@@ -6,15 +6,18 @@
 //   node tools/plates.mjs                      capture everything that has no plate yet
 //   node tools/plates.mjs --all                capture everything again
 //   node tools/plates.mjs step2 agi-e3 vol4    capture just these (names as in plates/manifest.json)
-//   node tools/plates.mjs --base http://localhost:8104   where this edition's own pages are served (for vol4)
+//   node tools/plates.mjs --base http://localhost:8105   where this edition's own pages are served (for vol5)
 //
 // Expected behaviour:
-//   - The list of plates comes from content/record.json: a work is <id>, its kept editions are <id>-e<n>,
+//   - The list of plates comes from content/record.json: a work is <id>, its kept editions are <id>-e<n>, a room of the front
+//     page that shows a part of a work is the room's id (tccc),
 //     a volume is vol<n>, a view of Vol. 03 is vol3-<siglum>. A work with "plate": false gets none (the page
-//     sets its name in type instead). "plate_url" overrides the address to capture (a path is served from
+//     then sets its name in type). "plate_url" overrides the address to capture (a path is served from
 //     --base), "plate_scroll" brings an element to the top first, "plate_click" presses one (an intro's skip).
 //   - A retired volume and its views are captured from its archive, never from the live site, which by then
-//     shows a later edition. Until the archive is deployed those captures fail, which is the right answer.
+//     shows a later edition. Until the archive is deployed those captures fail, which is the right answer. The band
+//     an archive wears ("Retired with honors", between its retired:start and retired:end) is left out of the picture:
+//     the page says a volume is retired beside it.
 //   - "plate_note" on a work is drawn across the foot of every plate of that work, so the picture says it
 //     wherever it travels without its caption (the handoff tracker's patients are made up, and its plate says so).
 //   - Only an https address or one of this edition's own pages under --base is ever opened, and a plate's name
@@ -37,7 +40,7 @@ const { chromium } = require('playwright-core');
 const root = new URL('..', import.meta.url).pathname;
 const argv = process.argv.slice(2);
 const opt = k => { const i = argv.indexOf('--' + k); return i > -1 ? argv[i + 1] : null; };
-const base = opt('base') || 'http://localhost:8104';
+const base = opt('base') || 'http://localhost:8105';
 const only = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--base');
 const all = argv.includes('--all');
 const record = JSON.parse(fs.readFileSync(root + 'content/record.json', 'utf8'));
@@ -51,10 +54,12 @@ for (const w of record.works) {
   if (w.plate !== false) targets.push({ name: w.id, url: at(w.plate_url || w.url), wake: w.wake, scroll: w.plate_scroll, click: w.plate_click, note: w.plate_note });
   for (const e of w.editions || []) if (!e.current && e.url) targets.push({ name: `${w.id}-e${e.n}`, url: e.url, note: w.plate_note });
 }
+// A room of the front page that shows part of a work at an address of its own. A paper's room has a title page instead.
+for (const c of record.chapters) for (const r of c.rooms) if (r.url && !r.when) targets.push({ name: r.id, url: r.url });
 for (const v of record.volumes) {
   const n = String(parseInt(v.vol.match(/\d+/)[0], 10));
-  if (v.status === 'retired' && !v.views) targets.push({ name: `vol${n}`, url: v.href, click: v.plate_click });
-  for (const view of v.views || []) targets.push({ name: `vol${n}-${view.siglum.toLowerCase()}`, url: v.href + view.path });
+  if (v.status === 'retired' && !v.views) targets.push({ name: `vol${n}`, url: v.href, click: v.plate_click, bare: true });
+  for (const view of v.views || []) targets.push({ name: `vol${n}-${view.siglum.toLowerCase()}`, url: v.href + view.path, bare: true });
   if (v.status === 'current') targets.push({ name: `vol${n}`, url: base + '/' });
 }
 
@@ -90,6 +95,12 @@ for (const t of want) {
       await page.waitForFunction(() => !/waking up|application loading|welcome to render/i.test(document.body.innerText), null, { timeout: 90000 }).catch(() => {});
     }
     await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {});
+    if (t.bare) {
+      await page.evaluate(() => {
+        const marks = document.createTreeWalker(document.body, NodeFilter.SHOW_COMMENT);
+        while (marks.nextNode()) if (marks.currentNode.data.trim() === 'retired:start') { marks.currentNode.nextElementSibling.remove(); return; }
+      });
+    }
     if (t.click) await page.locator(t.click).click({ timeout: 5000 }).catch(() => {});
     if (t.scroll) await page.locator(t.scroll).first().evaluate(el => el.scrollIntoView({ block: 'start' })).catch(() => {});
     await page.evaluate(() => document.fonts && document.fonts.ready).catch(() => {});
