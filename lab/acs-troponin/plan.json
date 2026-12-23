@@ -1,0 +1,189 @@
+{
+  "minutes": 25,
+  "prerequisites": [
+    "coronary-flow-oxygen-demand",
+    "atherosclerosis-plaque-rupture",
+    "cell-injury-necrosis-apoptosis"
+  ],
+  "objectives": [
+    "Explain how a coronary clot reduces oxygen delivery.",
+    "Distinguish unstable angina, NSTEMI and STEMI.",
+    "Explain what a troponin result can and cannot show.",
+    "Predict how antithrombotic drugs and reperfusion change the process."
+  ],
+  "checks": {
+    "angina": {
+      "prompt": "A clot reduces blood flow, but heart muscle survives. What happens to troponin from cell death?",
+      "choices": [
+        "It does not rise from infarction",
+        "It must rise sharply",
+        "It immediately falls below its usual level"
+      ],
+      "answer": 0,
+      "why": "Ischemia without muscle death does not cause an infarction-related rise."
+    },
+    "nstemi": {
+      "prompt": "A partially obstructed artery causes prolonged ischemia and muscle death, without ST elevation. What happens?",
+      "choices": [
+        "Troponin rises after injury",
+        "Troponin cannot rise",
+        "ST elevation is required for muscle death"
+      ],
+      "answer": 0,
+      "why": "NSTEMI involves muscle death without ST elevation."
+    },
+    "stemi": {
+      "prompt": "A sustained complete blockage can cause severe ischemia, and the ECG shows ST elevation. What can happen to muscle downstream?",
+      "choices": [
+        "Muscle can die and release troponin",
+        "Muscle is protected from injury",
+        "The ECG cannot change"
+      ],
+      "answer": 0,
+      "why": "Prolonged severe ischemia can kill muscle and release troponin."
+    },
+    "drugs": {
+      "prompt": "Antiplatelets reduce platelet activation and anticoagulants reduce clotting reactions. What happens to further clot growth?",
+      "choices": [
+        "It is restrained",
+        "It must accelerate",
+        "Dead muscle immediately returns to life"
+      ],
+      "answer": 0,
+      "why": "These drugs limit clot formation; they do not instantly dissolve a clot or reverse dead tissue."
+    },
+    "reperfusion": {
+      "prompt": "Reopening a blocked artery restores blood flow. What happens to threatened living muscle?",
+      "choices": [
+        "More can be saved when flow returns promptly",
+        "Already dead muscle immediately revives",
+        "Oxygen delivery remains absent"
+      ],
+      "answer": 0,
+      "why": "Restoring flow can save threatened living tissue, but cannot revive dead muscle."
+    }
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "objective": 1,
+      "step": "flow",
+      "stem": "Why does a coronary clot threaten heart muscle?",
+      "choices": [
+        "It reduces oxygen delivery",
+        "It increases oxygen delivery",
+        "It stops all electrical activity immediately",
+        "It directly creates troponin"
+      ],
+      "answer": 0,
+      "why": "Reduced flow can deprive muscle of oxygen."
+    },
+    {
+      "id": "q2",
+      "objective": 1,
+      "step": "clot",
+      "stem": "What helps hold a clot together?",
+      "choices": [
+        "Fibrin strands and platelets",
+        "Only red blood cells",
+        "Troponin alone",
+        "Oxygen molecules"
+      ],
+      "answer": 0,
+      "why": "Platelets and fibrin contribute to the clot."
+    },
+    {
+      "id": "q3",
+      "objective": 2,
+      "step": "angina",
+      "stem": "What distinguishes unstable angina from infarction?",
+      "choices": [
+        "Ischemia without muscle death",
+        "A requirement for ST elevation",
+        "A permanent rise from dead muscle",
+        "No reduction in oxygen supply"
+      ],
+      "answer": 0,
+      "why": "Unstable angina causes ischemia without infarction."
+    },
+    {
+      "id": "q4",
+      "objective": 2,
+      "step": "nstemi",
+      "stem": "What does NSTEMI mean?",
+      "choices": [
+        "Infarction without ST elevation",
+        "Infarction always with ST elevation",
+        "Ischemia without muscle death",
+        "Normal coronary blood flow"
+      ],
+      "answer": 0,
+      "why": "NSTEMI is muscle death without ST elevation."
+    },
+    {
+      "id": "q5",
+      "objective": 2,
+      "step": "stemi",
+      "stem": "What does STEMI add to infarction?",
+      "choices": [
+        "ST elevation on the ECG",
+        "No muscle death",
+        "No change in the ECG",
+        "A normal troponin at all times"
+      ],
+      "answer": 0,
+      "why": "STEMI has ST elevation; troponin may take time to rise."
+    },
+    {
+      "id": "q6",
+      "objective": 3,
+      "step": "troponin",
+      "stem": "Why can an early troponin result be misleading?",
+      "choices": [
+        "A rise may not yet be detectable",
+        "Troponin appears before injury in every infarction",
+        "Troponin measures only artery narrowing",
+        "A normal result proves the artery is open"
+      ],
+      "answer": 0,
+      "why": "Troponin takes time to rise, so serial measurements and context matter."
+    },
+    {
+      "id": "q7",
+      "objective": 4,
+      "step": "drugs",
+      "stem": "What do antiplatelet and anticoagulant drugs do?",
+      "choices": [
+        "Restrain different parts of clot formation",
+        "Immediately revive dead heart muscle",
+        "Guarantee a clot dissolves at once",
+        "Replace blood flow directly"
+      ],
+      "answer": 0,
+      "why": "They limit platelet activity and clotting reactions, respectively."
+    },
+    {
+      "id": "q8",
+      "objective": 4,
+      "step": "reperfusion",
+      "stem": "What is the aim of prompt reperfusion?",
+      "choices": [
+        "Restore flow to save threatened living muscle",
+        "Revive all dead muscle",
+        "Prevent any troponin release after established injury",
+        "Make the ECG unnecessary"
+      ],
+      "answer": 0,
+      "why": "Restored flow can save living tissue, while established injury remains."
+    }
+  ],
+  "takeaways": [
+    "A coronary clot can reduce oxygen delivery to heart muscle.",
+    "Unstable angina is ischemia without infarction.",
+    "NSTEMI is infarction without ST elevation; STEMI is infarction with ST elevation.",
+    "Troponin rises after muscle injury, and a very early result can precede a detectable rise.",
+    "Troponin elevation shows heart muscle injury, not its cause by itself.",
+    "Antiplatelets and anticoagulants restrain clot formation through different mechanisms.",
+    "Prompt reperfusion restores flow and can save threatened living muscle, but cannot revive dead tissue."
+  ]
+}

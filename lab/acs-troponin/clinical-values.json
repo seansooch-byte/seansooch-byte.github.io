@@ -1,0 +1,72 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "sources": {
+    "westwood": "Westwood M, van Asselt T, Ramaekers B, Whiting P, Thokala P, Joore M, Armstrong N, Ross J, Severens J, Kleijnen J. High-sensitivity troponin assays for the early rule-out or diagnosis of acute myocardial infarction in people with acute chest pain: a systematic review and cost-effectiveness analysis. Health Technology Assessment. NIHR Journals Library; 2015;19(44). https://doi.org/10.3310/hta19440",
+    "acs": "Merck Manual Professional Edition. Overview of Acute Coronary Syndromes. Classification of Acute Coronary Syndromes. https://www.merckmanuals.com/professional/cardiovascular-disorders/coronary-artery-disease/overview-of-acute-coronary-syndromes-acs",
+    "kinetics": "Merck Manual Consumer Version. Acute Coronary Syndromes. Diagnosis, Blood tests. https://www.merckmanuals.com/home/heart-and-blood-vessel-disorders/coronary-artery-disease/acute-coronary-syndromes-unstable-angina-and-heart-attack-myocardial-infarction"
+  },
+  "values": [
+    {
+      "id": "troponin",
+      "label": "Roche Elecsys high-sensitivity cardiac troponin T",
+      "unit": "ng/L",
+      "low": null,
+      "high": 14,
+      "typical": null,
+      "scaleMax": 60,
+      "modelKey": "troponin",
+      "source": "westwood",
+      "where": "Chapter 1, Roche Elecsys high-sensitivity troponin T assay, page 5",
+      "excerpt": "Both versions of the assay can detect cTnT in 61% of the reference population and have a recommended 99th percentile cut-off of 14 ng/l, with a CV of < 10%.",
+      "note": "The 99th percentile is an upper reference limit, not a diagnostic result by itself. Other assays and populations can use different limits."
+    }
+  ],
+  "states": [
+    {
+      "id": "baseline",
+      "label": "Baseline",
+      "kind": "physiologic",
+      "summary": "An illustrative value below the upper limit.",
+      "shifts": {},
+      "source": "westwood",
+      "where": "Chapter 1, page 5",
+      "excerpt": "Both versions of the assay can detect cTnT in 61% of the reference population and have a recommended 99th percentile cut-off of 14 ng/l, with a CV of < 10%."
+    },
+    {
+      "id": "angina",
+      "label": "Ischemia without infarction",
+      "kind": "disease",
+      "summary": "No infarction-related troponin rise in this example.",
+      "shifts": {
+        "troponin": "none"
+      },
+      "source": "acs",
+      "where": "Classification of Acute Coronary Syndromes",
+      "excerpt": "Troponin may be detectable with high-sensitivity troponin tests (hs-cTn), but, by definition, is < 99th percentile of the upper reference limit (URL) (1, 2)."
+    },
+    {
+      "id": "infarction",
+      "label": "Infarction, later sample",
+      "kind": "disease",
+      "summary": "An illustrative rise after injury becomes detectable.",
+      "shifts": {
+        "troponin": "up"
+      },
+      "source": "acs",
+      "where": "Classification of Acute Coronary Syndromes",
+      "excerpt": "Non–ST-segment elevation MI (NSTEMI, subendocardial MI) is myocardial necrosis (evidenced by circulating cardiac troponin levels ≥ 99th percentile) without acute ST-segment elevation that meets criteria for STEMI."
+    },
+    {
+      "id": "reperfusion",
+      "label": "After reperfusion, later sample",
+      "kind": "disease",
+      "summary": "After an infarction and reperfusion, this illustrative later sample remains elevated; reperfusion does not erase existing injury.",
+      "shifts": {
+        "troponin": "up"
+      },
+      "source": "kinetics",
+      "where": "Diagnosis, Blood tests",
+      "excerpt": "Levels in the blood are elevated within 6 hours of a heart attack and remain elevated for several days."
+    }
+  ]
+}
