@@ -1025,5 +1025,20 @@
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
     }
+  },
+  {
+    "slug": "acs-troponin",
+    "title": "Acute Coronary Syndromes and Troponin",
+    "date": "2026-12-23",
+    "description": "How a coronary clot shows up as unstable angina or as an infarction with or without ST elevation, and why troponin rises only after muscle has died.",
+    "category": "medicine",
+    "builder": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]
