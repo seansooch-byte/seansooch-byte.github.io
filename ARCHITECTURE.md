@@ -48,13 +48,11 @@ flowchart LR
   LCap -->|"plate.webp, plate-s.webp"| L
   E -.->|"this edition's own pages, served locally:<br>the plates named vol5, lab and card"| Cap
   subgraph Outside["Sources outside this repo (Sean's laptop)"]
-    T["~/app-redesign/work/toolkit<br>seven tool pages"]
-    FM["~/app-redesign/work/force-multipliers<br>hub and three briefing cards"]
-    LD["~/lab-decoder<br>CBC and CMP decoder"]
+    T["~/app-redesign/work/toolkit<br>tool pages with the CBC and CMP decoder,<br>Force Multipliers"]
     EK["~/app-redesign/work/ekg<br>Read This"]
     M["~/mv-last-light<br>LAST LIGHT video segments"]
   end
-  T & FM & LD & EK & M -->|built output copied in| Repo
+  T & EK & M -->|built output copied in| Repo
   Pipe["lab pipeline<br>(outside this repo)"] -->|"pull request per lesson: lab/ and the lab<br>lines of sitemap.xml, by build.py --lab"| Repo
   Repo -->|git push| GH["GitHub, private"]
   Worlds["Eight world modules · terrain, sky, props, road profile"] --> Track["world.js · open or closed spline and elevation"]
@@ -311,17 +309,16 @@ build record. `_redirects` sends every `/designs/...` address to the same path i
 | `vehicle-bench/` | Vehicle Bench, one bundled page (see below) | No. Built elsewhere |
 | `workers/status/` | The status Worker (see above) | Yes. Its own deploy |
 | `plates/` | Captures of every work, kept edition and volume, and the share image `card.jpg` | No. Retake with `tools/plates.mjs` |
-| `antibiotic-coverage/`, `calculators/`, `clinical-calculators/`, `differentials/`, `lab-values/index.html`, `tccc/`, `toolkit/` | Field Toolkit, Edition 2 "Pocket Cards" | No. Generated. |
+| `antibiotic-coverage/`, `calculators/`, `differentials/`, `lab-values/`, `tccc/`, `toolkit/` | Hospital and Field Toolkit, Edition 3 "Closing Range". `toolkit/` also holds what the pages share: the style sheet, the scores, the engine, the search list. `lab-values/cbc-cmp/` is the lab page set to the 24 labs of the old CBC and CMP decoder. `/clinical-calculators/` is a redirect to `/calculators/` | No. Generated. |
 | `force-multipliers/` | Force Multipliers: a hub and three briefing cards (Graph vs Loop, Obsidian Reader, Anki), with their own stylesheet and script | No. Generated. |
-| `lab-values/cbc-cmp/` | CBC and CMP decoder | No. Copied from `~/lab-decoder`. |
-| `ekg/index.html` | Read This, Edition 2 | No. Generated. |
+| `ekg/index.html` | Read This, Edition 3 "Projection" | No. Generated. |
 | `ekg/*.js`, `ekg/films/` | Read This data and chest films; `ekg/ARCHITECTURE.md` describes them | Yes, with care |
 | `music/index.html`, `music/last-light/index.html`, `music/three-roads/index.html` | `/music/` is the Claudia Bench (anabology's films, kept as the reference), then the Fable 5.2 section (a bench film made by that model), above the Music list (our songs); LAST LIGHT; The Glass (track 4 of Three Roads From Here). `/music/claudia-bench/` 301s to `/music/` | Yes |
 | `music/last-light/media/` | HLS video segments (most of the repo's size) | No. Rendered elsewhere. |
 | `music/films.js`, `music/music.css` | The shared player: drives every `.bench` block on a page (each its own video, tabs, note and `<script class="films">` list; `#<slug>` opens the bench holding it; playing one pauses the rest), streams `media/<slug>/` beside the page and stylesheet of `/music/` and `/music/three-roads/`. LAST LIGHT keeps its own | Yes |
 | `music/media/<slug>/`, `music/three-roads/media/<slug>/` | One 720p HLS stream and poster per film, made by `tools/music-film.sh` (segments an H.264 720p master as is, re-encodes anything else); a song with no film is `song.m4a` + `cover.jpg` | No. Regenerate with `tools/music-film.sh`. |
 | `videos/`, `*.pdf`, `favicon.svg` | Films and their posters, papers, the site's mark | Yes |
-| `screenshots/` | Share images that the tool pages and Read This name in their `og:image` | Yes |
+| `screenshots/` | Share images that Edition 2 of the tool pages and of Read This named in `og:image`. Posts shared then still ask for them; each tool page now names a `link.jpg` beside it | Yes |
 | `lab/` | The Lab: the course, its kit and its lessons (see The Lab below) | Yes, except `lab/index.html` |
 | `_headers`, `_redirects`, `robots.txt` | Edge behaviour and crawl rules | Yes |
 | `CNAME` | Left over from GitHub Pages; still ships | Leave it |
@@ -330,19 +327,21 @@ build record. `_redirects` sends every `/designs/...` address to the same path i
 A generated page is overwritten the next time its source is rebuilt, so a hand edit to one does not last. The edition's
 pages are generated here, from `content/`. The others have their source on Sean's laptop, outside this repo:
 
-- **Field Toolkit.** `~/app-redesign/work/toolkit/build.py` writes the seven pages and `toolkit/pocket.css` from
-  `src/<page>/index.html`.
-- **Force Multipliers.** `~/app-redesign/work/force-multipliers/build.py` writes `force-multipliers/`: the hub and one
+- **Hospital and Field Toolkit.** `~/app-redesign/work/toolkit`, which has an `ARCHITECTURE.md` and a `DECISIONS.md` of its
+  own. `src/kit/build.sh` writes `site/`, `src/kit/check.sh` runs every check on it, and `src/kit/ship.mjs` lists what to copy
+  here (`ship/FILES.txt`) and says afterwards whether the copy is exact. Pages ask for scripts and sheets by a hash of their
+  bytes, so a hand edit here breaks that as well. A clinical value changes only through `signoff.json` there.
+- **Force Multipliers.** `src/force-multipliers/build.py` in the toolkit's folder writes `force-multipliers/`: the hub and one
   briefing card per entry of its `BRIEFS` registry, each card being `src/<slug>/body.html` wrapped in the shared head
-  and chrome, plus `brief.css` and `brief.js` copied unchanged from beside it. The section is drawn in the toolkit's
-  Pocket Cards grammar and shares no file with it. A card's tab colour lives only in the registry (the build writes
+  and chrome, plus `brief.css` and `brief.js` copied unchanged from beside it. The section keeps the Pocket Cards
+  look of the toolkit's Edition 2 and shares no file with the toolkit. A card's tab colour lives only in the registry (the build writes
   it on the page and on its hub card). The drawing on Graph vs Loop is one Graphviz file,
   `src/graph-vs-loop/graph.source.svg`, written twice: inline in the page (re-coloured by `brief.css`, stepped through
   by the page's own script) and as `force-multipliers/graph-vs-loop/delivery-graph.svg`. The build refuses to write a
   card whose script names an id the markup lacks, whose tour lights a name the drawing does not have, or whose check
   questions are malformed, and fails if any page links to the toolkit or to a site path it did not write.
-- **Read This.** `~/app-redesign/work/ekg/build.py` assembles `ekg/index.html` from its parts.
-- **CBC and CMP decoder.** `lab-values/cbc-cmp/index.html` is a copy of `~/lab-decoder/index.html`.
+- **Read This.** `~/app-redesign/work/ekg/src/build.py` assembles `ekg/index.html` from `src/page/` and the engines;
+  `signoff.json` beside it holds the clinical changes that wait for a decision.
 
 To change one of those from a pull request, describe the change and name the page. Sean applies it at the source.
 
@@ -570,7 +569,7 @@ them, and a retired edition stays online at its own address.
 ## Clinical content
 
 The toolkit and Read This are reference and training tools written by a medical student. Several items carry a visible
-"flagged for clinician review" note. A change to a clinical value, threshold, dose or grading rule needs Sean's sign-off
+"Under review" or "flagged for clinician review" note. A change to a clinical value, threshold, dose or grading rule needs Sean's sign-off
 and goes in at the source, never in the generated page. The briefing cards of Force Multipliers are about
 working methods (agent workflows, reading, spaced repetition) and state no clinical values; each cites its sources at
 its foot. A claim on the home page about how a work was checked is a claim like any other: it is in the record, and it

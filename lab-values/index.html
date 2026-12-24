@@ -2,226 +2,136 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lab Values | Sean Sooch</title>
-<meta name="description" content="Searchable lab reference ranges with interpretation and clinical flags. Find normal values and what abnormal results point to, fast.">
+<meta name="description" content="Lab reference ranges with their units and what a low or high result points to. Type a set of results and see at once which fall outside.">
 <link rel="canonical" href="https://seansooch.dev/lab-values/">
-<meta name="theme-color" content="#0a0a0f">
+<meta name="theme-color" content="#3F4E57" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B2328" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://seansooch.dev/lab-values/">
 <meta property="og:title" content="Lab Values | Sean Sooch">
-<meta property="og:description" content="Searchable lab reference ranges with interpretation and clinical flags.">
-<meta property="og:image" content="https://seansooch.dev/screenshots/space.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="800">
+<meta property="og:description" content="Lab reference ranges with their units and what a low or high result points to. Type a set of results and see at once which fall outside.">
+<meta property="og:image" content="https://seansooch.dev/lab-values/link.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lab Values | Sean Sooch">
-<meta name="twitter:description" content="Searchable lab reference ranges with interpretation and clinical flags.">
-<meta name="twitter:image" content="https://seansooch.dev/screenshots/space.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/toolkit/pocket.css">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400..700&family=Inclusive+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/toolkit/range.css?v=0417dcbdfd">
+<link rel="stylesheet" href="/toolkit/refs.css?v=9ad889aef1">
+<script>document.documentElement.className = "js"</script>
 </head>
-<body data-tool="lab-values">
-<!--pc:chrome--><header class="pc-bar"><div class="in"><a class="pc-home" href="/">&larr; seansooch.dev</a><a class="pc-kit" href="/toolkit/">Field Toolkit</a><nav class="pc-tools" aria-label="Tools"><a href="/calculators/"><i style="background:#1F5FA8"></i>Calculators</a><a href="/lab-values/" aria-current="page"><i style="background:#1E7A4C"></i>Lab values</a><a href="/antibiotic-coverage/"><i style="background:#6B3FA0"></i>Antibiotics</a><a href="/differentials/"><i style="background:#B86E00"></i>Differentials</a><a href="/tccc/"><i style="background:#B3261E"></i>TCCC</a></nav></div></header><!--/pc:chrome-->
-<div class="wrap">
-  <header>
-    <h1>Lab Values</h1>
-    <p>Know what a number means before it bites you.</p>
-  </header>
-
-  <a class="feature-link" href="cbc-cmp/">
-    <span class="fl-tag">New</span>
-    <span class="fl-body">
-      <span class="fl-title">CBC + CMP Decoder</span>
-      <span class="fl-sub">Click a value to study the high-yield differential for a high or low result. Built for the IM shelf.</span>
-    </span>
-    <span class="fl-arrow" aria-hidden="true">&rarr;</span>
-  </a>
-
-  <div class="controls">
-    <input type="text" class="search" id="search" placeholder="Search lab name or abbreviation (e.g. K, sodium, troponin)">
-    <div class="tabs" id="tabs"></div>
-  </div>
-
-  <div class="table-wrap">
-    <table id="labtable">
-      <thead>
-        <tr>
-          <th>Lab</th>
-          <th>Abbr</th>
-          <th>Range</th>
-          <th class="units-h">Units</th>
-          <th>Clinical Flag</th>
-        </tr>
-      </thead>
-      <tbody id="tbody"></tbody>
-    </table>
-    <div class="empty hidden" id="empty">No labs match your search.</div>
-  </div>
-
-  <footer>
-    <p>Educational use only. Not a substitute for clinical judgment.</p>
-    <p style="margin-top:0.4rem;"><a href="../">← Back to seansooch.dev</a></p>
-  </footer>
-</div>
-
-<script>
-const SYSTEMS = [
-  { id: 'metabolic', label: 'Metabolic' },
-  { id: 'hematology', label: 'Hematology' },
-  { id: 'coags', label: 'Coags' },
-  { id: 'lfts', label: 'LFTs' },
-  { id: 'cardiac', label: 'Cardiac' },
-  { id: 'urine', label: 'Urine' },
-  { id: 'csf', label: 'CSF' },
-];
-
-const LABS = [
-  // METABOLIC
-  { sys:'metabolic', lab:'Sodium', abbr:'Na', range:'135–145', units:'mEq/L', flag:'<b>Low:</b> SIADH, diuretics, CHF, cirrhosis. <b>High:</b> dehydration, DI. Correct slowly to avoid CPM.' },
-  { sys:'metabolic', lab:'Potassium', abbr:'K', range:'3.5–5.0', units:'mEq/L', flag:'<b>Low:</b> diuretics, vomiting, DKA tx. <b>High:</b> AKI, ACE-I, rhabdo. ECG changes >6.0.' },
-  { sys:'metabolic', lab:'Chloride', abbr:'Cl', range:'98–106', units:'mEq/L', flag:'Tracks Na. <b>Low:</b> vomiting (NGT loss). <b>High:</b> NS infusion, RTA.' },
-  { sys:'metabolic', lab:'Bicarbonate', abbr:'HCO₃', range:'22–28', units:'mEq/L', flag:'<b>Low:</b> metabolic acidosis (DKA, lactic, uremia). <b>High:</b> metabolic alkalosis (vomiting, diuretics).' },
-  { sys:'metabolic', lab:'BUN', abbr:'BUN', range:'7–20', units:'mg/dL', flag:'<b>High:</b> dehydration, AKI, GI bleed (BUN/Cr >20:1 = pre-renal).' },
-  { sys:'metabolic', lab:'Creatinine', abbr:'Cr', range:'0.6–1.2', units:'mg/dL', flag:'<b>High:</b> AKI, CKD. Baseline matters. Use eGFR for staging.' },
-  { sys:'metabolic', lab:'Glucose', abbr:'Glu', range:'70–110', units:'mg/dL', flag:'<b>Low:</b> insulin overdose, sepsis, adrenal crisis. <b>High:</b> DM, stress, steroids.' },
-  { sys:'metabolic', lab:'Calcium', abbr:'Ca', range:'8.5–10.5', units:'mg/dL', flag:'<b>Low:</b> hypoparathyroid, vit D def, CKD. <b>High:</b> CHIMPANZEES (Ca, hyperPTH, malignancy). Correct for albumin.' },
-  { sys:'metabolic', lab:'Magnesium', abbr:'Mg', range:'1.7–2.2', units:'mg/dL', flag:'<b>Low:</b> EtOH, diuretics, refeeding. Replete before K. Causes refractory hypoK and torsades.' },
-  { sys:'metabolic', lab:'Phosphate', abbr:'PO₄', range:'2.5–4.5', units:'mg/dL', flag:'<b>Low:</b> refeeding, DKA tx, alcoholism. <b>High:</b> CKD, tumor lysis.' },
-  { sys:'metabolic', lab:'Albumin', abbr:'Alb', range:'3.5–5.0', units:'g/dL', flag:'<b>Low:</b> malnutrition, liver disease, nephrotic, inflammation. Affects Ca interpretation.' },
-  { sys:'metabolic', lab:'Anion Gap', abbr:'AG', range:'8–12', units:'mEq/L', flag:'<b>High AG:</b> MUDPILES (methanol, uremia, DKA, propylene glycol, INH, lactic, ethylene glycol, salicylate).' },
-  { sys:'metabolic', lab:'Lactate', abbr:'Lac', range:'0.5–2.0', units:'mmol/L', flag:'<b>High:</b> sepsis, shock, ischemia, metformin. >4 = severe. Trend with resuscitation.' },
-
-  // HEMATOLOGY
-  { sys:'hematology', lab:'White Blood Cells', abbr:'WBC', range:'4.5–11.0', units:'×10³/µL', flag:'<b>High:</b> infection, inflammation, leukemia, steroids. <b>Low:</b> sepsis, chemo, BM failure.' },
-  { sys:'hematology', lab:'Hemoglobin', abbr:'Hgb', range:'M 13.5–17.5 / F 12–16', units:'g/dL', flag:'<b>Low:</b> anemia (workup by MCV). <b>High:</b> polycythemia, dehydration.' },
-  { sys:'hematology', lab:'Hematocrit', abbr:'Hct', range:'M 41–53 / F 36–46', units:'%', flag:'~3× Hgb. <b>Drop of 3:</b> ~1 unit blood loss. Trend over time in GIB.' },
-  { sys:'hematology', lab:'Platelets', abbr:'Plt', range:'150–400', units:'×10³/µL', flag:'<b>Low:</b> ITP, DIC, HIT, sepsis, drugs. Spontaneous bleeding risk <20.' },
-  { sys:'hematology', lab:'Mean Corp Volume', abbr:'MCV', range:'80–100', units:'fL', flag:'<b>Micro:</b> Fe def, thal, ACD, sideroblastic. <b>Macro:</b> B12/folate, EtOH, hypothyroid, MDS.' },
-  { sys:'hematology', lab:'RDW', abbr:'RDW', range:'11.5–14.5', units:'%', flag:'<b>High:</b> mixed anemia, early Fe def, retic response, hemolysis.' },
-  { sys:'hematology', lab:'Reticulocytes', abbr:'Retic', range:'0.5–2.5', units:'%', flag:'<b>High:</b> appropriate response to hemolysis or bleed. <b>Low w/ anemia:</b> BM failure or nutrient def.' },
-  { sys:'hematology', lab:'Absolute Neutrophil', abbr:'ANC', range:'1.5–8.0', units:'×10³/µL', flag:'<500 = neutropenic; fever = emergency, broad-spectrum abx within 1 hr.' },
-  { sys:'hematology', lab:'ESR', abbr:'ESR', range:'M <15 / F <20', units:'mm/hr', flag:'Nonspecific inflammation. <b>Very high (>100):</b> GCA, infection, malignancy, multiple myeloma.' },
-  { sys:'hematology', lab:'C-Reactive Protein', abbr:'CRP', range:'<10', units:'mg/L', flag:'Acute phase reactant; rises faster than ESR. Track infection/inflammation response.' },
-  { sys:'hematology', lab:'Ferritin', abbr:'Fer', range:'M 30–400 / F 13–150', units:'ng/mL', flag:'<b>Low:</b> Fe def. <b>High:</b> inflammation, hemochromatosis, AOSD (>10,000), HLH.' },
-  { sys:'hematology', lab:'Haptoglobin', abbr:'Hapto', range:'30–200', units:'mg/dL', flag:'<b>Low:</b> intravascular hemolysis. Pair with high LDH and low Hgb.' },
-
-  // COAGS
-  { sys:'coags', lab:'Prothrombin Time', abbr:'PT', range:'11–13.5', units:'sec', flag:'Extrinsic + common pathway (II, V, VII, X). <b>High:</b> warfarin, vit K def, liver disease, DIC.' },
-  { sys:'coags', lab:'INR', abbr:'INR', range:'0.8–1.1', units:'—', flag:'Standardized PT. Warfarin target 2–3 (afib, DVT) or 2.5–3.5 (mech mitral valve). Reverse with vit K or PCC.' },
-  { sys:'coags', lab:'Partial Thromboplastin', abbr:'PTT', range:'25–35', units:'sec', flag:'Intrinsic + common (VIII, IX, XI, XII). <b>High:</b> heparin, hemophilia, vWD, lupus anticoagulant.' },
-  { sys:'coags', lab:'Fibrinogen', abbr:'Fib', range:'200–400', units:'mg/dL', flag:'<b>Low:</b> DIC, severe liver disease, thrombolysis. Cryo if <100 + bleeding.' },
-  { sys:'coags', lab:'D-dimer', abbr:'D-d', range:'<500', units:'ng/mL', flag:'High sensitivity, low specificity. <b>Use:</b> rule out PE/DVT in low pre-test probability.' },
-  { sys:'coags', lab:'Thrombin Time', abbr:'TT', range:'14–19', units:'sec', flag:'<b>High:</b> heparin, DIC, hypofibrinogenemia, dabigatran.' },
-
-  // LFTs
-  { sys:'lfts', lab:'AST', abbr:'AST', range:'10–40', units:'U/L', flag:'<b>High:</b> hepatocyte injury, also muscle/heart. AST>ALT (>2:1) suggests EtOH.' },
-  { sys:'lfts', lab:'ALT', abbr:'ALT', range:'7–56', units:'U/L', flag:'Most liver-specific. <b>>1000:</b> ischemia, viral hep, toxin (acetaminophen).' },
-  { sys:'lfts', lab:'Alk Phosphatase', abbr:'ALP', range:'40–129', units:'U/L', flag:'<b>High:</b> cholestasis, bone (Paget, mets), pregnancy. Confirm hepatic origin with GGT.' },
-  { sys:'lfts', lab:'Total Bilirubin', abbr:'T.bili', range:'0.1–1.2', units:'mg/dL', flag:'<b>Unconjugated:</b> hemolysis, Gilbert. <b>Conjugated:</b> obstruction, hepatocellular.' },
-  { sys:'lfts', lab:'Direct Bilirubin', abbr:'D.bili', range:'<0.3', units:'mg/dL', flag:'<b>High:</b> conjugated hyperbilirubinemia (obstruction, Dubin-Johnson, Rotor).' },
-  { sys:'lfts', lab:'GGT', abbr:'GGT', range:'9–48', units:'U/L', flag:'Confirms hepatic origin of high ALP. <b>High:</b> EtOH, drugs, biliary disease.' },
-  { sys:'lfts', lab:'Albumin', abbr:'Alb', range:'3.5–5.0', units:'g/dL', flag:'Liver synthetic function. Half-life ~20d. Slow indicator vs PT/INR.' },
-  { sys:'lfts', lab:'Ammonia', abbr:'NH₃', range:'15–45', units:'µg/dL', flag:'<b>High:</b> hepatic encephalopathy. Treat with lactulose +/- rifaximin. Poor correlation with severity.' },
-
-  // CARDIAC
-  { sys:'cardiac', lab:'Troponin I', abbr:'Trop I', range:'<0.04', units:'ng/mL', flag:'<b>High:</b> MI, demand ischemia, myocarditis, PE, sepsis, CKD. Trend over 3–6 hrs.' },
-  { sys:'cardiac', lab:'High-sens Trop T', abbr:'hs-cTnT', range:'<14', units:'ng/L', flag:'Detects MI earlier. Δ ≥20% over 3 hrs is concerning. Many baseline elevated.' },
-  { sys:'cardiac', lab:'Creatine Kinase', abbr:'CK', range:'30–200', units:'U/L', flag:'<b>High:</b> muscle injury, rhabdo (>5000), MI, statins. Risk of AKI when very high.' },
-  { sys:'cardiac', lab:'CK-MB', abbr:'CK-MB', range:'<5', units:'ng/mL', flag:'Cardiac muscle. Largely replaced by troponin. Useful for re-infarction (shorter half-life).' },
-  { sys:'cardiac', lab:'BNP', abbr:'BNP', range:'<100', units:'pg/mL', flag:'<b>High:</b> heart failure (>400 likely, <100 unlikely). Falsely low in obesity, high in CKD.' },
-  { sys:'cardiac', lab:'NT-proBNP', abbr:'NT-pBNP', range:'<300', units:'pg/mL', flag:'Longer half-life than BNP. Age-adjusted cutoffs: <50: 450, 50–75: 900, >75: 1800.' },
-  { sys:'cardiac', lab:'LDH', abbr:'LDH', range:'140–280', units:'U/L', flag:'Nonspecific. <b>High:</b> hemolysis, MI, liver, lymphoma, tumor lysis, PCP pneumonia.' },
-  { sys:'cardiac', lab:'Lactate', abbr:'Lac', range:'0.5–2.0', units:'mmol/L', flag:'Tissue hypoperfusion marker. >4 = severe. Trend during resuscitation.' },
-
-  // URINE
-  { sys:'urine', lab:'Specific Gravity', abbr:'SG', range:'1.005–1.030', units:'—', flag:'<b>High:</b> dehydration, SIADH. <b>Low:</b> overhydration, DI, ATN.' },
-  { sys:'urine', lab:'pH', abbr:'pH', range:'4.5–8.0', units:'—', flag:'<b>Alkaline:</b> proteus UTI, RTA type 1, vegetarian. <b>Acidic:</b> stones, DKA.' },
-  { sys:'urine', lab:'Protein', abbr:'Prot', range:'Negative', units:'—', flag:'<b>Positive:</b> nephrotic (>3.5g/d), nephritic, infection, orthostatic. Quantify with UPCR.' },
-  { sys:'urine', lab:'Glucose', abbr:'Glu', range:'Negative', units:'—', flag:'<b>Positive:</b> serum >180 (DM), Fanconi syndrome, SGLT2-i.' },
-  { sys:'urine', lab:'Ketones', abbr:'Ket', range:'Negative', units:'—', flag:'<b>Positive:</b> DKA, starvation, alcoholic ketoacidosis. Detects acetoacetate, not β-hydroxybutyrate.' },
-  { sys:'urine', lab:'Leukocyte Esterase', abbr:'LE', range:'Negative', units:'—', flag:'<b>Positive:</b> pyuria, UTI. Sensitive but not specific.' },
-  { sys:'urine', lab:'Nitrites', abbr:'Nit', range:'Negative', units:'—', flag:'<b>Positive:</b> gram-neg UTI (E. coli). Specific but not sensitive (need bladder dwell time).' },
-  { sys:'urine', lab:'WBC', abbr:'WBC', range:'<5/hpf', units:'/hpf', flag:'<b>High:</b> UTI, pyelonephritis, interstitial nephritis, sterile pyuria (TB, stones).' },
-  { sys:'urine', lab:'RBC', abbr:'RBC', range:'<3/hpf', units:'/hpf', flag:'<b>Hematuria:</b> stones, UTI, malignancy, GN (dysmorphic + casts), trauma.' },
-  { sys:'urine', lab:'Casts', abbr:'Casts', range:'None', units:'—', flag:'<b>RBC:</b> GN. <b>WBC:</b> pyelo, AIN. <b>Muddy brown:</b> ATN. <b>Hyaline:</b> nonspecific.' },
-  { sys:'urine', lab:'FENa', abbr:'FENa', range:'<1% pre-renal', units:'%', flag:'<b><1%:</b> pre-renal AKI. <b>>2%:</b> ATN. Invalid on diuretics; use FEUrea instead.' },
-
-  // CSF
-  { sys:'csf', lab:'Opening Pressure', abbr:'OP', range:'5–20', units:'cm H₂O', flag:'<b>High:</b> meningitis, IIH, mass, hemorrhage. Therapeutic LP for IIH.' },
-  { sys:'csf', lab:'WBC', abbr:'WBC', range:'0–5', units:'/µL', flag:'<b>>1000 PMN:</b> bacterial. <b>Lymph:</b> viral, TB, fungal. Always check after a febrile LP.' },
-  { sys:'csf', lab:'Neutrophils', abbr:'Neut%', range:'0', units:'%', flag:'<b>High %:</b> bacterial meningitis. Early viral may also be neut-predominant.' },
-  { sys:'csf', lab:'Lymphocytes', abbr:'Lymph%', range:'60–70', units:'%', flag:'<b>High:</b> viral, TB, fungal, autoimmune (MS), neoplastic.' },
-  { sys:'csf', lab:'Protein', abbr:'Prot', range:'15–45', units:'mg/dL', flag:'<b>High:</b> bacterial meningitis (>200), GBS (albuminocytologic dissociation), MS.' },
-  { sys:'csf', lab:'Glucose', abbr:'Glu', range:'45–80', units:'mg/dL', flag:'<b>Low:</b> bacterial, TB, fungal, neoplastic. Normal in viral meningitis.' },
-  { sys:'csf', lab:'CSF/Serum Glucose', abbr:'Ratio', range:'>0.6', units:'—', flag:'<b><0.4:</b> bacterial meningitis. More reliable than absolute CSF glucose.' },
-  { sys:'csf', lab:'Lactate', abbr:'Lac', range:'<3.5', units:'mmol/L', flag:'<b>High:</b> bacterial > viral meningitis. Useful when WBC is borderline.' },
-];
-
-let activeTab = 'metabolic';
-let searchTerm = '';
-
-const tabsEl = document.getElementById('tabs');
-const tbody = document.getElementById('tbody');
-const search = document.getElementById('search');
-const empty = document.getElementById('empty');
-
-SYSTEMS.forEach(s => {
-  const btn = document.createElement('button');
-  btn.className = 'tab' + (s.id === activeTab ? ' active' : '');
-  btn.textContent = s.label;
-  btn.dataset.id = s.id;
-  btn.addEventListener('click', () => {
-    activeTab = s.id;
-    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.id === activeTab));
-    render();
-  });
-  tabsEl.appendChild(btn);
-});
-
-LABS.forEach((l, i) => {
-  const tr = document.createElement('tr');
-  tr.className = 'sys-' + l.sys;
-  tr.dataset.sys = l.sys;
-  tr.dataset.search = (l.lab + ' ' + l.abbr).toLowerCase();
-  tr.innerHTML = `
-    <td class="lab"><span class="sys-chip ${l.sys}">${l.sys.toUpperCase()}</span>${l.lab}</td>
-    <td class="abbr">${l.abbr}</td>
-    <td class="range">${l.range}</td>
-    <td class="units">${l.units}</td>
-    <td class="flag">${l.flag}</td>
-  `;
-  tbody.appendChild(tr);
-});
-
-search.addEventListener('input', e => {
-  searchTerm = e.target.value.trim().toLowerCase();
-  render();
-});
-
-function render() {
-  let visible = 0;
-  const rows = tbody.querySelectorAll('tr');
-  const searching = searchTerm.length > 0;
-  // hide/show system chips: only show during global search
-  document.querySelectorAll('.sys-chip').forEach(c => c.style.display = searching ? 'inline-block' : 'none');
-  rows.forEach(tr => {
-    const sysMatch = searching || tr.dataset.sys === activeTab;
-    const textMatch = !searching || tr.dataset.search.includes(searchTerm);
-    const show = sysMatch && textMatch;
-    tr.classList.toggle('hidden', !show);
-    if (show) visible++;
-  });
-  empty.classList.toggle('hidden', visible > 0);
-  // dim tabs during global search
-  document.querySelectorAll('.tab').forEach(t => t.style.opacity = searching ? '0.4' : '');
-}
-
-render();
-</script>
-<!--pc:chrome--><div class="pc-foot"><span>Educational reference. Not a substitute for clinical judgment.</span><span>Edition 2 by Claude Opus 5.5 · <a href="https://toolkit-v1.pages.dev/toolkit/">Edition 1</a></span></div><!--/pc:chrome-->
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top ground">
+<a class="top-kit" href="/toolkit/">Hospital and Field Toolkit</a>
+<nav class="top-nav" aria-label="Tools"><a href="/calculators/">Scores</a><a href="/lab-values/" aria-current="page">Labs</a><a href="/antibiotic-coverage/">Antibiotics</a><a href="/differentials/">Differentials</a><a href="/tccc/">TCCC</a></nav>
+<button class="top-find" type="button" id="find" aria-label="Search the toolkit"><span>Search scores, labs, drugs, causes</span><kbd aria-hidden="true">/</kbd></button>
+</header>
+<p class="lost no-print" id="lost" role="alert" hidden>This page did not load completely, so it will not answer. Check the connection and reload the page.</p>
+<main id="main">
+<div class="ask-top ground no-card"><div class="head"><h1>Lab values</h1>
+<p>What is normal, and what a result outside it points to.</p></div>
+<div class="ask"><label for="ask">Find a lab or a cause, or type results</label>
+<div class="ask-in"><input id="ask" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="na 128, k 5.9, hgb 8.2" aria-describedby="ask-say">
+<div class="ask-do"><button class="link" type="button" id="try">Try a made-up panel</button><button class="link" type="button" id="clear" hidden>Clear</button></div></div>
+<p class="ask-say" id="ask-say" role="status"></p></div></div>
+<section class="sheet no-card" id="results" aria-labelledby="results-h" hidden></section>
+<section class="sheet no-card" aria-label="Reference ranges">
+<div class="bar-top"><div class="only" role="group" aria-label="Show"><button type="button" data-only="all" aria-pressed="true">All 69</button><button type="button" data-only="metabolic" aria-pressed="false">Metabolic</button><button type="button" data-only="hematology" aria-pressed="false">Hematology</button><button type="button" data-only="coags" aria-pressed="false">Coags</button><button type="button" data-only="lfts" aria-pressed="false">LFTs</button><button type="button" data-only="cardiac" aria-pressed="false">Cardiac</button><button type="button" data-only="urine" aria-pressed="false">Urine</button><button type="button" data-only="csf" aria-pressed="false">CSF</button><button type="button" data-only="causes" aria-pressed="false">CBC and CMP, with causes</button></div>
+<button class="link" type="button" id="print">Print as pocket cards</button></div>
+<table class="rt rt--stack labs" role="table" aria-label="Reference ranges">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Lab</th><th role="columnheader" scope="col">Reference range</th><th role="columnheader" scope="col"><span class="pts"><span>Low points to</span><span>High points to</span><span>Note</span></span><span class="one">Points to</span></th><th role="columnheader" scope="col"><span class="sr">Causes</span></th></tr></thead>
+<tbody role="rowgroup" data-sys="metabolic"><tr role="row" class="rt-group"><th role="rowheader" colspan="4" scope="rowgroup">Metabolic</th></tr>
+<tr role="row" class="lab" id="metabolic-na" data-sys="metabolic" data-dec="na"><th role="rowheader" scope="row">Sodium <span class="abbr">Na</span></th><td role="cell" class="val">135–145 <small>mEq/L</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>SIADH, diuretics, CHF, cirrhosis. Correct slowly to avoid CPM.</p></div><div class="pt pt--high"><p><b class="pt-side">High: </b>dehydration, DI.</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="na">Causes<span class="sr"> of a low or high Sodium</span></button></td></tr>
+<tr role="row" class="lab" id="metabolic-k" data-sys="metabolic" data-dec="k"><th role="rowheader" scope="row">Potassium <span class="abbr">K</span></th><td role="cell" class="val">3.5–5.0 <small>mEq/L</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>diuretics, vomiting, DKA tx.</p></div><div class="pt pt--high"><p><b class="pt-side">High: </b>AKI, ACE-I, rhabdo. ECG changes &gt;6.0.</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="k">Causes<span class="sr"> of a low or high Potassium</span></button></td></tr>
+<tr role="row" class="lab" id="metabolic-cl" data-sys="metabolic" data-dec="cl"><th role="rowheader" scope="row">Chloride <span class="abbr">Cl</span></th><td role="cell" class="val">98–106 <small>mEq/L</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>vomiting (NGT loss).</p></div><div class="pt pt--high"><p><b class="pt-side">High: </b>NS infusion, RTA.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Tracks Na.</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="cl">Causes<span class="sr"> of a low or high Chloride</span></button></td></tr>
+<tr role="row" class="lab" id="metabolic-hco3" data-sys="metabolic" data-dec="hco3"><th role="rowheader" scope="row">Bicarbonate <span class="abbr">HCO<sub>3</sub></span></th><td role="cell" class="val">22–28 <small>mEq/L</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>metabolic acidosis (DKA, lactic, uremia).</p></div><div class="pt pt--high"><p><b class="pt-side">High: </b>metabolic alkalosis (vomiting, diuretics).</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="hco3">Causes<span class="sr"> of a low or high Bicarbonate</span></button></td></tr>
+<tr role="row" class="lab" id="metabolic-bun" data-sys="metabolic" data-dec="bun"><th role="rowheader" scope="row">BUN</th><td role="cell" class="val">7–20 <small>mg/dL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>dehydration, AKI, GI bleed (BUN/Cr &gt;20:1 = pre-renal).</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="bun">Causes<span class="sr"> of a low or high BUN</span></button></td></tr>
+<tr role="row" class="lab" id="metabolic-cr" data-sys="metabolic" data-dec="cr"><th role="rowheader" scope="row">Creatinine <span class="abbr">Cr</span></th><td role="cell" class="val">0.6–1.2 <small>mg/dL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>AKI, CKD.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Baseline matters. Use eGFR for staging.</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="cr">Causes<span class="sr"> of a low or high Creatinine</span></button></td></tr>
+<tr role="row" class="lab" id="metabolic-glu" data-sys="metabolic" data-dec="glu"><th role="rowheader" scope="row">Glucose <span class="abbr">Glu</span></th><td role="cell" class="val">70–110 <small>mg/dL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>insulin overdose, sepsis, adrenal crisis.</p></div><div class="pt pt--high"><p><b class="pt-side">High: </b>DM, stress, steroids.</p></div><div class="pt pt--rest"><p class="review"><b>Under review:</b> the ADA calls a fasting glucose of 100 to 125 prediabetes; this range shows up to 110 as normal. <a href="https://diabetes.org/about-diabetes/diagnosis">American Diabetes Association, Diagnosis</a></p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="glu">Causes<span class="sr"> of a low or high Glucose</span></button></td></tr>
+<tr role="row" class="lab" id="metabolic-ca" data-sys="metabolic" data-dec="ca"><th role="rowheader" scope="row">Calcium <span class="abbr">Ca</span></th><td role="cell" class="val">8.5–10.5 <small>mg/dL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>hypoparathyroid, vit D def, CKD.</p></div><div class="pt pt--high"><p><b class="pt-side">High: </b>CHIMPANZEES (Ca, hyperPTH, malignancy).</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Correct for albumin.</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="ca">Causes<span class="sr"> of a low or high Calcium</span></button></td></tr>
+<tr role="row" class="lab" id="metabolic-mg" data-sys="metabolic"><th role="rowheader" scope="row">Magnesium <span class="abbr">Mg</span></th><td role="cell" class="val">1.7–2.2 <small>mg/dL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>EtOH, diuretics, refeeding. Replete before K. Causes refractory hypoK and torsades.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="metabolic-po4" data-sys="metabolic"><th role="rowheader" scope="row">Phosphate <span class="abbr">PO<sub>4</sub></span></th><td role="cell" class="val">2.5–4.5 <small>mg/dL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>refeeding, DKA tx, alcoholism.</p></div><div class="pt pt--high"><p><b class="pt-side">High: </b>CKD, tumor lysis.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="metabolic-alb" data-sys="metabolic" data-dec="alb"><th role="rowheader" scope="row">Albumin <span class="abbr">Alb</span></th><td role="cell" class="val">3.5–5.0 <small>g/dL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>malnutrition, liver disease, nephrotic, inflammation.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Affects Ca interpretation.</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="alb">Causes<span class="sr"> of a low or high Albumin</span></button></td></tr>
+<tr role="row" class="lab" id="metabolic-ag" data-sys="metabolic" data-dec="ag"><th role="rowheader" scope="row">Anion Gap <span class="abbr">AG</span></th><td role="cell" class="val">8–12 <small>mEq/L</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b>High AG: </b>MUDPILES (methanol, uremia, DKA, propylene glycol, INH, lactic, ethylene glycol, salicylate).</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="ag">Causes<span class="sr"> of a low or high Anion Gap</span></button></td></tr>
+<tr role="row" class="lab" id="metabolic-lac" data-sys="metabolic"><th role="rowheader" scope="row">Lactate <span class="abbr">Lac</span></th><td role="cell" class="val">0.5–2.0 <small>mmol/L</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>sepsis, shock, ischemia, metformin. &gt;4 = severe.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Trend with resuscitation.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="tp" data-sys="metabolic" data-dec="tp"><th role="rowheader" scope="row">Total Protein <span class="abbr">TP</span></th><td role="cell" class="val">6.0-8.3 g/dL</td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>Chronic liver disease / cirrhosis; Malnutrition; Nephrotic syndrome</p></div><div class="pt pt--high"><p><b class="pt-side">High: </b>Dehydration / hemoconcentration; Multiple myeloma; Waldenstrom macroglobulinemia</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="tp">Causes<span class="sr"> of a low or high Total Protein</span></button></td></tr></tbody>
+<tbody role="rowgroup" data-sys="hematology"><tr role="row" class="rt-group"><th role="rowheader" colspan="4" scope="rowgroup">Hematology</th></tr>
+<tr role="row" class="lab" id="hematology-wbc" data-sys="hematology" data-dec="wbc"><th role="rowheader" scope="row">White Blood Cells <span class="abbr">WBC</span></th><td role="cell" class="val">4.5–11.0 <small>×10³/µL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>sepsis, chemo, BM failure.</p></div><div class="pt pt--high"><p><b class="pt-side">High: </b>infection, inflammation, leukemia, steroids.</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="wbc">Causes<span class="sr"> of a low or high White Blood Cells</span></button></td></tr>
+<tr role="row" class="lab" id="hematology-hgb" data-sys="hematology" data-dec="hgb"><th role="rowheader" scope="row">Hemoglobin <span class="abbr">Hgb</span></th><td role="cell" class="val"><span class="mf"><span>Men</span> <span>13.5–17.5</span></span> <span class="mf"><span>Women</span> <span>12–16 <small>g/dL</small></span></span></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>anemia (workup by MCV).</p></div><div class="pt pt--high"><p><b class="pt-side">High: </b>polycythemia, dehydration.</p></div><div class="pt pt--rest"><p class="review"><b>Under review:</b> the two ranges for women on this page differ (16 and 15.5 at the top). <a href="https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf">ABIM Laboratory Test Reference Ranges, January 2026</a></p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="hgb">Causes<span class="sr"> of a low or high Hemoglobin</span></button></td></tr>
+<tr role="row" class="lab" id="hematology-hct" data-sys="hematology" data-dec="hct"><th role="rowheader" scope="row">Hematocrit <span class="abbr">Hct</span></th><td role="cell" class="val"><span class="mf"><span>Men</span> <span>41–53</span></span> <span class="mf"><span>Women</span> <span>36–46 <small>%</small></span></span></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--rest"><p><b class="pt-side">Note: </b>~3× Hgb. <b>Drop of 3:</b> ~1 unit blood loss. Trend over time in GIB.</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="hct">Causes<span class="sr"> of a low or high Hematocrit</span></button></td></tr>
+<tr role="row" class="lab" id="hematology-plt" data-sys="hematology" data-dec="plt"><th role="rowheader" scope="row">Platelets <span class="abbr">Plt</span></th><td role="cell" class="val">150–400 <small>×10³/µL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>ITP, DIC, HIT, sepsis, drugs. Spontaneous bleeding risk &lt;20.</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="plt">Causes<span class="sr"> of a low or high Platelets</span></button></td></tr>
+<tr role="row" class="lab" id="hematology-mcv" data-sys="hematology" data-dec="mcv"><th role="rowheader" scope="row">Mean Corp Volume <span class="abbr">MCV</span></th><td role="cell" class="val">80–100 <small>fL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b>Micro: </b>Fe def, thal, ACD, sideroblastic.</p></div><div class="pt pt--high"><p><b>Macro: </b>B12/folate, EtOH, hypothyroid, MDS.</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="mcv">Causes<span class="sr"> of a low or high Mean Corp Volume</span></button></td></tr>
+<tr role="row" class="lab" id="hematology-rdw" data-sys="hematology" data-dec="rdw"><th role="rowheader" scope="row">RDW</th><td role="cell" class="val">11.5–14.5 <small>%</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>mixed anemia, early Fe def, retic response, hemolysis.</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="rdw">Causes<span class="sr"> of a low or high RDW</span></button></td></tr>
+<tr role="row" class="lab" id="hematology-retic" data-sys="hematology"><th role="rowheader" scope="row">Reticulocytes <span class="abbr">Retic</span></th><td role="cell" class="val">0.5–2.5 <small>%</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b>Low w/ anemia: </b>BM failure or nutrient def.</p></div><div class="pt pt--high"><p><b class="pt-side">High: </b>appropriate response to hemolysis or bleed.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="hematology-anc" data-sys="hematology" data-dec="neut"><th role="rowheader" scope="row">Absolute Neutrophil <span class="abbr">ANC</span></th><td role="cell" class="val">1.5–8.0 <small>×10³/µL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>&lt;500 = neutropenic; fever = emergency, broad-spectrum abx within 1 hr.</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="neut">Causes<span class="sr"> of a low or high Absolute Neutrophil</span></button></td></tr>
+<tr role="row" class="lab" id="hematology-esr" data-sys="hematology"><th role="rowheader" scope="row">ESR</th><td role="cell" class="val"><span class="mf"><span>Men</span> <span>&lt;15</span></span> <span class="mf"><span>Women</span> <span>&lt;20 <small>mm/hr</small></span></span></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b>Very high (&gt;100): </b>GCA, infection, malignancy, multiple myeloma.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Nonspecific inflammation.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="hematology-crp" data-sys="hematology"><th role="rowheader" scope="row">C-Reactive Protein <span class="abbr">CRP</span></th><td role="cell" class="val">&lt;10 <small>mg/L</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Acute phase reactant; rises faster than ESR. Track infection/inflammation response.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="hematology-fer" data-sys="hematology"><th role="rowheader" scope="row">Ferritin <span class="abbr">Fer</span></th><td role="cell" class="val"><span class="mf"><span>Men</span> <span>30–400</span></span> <span class="mf"><span>Women</span> <span>13–150 <small>ng/mL</small></span></span></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>Fe def.</p></div><div class="pt pt--high"><p><b class="pt-side">High: </b>inflammation, hemochromatosis, AOSD (&gt;10,000), HLH.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="hematology-hapto" data-sys="hematology"><th role="rowheader" scope="row">Haptoglobin <span class="abbr">Hapto</span></th><td role="cell" class="val">30–200 <small>mg/dL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>intravascular hemolysis. Pair with high LDH and low Hgb.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="lymph" data-sys="hematology" data-dec="lymph"><th role="rowheader" scope="row">Lymphocytes <span class="abbr">Lymph</span></th><td role="cell" class="val">20-40% <span class="nb">(1,000-<span>4,000 /µL)</span></span></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>HIV / AIDS; Acute sepsis / severe viral illness (incl. influenza, COVID); Corticosteroids</p></div><div class="pt pt--high"><p><b class="pt-side">High: </b>EBV mononucleosis; CMV mononucleosis; Acute viral hepatitis / HIV (acute retroviral)</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="lymph">Causes<span class="sr"> of a low or high Lymphocytes</span></button></td></tr>
+<tr role="row" class="lab" id="eos" data-sys="hematology" data-dec="eos"><th role="rowheader" scope="row">Eosinophils <span class="abbr">Eos</span></th><td role="cell" class="val">0-6% <span class="nb">(absolute &lt;<span>500 /µL)</span></span></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>Acute stress, infection, or sepsis; Exogenous glucocorticoids</p></div><div class="pt pt--high"><p><b class="pt-side">High: </b>Hodgkin lymphoma; Chronic myeloid leukemia / myeloproliferative; Idiopathic hypereosinophilic syndrome</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="eos">Causes<span class="sr"> of a low or high Eosinophils</span></button></td></tr></tbody>
+<tbody role="rowgroup" data-sys="coags"><tr role="row" class="rt-group"><th role="rowheader" colspan="4" scope="rowgroup">Coags</th></tr>
+<tr role="row" class="lab" id="coags-pt" data-sys="coags"><th role="rowheader" scope="row">Prothrombin Time <span class="abbr">PT</span></th><td role="cell" class="val">11–13.5 <small>sec</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>warfarin, vit K def, liver disease, DIC.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Extrinsic + common pathway (II, V, VII, X).</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="coags-inr" data-sys="coags"><th role="rowheader" scope="row">INR</th><td role="cell" class="val">0.8–1.1</td><td role="cell" class="wide"><div class="pts"><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Standardized PT. Warfarin target 2–3 (afib, DVT) or 2.5–3.5 (mech mitral valve). Reverse with vit K or PCC.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="coags-ptt" data-sys="coags"><th role="rowheader" scope="row">Partial Thromboplastin <span class="abbr">PTT</span></th><td role="cell" class="val">25–35 <small>sec</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>heparin, hemophilia, vWD, lupus anticoagulant.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Intrinsic + common (VIII, IX, XI, XII).</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="coags-fib" data-sys="coags"><th role="rowheader" scope="row">Fibrinogen <span class="abbr">Fib</span></th><td role="cell" class="val">200–400 <small>mg/dL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>DIC, severe liver disease, thrombolysis. Cryo if &lt;100 + bleeding.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="coags-d-d" data-sys="coags"><th role="rowheader" scope="row">D-dimer <span class="abbr">D-d</span></th><td role="cell" class="val">&lt;500 <small>ng/mL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--rest"><p><b class="pt-side">Note: </b>High sensitivity, low specificity. <b>Use:</b> rule out PE/DVT in low pre-test probability.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="coags-tt" data-sys="coags"><th role="rowheader" scope="row">Thrombin Time <span class="abbr">TT</span></th><td role="cell" class="val">14–19 <small>sec</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>heparin, DIC, hypofibrinogenemia, dabigatran.</p></div></div></td><td role="cell" class="act"></td></tr></tbody>
+<tbody role="rowgroup" data-sys="lfts"><tr role="row" class="rt-group"><th role="rowheader" colspan="4" scope="rowgroup">LFTs</th></tr>
+<tr role="row" class="lab" id="lfts-ast" data-sys="lfts" data-dec="ast"><th role="rowheader" scope="row">AST</th><td role="cell" class="val">10–40 <small>U/L</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>hepatocyte injury, also muscle/heart. AST&gt;ALT (&gt;2:1) suggests EtOH.</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="ast">Causes<span class="sr"> of a low or high AST</span></button></td></tr>
+<tr role="row" class="lab" id="lfts-alt" data-sys="lfts" data-dec="alt"><th role="rowheader" scope="row">ALT</th><td role="cell" class="val">7–56 <small>U/L</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b>&gt;1000: </b>ischemia, viral hep, toxin (acetaminophen).</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Most liver-specific.</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="alt">Causes<span class="sr"> of a low or high ALT</span></button></td></tr>
+<tr role="row" class="lab" id="lfts-alp" data-sys="lfts" data-dec="alp"><th role="rowheader" scope="row">Alk Phosphatase <span class="abbr">ALP</span></th><td role="cell" class="val">40–129 <small>U/L</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>cholestasis, bone (Paget, mets), pregnancy. Confirm hepatic origin with GGT.</p></div><div class="pt pt--rest"><p class="review"><b>Under review:</b> the two ranges on this page differ by one unit, and labs differ more than that. <a href="https://www.abim.org/Media/bfijryql/laboratory-reference-ranges.pdf">ABIM Laboratory Test Reference Ranges, January 2026</a></p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="alp">Causes<span class="sr"> of a low or high Alk Phosphatase</span></button></td></tr>
+<tr role="row" class="lab" id="lfts-t-bili" data-sys="lfts" data-dec="tbili"><th role="rowheader" scope="row">Total Bilirubin <span class="abbr">T.bili</span></th><td role="cell" class="val">0.1–1.2 <small>mg/dL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High, </b><b>Unconjugated: </b>hemolysis, Gilbert.</p><p><b class="pt-side">High, </b><b>Conjugated: </b>obstruction, hepatocellular.</p></div></div></td><td role="cell" class="act"><button class="link" type="button" aria-expanded="false" data-causes="tbili">Causes<span class="sr"> of a low or high Total Bilirubin</span></button></td></tr>
+<tr role="row" class="lab" id="lfts-d-bili" data-sys="lfts"><th role="rowheader" scope="row">Direct Bilirubin <span class="abbr">D.bili</span></th><td role="cell" class="val">&lt;0.3 <small>mg/dL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>conjugated hyperbilirubinemia (obstruction, Dubin-Johnson, Rotor).</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="lfts-ggt" data-sys="lfts"><th role="rowheader" scope="row">GGT</th><td role="cell" class="val">9–48 <small>U/L</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>EtOH, drugs, biliary disease. Confirms hepatic origin of high ALP.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="lfts-alb" data-sys="lfts"><th role="rowheader" scope="row">Albumin <span class="abbr">Alb</span></th><td role="cell" class="val">3.5–5.0 <small>g/dL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Liver synthetic function. Half-life ~20d. Slow indicator vs PT/INR.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="lfts-nh3" data-sys="lfts"><th role="rowheader" scope="row">Ammonia <span class="abbr">NH<sub>3</sub></span></th><td role="cell" class="val">15–45 <small>µg/dL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>hepatic encephalopathy.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Treat with lactulose +/- rifaximin. Poor correlation with severity.</p></div></div></td><td role="cell" class="act"></td></tr></tbody>
+<tbody role="rowgroup" data-sys="cardiac"><tr role="row" class="rt-group"><th role="rowheader" colspan="4" scope="rowgroup">Cardiac</th></tr>
+<tr role="row" class="lab" id="cardiac-trop-i" data-sys="cardiac"><th role="rowheader" scope="row">Troponin I <span class="abbr">Trop I</span></th><td role="cell" class="val">&lt;0.04 <small>ng/mL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>MI, demand ischemia, myocarditis, PE, sepsis, CKD.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Trend over 3–6 hrs.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="cardiac-hs-ctnt" data-sys="cardiac"><th role="rowheader" scope="row">High-sens Trop T <span class="abbr">hs-cTnT</span></th><td role="cell" class="val">&lt;14 <small>ng/L</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Detects MI earlier. Δ ≥20% over 3 hrs is concerning. Many baseline elevated.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="cardiac-ck" data-sys="cardiac"><th role="rowheader" scope="row">Creatine Kinase <span class="abbr">CK</span></th><td role="cell" class="val">30–200 <small>U/L</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>muscle injury, rhabdo (&gt;5000), MI, statins. Risk of AKI when very high.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="cardiac-ck-mb" data-sys="cardiac"><th role="rowheader" scope="row">CK-MB</th><td role="cell" class="val">&lt;5 <small>ng/mL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Cardiac muscle. Largely replaced by troponin. Useful for re-infarction (shorter half-life).</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="cardiac-bnp" data-sys="cardiac"><th role="rowheader" scope="row">BNP</th><td role="cell" class="val">&lt;100 <small>pg/mL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>heart failure (&gt;400 likely, &lt;100 unlikely).</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Falsely low in obesity, high in CKD.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="cardiac-nt-pbnp" data-sys="cardiac"><th role="rowheader" scope="row">NT-proBNP <span class="abbr">NT-pBNP</span></th><td role="cell" class="val">&lt;300 <small>pg/mL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Longer half-life than BNP. Age-adjusted cutoffs: &lt;50: 450, 50–75: 900, &gt;75: 1800.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="cardiac-ldh" data-sys="cardiac"><th role="rowheader" scope="row">LDH</th><td role="cell" class="val">140–280 <small>U/L</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>hemolysis, MI, liver, lymphoma, tumor lysis, PCP pneumonia.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Nonspecific.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="cardiac-lac" data-sys="cardiac"><th role="rowheader" scope="row">Lactate <span class="abbr">Lac</span></th><td role="cell" class="val">0.5–2.0 <small>mmol/L</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>&gt;4 = severe.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Tissue hypoperfusion marker. Trend during resuscitation.</p></div></div></td><td role="cell" class="act"></td></tr></tbody>
+<tbody role="rowgroup" data-sys="urine"><tr role="row" class="rt-group"><th role="rowheader" colspan="4" scope="rowgroup">Urine</th></tr>
+<tr role="row" class="lab" id="urine-sg" data-sys="urine"><th role="rowheader" scope="row">Specific Gravity <span class="abbr">SG</span></th><td role="cell" class="val">1.005–1.030</td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>overhydration, DI, ATN.</p></div><div class="pt pt--high"><p><b class="pt-side">High: </b>dehydration, SIADH.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="urine-ph" data-sys="urine"><th role="rowheader" scope="row">pH</th><td role="cell" class="val">4.5–8.0</td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b>Acidic: </b>stones, DKA.</p></div><div class="pt pt--high"><p><b>Alkaline: </b>proteus UTI, RTA type 1, vegetarian.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="urine-prot" data-sys="urine"><th role="rowheader" scope="row">Protein <span class="abbr">Prot</span></th><td role="cell" class="val">Negative</td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b>Positive: </b>nephrotic (&gt;3.5g/d), nephritic, infection, orthostatic.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Quantify with UPCR.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="urine-glu" data-sys="urine"><th role="rowheader" scope="row">Glucose <span class="abbr">Glu</span></th><td role="cell" class="val">Negative</td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b>Positive: </b>serum &gt;180 (DM), Fanconi syndrome, SGLT2-i.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="urine-ket" data-sys="urine"><th role="rowheader" scope="row">Ketones <span class="abbr">Ket</span></th><td role="cell" class="val">Negative</td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b>Positive: </b>DKA, starvation, alcoholic ketoacidosis.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Detects acetoacetate, not β-hydroxybutyrate.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="urine-le" data-sys="urine"><th role="rowheader" scope="row">Leukocyte Esterase <span class="abbr">LE</span></th><td role="cell" class="val">Negative</td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b>Positive: </b>pyuria, UTI.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Sensitive but not specific.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="urine-nit" data-sys="urine"><th role="rowheader" scope="row">Nitrites <span class="abbr">Nit</span></th><td role="cell" class="val">Negative</td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b>Positive: </b>gram-neg UTI (E. coli).</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Specific but not sensitive (need bladder dwell time).</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="urine-wbc" data-sys="urine"><th role="rowheader" scope="row">WBC</th><td role="cell" class="val">&lt;5/hpf</td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>UTI, pyelonephritis, interstitial nephritis, sterile pyuria (TB, stones).</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="urine-rbc" data-sys="urine"><th role="rowheader" scope="row">RBC</th><td role="cell" class="val">&lt;3/hpf</td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High, </b><b>Hematuria: </b>stones, UTI, malignancy, GN (dysmorphic + casts), trauma.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="urine-casts" data-sys="urine"><th role="rowheader" scope="row">Casts</th><td role="cell" class="val">None</td><td role="cell" class="wide"><div class="pts"><div class="pt pt--rest"><p><b class="pt-side">Note: </b><b>RBC:</b> GN. <b>WBC:</b> pyelo, AIN. <b>Muddy brown:</b> ATN. <b>Hyaline:</b> nonspecific.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="urine-fena" data-sys="urine"><th role="rowheader" scope="row">FENa</th><td role="cell" class="val">&lt;1% pre-renal</td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b>&lt;1%: </b>pre-renal AKI.</p></div><div class="pt pt--high"><p><b>&gt;2%: </b>ATN.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Invalid on diuretics; use FEUrea instead.</p></div></div></td><td role="cell" class="act"></td></tr></tbody>
+<tbody role="rowgroup" data-sys="csf"><tr role="row" class="rt-group"><th role="rowheader" colspan="4" scope="rowgroup">CSF</th></tr>
+<tr role="row" class="lab" id="csf-op" data-sys="csf"><th role="rowheader" scope="row">Opening Pressure <span class="abbr">OP</span></th><td role="cell" class="val">5–20 <small>cm H<sub>2</sub>O</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>meningitis, IIH, mass, hemorrhage. Therapeutic LP for IIH.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="csf-wbc" data-sys="csf"><th role="rowheader" scope="row">WBC</th><td role="cell" class="val">0–5 <small>/µL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b>&gt;1000 PMN: </b>bacterial.</p><p><b class="pt-side">High, </b><b>Lymph: </b>viral, TB, fungal.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Always check after a febrile LP.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="csf-neut" data-sys="csf"><th role="rowheader" scope="row">Neutrophils <span class="abbr">Neut%</span></th><td role="cell" class="val">0 <small>%</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b>High %: </b>bacterial meningitis. Early viral may also be neut-predominant.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="csf-lymph" data-sys="csf"><th role="rowheader" scope="row">Lymphocytes <span class="abbr">Lymph%</span></th><td role="cell" class="val">60–70 <small>%</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>viral, TB, fungal, autoimmune (MS), neoplastic.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="csf-prot" data-sys="csf"><th role="rowheader" scope="row">Protein <span class="abbr">Prot</span></th><td role="cell" class="val">15–45 <small>mg/dL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>bacterial meningitis (&gt;200), GBS (albuminocytologic dissociation), MS.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="csf-glu" data-sys="csf"><th role="rowheader" scope="row">Glucose <span class="abbr">Glu</span></th><td role="cell" class="val">45–80 <small>mg/dL</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b class="pt-side">Low: </b>bacterial, TB, fungal, neoplastic.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Normal in viral meningitis.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="csf-ratio" data-sys="csf"><th role="rowheader" scope="row">CSF/Serum Glucose <span class="abbr">Ratio</span></th><td role="cell" class="val">&gt;0.6</td><td role="cell" class="wide"><div class="pts"><div class="pt pt--low"><p><b>&lt;0.4: </b>bacterial meningitis.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>More reliable than absolute CSF glucose.</p></div></div></td><td role="cell" class="act"></td></tr>
+<tr role="row" class="lab" id="csf-lac" data-sys="csf"><th role="rowheader" scope="row">Lactate <span class="abbr">Lac</span></th><td role="cell" class="val">&lt;3.5 <small>mmol/L</small></td><td role="cell" class="wide"><div class="pts"><div class="pt pt--high"><p><b class="pt-side">High: </b>bacterial &gt; viral meningitis.</p></div><div class="pt pt--rest"><p><b class="pt-side">Note: </b>Useful when WBC is borderline.</p></div></div></td><td role="cell" class="act"></td></tr></tbody>
+</table>
+<p class="none" id="none" hidden></p>
+<p class="read end">The causes were written for the Internal Medicine shelf and Step 2 CK. Ranges differ between laboratories: use the one printed with the result.</p>
+</section>
+<div class="cards print-only" id="cards"></div>
+</main>
+<footer class="foot ground">
+<p>Educational reference. Not a substitute for clinical judgment.</p>
+<p>Edition 3, Claude Opus 5.6, December 2026. <a href="https://field-toolkit-v2.pages.dev/toolkit/">Edition 2</a> <a href="https://toolkit-v1.pages.dev/toolkit/">Edition 1</a> <a href="https://seansooch.dev/">seansooch.dev</a></p>
+</footer>
+<script>addEventListener('error', e => { if (e.target.type === 'module') document.getElementById('lost').hidden = false; }, true)</script>
+<script type="module" src="/lab-values/page.js?v=a9b258a19b"></script>
 </body>
 </html>

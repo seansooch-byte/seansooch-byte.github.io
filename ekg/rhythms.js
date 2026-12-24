@@ -1,7 +1,7 @@
-/* EKG Rhythm Trainer - clinical data layer (source of truth).
+/* EKG Rhythm Trainer: clinical data layer (source of truth).
  *
  * Criteria sourced from LITFL ECG Library, StatPearls/NCBI Bookshelf,
- * ECGpedia, and AHA/ACLS. Every entry carries its `source` URL.
+ * ECGpedia, Wikipedia (PEA) and AHA/ACLS. Every entry carries its `source` URL.
  * Numbers are expressed as factual interval/rate/morphology data.
  *
  * Calibration the renderer assumes: paper speed 25 mm/s, gain 10 mm/mV.
@@ -10,6 +10,15 @@
  *
  * danger: 'benign' | 'warning' | 'lethal'
  * regularity (render.rhythm): 'regular' | 'irregular' | 'grouped' | 'chaotic'
+ *
+ * quiz: false        keep it in the study list, never ask it (PEA: a strip cannot show a missing pulse). `quizNote` says why.
+ * block.prSteps      Wenckebach only: the PR of each conducted beat in turn, ms. The largest step comes first, so RR shortens.
+ *                    prStart and prIncrement stay for an engine that does not read prSteps yet.
+ * marks              what is marked on the strip once its name is known, the mark that names the rhythm first. page/paper.js (stripSigns) knows how
+ *                    to draw each word: P, PR, QRS, RR (one, with its rate), RRs (the longest and the shortest), noP, pseudo (the P inside the end
+ *                    of the QRS), F (flutter waves), early (the early beat, its P and PR, and the pause), spike, twist, none, shape (rsR′, notch,
+ *                    delta wave) and fusion. PEA has no mark that names it: a strip cannot show a missing pulse.
+ * ectopic.every      the early beat is every nth beat. 4 or less, so that the beat AND its pause fit inside the 6 second strip.
  */
 window.RHYTHMS = [
   /* ---------------- SINUS ---------------- */
@@ -24,6 +33,7 @@ window.RHYTHMS = [
     significance: 'Normal baseline rhythm.',
     danger: 'benign',
     source: 'https://litfl.com/normal-sinus-rhythm-ecg-library/',
+    marks: ['P', 'PR', 'QRS', 'RR'],
     render: { rateBpm: 75, rhythm: 'regular', p: { present: true, amp: 0.15, dur: 90 }, pr: 160, qrs: { width: 90, amp: 1.2 }, t: { amp: 0.30, dur: 160 } }
   },
   {
@@ -37,6 +47,7 @@ window.RHYTHMS = [
     significance: 'Often benign (athletes, high vagal tone); pathologic with drugs, ischemia, hypothyroidism.',
     danger: 'benign',
     source: 'https://litfl.com/sinus-bradycardia-ecg-library/',
+    marks: ['RR', 'P', 'PR', 'QRS'],
     render: { rateBpm: 45, rhythm: 'regular', p: { present: true, amp: 0.15, dur: 90 }, pr: 170, qrs: { width: 90, amp: 1.2 }, t: { amp: 0.30, dur: 170 } }
   },
   {
@@ -50,6 +61,7 @@ window.RHYTHMS = [
     significance: 'Usually reactive (fever, pain, hypovolemia, hypoxia, sepsis); treat the cause.',
     danger: 'benign',
     source: 'https://litfl.com/sinus-tachycardia-ecg-library/',
+    marks: ['RR', 'P', 'PR', 'QRS'],
     render: { rateBpm: 125, rhythm: 'regular', p: { present: true, amp: 0.15, dur: 80 }, pr: 140, qrs: { width: 90, amp: 1.2 }, t: { amp: 0.30, dur: 130 } }
   },
   {
@@ -63,6 +75,7 @@ window.RHYTHMS = [
     significance: 'Normal physiologic finding, especially in the young and athletes.',
     danger: 'benign',
     source: 'https://litfl.com/sinus-arrhythmia-ecg-library/',
+    marks: ['RRs', 'P', 'PR', 'QRS'],
     render: { rateBpm: 70, rhythm: 'irregular', ppVariation: 0.25, respiratory: true, p: { present: true, amp: 0.15, dur: 90 }, pr: 160, qrs: { width: 90, amp: 1.2 }, t: { amp: 0.30, dur: 160 } }
   },
 
@@ -78,6 +91,7 @@ window.RHYTHMS = [
     significance: 'Stroke risk from atrial thrombus (CHA2DS2-VASc); RVR can compromise.',
     danger: 'warning',
     source: 'https://litfl.com/atrial-fibrillation-ecg-library/',
+    marks: ['RRs', 'noP', 'QRS'],
     render: { rateBpm: 110, rhythm: 'irregular', p: { present: false }, fibWaves: 'coarse', qrs: { width: 90, amp: 1.2 }, t: { amp: 0.30, dur: 150 } }
   },
   {
@@ -91,6 +105,7 @@ window.RHYTHMS = [
     significance: 'Stroke risk like AF; 2:1 flutter is often mistaken for sinus tach at 150.',
     danger: 'warning',
     source: 'https://litfl.com/atrial-flutter-ecg-library/',
+    marks: ['F', 'RR', 'QRS'],
     render: { rateBpm: 150, rhythm: 'regular', p: { present: false }, flutterRate: 300, conduction: 2, qrs: { width: 90, amp: 1.0 }, t: { amp: 0.20, dur: 140 } }
   },
   {
@@ -104,7 +119,8 @@ window.RHYTHMS = [
     significance: 'Benign and common; can initiate atrial tachyarrhythmias.',
     danger: 'benign',
     source: 'https://litfl.com/premature-atrial-complex-pac/',
-    render: { rateBpm: 75, rhythm: 'regular', ectopic: { type: 'pac', every: 6, pause: 'noncompensatory' }, p: { present: true, amp: 0.15, dur: 90 }, pr: 160, qrs: { width: 90, amp: 1.2 }, t: { amp: 0.30, dur: 160 } }
+    marks: ['early'],
+    render: { rateBpm: 75, rhythm: 'regular', ectopic: { type: 'pac', every: 4, pause: 'noncompensatory' }, p: { present: true, amp: 0.15, dur: 90 }, pr: 160, qrs: { width: 90, amp: 1.2 }, t: { amp: 0.30, dur: 160 } }
   },
   {
     id: 'mat', name: 'Multifocal Atrial Tachycardia', abbr: 'MAT', category: 'Atrial',
@@ -117,6 +133,7 @@ window.RHYTHMS = [
     significance: 'Marker of severe illness, classically COPD/CHF; treat the underlying disorder.',
     danger: 'warning',
     source: 'https://litfl.com/multifocal-atrial-tachycardia-mat-ecg-library/',
+    marks: ['P', 'RRs', 'QRS'],
     render: { rateBpm: 130, rhythm: 'irregular', p: { present: true, multifocal: 3, amp: 0.15, dur: 90 }, pr: 'variable', qrs: { width: 90, amp: 1.2 }, t: { amp: 0.25, dur: 140 } }
   },
   {
@@ -130,6 +147,7 @@ window.RHYTHMS = [
     significance: 'Benign; young, elderly, athletes (high vagal tone).',
     danger: 'benign',
     source: 'https://en.ecgpedia.org/wiki/Wandering_Pacemaker',
+    marks: ['P', 'RR', 'QRS'],
     render: { rateBpm: 75, rhythm: 'irregular', p: { present: true, multifocal: 3, amp: 0.15, dur: 90 }, pr: 'variable', qrs: { width: 90, amp: 1.2 }, t: { amp: 0.30, dur: 160 } }
   },
 
@@ -145,6 +163,7 @@ window.RHYTHMS = [
     significance: 'Usually stable; terminated by vagal maneuvers / adenosine.',
     danger: 'warning',
     source: 'https://litfl.com/supraventricular-tachycardia-svt-ecg-library/',
+    marks: ['RR', 'pseudo', 'QRS'],
     render: { rateBpm: 180, rhythm: 'regular', p: { present: false, pseudo: true }, qrs: { width: 90, amp: 1.1 }, t: { amp: 0.25, dur: 110 } }
   },
 
@@ -160,6 +179,7 @@ window.RHYTHMS = [
     significance: 'Safety-net escape; suggests SA node dysfunction, vagal tone, or drug effect.',
     danger: 'warning',
     source: 'https://litfl.com/junctional-escape-rhythm-ecg-library/',
+    marks: ['P', 'PR', 'RR', 'QRS'],
     render: { rateBpm: 50, rhythm: 'regular', p: { present: true, inverted: true, amp: 0.10, dur: 80, position: 'pre' }, pr: 90, qrs: { width: 90, amp: 1.2 }, t: { amp: 0.30, dur: 170 } }
   },
   {
@@ -173,7 +193,8 @@ window.RHYTHMS = [
     significance: 'Usually benign; may reflect digoxin toxicity or high catecholamines.',
     danger: 'benign',
     source: 'https://litfl.com/premature-junctional-complex-pjc/',
-    render: { rateBpm: 75, rhythm: 'regular', ectopic: { type: 'pjc', every: 6, pause: 'compensatory' }, p: { present: true, amp: 0.15, dur: 90 }, pr: 160, qrs: { width: 90, amp: 1.2 }, t: { amp: 0.30, dur: 160 } }
+    marks: ['early'],
+    render: { rateBpm: 75, rhythm: 'regular', ectopic: { type: 'pjc', every: 4, pause: 'compensatory' }, p: { present: true, amp: 0.15, dur: 90 }, pr: 160, qrs: { width: 90, amp: 1.2 }, t: { amp: 0.30, dur: 160 } }
   },
 
   /* ---------------- AV BLOCK ---------------- */
@@ -188,20 +209,22 @@ window.RHYTHMS = [
     significance: 'Benign in isolation; no treatment needed.',
     danger: 'benign',
     source: 'https://litfl.com/first-degree-heart-block-ecg-library/',
+    marks: ['PR', 'P', 'QRS'],
     render: { rateBpm: 70, rhythm: 'regular', p: { present: true, amp: 0.15, dur: 90 }, pr: 260, qrs: { width: 90, amp: 1.2 }, t: { amp: 0.30, dur: 160 } }
   },
   {
     id: 'avb2-mobitz1', name: 'Second-Degree AV Block, Mobitz I (Wenckebach)', abbr: 'Mobitz I', category: 'AV Block',
     rate: 'Atrial regular; ventricular slightly slower (dropped beats)',
-    regularity: 'Regularly irregular (grouped beating)',
+    regularity: 'Regularly irregular (grouped beating); RR shortens before the dropped beat',
     pWave: 'Constant-rate P waves; periodically one P not followed by QRS (3:2, 4:3, 5:4)',
     pr: 'Progressively lengthens until a P is dropped, then resets',
     qrs: 'Usually narrow (block at AV node)',
-    defining: 'Progressive PR prolongation culminating in a dropped QRS, then repeats.',
+    defining: 'The PR grows with each beat until a QRS is dropped, then it starts again. The biggest step is the first, so the RR gets shorter as the PR gets longer.',
     significance: 'Usually benign/functional; rarely needs pacing.',
     danger: 'warning',
     source: 'https://litfl.com/av-block-2nd-degree-mobitz-i-wenckebach-phenomenon/',
-    render: { rateBpm: 65, rhythm: 'grouped', block: { type: 'wenckebach', ratio: '4:3', prStart: 160, prIncrement: 60 }, p: { present: true, amp: 0.15, dur: 90 }, qrs: { width: 90, amp: 1.2 }, t: { amp: 0.30, dur: 160 } }
+    marks: ['P', 'PR', 'QRS'],
+    render: { rateBpm: 65, rhythm: 'grouped', block: { type: 'wenckebach', ratio: '4:3', prStart: 160, prIncrement: 60, prSteps: [160, 250, 290] }, p: { present: true, amp: 0.15, dur: 90 }, qrs: { width: 90, amp: 1.2 }, t: { amp: 0.30, dur: 160 } }
   },
   {
     id: 'avb2-mobitz2', name: 'Second-Degree AV Block, Mobitz II', abbr: 'Mobitz II', category: 'AV Block',
@@ -209,13 +232,14 @@ window.RHYTHMS = [
     regularity: 'Regular P-P; ventricular regular if fixed ratio',
     pWave: 'Constant-rate P; intermittent non-conducted P with NO PR change',
     pr: 'Constant on conducted beats (no progressive lengthening)',
-    qrs: 'Often broad (~75%) - block distal to His; narrow in ~25%',
+    qrs: 'Often broad (~75%), with the block below the His bundle; narrow in ~25%',
     defining: 'Sudden dropped QRS with a constant PR interval (no warning lengthening).',
     significance: 'Dangerous; high risk of progression to complete block; usually needs a pacemaker.',
     danger: 'warning',
     source: 'https://litfl.com/av-block-2nd-degree-mobitz-ii-hay-block/',
     // 4:3 (three conducted, one dropped without PR change). Was '3:1', which drew one QRS per three P waves:
     // that is high-grade (advanced) AV block, not the intermittent drop this entry teaches. Fixed 2026-09-23.
+    marks: ['P', 'PR', 'QRS'],
     render: { rateBpm: 60, rhythm: 'grouped', block: { type: 'mobitz2', ratio: '4:3' }, p: { present: true, amp: 0.15, dur: 90 }, pr: 180, qrs: { width: 130, amp: 1.0, morph: 'wide' }, t: { amp: 0.30, dur: 170 } }
   },
   {
@@ -225,10 +249,11 @@ window.RHYTHMS = [
     pWave: 'Present at sinus rate, fully dissociated from QRS (no fixed PR)',
     pr: 'No relationship (complete AV dissociation)',
     qrs: 'Narrow if junctional escape; wide if ventricular escape',
-    defining: 'Complete AV dissociation - P and QRS march at their own independent rates.',
+    defining: 'Complete AV dissociation: P and QRS each march at their own rate.',
     significance: 'Dangerous; risk of ventricular standstill; urgent pacing.',
     danger: 'lethal',
     source: 'https://litfl.com/av-block-3rd-degree-complete-heart-block/',
+    marks: ['P', 'RR', 'QRS'],
     render: { rateBpm: 38, rhythm: 'dissociated', atrialRate: 80, p: { present: true, amp: 0.15, dur: 90 }, qrs: { width: 130, amp: 1.0, morph: 'wide' }, t: { amp: 0.30, dur: 180 } }
   },
 
@@ -244,7 +269,8 @@ window.RHYTHMS = [
     significance: 'Usually benign; R-on-T with long QT can trigger VT/torsades.',
     danger: 'benign',
     source: 'https://litfl.com/premature-ventricular-complex-pvc-ecg-library/',
-    render: { rateBpm: 75, rhythm: 'regular', ectopic: { type: 'pvc', every: 6, pause: 'compensatory' }, p: { present: true, amp: 0.15, dur: 90 }, pr: 160, qrs: { width: 90, amp: 1.2 }, t: { amp: 0.30, dur: 160 }, pvcQrs: { width: 150, amp: 1.8, discordantT: true } }
+    marks: ['early'],
+    render: { rateBpm: 75, rhythm: 'regular', ectopic: { type: 'pvc', every: 4, pause: 'compensatory' }, p: { present: true, amp: 0.15, dur: 90 }, pr: 160, qrs: { width: 90, amp: 1.2 }, t: { amp: 0.30, dur: 160 }, pvcQrs: { width: 150, amp: 1.8, discordantT: true } }
   },
   {
     id: 'vt', name: 'Monomorphic Ventricular Tachycardia', abbr: 'VT', category: 'Ventricular',
@@ -257,6 +283,7 @@ window.RHYTHMS = [
     significance: 'Dangerous; can be pulseless (shockable) or degenerate to VF.',
     danger: 'lethal', shockable: true,
     source: 'https://litfl.com/ventricular-tachycardia-monomorphic-ecg-library/',
+    marks: ['QRS', 'RR'],
     render: { rateBpm: 180, rhythm: 'regular', p: { present: false }, qrs: { width: 180, amp: 1.8, morph: 'wide' }, t: { amp: 0.40, dur: 160, discordant: true } }
   },
   {
@@ -265,11 +292,12 @@ window.RHYTHMS = [
     regularity: 'Irregular; cyclically varying',
     pWave: 'Not identifiable during the run',
     pr: 'Not applicable',
-    qrs: 'Wide, continuously varying amplitude/axis/morphology, twisting around the baseline',
+    qrs: 'Wide; height, axis and shape keep changing as it twists around the baseline',
     defining: 'Polymorphic VT on a background of QT prolongation; complexes appear to twist around the isoelectric line.',
     significance: 'Dangerous; often self-terminating but can degenerate to VF. Treat with IV magnesium.',
     danger: 'lethal', shockable: true,
     source: 'https://litfl.com/polymorphic-vt-and-torsades-de-pointes-tdp/',
+    marks: ['twist'],
     render: { rateBpm: 230, rhythm: 'torsades', p: { present: false }, qrs: { width: 160, amp: 1.6, morph: 'wide' }, twistPeriodBeats: 8 }
   },
   {
@@ -283,6 +311,7 @@ window.RHYTHMS = [
     significance: 'Usually benign and self-limited; classic reperfusion marker after STEMI/lysis.',
     danger: 'warning',
     source: 'https://litfl.com/accelerated-idioventricular-rhythm-aivr/',
+    marks: ['QRS', 'RR', 'fusion'],
     render: { rateBpm: 75, rhythm: 'regular', p: { present: false }, fusionBeats: true, qrs: { width: 140, amp: 1.6, morph: 'wide' }, t: { amp: 0.35, dur: 170, discordant: true } }
   },
   {
@@ -292,10 +321,11 @@ window.RHYTHMS = [
     pWave: 'Absent',
     pr: 'None',
     qrs: 'Wide and bizarre (>=120 ms), increasingly broad as it deteriorates',
-    defining: 'Very slow, wide, bizarre complexes with no atrial activity - last activity before asystole.',
+    defining: 'Very slow, wide, bizarre complexes with no atrial activity: the last activity before asystole.',
     significance: 'Pre-terminal/peri-arrest; agonal is typically pulseless (a form of PEA).',
     danger: 'lethal',
     source: 'https://litfl.com/ventricular-escape-rhythm-ecg-library/',
+    marks: ['QRS', 'RR', 'noP'],
     render: { rateBpm: 28, rhythm: 'regular', p: { present: false }, qrs: { width: 180, amp: 1.0, morph: 'bizarre' }, t: { amp: 0.30, dur: 200, discordant: true } }
   },
 
@@ -308,9 +338,10 @@ window.RHYTHMS = [
     pr: 'Not applicable',
     qrs: 'None identifiable',
     defining: 'Chaotic irregular baseline of varying amplitude; coarse VF progressing to fine VF.',
-    significance: 'Pulseless arrest; the key shockable rhythm - immediate defibrillation + ACLS.',
+    significance: 'Pulseless arrest; the key shockable rhythm: immediate defibrillation + ACLS.',
     danger: 'lethal', shockable: true,
     source: 'https://litfl.com/ventricular-fibrillation-vf-ecg-library/',
+    marks: ['none'],
     render: { rhythm: 'chaotic', amplitude: 'coarse', p: { present: false } }
   },
   {
@@ -324,20 +355,23 @@ window.RHYTHMS = [
     significance: 'Non-shockable arrest; CPR + epinephrine per ACLS; poor prognosis.',
     danger: 'lethal', shockable: false,
     source: 'https://www.ncbi.nlm.nih.gov/books/NBK568774/',
+    marks: ['none'],
     render: { rhythm: 'flat', wander: 0.02, p: { present: false } }
   },
   {
     id: 'pea', name: 'Pulseless Electrical Activity', abbr: 'PEA', category: 'Arrest',
     rate: 'Any (PEA is not a specific waveform)',
     regularity: 'Any organized or partly organized rhythm',
-    pWave: 'Variable - depends on the underlying displayed rhythm',
+    pWave: 'Variable; depends on the underlying rhythm',
     pr: 'Variable',
     qrs: 'Variable (can look like NSR, bradycardia, or wide idioventricular)',
     defining: 'Organized electrical activity on the ECG with NO palpable pulse (a clinical, not ECG, finding).',
-    significance: 'Cardiac arrest; ACLS PEA arm - CPR + epinephrine + treat the Hs and Ts.',
+    significance: 'Cardiac arrest; ACLS PEA arm: CPR + epinephrine + treat the Hs and Ts.',
     danger: 'lethal', shockable: false,
     teachingOverlay: true,
-    source: 'https://litfl.com/pulseless-electrical-activity/',
+    quiz: false, quizNote: 'Not asked in the quiz: the strip looks like any other rhythm. Only a hand on the pulse makes the diagnosis.',
+    source: 'https://en.wikipedia.org/wiki/Pulseless_electrical_activity',
+    marks: ['P', 'PR', 'QRS'],
     render: { rhythm: 'regular', rateBpm: 50, noPulseFlag: true, p: { present: true, amp: 0.12, dur: 90 }, pr: 170, qrs: { width: 120, amp: 0.9 }, t: { amp: 0.25, dur: 180 } }
   },
 
@@ -354,6 +388,7 @@ window.RHYTHMS = [
     danger: 'benign',
     leadNote: '12-lead diagnosis; best shown on a strip in lead V1 (rsR′ M-pattern).',
     source: 'https://litfl.com/right-bundle-branch-block-rbbb-ecg-library/',
+    marks: ['shape', 'P', 'PR', 'QRS'],
     render: { rateBpm: 75, rhythm: 'regular', lead: 'V1', p: { present: true, amp: 0.15, dur: 90 }, pr: 160, qrs: { width: 130, amp: 1.2, morph: 'rsr-prime' }, t: { amp: -0.20, dur: 160 } }
   },
   {
@@ -364,10 +399,11 @@ window.RHYTHMS = [
     pr: 'Per underlying rhythm',
     qrs: 'Complete >=120 ms; broad notched monophasic R in I/V6, dominant S (QS/rS) in V1',
     defining: 'QRS >=120 ms with broad notched R in I/V6 and dominant S in V1.',
-    significance: 'Usually structural disease; new LBBB + chest pain -> use Sgarbossa criteria.',
+    significance: 'Usually structural disease; a new LBBB is not proof of a STEMI. With chest pain, call cardiology at once and use the Sgarbossa criteria.',
     danger: 'warning',
     leadNote: '12-lead diagnosis; best shown on a strip in V6 or lead I (broad notched R).',
     source: 'https://litfl.com/left-bundle-branch-block-lbbb-ecg-library/',
+    marks: ['shape', 'P', 'PR', 'QRS'],
     render: { rateBpm: 75, rhythm: 'regular', lead: 'V6', p: { present: true, amp: 0.15, dur: 90 }, pr: 160, qrs: { width: 140, amp: 1.6, morph: 'notched-r' }, t: { amp: -0.30, dur: 180 } }
   },
   {
@@ -382,6 +418,7 @@ window.RHYTHMS = [
     danger: 'warning',
     leadNote: '12-lead pattern; best shown on a strip in a lead with a clear slurred delta upstroke (e.g. V1 for Type A/B polarity).',
     source: 'https://litfl.com/pre-excitation-syndromes-ecg-library/',
+    marks: ['shape', 'P', 'PR', 'QRS'],
     render: { rateBpm: 75, rhythm: 'regular', p: { present: true, amp: 0.15, dur: 90 }, pr: 90, qrs: { width: 130, amp: 1.4, morph: 'delta' }, t: { amp: -0.20, dur: 170 } }
   },
 
@@ -397,6 +434,7 @@ window.RHYTHMS = [
     significance: 'Indicates a pacemaker; recognizing normal capture is the baseline for spotting malfunction.',
     danger: 'benign',
     source: 'https://litfl.com/pacemaker-rhythms-normal-patterns/',
+    marks: ['spike', 'QRS'],
     render: { rateBpm: 70, rhythm: 'regular', mode: 'ventricular', spike: { amp: 2.0, dur: 6 }, p: { present: false }, qrs: { width: 150, amp: 1.6, morph: 'paced-lbbb' }, t: { amp: -0.30, dur: 180 } }
   }
 ];

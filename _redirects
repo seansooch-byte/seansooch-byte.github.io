@@ -34,3 +34,5 @@
 /toolkit/obsidian-reader/*  /force-multipliers/obsidian-reader/:splat  301
 /toolkit/anki  /force-multipliers/anki/  301
 /toolkit/anki/*  /force-multipliers/anki/:splat  301
+/clinical-calculators  /calculators/  301
+/clinical-calculators/*  /calculators/  301
