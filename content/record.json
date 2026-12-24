@@ -16,11 +16,11 @@
  "edition": {
   "n": 5,
   "vol": "Vol. 05",
-  "name": "Travertine",
+  "name": "Colonnade",
   "by": "Claude Opus 5.6",
-  "issued": "2026-12-21",
+  "issued": "2026-12-24",
   "counted": "2026-12-22",
-  "faces": "Bodoni 72, Georgia and Helvetica Neue, where your device has them"
+  "faces": "Noto Serif Display and Wix Madefor Text"
  },
  "theme": {
   "id": "usa",
@@ -133,11 +133,11 @@
    "plain": "The check only proves that each site answered, not that the page it sent back was the right one. An answer means the lights are on. Click through for anything that matters."
   },
   "practice": {
-   "tech": "This site is rebuilt from the ground up at every new Anthropic model class, as a personal benchmark of frontier capability. Each edition is designed end to end by the model it is named for, then **retired, not deleted**, when its successor arrives. The archive is the measurement: put two volumes side by side and you can see, in typography and judgment rather than benchmark scores, how far the frontier moved. Vol. 01 wore the newsroom, Vol. 02 wore the clinic, and Vol. 03 wore the uniform, then four more costumes at once. Vol. 04 wore nothing, and set each work beside its own earlier edition. Vol. 05 is an index cut in stone, and it began as a prototype drawn by the author.",
-   "plain": "Every time a new class of Claude comes out, I have it redesign this entire site. The old version gets retired and archived, not deleted. Compare any two editions side by side and you can see how much better the models are getting: **taste is harder to fake than a test score**. The last edition set old and new side by side. This one is an index on stone, and it started from a prototype I made."
+   "tech": "This site is rebuilt from the ground up at every new Anthropic model class, as a personal benchmark of frontier capability. Each edition is designed end to end by the model it is named for, then **retired, not deleted**, when its successor arrives. The archive is the measurement: put two volumes side by side and you can see, in typography and judgment rather than benchmark scores, how far the frontier moved. Vol. 01 wore the newsroom, Vol. 02 wore the clinic, and Vol. 03 wore the uniform, then four more costumes at once. Vol. 04 wore nothing, and set each work beside its own earlier edition. Vol. 05 is a colonnade: {chapters} Roman numerals, and the work standing in front of them.",
+   "plain": "Every time a new class of Claude comes out, I have it redesign this entire site. The old version gets retired and archived, not deleted. Compare any two editions side by side and you can see how much better the models are getting: **taste is harder to fake than a test score**. The last edition set old and new side by side. This one is a row of {chapters} tall Roman numerals, with the apps standing in front of them."
   },
   "since": {
-   "tech": "What changed since Vol. 04 was issued in November, beyond the design. Open Campus, Vehicle Bench and BowlHQ joined the work. The AGI tracker, Monitoring the Situation and Edge Draft Terminal were each redesigned; in December Claude Opus 5.6 redesigned most of the others and those first two again, and {kept} apps now have an earlier edition kept at its own address. A status page began asking every address around the clock, a section now sets this site against the AMA's guidance on AI, and GPT-6.3 Astra drew a second view of the front page. The lines were recounted from source: {lines} in {files} files, up from {previous_lines} in {previous_files}. What this edition adds is order: {chapters} numbered chapters, and in each one a list on one side and one large picture on the other.",
+   "tech": "What changed since Vol. 04 was issued in November, beyond the design. Open Campus, Vehicle Bench and BowlHQ joined the work. The AGI tracker, Monitoring the Situation and Edge Draft Terminal were each redesigned; in December Claude Opus 5.6 redesigned most of the others and those first two again, and {kept} apps now have an earlier edition kept at its own address. A status page began asking every address around the clock, a section now sets this site against the AMA's guidance on AI, and GPT-6.3 Astra drew a second view of the front page. The lines were recounted from source: {lines} in {files} files, up from {previous_lines} in {previous_files}. What this edition adds is order: {chapters} numbered chapters, each with its numeral, its works standing in front of it and a list beside them.",
    "plain": "Since the last edition: an online college that is still being built, a driving and flying game and a bowl pick'em were added. Most of the apps were redesigned, and the old versions of {kept} are still online. A status page now checks every app all day long, and a new section measures this site against the AMA's guidance on AI. In this edition, everything sits in {chapters} numbered chapters, and each app has one large picture, one sentence and its main numbers."
   },
   "status_method": {
@@ -146,7 +146,7 @@
   }
  },
  "text": {
-  "colophon": "Designed and built by {designer} in {issued}, from a prototype by {name}, who specified and built everything it describes.",
+  "colophon": "Designed and built by {designer} in {issued} for {name}, who specified and built everything it describes.",
   "editions": "One redesign per model class. Nothing is deleted.",
   "record": "What is counted, beside what your browser just measured.",
   "record_page": "How this site is made and kept, apart from the work: every edition it has had, what is counted from source, what your browser measures as you read, and an index of everything on it.",
@@ -1894,14 +1894,16 @@
   },
   {
    "vol": "Vol. 05",
-   "name": "Travertine",
-   "design": "an index cut in stone: seven numbered chapters, a list on one side and one large picture on the other",
+   "name": "Colonnade",
+   "design": "Roman numerals stand in the open, with the work on panels in front of them and a list beside each",
    "by": [
     "Claude Opus 5.6"
    ],
    "issued": "December 2026",
    "status": "current",
-   "kw": "editions current opus 5.6 stone travertine chapters roman numerals"
+   "kw": "editions current opus 5.6 colonnade roman numerals chapters travertine stone",
+   "was": "It was first issued, on 21 December, as Travertine, an index cut in stone.",
+   "was_href": "https://seansooch-vol5-travertine.pages.dev/"
   },
   {
    "vol": "Vol. 06",

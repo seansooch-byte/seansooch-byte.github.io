@@ -105,7 +105,7 @@ fi
 [ -z "$built" ] || echo "$built" | sed 's/^/note:  /'
 
 # An earlier edition's address must lead somewhere: its archive is deployed before the redirects and the links to it.
-kept='import json, sys; [print(v["href"]) for v in json.load(sys.stdin)["volumes"] if v["status"] == "retired"]'
+kept='import json, sys; [print(a) for v in json.load(sys.stdin)["volumes"] for a in (v["status"] == "retired" and v["href"], v.get("was") and v["was_href"]) if a]'
 dead=$({ { git show HEAD:_redirects 2>/dev/null || true; } | awk '!/^#/ && tolower($2) ~ /^https?:\/\// { sub(/:splat.*$/, "", $2); print $2 }'
   git show HEAD:content/record.json | python3 -I -c "$kept"; } | sort -u | while IFS= read -r to; do
   # -g: the address is asked as written; curl would otherwise expand [1-100] in it into a hundred requests.

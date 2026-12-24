@@ -56,8 +56,8 @@
  "card": {
   "w": 1200,
   "h": 630,
-  "url": "http://localhost:8105/",
-  "taken": "2026-12-22"
+  "url": "http://localhost:8531/",
+  "taken": "2026-12-24"
  },
  "detroit": {
   "w": 1440,
@@ -164,8 +164,8 @@
  "lab": {
   "w": 1440,
   "h": 900,
-  "url": "https://seansooch.dev/lab/",
-  "taken": "2026-12-23"
+  "url": "http://localhost:8531/lab/",
+  "taken": "2026-12-24"
  },
  "masters": {
   "w": 1440,
@@ -410,8 +410,8 @@
  "vol5": {
   "w": 1440,
   "h": 900,
-  "url": "http://localhost:8105/",
-  "taken": "2026-12-22"
+  "url": "http://localhost:8531/",
+  "taken": "2026-12-24"
  },
  "warrior": {
   "w": 1440,

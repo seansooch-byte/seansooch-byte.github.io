@@ -2,24 +2,35 @@
 // Walk the edition's pages in a real browser and check what a reader would meet.
 // Never shipped (tools/ is export-ignore). Needs an installed Chrome and playwright-core, looked for in
 // ~/aa-main/node_modules (set PLAYWRIGHT_FROM to a node_modules folder that has it to look elsewhere).
-//   node tools/edition-walk.mjs <base>        e.g. node tools/edition-walk.mjs http://localhost:8105
+//   node tools/edition-walk.mjs <base> [part]...      e.g. node tools/edition-walk.mjs http://localhost:8105 'walk, wide'
+// <base> must serve the videos too: node tools/colonnade/serve.mjs 8105 does. A part is named by how its name begins.
 //
 // On a wide screen (1280 x 900) and two phones at the heights Safari really gives them (393 x 659, 375 x 553):
-//   - every page loads with no script error, never scrolls sideways, and every image in view has arrived;
-//     every link and button has a name, and no control is under 24 px tall;
-//   - the front page is its index and nothing else: it asks no other host for anything and downloads no picture;
-//   - each numeral opens its chapter alone, at its top, with its title and its heading in focus; Back returns to the
-//     index, to the line that was pressed; the link at a chapter's end leads through all seven and round again;
-//   - each room of every chapter opens its picture, which loads. Wide: beside the list, level with its top, and the list
-//     does not move. On a phone: under its own line, the line stays under the finger, and a second press closes it. The
-//     address follows without filling the history. The arrow keys move along a list and Enter opens;
-//   - an address to a room, or to a name an earlier edition used, opens the chapter that holds it, also after a reload;
-//   - "More about it" shows each kept edition's picture, none is fetched before that, and a picture that needs a note
+//   - every page loads with no script error, never scrolls sideways, and every image in view has arrived; every link and
+//     button has a name, and what a finger presses most is 44 px each way;
+//   - the front page opens on its front, with the seven chapters along the foot of the window. It asks no host but the
+//     faces' for anything, and fetches no film;
+//   - each numeral leads to its chapter's top, with its title and its heading in focus, and its own works on the panels;
+//     each work pointed at says its sentence and is the way in on the front panel; opened, it stands alone on the column
+//     with its way back. Every such press is one step in the history, and Back or Escape returns to the line it left;
+//   - scrolled to, a chapter rests with its head at the top, whichever way the reader came, and the address follows;
+//   - the arrow keys go across the chapters and along a list, Enter opens, Escape closes;
+//   - an address to a work, or to a name an earlier edition used, opens it where it stands: from another page, reloaded,
+//     typed into the open page, and through Search from the front or from another work;
+//   - the kept editions' pictures are fetched when a work is opened and not before, and a picture that needs a note
 //     (made-up patients) carries it;
-//   - with motion allowed the numeral travels from the index to its chapter and nothing is left named after it;
-//   - ink, soft and red read at 4.5 to 1 on the stone as it is drawn, in every ground, where the stone is darkest
-//     (lightest at night);
-//   - without scripts every chapter and every room is on the page, and no control that needs a script;
+//   - the front's words are clear of each other, of the numerals and of the edges in windows of every shape, and the bar
+//     names its chapters wherever they fit; the panels carry their chapter's name in an upright window and in no other; in lower windows the chosen work's sentence is still above the bar;
+//   - where the scene cannot be drawn, or its card cannot hold the picture or is lost for good, or the light for a look does not come, the page is a
+//     list of every work with its picture, from where the reader was; a card that comes back brings the scene back;
+//   - a look picked while another is loading, or while the scene opens, is the one that is worn;
+//   - with motion a second press wins over the first, and a resize that changes nothing cuts no walk short;
+//   - a window that is turned or made another size keeps the reader at their chapter, on the column as in the scene;
+//   - what comes late (a picture, the end of loading) does not undo what the reader has done since;
+//   - what is written over the scene reads at 4.5 to 1 (large type 3 to 1) where the scene is least kind to it, in the
+//     three looks; words on paper read at 4.5 to 1;
+//   - the page is drawn at once when the faces' host is silent, and without scripts every work has its picture, its
+//     sentence and its way in, and no control that needs a script shows;
 //   - "Plain language" swaps both tellings, survives a reload, and switches back;
 //   - on a phone the status table's marks and figures fit the screen;
 //   - "Ask them all again" asks again, and the slowest address is called by its name;
@@ -27,11 +38,11 @@
 //     to the entry, Escape closes it, and "/" typed in its field is a slash;
 //     on every page the index finds a lesson, which it reads from the Lab's ledger and not from the page;
 //   - an address with a broken percent sign in it does not stop the page's scripts;
-//   - a film opens in its dialog with its own file and lets go of it on close;
-//   - the foot sets the ground (ivory, night, USA) and the browser's bar follows. With USA posted both photographs
+//   - a film opens in its dialog with its own file, from the list and from the panel, and lets go of it on close;
+//   - the foot sets the look (ivory, night, USA) and the browser's bar follows. With USA posted both photographs
 //     arrive, it survives a reload, and every page at every size still loads whole and never scrolls sideways;
 //     unposted, no photograph is fetched;
-//   - a lesson the ledger adds after the build is counted in the Lab's room, appears in the printed index in its
+//   - a lesson the ledger adds after the build is counted in the Lab's entry, appears in the printed index in its
 //     alphabetical place and in the searched index, as text; a bad slug, a day that does not exist, a title that is not
 //     text and a second copy are dropped; a title that looks like markup stays text;
 //   - the Lab's course page draws a reader's progress, the resume card and a mixed review of ten questions;
@@ -44,8 +55,8 @@ import path from 'node:path';
 const require = createRequire(path.join(process.env.PLAYWRIGHT_FROM || path.join(os.homedir(), 'aa-main', 'node_modules'), '/'));
 const { chromium } = require('playwright-core');
 
-const base = (process.argv[2] || '').replace(/\/$/, '');
-if (!base) { console.error('usage: node tools/edition-walk.mjs <base>'); process.exit(2); }
+const base = (process.argv[2] || '').replace(/\/$/, ''), only = process.argv.slice(3);
+if (!base) { console.error('usage: node tools/edition-walk.mjs <base> [part]...'); process.exit(2); }
 const problems = [];
 let checks = 0;
 const ok = (cond, where, what) => { checks++; if (!cond) problems.push(`${where}: ${what}`); return !!cond; };
@@ -54,12 +65,16 @@ const SIZES = [['wide', 1280, 900, false], ['phone', 393, 659, true], ['small ph
 const PAGES = [['home', '/'], ['record', '/record/'], ['paper', '/two-stories/'], ['lab', '/lab/'], ['status', '/status/'], ['not found', '/404.html']];
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 // Each part opens its own window with its own storage, so parts can run side by side: AT_ONCE of them, the longest first.
-const jobs = [], AT_ONCE = 4;
-const job = (weight, run) => jobs.push({ weight, run });
+const jobs = [], AT_ONCE = 3;
+const job = (name, weight, run) => { if (!only.length || only.some(part => name.startsWith(part))) jobs.push({ name, weight, run }); };
 
 async function open(size, path, extra = {}) {
   const [name, width, height, mobile] = size;
   const ctx = await browser.newContext({ viewport: { width, height }, isMobile: mobile, hasTouch: mobile, reducedMotion: 'reduce', ...extra });
+  // steps counts what the page adds to the history: Chrome's own count stops at fifty, and Back does not lower it
+  await ctx.addInitScript(() => { window.steps = 0; const push = history.pushState; history.pushState = function (...a) { window.steps++; return push.apply(this, a); }; });
+  // lettered holds what the page writes on the pictures it draws for the panels
+  await ctx.addInitScript(() => { window.lettered = []; for (const c of [window.OffscreenCanvasRenderingContext2D, window.CanvasRenderingContext2D]) if (c) { const write = c.prototype.fillText; c.prototype.fillText = function (t, ...a) { window.lettered.push(t); return write.call(this, t, ...a); }; } });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -67,7 +82,7 @@ async function open(size, path, extra = {}) {
   page.on('console', m => { if (m.type() === 'error' && m.location().url.startsWith(base) && !m.text().startsWith('Failed to load resource')) errors.push(m.text()); });
   page.on('response', r => { if (r.url().startsWith(base) && r.status() >= 400 && !r.url().includes('/favicon.ico')) errors.push(`${r.status()} ${r.url()}`); });
   // A file the server dropped (python's http.server does, when many ask at once) leaves a page half dressed: say so by name.
-  page.on('requestfailed', r => { if (r.url().startsWith(base) && !/ERR_ABORTED/.test(r.failure()?.errorText || '')) problems.push(`${name} ${path}: the server dropped ${r.url()} (${r.failure()?.errorText})`); });
+  page.on('requestfailed', r => { if (r.url().startsWith(base) && !/ERR_ABORTED|ERR_BLOCKED/.test(r.failure()?.errorText || '')) problems.push(`${name} ${path}: the server dropped ${r.url()} (${r.failure()?.errorText})`); });
   await page.goto(base + path, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   return { ctx, page, errors, name };
@@ -84,7 +99,7 @@ const walkDown = page => page.evaluate(async () => {
 // ---------- every page at every size
 for (const size of SIZES) {
   for (const [label, path] of PAGES) {
-    job(label === 'home' ? 4 : 1, async () => {
+    job(`pages, ${label}, ${size[0]}`, label === 'home' ? 4 : 1, async () => {
     const { ctx, page, errors, name } = await open(size, path);
     const where = `${label}, ${name}`;
     ok(await page.evaluate(() => document.documentElement.classList.contains('js')), where, 'scripts did not start');
@@ -96,9 +111,9 @@ for (const size of SIZES) {
       .filter(e => e.offsetParent && !e.closest('[aria-hidden=true]') && !(e.textContent.trim() || e.getAttribute('aria-label') || [...e.querySelectorAll('img')].some(i => i.alt)))
       .map(e => e.outerHTML.slice(0, 80)));
     ok(unnamed.length === 0, where, `links or buttons with no name: ${unnamed.slice(0, 3).join(' | ')}`);
-    const small = await page.evaluate(() => [...document.querySelectorAll('.bar a, .turn a, .front nav a, .foot a, .foot button, .open, .btn')]
-      .filter(e => e.offsetParent).map(e => e.getBoundingClientRect()).filter(r => r.height < 24).length);
-    ok(small === 0, where, `${small} controls are under 24 px tall`);
+    const small = await page.evaluate(() => [...document.querySelectorAll('.bar a, .numerals a, .rest a, .me, .foot nav a, .foot button, .open, .btn')]
+      .filter(e => e.offsetParent && getComputedStyle(e).visibility === 'visible').filter(e => { const r = e.getBoundingClientRect(); return r.height < 44 || r.width < 44; }).map(e => e.textContent.trim().slice(0, 20)));
+    ok(small.length === 0, where, `under a finger's 44 px: ${small.join(', ')}`);
     if (label === 'status') {      // the table sits in a box that may scroll, so the page's own width would not show this
       const cut = await page.evaluate(() => [...document.querySelectorAll('.uptime [data-spark], .uptime td')].filter(e => e.offsetParent && e.getBoundingClientRect().right > innerWidth).length);
       ok(cut === 0, where, `${cut} cells of the status table run off the screen`);
@@ -119,7 +134,7 @@ for (const size of SIZES) {
 // ---------- the USA theme, posted, on every page at every size
 for (const size of SIZES) {
   for (const [label, path] of PAGES) {
-    job(label === 'home' ? 6 : 3, async () => {
+    job(`posted, ${label}, ${size[0]}`, label === 'home' ? 6 : 3, async () => {
     const { ctx, page, errors, name } = await open(size, '/404.html');
     const where = `${label}, ${name}, USA`;
     const fetched = [];
@@ -137,6 +152,7 @@ for (const size of SIZES) {
     ok(await page.evaluate(() => { const i = [...document.querySelectorAll('.jet img')]; return i.length === 2 && i.every(x => x.naturalWidth > 0 && x.getBoundingClientRect().height >= 120); }), where, 'a photograph did not arrive');
     await page.reload({ waitUntil: 'load' });
     ok(await page.evaluate(() => document.documentElement.getAttribute('data-theme') === 'usa'), where, 'the theme was forgotten on reload');
+    await page.evaluate(() => document.querySelector('.jet').scrollIntoView());      // they are asked for when a reader comes near
     await page.waitForFunction(() => [...document.querySelectorAll('.jet img')].every(i => i.complete && i.naturalWidth > 0), null, { timeout: 8000 }).catch(() => {});
     ok(await page.evaluate(() => [...document.querySelectorAll('.jet img')].every(i => i.naturalWidth > 0)), where, 'after a reload a photograph did not arrive');
     const broken = await walkDown(page);
@@ -151,134 +167,169 @@ for (const size of SIZES) {
   }
 }
 
-// ---------- the home page's controls, wide and phone
+// ---------- the front page as a walk: its numerals, its works, its addresses, wide and phone
+const scene = page => page.waitForFunction(() => !document.documentElement.classList.contains('place') || document.querySelector('.stage canvas').classList.contains('on'), null, { timeout: 30000 });
+const done = page => page.waitForFunction(() => window.Colonnade.place.done, null, { timeout: 30000 });
+const still = (page, frames = 12) => page.evaluate(n => new Promise(rest => { let y = -1, same = 0; const look = () => { same = scrollY === y ? same + 1 : 0; y = scrollY; if (same > n) rest(); else requestAnimationFrame(look); }; look(); }), frames);
+// What a reader has in front of them. "top" is how far the head of the chapter is from where it should rest: the top of the
+// window, or the lower edge of the picture in a tall one.
+const here = page => page.evaluate(() => {
+  const root = document.documentElement, at = root.dataset.at, c = document.getElementById(at), focus = document.activeElement, r = focus.getBoundingClientRect();
+  const cut = root.classList.contains('place') && parseFloat(getComputedStyle(root).scrollPaddingTop) || 0, bar = document.querySelector('.numerals').getBoundingClientRect().top;
+  const back = c && c.querySelector('.back'), way = c && c.querySelector('.is-on .open'), press = document.querySelector('.press');
+  return { at, hash: location.hash.slice(1), title: document.title, y: Math.round(scrollY), steps: window.steps, current: (document.querySelector('.numerals [aria-current]')?.hash || '').slice(1),
+    top: Math.round((c || document.querySelector('.front')).getBoundingClientRect().top - (c ? cut : 0)), tall: !!c && c.offsetHeight > innerHeight - cut + 1, on: c?.querySelector('.is-on')?.id || '', open: c?.querySelector('.is-open')?.id || '',
+    focus: focus.id || focus.closest('[id]')?.id || focus.tagName, seen: r.top >= cut - 1 && r.bottom <= bar + 1, back: back && back.offsetParent ? Math.round(back.getBoundingClientRect().top - cut) : null,
+    press: press && !press.hidden && !!way && press.href === way.href };
+});
+const told = now => JSON.stringify(now);
+const search = async (page, words) => { await page.keyboard.press('/'); await page.keyboard.type(words); await page.keyboard.press('Enter'); await still(page); };
+
 for (const size of [SIZES[0], SIZES[1]]) {
-  job(9, async () => {
+  job(`walk, ${size[0]}`, 12, async () => {
   const { ctx, page, errors, name } = await open(size, '/404.html');
-  const where = `home, ${name}`, asked = [];
-  page.on('request', r => { if (!r.url().startsWith(base) || r.url().includes('/plates/') || r.url().includes('/videos/')) asked.push(r.url()); });
+  const where = `home, ${name}`, wide = name === 'wide', asked = [];
+  page.on('request', r => { if (!r.url().startsWith(base) || /\/videos\/.*mp4/.test(r.url())) asked.push(r.url()); });
   await page.goto(base + '/', { waitUntil: 'load' });
-  const total = await page.locator('.front nav a').count();
+  await scene(page);
+  let now = await here(page);
+  ok(now.at === 'top' && now.y === 0 && !now.current, where, `the page does not open on its front: ${told(now)}`);
+  ok(await page.evaluate(() => !!window.Colonnade.place), where, 'CONTROL: the scene did not open in this browser, so the walk was not checked');
+  ok(asked.every(u => /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u)), where, `the front asked for ${asked.slice(0, 3).join(', ')}`);
+  ok(await page.evaluate(() => document.querySelectorAll('.numerals a').length === 7 && document.querySelector('.numerals').getBoundingClientRect().bottom <= innerHeight + 1), where, 'the seven chapters are not at the foot of the window');
 
-  // the index
-  const here = () => page.evaluate(() => ({ at: document.documentElement.dataset.at, seen: [...document.querySelectorAll('.front, .chapter')].filter(e => e.offsetParent).map(e => e.id || 'top'), y: scrollY, title: document.title, hash: location.hash, focus: document.activeElement.closest('[id], a')?.id || document.activeElement.getAttribute('href'), history: history.length }));
-  ok(total === 7, where, `the index lists ${total} chapters`);
-  ok((await here()).seen.join() === 'top', where, `the front page opens on ${(await here()).seen.join()}`);
-  await page.waitForTimeout(400);
-  ok(asked.length === 0, where, `the index fetched ${asked.slice(0, 3).join(', ')}`);
-  if (name === 'wide') ok(await page.evaluate(() => document.querySelector('.front nav').getBoundingClientRect().bottom <= innerHeight), where, 'the index does not fit the screen');
-  const front = await page.title();
-
-  // every chapter, every room
-  const list = await page.evaluate(() => [...document.querySelectorAll('.chapter')].map(c => [c.id, c.dataset.name, [...c.querySelectorAll('.rooms > li')].map(l => l.id)]));
-  for (const [id, title, rooms] of list) {
-    const at = `${where}, ${id}`;
-    await page.locator(`.front nav a[href="#${id}"]`).click();
-    await page.waitForFunction(i => document.documentElement.dataset.at === i, id, { timeout: 3000 }).catch(() => {});
-    let now = await here();
-    ok(now.seen.join() === id && now.y === 0 && now.title === `Sean Sooch · ${title}` && now.focus === `${id}-h`, at, `the chapter did not open alone at its top, named and in focus: ${JSON.stringify(now)}`);
-    for (const room of rooms) {
-      const line = page.locator(`#${room} > .room`);
-      if (name !== 'wide' && room === rooms[0]) await line.click();       // open already on a phone: this closes it
-      await line.scrollIntoViewIfNeeded();
-      const top = await line.evaluate(e => e.getBoundingClientRect().top), first = await page.evaluate(i => document.querySelector(`#${i} .room`).getBoundingClientRect().top, id);
-      await line.click();
-      await page.waitForFunction(i => { const m = document.querySelector(`#${i} .shot img`); return !m || (m.complete && m.naturalWidth > 0); }, room, { timeout: 10000 }).catch(() => {});
-      const r = await page.evaluate(([c, i]) => {
-        const li = document.getElementById(i), shot = li.querySelector('.shot'), img = shot.querySelector('img'), box = shot.getBoundingClientRect(), lines = [...document.querySelectorAll(`#${c} .room`)];
-        return { on: [...document.querySelectorAll(`#${c} .rooms > li`)].filter(l => l.querySelector('.show').offsetParent).map(l => l.id), said: lines.filter(l => l.getAttribute('aria-expanded') === 'true').map(l => l.parentNode.id),
-          loaded: img ? img.naturalWidth > 0 && img.getBoundingClientRect().width > 250 : !!shot.querySelector('.sheet').offsetParent, top: box.top, left: box.left, right: box.right, list: lines[0].getBoundingClientRect(), line: li.querySelector('.room').getBoundingClientRect(), way: !!li.querySelector('.open:not(noscript *)').offsetParent, wide: innerWidth,
-          over: document.documentElement.scrollWidth - document.documentElement.clientWidth };
-      }, [id, room]);
-      ok(r.on.join() === room && r.said.join() === room, at, `pressing ${room} opened ${r.on.join() || 'nothing'} and said ${r.said.join() || 'nothing'}`);
-      ok(r.loaded && r.way, at, `${room}: its picture did not load, or it offers no way in`);
-      ok(r.over <= 0, at, `${room} makes the page scroll sideways`);
-      ok((await here()).hash === '#' + room, at, `the address did not follow to ${room}`);
-      if (name === 'wide') {
-        ok(Math.abs(r.top - r.list.top) <= 1.5 && r.right < r.list.left, at, `${room}: its picture is not beside the list, level with its top`);
-        ok(Math.abs(r.list.top - first) <= 1, at, `${room}: the list moved by ${r.list.top - first} px`);
-      } else {
-        ok(r.top >= r.line.bottom && r.top - r.line.bottom < 40, at, `${room}: its picture is not under its own line`);
-        ok(Math.abs(r.line.top - top) <= 1.5 || (await here()).y === 0, at, `${room}: its line moved from under the finger by ${r.line.top - top} px`);
-      }
+  // every chapter by its numeral, every work by its name
+  const list = await page.evaluate(() => [...document.querySelectorAll('.chapter')].map(c => [c.id, c.dataset.name, [...c.querySelectorAll('.work')].map(l => l.id)]));
+  for (const [id, title, works] of list) {
+    const at = `${where}, ${id}`, was = (await here(page)).steps;
+    await page.locator(`.numerals a[href="#${id}"]`).click();
+    await still(page);
+    now = await here(page);
+    ok(now.at === id && now.hash === id && now.top === 0 && now.title === `${title} · Sean Sooch` && now.focus === `${id}-h` && now.seen && now.current === id && now.steps === was + 1, at, `its numeral did not lead to its top, named and in focus: ${told(now)}`);
+    await page.waitForFunction(n => window.Colonnade.place.boxes().filter(b => b.kind === 'panel').length === n, Math.min(4, works.length), { timeout: 8000 }).catch(() => {});      // a film's still may take its time
+    const stands = await page.evaluate(() => { const b = window.Colonnade.place.boxes(); return { panels: b.filter(x => x.kind === 'panel').map(x => x.seat).sort().join(''), chapters: [...new Set(b.filter(x => x.kind === 'panel').map(x => x.ch))].join() }; });
+    ok(stands.panels === '0123'.slice(0, works.length) && stands.chapters === String(list.findIndex(c => c[0] === id)), at, `the panels in front of it are ${told(stands)}`);
+    for (const work of works) {
+      if (wide) await page.locator(`#${work} .name`).hover(); else { await page.locator(`#${work}`).evaluate(e => e.scrollIntoView()); await still(page); }
+      if (wide) await page.waitForFunction(i => { const p = document.querySelector('.press'); return !p.hidden && p.href === document.querySelector(`#${i} .open`).href; }, work, { timeout: 5000 }).catch(() => {});
+      now = await here(page);
+      const said = await page.evaluate(i => { const c = document.getElementById(i).closest('.works'), bar = document.querySelector('.numerals').getBoundingClientRect().top, l = document.querySelector(`#${i} .line`).getBoundingClientRect(); return { shown: getComputedStyle(document.querySelector(`#${i} .line`)).visibility === 'visible', over: Math.round(l.bottom - bar), apart: c.classList.contains('is-few') || [...c.querySelectorAll('.line')].filter(x => getComputedStyle(x).visibility === 'visible').length === 1 }; }, work);
+      if (wide) ok(now.on === work && now.press && said.shown && said.apart && said.over <= 0, at, `${work}, pointed at, is not the one in front with its sentence said: ${told([now, said])}`);
+      else ok(said.shown, at, `${work} does not say its sentence`);
+      const before = now.steps;
+      await page.locator(`#${work} .name`).click();
+      await still(page);
+      now = await here(page);
+      ok(now.hash === work && now.open === work && now.on === work && now.focus === work && now.seen && now.back >= 0 && now.top === 0 && now.steps === before + 1, at, `${work} did not open on the column with its way back: ${told(now)}`);
+      const shown = await page.evaluate(i => { const w = document.getElementById(i), b = w.querySelector('.open').getBoundingClientRect(); return { alone: [...w.closest('.works').children].filter(l => l.offsetParent).length === 1, way: b.height >= 44 && b.width > 60, more: !w.querySelector('.more') || [...w.querySelectorAll('.more > :not(summary)')].some(e => e.offsetParent), over: document.documentElement.scrollWidth - document.documentElement.clientWidth }; }, work);
+      ok(shown.alone && shown.way && shown.more && shown.over <= 0, at, `${work}, opened, lacks its way in or the rest about it, or runs off the side: ${told(shown)}`);
+      if (wide) await page.keyboard.press('Escape'); else await page.goBack();
+      await still(page);
+      now = await here(page);
+      ok(now.hash === id && !now.open && now.focus === work && now.seen, at, `leaving ${work} did not return to it in the list: ${told(now)}`);
     }
-    if (name !== 'wide') {
-      await page.locator(`#${rooms.at(-1)} > .room`).click();
-      ok(await page.evaluate(i => !document.querySelector(`#${i} .show`).offsetParent, rooms.at(-1)), at, 'a second press did not close the room');
-    }
-    ok((await here()).history === now.history, at, 'looking through the rooms filled the history');
-    await page.goBack();
-    await page.waitForFunction(() => document.documentElement.dataset.at === 'top', null, { timeout: 3000 }).catch(() => {});
-    now = await here();
-    ok(now.seen.join() === 'top' && now.title === front && now.focus === '#' + id, at, `Back did not return to the index at its line: ${JSON.stringify(now)}`);
   }
-  await page.locator('.front nav a').first().click();
-  const round = [];
-  for (let i = 0; i < 7; i++) {
-    await page.waitForFunction(() => [...document.querySelectorAll('.turn a')].some(a => a.offsetParent), null, { timeout: 3000 });
-    const from = (await here()).at;
-    await page.locator(`#${from} .turn a:last-child`).click();
-    await page.waitForFunction(f => document.documentElement.dataset.at !== f, from, { timeout: 3000 }).catch(() => {});
-    round.push((await here()).at);
-  }
-  ok(round.join() === 'II,III,IV,V,VI,VII,I', where, `the link at a chapter's end leads through ${round.join()}`);
+  await page.locator('.numerals a[href="#II"]').click();
+  await page.locator('.numerals a[href="#V"]').click();
+  await page.goBack();
+  await still(page);
+  now = await here(page);
+  ok(now.at === 'II' && now.top === 0 && now.focus === 'II-h', where, `Back did not return to the chapter before: ${told(now)}`);
 
-  // by keyboard
-  await page.locator('#step2 > .room').focus();
+  // scrolled to, a chapter rests with its head at the top, whichever way the reader came
+  if (wide) for (const [from, way, rest] of [['VII', -1, ['VI', 'V', 'IV', 'III', 'II', 'I']], ['I', 1, ['II', 'III', 'IV', 'V', 'VI', 'VII']]]) {
+    await page.locator(`.numerals a[href="#${from}"]`).click();
+    await still(page);
+    await page.mouse.move(300, 300);
+    for (const id of rest) {
+      await page.mouse.wheel(0, way * 700);                             // more than half a window: less is left, and the page goes back to where it was
+      await still(page, 25);
+      now = await here(page);
+      ok(now.at === id && (now.top === 0 || now.tall && now.top < 0), where, `scrolled ${way < 0 ? 'up' : 'down'} to ${id}, the page rests at ${now.at}, ${now.top} px from its head`);
+    }
+    await page.waitForTimeout(350);
+    ok((await here(page)).hash === rest.at(-1), where, 'the address did not follow the scroll');
+  }
+
+  // by keyboard: across the chapters, along a list, into a work and out
+  await page.locator('.numerals a[href="#I"]').click();
+  await still(page);
+  await page.keyboard.press('ArrowRight');
+  await still(page);
+  ok((await here(page)).at === 'II', where, 'the right arrow did not lead to the next chapter');
+  await page.keyboard.press('ArrowLeft');
+  await still(page);
+  await page.locator('#step2 .name').focus();
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('ArrowDown');
-  ok((await page.evaluate(() => document.activeElement.parentNode.id)) === 'lab', where, 'two presses of the down arrow did not reach the third room');
+  now = await here(page);
+  ok(now.focus === list[0][2][2] && now.on === now.focus && now.seen, where, `two presses of the down arrow did not reach the third work: ${told(now)}`);
   await page.keyboard.press('Enter');
-  ok((await here()).hash === '#lab', where, 'Enter did not open the room');
-  const lessons = (await (await fetch(base + '/lab/apps.json')).json()).length;
-  await page.waitForFunction(() => !document.querySelector('[data-lessons]').hidden, null, { timeout: 5000 }).catch(() => {});
-  ok((await page.locator('[data-lessons]').innerText()).trim() === `${lessons} lessons`, where, `the Lab's room counts "${await page.locator('[data-lessons]').innerText()}" of ${lessons}`);
+  await still(page);
+  ok((await here(page)).open === list[0][2][2], where, 'Enter did not open the work');
+  await page.keyboard.press('Escape');
 
-  // by address
-  for (const [id, chapter, room] of [['edge', 'IV', 'edge'], ['three-roads-from-here', 'VI', 'three-roads-from-here'], ['tccc', 'II', 'tccc'], ['world-military', 'II', 'warrior'], ['ch4', 'VI', 'graph'], ['III', 'III', 'agi']]) {
+  // by address: from another page, reloaded, typed into the open page, and through the index
+  const lessons = (await (await fetch(base + '/lab/apps.json')).json()).length;
+  for (const [id, chapter, work] of [['lab', 'I', 'lab'], ['handoff', 'I', 'handoff'], ['three-roads-from-here', 'VI', 'three-roads-from-here'], ['tccc', 'II', 'tccc'], ['world-military', 'II', ''], ['ch4', 'VI', ''], ['III', 'III', '']]) {
     await page.goto('about:blank');
     await page.goto(base + '/#' + id, { waitUntil: 'load' });
-    for (const again of ['', ', reloaded']) {
-      if (again) await page.reload({ waitUntil: 'load' });
-      const now = await here(), on = await page.evaluate(c => document.querySelector(`#${c} .is-on`)?.id, chapter);
-      ok(now.seen.join() === chapter && on === room, where, `/#${id}${again} opened ${now.seen.join()} at ${on}`);
-      ok(await page.evaluate(([i, w]) => { const r = document.querySelector(`#${i} > .room`).getBoundingClientRect(); return w ? scrollY === 0 : r.top >= 0 && r.top < innerHeight; }, [room, name === 'wide']), where, `/#${id}${again} did not arrive in view`);
+    for (const how of ['opened', 'reloaded', 'typed']) {
+      if (how === 'reloaded') await page.reload({ waitUntil: 'load' });
+      if (how === 'typed') { await page.evaluate(() => { location.hash = 'V'; }); await still(page); await page.evaluate(i => { location.hash = i; }, id); }
+      await page.waitForTimeout(60);
+      await still(page);
+      now = await here(page);
+      ok(now.at === chapter && now.open === work && now.top === 0 && (!work || now.back >= 0), where, `/#${id}, ${how}, led to ${told(now)}`);
+      if (how === 'typed') ok(now.focus === (work || chapter + '-h') && now.seen, where, `/#${id}, typed, left the focus on ${now.focus}`);
+    }
+    if (id === 'lab') {
+      await page.waitForFunction(() => !document.querySelector('[data-lessons]').hidden, null, { timeout: 5000 }).catch(() => {});
+      ok((await page.locator('[data-lessons]').innerText()).trim() === `${lessons} lessons`, where, `the Lab counts "${await page.locator('[data-lessons]').innerText()}" of ${lessons}`);
     }
   }
+  for (const [from, words, chapter, work] of [['/', 'patient handoff', 'I', 'handoff'], ['/#handoff', 'patient handoff', 'I', 'handoff'], ['/', 'great books', 'V', 'greatbooks'], ['/#III', 'risk stack', 'VI', 'the-frontier-ai-risk-stack']]) {
+    await page.goto('about:blank');
+    await page.goto(base + from, { waitUntil: 'load' });
+    await search(page, words);
+    await page.waitForTimeout(60);
+    await still(page);
+    now = await here(page);
+    ok(now.at === chapter && now.open === work && now.top === 0 && now.back >= 0 && now.focus === work && now.seen, where, `searched for "${words}" from ${from}, the page is at ${told(now)}`);
+  }
 
-  // the rest of a room, folded
+  // the rest about a work: its kept editions, fetched only when it is opened
   await page.goto('about:blank');
-  await page.goto(base + '/#agi', { waitUntil: 'load' });
-  const kept = () => page.evaluate(() => performance.getEntriesByType('resource').filter(e => /-e\d+(-720)?\.webp/.test(e.name)).length);
-  ok(await kept() === 0, where, 'an earlier edition\'s picture was fetched before anyone asked');
+  await page.goto(base + '/#III', { waitUntil: 'load' });
+  await scene(page);
+  ok(await page.evaluate(() => performance.getEntriesByType('resource').filter(e => /-e\d+(-720)?\.webp/.test(e.name)).length) === 0, where, 'an earlier edition\'s picture was fetched before anyone asked');
   for (const id of ['agi', 'handoff']) {
-    if (id === 'handoff') await page.goto(base + '/#handoff', { waitUntil: 'load' });
-    await page.waitForFunction(i => document.getElementById(i).classList.contains('is-on'), id, { timeout: 3000 }).catch(() => {});
-    await page.locator(`#${id} summary`).click();
+    await page.evaluate(i => { location.hash = i; }, id);
+    await page.waitForFunction(i => document.getElementById(i).classList.contains('is-open'), id, { timeout: 3000 }).catch(() => {});
     await page.locator(`#${id} .before`).scrollIntoViewIfNeeded();
     await page.waitForFunction(i => [...document.querySelectorAll(`#${i} .before img`)].every(x => x.complete && x.naturalWidth > 0), id, { timeout: 15000 }).catch(() => {});
     ok(await page.evaluate(i => { const m = [...document.querySelectorAll(`#${i} .before img`)]; return m.length >= 1 && m.every(x => x.naturalWidth > 0 && x.getBoundingClientRect().width > 100); }, id), where, `${id}: an earlier edition's picture did not load`);
   }
   const noted = await page.evaluate(() => [...document.querySelectorAll('#handoff figcaption')].map(c => c.textContent));
   ok(noted.length >= 1 && noted.every(t => t.includes('Synthetic patients')), where, `the handoff tracker's earlier picture reads: ${noted.join(' | ') || 'nothing'}`);
-  ok(await sideways(page) <= 0, where, 'the opened room makes the page scroll sideways');
+  ok(await sideways(page) <= 0, where, 'the opened work makes the page scroll sideways');
 
   // plain language
   await page.goto('about:blank');
   await page.goto(base + '/#step2', { waitUntil: 'load' });
-  await page.locator('#step2 summary').click();
   const shown = () => page.evaluate(() => { const p = document.querySelector('#step2 .say'); return { t: !!p.querySelector('.t').offsetParent, p: !!p.querySelector('.p').offsetParent }; });
   ok((await shown()).t && !(await shown()).p, where, 'the technical telling is not the one shown first');
   await page.locator('[data-voice-toggle]').first().click();
-  ok(!(await shown()).t && (await shown()).p, where, '"Plain language" did not swap the telling');
-  await page.reload({ waitUntil: 'load' });
-  await page.locator('#step2 summary').click();
-  ok(!(await shown()).t && (await shown()).p, where, 'plain language was forgotten on reload');
+  ok(await page.evaluate(() => document.documentElement.dataset.voice === 'plain'), where, '"Plain language" did not swap the telling');
+  const again = async () => { await page.goto('about:blank'); await page.goto(base + '/#step2', { waitUntil: 'load' }); };      // the button is in the foot, and the address has followed the reader there
+  await again();
+  ok(!(await shown()).t && (await shown()).p, where, 'plain language was not shown, or was forgotten by the next visit');
   ok(await page.locator('[data-voice-toggle]').first().getAttribute('aria-pressed') === 'true', where, 'the button does not say plain language is on');
   await page.locator('[data-voice-toggle]').first().click();
+  await again();
   ok((await shown()).t, where, 'the technical telling did not come back');
 
-  // index
+  // the index
   await page.keyboard.press('/');
   ok(await page.evaluate(() => document.getElementById('palette').open), where, '"/" did not open the index');
   await page.keyboard.type('risk');
@@ -286,10 +337,8 @@ for (const size of [SIZES[0], SIZES[1]]) {
   ok(hits.some(h => h.includes('The Frontier AI Risk Stack')), where, `"risk" found: ${hits.slice(0, 3).join(' / ')}`);
   await page.keyboard.type('/');
   ok(await page.locator('#palette-q').inputValue() === 'risk/', where, '"/" typed in the index field was not a slash');
-  await page.keyboard.press('Backspace');
-  await page.keyboard.press('Enter');
-  await page.waitForTimeout(150);
-  ok(await page.evaluate(() => !document.getElementById('palette').open && location.hash === '#the-frontier-ai-risk-stack' && document.documentElement.dataset.at === 'VI' && document.getElementById('the-frontier-ai-risk-stack').classList.contains('is-on')), where, 'Enter did not open the entry in its chapter');
+  await page.keyboard.press('Escape');
+  ok(await page.evaluate(() => !document.getElementById('palette').open), where, 'Escape did not close the index');
   await page.locator('[data-palette-open]').first().click();
   ok(await page.evaluate(() => document.getElementById('palette').open && document.activeElement.id === 'palette-q'), where, 'the Search button did not open the index with its field ready');
   await page.keyboard.type('edition');
@@ -299,30 +348,32 @@ for (const size of [SIZES[0], SIZES[1]]) {
   ok(await chosen() === 2, where, `two presses of the down arrow chose entry ${await chosen()}`);
   await page.keyboard.press('ArrowUp');
   ok(await chosen() === 1 && await page.evaluate(() => document.getElementById('palette-q').getAttribute('aria-activedescendant') === 'palette-1'), where, 'the up arrow did not move the choice back, or the field does not say which entry is chosen');
-  await page.keyboard.press('Escape');
-  ok(await page.evaluate(() => !document.getElementById('palette').open), where, 'Escape did not close the index');
-  await page.locator('[data-palette-open]').first().click();
-  await page.keyboard.type('record');
-  const entry = page.locator('#palette-list li', { hasText: 'Counted and measured' });
-  await entry.click();
+  await page.locator('#palette-q').fill('record');
+  await page.locator('#palette-list li', { hasText: 'Counted and measured' }).click();
   await page.waitForURL('**/record/#record', { timeout: 5000 }).catch(() => {});
   ok(await page.evaluate(() => location.pathname === '/record/' && location.hash === '#record'), where, 'a click on an entry on another page did not go to it');
+
+  // films: from the list, and from the panel in front of the numeral
   await page.goto(base + '/#VII', { waitUntil: 'load' });
-
-  // films
-  await page.locator('[data-film]').first().scrollIntoViewIfNeeded();
-  await page.locator('[data-film]').first().click();
-  const want = await page.locator('[data-film]').first().getAttribute('data-film');
-  ok(await page.evaluate(w => document.getElementById('film-dialog').open && document.querySelector('#film-dialog video').src.endsWith(w), want), where, 'the film did not open with its own file');
-  await page.locator('[data-film-close]').click();
+  await scene(page);
+  await page.waitForFunction(() => !document.querySelector('.press').hidden, null, { timeout: 8000 }).catch(() => {});
+  const want = await page.locator('#VII .open').first().getAttribute('data-film'), film = 'the film did not open with its own file';
+  const playing = () => page.evaluate(w => document.getElementById('film-dialog').open && document.querySelector('#film-dialog video').src.endsWith(w) && location.pathname === '/', want);
   const letGo = () => !document.getElementById('film-dialog').open && !document.querySelector('#film-dialog video').getAttribute('src');
-  await page.waitForFunction(letGo, null, { timeout: 3000 }).catch(() => {});   // the dialog's close event is a task later
-  ok(await page.evaluate(letGo), where, 'the film was not let go on close');
+  for (const from of ['#VII .open', '.press']) {
+    await page.mouse.move(2, 2);                                              // a list under the pointer would choose another film
+    await page.locator('#VII .name').first().focus();
+    await page.waitForTimeout(400);
+    await page.locator(from).first().click({ timeout: 5000 });
+    ok(await playing(), where, `${from}: ${film}`);
+    if (await page.evaluate(() => document.getElementById('film-dialog').open)) await page.locator('[data-film-close]').click();
+    await page.waitForFunction(letGo, null, { timeout: 3000 }).catch(() => {});   // the dialog's close event is a task later
+    ok(await page.evaluate(letGo), where, 'the film was not let go on close');
+  }
 
-  // theme
-  await page.locator('[data-theme-set=dark]').scrollIntoViewIfNeeded();
+  // the looks
   await page.locator('[data-theme-set=dark]').click();
-  ok(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor) === 'rgb(20, 25, 31)', where, '"Night" did not darken the ground');
+  ok(await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor) === 'rgb(17, 29, 41)', where, '"Night" did not darken the ground');
   await page.reload({ waitUntil: 'load' });
   ok(await page.evaluate(() => document.documentElement.getAttribute('data-theme') === 'dark' && document.querySelector('[data-theme-set=dark]').getAttribute('aria-pressed') === 'true'), where, 'night was forgotten on reload');
   await page.locator('[data-theme-set=light]').click();
@@ -332,9 +383,309 @@ for (const size of [SIZES[0], SIZES[1]]) {
   });
 }
 
+// ---------- the front in windows of every shape: its words clear of each other, of the numerals and of the edges
+job('front, shapes', 6, async () => {
+  for (const [w, h] of [[2560, 1300], [1440, 900], [1024, 768], [932, 430], [844, 390], [820, 1180], [768, 1024], [690, 500], [667, 375], [640, 360], [430, 932], [375, 667], [320, 568]]) {
+    const { ctx, page, errors } = await open([`${w} x ${h}`, w, h, false], '/'), where = `front, ${w} x ${h}`;
+    await scene(page);
+    const written = await page.evaluate(() => [...document.querySelectorAll('.numerals .named')].filter(n => window.lettered.includes(n.textContent)).length);
+    ok(written === (w > h ? 0 : 7), where, `${written} panels were lettered with their chapter's name; an upright window letters all seven and a wide one none`);
+    const seen = await page.evaluate(() => {
+      const text = [], it = document.createTreeWalker(document.querySelector('.front'), NodeFilter.SHOW_TEXT), bad = [], bar = document.querySelector('.numerals').getBoundingClientRect();
+      while (it.nextNode()) if (it.currentNode.data.trim()) { const g = document.createRange(), size = parseFloat(getComputedStyle(it.currentNode.parentElement).fontSize); g.selectNodeContents(it.currentNode); for (const r of g.getClientRects()) if (r.width > 1) text.push({ t: it.currentNode.data.trim(), x0: r.left, x1: r.right, y0: r.top + (r.height - .75 * size) / 2, y1: r.bottom - (r.height - .75 * size) / 2 }); }      // the letters, not their line
+      const meet = (a, b) => a.x0 < b.x1 - 1 && b.x0 < a.x1 - 1 && a.y0 < b.y1 - 1 && b.y0 < a.y1 - 1;
+      text.forEach((a, i) => { text.slice(i + 1).forEach(b => { if (meet(a, b)) bad.push(`"${a.t}" lies on "${b.t}"`); }); if (a.x0 < 0 || a.x1 > innerWidth || a.y0 < 0 || a.y1 > bar.top) bad.push(`"${a.t}" runs out of the window`); });
+      if (window.Colonnade.place) for (const b of window.Colonnade.place.boxes()) for (const a of text) if (meet(a, b)) bad.push(`"${a.t}" lies on ${b.kind} ${b.ch + 1}`);
+      const named = [...document.querySelectorAll('.numerals a')].map(a => [a.querySelector('.num').getBoundingClientRect(), a.querySelector('.named').getBoundingClientRect()]).map(([n, t]) => [n.left, Math.max(n.right, t.width > 2 ? t.right : 0)]);
+      named.forEach(([l, r], i) => { if (l < 0 || r > innerWidth || i && l < named[i - 1][1] + 6) bad.push(`the bar's ${i + 1} is crowded or cut`); });
+      return { bad, words: text.length, names: document.querySelector('.named').getBoundingClientRect().width > 2, over: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    });
+    ok(seen.words >= 4 && !seen.bad.length && seen.over <= 0, where, seen.bad.join('; ') || told(seen));
+    ok(seen.names === (w >= 768), where, seen.names ? 'the bar names its chapters where there is no room' : 'the bar has room for the chapters\' names and leaves them out');
+    ok(errors.length === 0, where, `errors: ${errors.slice(0, 3).join(' | ')}`);
+    await ctx.close();
+  }
+});
+
+// ---------- in a lower window the sentence of the chosen work is still above the bar, in the chapters that say the most
+job('chapters, heights', 5, async () => {
+  const { ctx, page } = await open(['heights', 1440, 900, false], '/#I');
+  await scene(page);
+  for (const [w, h] of [[1440, 900], [1440, 840], [1440, 789], [1366, 657], [1280, 600], [1024, 768], [2560, 1300], [1920, 940]]) {
+    await page.setViewportSize({ width: w, height: h });
+    for (const id of ['I', 'III', 'V', 'VI', 'VII']) {
+      await page.evaluate(i => { location.hash = i; }, id);
+      await page.waitForFunction(i => document.documentElement.dataset.at === i, id, { timeout: 3000 }).catch(() => {});
+      await still(page, 3);
+      const r = await page.evaluate(i => { const c = document.getElementById(i), bar = document.querySelector('.numerals').getBoundingClientRect().top; return { tall: c.offsetHeight - innerHeight, over: Math.max(...[...c.querySelectorAll('.line')].map(l => { const g = document.createRange(); g.selectNodeContents(l); return g.getBoundingClientRect().bottom; })) - bar }; }, id);
+      ok(r.tall <= 0 && r.over <= 0, `${id}, ${w} x ${h}`, `the last sentence ends ${Math.round(r.over)} px past the bar, and the chapter is ${r.tall} px taller than the window`);
+    }
+  }
+  await ctx.close();
+});
+
+// ---------- where the scene cannot be drawn the page is a list, and every address still leads to its own work
+job('no scene', 5, async () => {
+  const none = () => { HTMLCanvasElement.prototype.getContext = (get => function (kind, ...more) { return kind === 'webgl2' ? null : get.call(this, kind, ...more); })(HTMLCanvasElement.prototype.getContext); };
+  const poor = () => { const make = WebGL2RenderingContext.prototype.renderbufferStorageMultisample; WebGL2RenderingContext.prototype.renderbufferStorageMultisample = function (to, samples, ...a) { if (samples < 2) make.call(this, to, samples, ...a); }; };
+  for (const [label, prepare] of [['the card refuses', none], ['no WebGL2 at all', () => { delete window.WebGL2RenderingContext; }], ['the card opens and cannot hold the picture', poor]]) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' }), page = await ctx.newPage(), errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await ctx.addInitScript(prepare);
+    const where = `home, ${label}`, top = id => page.evaluate(i => Math.round(document.getElementById(i).getBoundingClientRect().top), id);
+    for (const id of ['handoff', 'masters', 'skubal-farewell', 'III']) {
+      await page.goto('about:blank');
+      await page.goto(base + '/#' + id, { waitUntil: 'load' });
+      await page.waitForFunction(() => !document.documentElement.classList.contains('place'), null, { timeout: 8000 }).catch(() => {});
+      await page.waitForTimeout(300);
+      ok(await page.evaluate(() => !document.documentElement.classList.contains('place') && [...document.querySelectorAll('.work')].every(w => w.offsetParent && w.querySelector('.shot').offsetParent)), where, `/#${id}: the page is not a list of every work with its picture`);
+      ok(await top(id) >= -1 && await top(id) < 60, where, `/#${id} left the work ${await top(id)} px from the top of the window`);
+    }
+    await page.goto('about:blank');                                           // from the plain address: by itself, without a script, Chrome goes back to a hash and not to the place
+    await page.goto(base + '/', { waitUntil: 'load' });
+    await page.waitForFunction(() => !document.documentElement.classList.contains('place'), null, { timeout: 8000 }).catch(() => {});
+    await page.mouse.move(600, 400);
+    await page.mouse.wheel(0, 2500);                                          // a place Chrome writes down: one a reader scrolled to
+    await page.waitForTimeout(1500);
+    const left = await page.evaluate(() => scrollY);
+    await page.locator('.numerals a[href="#VI"]').click();
+    await still(page);
+    ok(await top('VI') >= -1 && await top('VI') < 60, where, 'a numeral does not lead to its chapter in the list');
+    await page.goBack();
+    await page.waitForTimeout(200);
+    await still(page);
+    ok(left > 0 && Math.abs(await page.evaluate(() => scrollY) - left) < 5, where, `Back returned to ${await page.evaluate(() => scrollY)} px, not to where the reader was (${left})`);
+    await page.evaluate(() => { location.hash = 'editions'; });
+    await page.waitForURL('**/record/#editions', { timeout: 5000 }).catch(() => {});
+    ok(await page.evaluate(() => location.pathname) === '/record/', where, 'an anchor that moved was not sent on to the record');
+    ok(errors.length === 0, where, `errors: ${errors.slice(0, 3).join(' | ')}`);
+    await ctx.close();
+  }
+});
+
+// ---------- a graphics card that is lost: the scene comes back as it was, or the page becomes the list
+job('lost card', 4, async () => {
+  const lose = page => page.evaluate(() => { window.card = document.querySelector('.stage canvas').getContext('webgl2').getExtension('WEBGL_lose_context'); window.card.loseContext(); });
+  {
+    const { ctx, page, errors } = await open(SIZES[0], '/#III'), where = 'home, lost card';
+    await scene(page);
+    await lose(page);
+    await page.waitForTimeout(200);
+    await page.locator('.numerals a[href="#V"]').click();
+    await page.evaluate(() => window.card.restoreContext());
+    await page.waitForFunction(() => window.Colonnade.place.done && document.querySelector('.stage canvas').classList.contains('on'), null, { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(500);
+    const back = await page.evaluate(() => ({ panels: window.Colonnade.place.boxes().filter(b => b.kind === 'panel').length, on: document.querySelector('.stage canvas').classList.contains('on'), at: document.documentElement.dataset.at }));
+    ok(back.on && back.at === 'V' && back.panels === 4, where, `the card came back to ${told(back)}`);
+    ok(errors.length === 0, where, `errors: ${errors.slice(0, 3).join(' | ')}`);
+    await ctx.close();
+  }
+  const { ctx, page, errors } = await open(SIZES[0], '/#masters'), where = 'home, card lost for good';
+  await scene(page);
+  await lose(page);
+  await page.waitForFunction(() => !document.documentElement.classList.contains('place'), null, { timeout: 9000 }).catch(() => {});
+  await page.waitForTimeout(200);
+  ok(await page.evaluate(() => !document.documentElement.classList.contains('place')), where, 'the page still waits for a scene that is gone');
+  ok(await page.evaluate(() => { const t = document.getElementById('masters').getBoundingClientRect().top; return t >= -1 && t < 60; }), where, 'the reader lost their place');
+  ok(await page.evaluate(() => !document.querySelector('.numerals [aria-current]') && !document.title.includes('·')), where, `the list still says it is at one place: ${await page.title()}`);
+  ok(errors.length === 0, where, `errors: ${errors.slice(0, 3).join(' | ')}`);
+  await ctx.close();
+});
+
+// ---------- the looks when the light is slow, fails, or is changed while the scene opens
+job('looks, slow', 4, async () => {
+  const state = page => page.evaluate(() => ({ on: document.querySelector('.stage canvas').classList.contains('on'), still: [...document.querySelectorAll('.still img')].filter(i => i.offsetWidth).map(i => i.currentSrc.replace(/.*\/|\?.*/g, '')).join(), place: document.documentElement.classList.contains('place') }));
+  const night = page => page.evaluate(() => { document.querySelector('[data-theme-set=dark]').click(); });
+  const lightOf = page => page.evaluate(() => { const c = document.querySelector('.stage canvas'), k = document.createElement('canvas'), x = k.getContext('2d'); k.width = k.height = 4; return new Promise(r => requestAnimationFrame(() => { window.Colonnade.place.paint(null); requestAnimationFrame(() => { x.drawImage(c, 0, 0, 4, 4); r(x.getImageData(0, 0, 1, 1).data[0]); }); })); });
+  {
+    const { ctx, page, errors } = await open(SIZES[0], '/'), where = 'home, slow night';
+    await scene(page);
+    let let_ = null; const held = new Promise(r => { let_ = r; });
+    await page.route('**/v5/light/night-*', async r => { await held; await r.continue(); });
+    await night(page);
+    await page.waitForTimeout(250);
+    let now = await state(page);
+    ok(!now.on && now.still === 'first-wide-night.webp', where, `while the night's light is on its way the front shows ${told(now)}`);
+    let_();
+    await scene(page);
+    now = await state(page);
+    ok(now.on && await lightOf(page) < 80, where, 'the night did not arrive in the scene');
+    ok(errors.length === 0, where, `errors: ${errors.slice(0, 3).join(' | ')}`);
+    await ctx.close();
+  }
+  {
+    const { ctx, page, errors } = await open(SIZES[0], '/#II'), where = 'home, night fails';
+    await scene(page);
+    await page.route('**/v5/light/night-*', r => r.abort('blockedbyclient'));
+    await night(page);
+    await page.waitForFunction(() => !document.documentElement.classList.contains('place'), null, { timeout: 8000 }).catch(() => {});
+    const now = await state(page);
+    ok(!now.place && !now.on, where, `without the night's light the page shows ${told(now)}`);
+    ok(errors.length === 0, where, `errors: ${errors.slice(0, 3).join(' | ')}`);
+    await ctx.close();
+  }
+  const { ctx, page, errors } = await open(SIZES[0], '/404.html'), where = 'home, night chosen while the scene opens';
+  let let_ = null; const held = new Promise(r => { let_ = r; });
+  await page.route('**/v5/light/day-*', async r => { await held; await r.continue(); });
+  await page.goto(base + '/', { waitUntil: 'load' });
+  await page.waitForTimeout(300);
+  await night(page);
+  let_();
+  await page.waitForFunction(() => window.Colonnade.place, null, { timeout: 15000 }).catch(() => {});
+  await scene(page);
+  ok(await lightOf(page) < 80, where, 'the page is night and the scene is day');
+  ok(errors.length === 0, where, `errors: ${errors.slice(0, 3).join(' | ')}`);
+  await ctx.close();
+});
+
+// ---------- with motion: a second press before the first has landed wins, and a resize that changes nothing cuts no walk short
+job('motion', 3, async () => {
+  const { ctx, page, errors } = await open(SIZES[1], '/', { reducedMotion: 'no-preference' }), where = 'home, motion';
+  await scene(page);
+  const numeral = i => page.evaluate(n => window.Colonnade.place.boxes().find(b => b.kind === 'numeral' && b.ch === n).x0, i);
+  await page.locator('.numerals a[href="#III"]').click();
+  await page.waitForTimeout(150);
+  const a = await numeral(2);
+  await page.evaluate(() => dispatchEvent(new Event('resize')));
+  await page.waitForTimeout(40);
+  const b = await numeral(2);
+  await done(page);
+  const c = await numeral(2);
+  ok(Math.abs(a - c) > 40 && Math.abs(b - c) > 25, where, `a resize that changed nothing cut the walk short: III stood at ${Math.round(a)}, then ${Math.round(b)}, and ends at ${Math.round(c)}`);
+  await page.locator('.numerals a[href="#I"]').click();
+  await page.locator('.numerals a[href="#VI"]').click();
+  await done(page);
+  const now = await here(page);
+  ok(now.at === 'VI' && now.top === 0 && now.focus === 'VI-h', where, `a second press during the walk led to ${told(now)}`);
+  ok(errors.length === 0, where, `errors: ${errors.slice(0, 3).join(' | ')}`);
+  await ctx.close();
+});
+
+// ---------- a window that is turned or made another size keeps the reader at their chapter, on the column as in the scene
+job('turned', 3, async () => {
+  const shown = page => page.evaluate(() => { // the chapter on the column, by where it lies, beside the one the page says it is at
+    const cut = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0, line = cut ? cut + 110 : innerHeight / 2;
+    const on = [...document.querySelectorAll('.chapter')].filter(c => c.getBoundingClientRect().top < line).pop();
+    return { column: on ? on.id : 'top', at: document.documentElement.dataset.at, bar: (document.querySelector('.numerals [aria-current]')?.hash || '').slice(1), title: document.title };
+  });
+  for (const [path, id, mobile, ...shapes] of [['/#III', 'III', true, [390, 844], [844, 390], [390, 844]], ['/#ncaat', 'IV', true, [390, 844], [844, 390], [390, 844]], ['/#V', 'V', false, [1280, 900], [680, 900], [1440, 789]], ['/#VI', 'VI', false, [2000, 1200], [1000, 640], [768, 1024]]]) {
+    const { ctx, page, errors } = await open([`turned ${path}`, ...shapes[0], mobile], path), before = await page.title();
+    await scene(page);
+    for (const [width, height] of shapes.slice(1)) {
+      await page.setViewportSize({ width, height });
+      await page.waitForTimeout(400);
+      await still(page, 6);
+      const now = await shown(page);
+      ok(now.column === id && now.at === id && now.bar === id && now.title === before, `home, ${path} turned to ${width} x ${height}`, `the reader was at ${id}: ${told(now)}`);
+    }
+    ok(errors.length === 0, `home, ${path} turned`, `errors: ${errors.slice(0, 3).join(' | ')}`);
+    await ctx.close();
+  }
+});
+
+// ---------- what comes late does not undo what the reader has done since
+job('late', 3, async () => {
+  {
+    const { ctx, page } = await open(SIZES[0], '/404.html'), where = 'home, a slow picture';
+    let let_ = null; const held = new Promise(r => { let_ = r; });
+    await page.route('**/plates/step2-720.webp*', async r => { await held; await r.continue(); });
+    const colour = () => page.evaluate(() => { // the middle of the front panel, as the scene has drawn it
+      const c = document.querySelector('.stage canvas'), p = document.querySelector('.press').getBoundingClientRect(), k = document.createElement('canvas'), x = k.getContext('2d'), z = c.width / c.clientWidth; k.width = k.height = 8;
+      return new Promise(r => requestAnimationFrame(() => { window.Colonnade.place.paint(0); requestAnimationFrame(() => { x.drawImage(c, (p.left + p.width * .3) * z, (p.top + p.height * .3) * z, p.width * .4 * z, p.height * .4 * z, 0, 0, 8, 8); const d = x.getImageData(0, 0, 8, 8).data, sum = [0, 0, 0]; d.forEach((v, i) => { if (i % 4 < 3) sum[i % 4] += v / 64; }); r(sum.map(Math.round)); }); }));
+    });
+    await page.goto(base + '/#I', { waitUntil: 'commit' });
+    await page.waitForFunction(() => window.Colonnade?.place, null, { timeout: 15000 });
+    await page.locator('#ekg .name').hover();
+    await page.waitForTimeout(500);
+    let_();
+    await page.waitForTimeout(300);
+    await page.waitForLoadState('networkidle');
+    await done(page);
+    await page.waitForTimeout(500);
+    const late = await colour();
+    await page.locator('#lab .name').hover();
+    await page.waitForTimeout(700);
+    await page.locator('#ekg .name').hover();
+    await page.waitForTimeout(900);
+    await done(page);
+    const right = await colour();
+    ok(late.every((v, i) => Math.abs(v - right[i]) < 12), where, `the front panel shows ${late} where the work pointed at is ${right}`);
+    await ctx.close();
+  }
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }), page = await ctx.newPage();
+  let let_ = null; const held = new Promise(r => { let_ = r; });
+  await ctx.route('https://fonts.googleapis.com/**', async r => { await held; await r.abort('blockedbyclient'); });
+  await page.goto(base + '/#I', { waitUntil: 'commit' });
+  await page.waitForFunction(() => window.Colonnade?.place, null, { timeout: 15000 });
+  await page.mouse.move(200, 600);
+  await page.mouse.wheel(0, 700);
+  await still(page);
+  const y = await page.evaluate(() => scrollY), ready = await page.evaluate(() => document.readyState);
+  let_();
+  await page.waitForFunction(() => document.readyState === 'complete');
+  await page.waitForTimeout(400);
+  const after = await page.evaluate(() => scrollY);
+  ok(ready !== 'complete' && y > 500 && Math.abs(after - y) < 5, 'home, a late load', `the reader had scrolled to ${y} px, the page was ${ready}, and it then went to ${after} px`);
+  await ctx.close();
+});
+
+// ---------- the faces' host does not answer: the page is there at once, in the faces the reader has
+job('faces held', 2, async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' }), page = await ctx.newPage();
+  await ctx.route(/fonts\.(googleapis|gstatic)\.com/, () => { /* never answered */ });
+  await page.goto(base + '/', { waitUntil: 'commit' });
+  const drawn = await page.waitForFunction(() => performance.getEntriesByName('first-contentful-paint')[0]?.startTime, null, { timeout: 4000 }).then(h => h.jsonValue()).catch(() => null);
+  ok(drawn !== null && drawn < 2500, 'home, faces held', `with the faces' host silent the page was first drawn at ${drawn} ms`);
+  await ctx.close();
+});
+
+// ---------- with no scripts at all
+job('no scripts', 3, async () => {
+  const bare = await browser.newContext({ viewport: { width: 1280, height: 900 }, javaScriptEnabled: false }), page = await bare.newPage(), where = 'home, no scripts';
+  await page.goto(base + '/', { waitUntil: 'load' });
+  const seen = await page.locator('.chapter').evaluateAll(c => c.filter(e => e.offsetParent).length).catch(() => -1);
+  ok(seen === 7 && await page.locator('.front').isVisible() && await page.locator('.still.day img').isVisible(), where, `${seen} chapters show, or the front has no picture`);
+  const lacking = await page.locator('.work').evaluateAll(l => l.filter(w => ![w, ...['.shot', '.name', '.line', '.open'].map(s => w.querySelector(s))].every(e => e && e.offsetParent)).map(w => w.id));
+  ok(lacking.length === 0, where, `without its picture, its sentence or its way in: ${lacking.join(', ')}`);
+  ok(await page.locator('.js-only').evaluateAll(l => l.every(e => !e.offsetParent)), where, 'a control that needs a script shows');
+  ok(await page.locator('#VII .open[href$=".mp4"]').evaluateAll(l => l.filter(e => e.offsetParent).length) === await page.locator('#VII .work').count(), where, 'a film cannot be opened');
+  await bare.close();
+});
+
+// ---------- what is written over the scene can be read where the scene is least kind to it, in the three looks
+for (const [size, chapters] of [[SIZES[0], ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII']], [SIZES[2], ['', 'I', 'II', 'III', 'VII']]]) {
+  job(`ink, ${size[0]}`, 6, async () => {
+  const { ctx, page } = await open(size, '/');
+  let read = 0;
+  for (const theme of ['light', 'dark', 'usa']) {
+    await page.evaluate(t => localStorage.setItem('theme', t), theme);
+    for (const id of chapters) {
+      await page.goto('about:blank');
+      await page.goto(base + '/' + (id && '#' + id), { waitUntil: 'load' });
+      await scene(page);
+      await done(page);
+      const words = await page.evaluate(() => [...document.querySelectorAll('.front > h1, .front > p, .me')].filter(e => { const s = getComputedStyle(e); return s.visibility === 'visible' && s.display !== 'none' && e.getBoundingClientRect().bottom > 0; }).map(e => { const g = document.createRange(); g.selectNodeContents(e); const r = g.getBoundingClientRect(); return { t: e.textContent, ink: getComputedStyle(e).color, x: r.x, y: r.y, w: r.width, h: r.height }; }));
+      const hide = await page.addStyleTag({ content: '.front,.me{opacity:0!important}' });
+      const png = (await page.screenshot()).toString('base64');
+      await hide.evaluate(e => e.remove());
+      const least = await page.evaluate(async ([png, words]) => {
+        const b = await createImageBitmap(await (await fetch('data:image/png;base64,' + png)).blob()), c = new OffscreenCanvas(b.width, b.height), x = c.getContext('2d'), k = b.width / innerWidth;
+        x.drawImage(b, 0, 0);
+        const lin = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, lum = (r, g, b) => .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b);
+        return words.map(w => { const d = x.getImageData(w.x * k, w.y * k, w.w * k, w.h * k).data, l = lum(...w.ink.match(/[\d.]+/g).map(Number)), all = []; for (let i = 0; i < d.length; i += 4) { const g = lum(d[i], d[i + 1], d[i + 2]); all.push((Math.max(l, g) + .05) / (Math.min(l, g) + .05)); } all.sort((a, b) => a - b); return [w.t, +all[Math.floor(all.length * .005)].toFixed(2)]; });
+      }, [png, words]);
+      ok(least.length === (id ? 1 : 4), `ink, ${size[0]}, ${theme}, ${id || 'front'}`, `CONTROL: ${least.length} pieces of text were read over the scene`);
+      for (const [t, r] of least) { read++; ok(r >= 4.5, `ink, ${size[0]}, ${theme}, ${id || 'front'}`, `"${t}" reads at ${r} to 1`); }
+    }
+  }
+  ok(read > 0, `ink, ${size[0]}`, 'CONTROL: nothing was read');
+  await ctx.close();
+  });
+}
+
 // ---------- the record page: its measure, and the anchors the home page sends on to it
 for (const size of [SIZES[0], SIZES[1]]) {
-  job(6, async () => {
+  job(`record, ${size[0]}`, 6, async () => {
   const { ctx, page, errors, name } = await open(size, '/record/');
   const where = `record, ${name}`;
   const total = await page.evaluate(() => JSON.parse(document.getElementById('probes').textContent).length);
@@ -345,9 +696,10 @@ for (const size of [SIZES[0], SIZES[1]]) {
   const states = await page.evaluate(() => [...document.querySelectorAll('[data-state]')].map(e => e.textContent));
   ok(states.length === total && states.every(t => t !== 'not asked yet'), where, `the status table has ${states.length} rows for ${total} addresses, or one was never asked`);
   await page.locator('[data-ask]').first().scrollIntoViewIfNeeded();
+  await page.evaluate(() => { window.asked = false; new MutationObserver(() => { if (document.querySelector('.dot.is-asking')) window.asked = true; }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] }); });      // the answers may all be back before the next look
   await page.locator('[data-ask]').first().click();
-  ok(await page.evaluate(() => document.querySelectorAll('.dot.is-asking').length > 0 || /…/.test(document.querySelector('[data-answered]').textContent)), where, '"Ask them all again" did not ask again');
-  await page.waitForFunction(() => !document.querySelector('.dot.is-asking'), null, { timeout: 100000 }).catch(() => {});
+  await page.waitForFunction(() => window.asked && !document.querySelector('.dot.is-asking'), null, { timeout: 100000 }).catch(() => {});
+  ok(await page.evaluate(() => window.asked), where, '"Ask them all again" did not ask again');
   ok(/\d/.test(await page.locator('[data-answered]').innerText()), where, 'after asking again the record does not say how many answered');
   for (const a of ['editions', 'record', 'index', 'vol3', 'appa']) {
     await page.goto(base + '/#' + a, { waitUntil: 'load' });
@@ -366,7 +718,7 @@ for (const size of [SIZES[0], SIZES[1]]) {
 }
 
 // ---------- a ledger that has moved on, and is not to be trusted
-job(6, async () => {
+job('ledger', 6, async () => {
   const { ctx, page, errors } = await open(SIZES[0], '/404.html');
   const where = 'home, moved ledger';
   const real = await (await fetch(base + '/lab/apps.json')).json();
@@ -425,7 +777,7 @@ job(6, async () => {
 });
 
 // ---------- the index reads the ledger on every page, and a broken address stops nothing
-job(6, async () => {
+job('index', 6, async () => {
   const lesson = (await (await fetch(base + '/lab/apps.json')).json())[0];
   for (const [label, path] of PAGES) {
     const { ctx, page, errors } = await open(SIZES[0], path);
@@ -447,7 +799,7 @@ job(6, async () => {
     await ctx.close();
   }
   const { ctx, page, errors } = await open(SIZES[0], '/#%E0%A4%A');
-  await page.locator('.front nav a').nth(1).click();
+  await page.locator('.numerals a').nth(1).click();
   await page.waitForFunction(() => document.documentElement.dataset.at === 'II', null, { timeout: 3000 }).catch(() => {});
   ok(await page.evaluate(() => document.documentElement.dataset.at) === 'II' && errors.length === 0, 'home, broken address', `an address with a broken percent sign stopped the page: ${errors.slice(0, 2).join(' | ') || 'the index does not answer'}`);
   await ctx.close();
@@ -455,7 +807,7 @@ job(6, async () => {
 
 // ---------- the Lab's course page: progress, resume, review
 for (const size of [SIZES[0], SIZES[2]]) {
-  job(3, async () => {
+  job(`lab, ${size[0]}`, 3, async () => {
   const { ctx, page, errors, name } = await open(size, '/404.html');
   const where = `lab, ${name}`;
   const first = await page.evaluate(async () => (await (await fetch('/lab/apps.json')).json())[0].slug);
@@ -484,11 +836,11 @@ for (const size of [SIZES[0], SIZES[2]]) {
 }
 
 // ---------- an address that does not answer, on the record page
-job(3, async () => {
+job('waiting', 3, async () => {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage(), held = [];
-  await ctx.route(u => !u.href.startsWith(base), r => { held.push(r); });      // every other host is left waiting
-  await page.goto(base + '/record/', { waitUntil: 'load' });
+  await ctx.route(u => !u.href.startsWith(base), r => { held.push(r); });      // every other host is left waiting, the faces' too
+  await page.goto(base + '/record/', { waitUntil: 'domcontentloaded' });
   const state = () => page.locator('[data-state=step2]').innerText();
   await page.waitForFunction(() => document.querySelector('[data-state=step2]').textContent === 'asking', null, { timeout: 5000 }).catch(() => {});
   ok(await state() === 'asking' && held.length > 0, 'record, waiting', `an address that has not answered reads "${await state()}"`);
@@ -498,68 +850,8 @@ job(3, async () => {
   await ctx.close();
 });
 
-// ---------- with no scripts at all
-job(3, async () => {
-  const bare = await browser.newContext({ viewport: { width: 1280, height: 900 }, javaScriptEnabled: false }), page = await bare.newPage();
-  await page.goto(base + '/', { waitUntil: 'load' });
-  const seen = await page.locator('.chapter').evaluateAll(c => c.filter(e => e.offsetParent).length).catch(() => -1);
-  ok(seen === 7 && await page.locator('.front').isVisible(), 'home, no scripts', `${seen} chapters show`);
-  const shut = await page.locator('.show').evaluateAll(l => l.filter(e => !e.offsetParent).map(e => e.id));
-  ok(shut.length === 0, 'home, no scripts', `rooms out of reach: ${shut.join(', ')}`);
-  ok(await page.locator('.js-only').evaluateAll(l => l.every(e => !e.offsetParent)), 'home, no scripts', 'a control that needs a script shows');
-  ok(await page.locator('#VII noscript a.open').count() === 6 || await page.locator('#VII a.open[href$=".mp4"]').count() === 6, 'home, no scripts', 'a film cannot be opened');
-  await bare.close();
-});
-
-// ---------- with motion: the numeral travels, and is let go
-job(2, async () => {
-  const { ctx, page, errors } = await open(SIZES[0], '/', { reducedMotion: 'no-preference' });
-  await page.locator('.front nav a[href="#III"]').click();
-  await page.waitForFunction(() => document.documentElement.dataset.at === 'III', null, { timeout: 3000 }).catch(() => {});
-  ok(await page.evaluate(() => document.querySelector('#III h2 i').style.viewTransitionName) === 'numeral', 'home, motion', 'the numeral is not the one that was pressed');
-  await page.waitForTimeout(900);
-  await page.goBack();
-  await page.waitForTimeout(1200);
-  ok(await page.evaluate(() => document.documentElement.dataset.at === 'top' && ![...document.querySelectorAll('b, i')].some(e => e.style.viewTransitionName)), 'home, motion', 'something is still named after the numeral');
-  await page.locator('.front nav a[href="#I"]').click();                 // two presses, the second before the first has landed
-  await page.evaluate(() => { location.hash = 'VI'; });
-  await page.waitForTimeout(1200);
-  ok(await page.evaluate(() => document.documentElement.dataset.at) === 'VI' && errors.length === 0, 'home, motion', `a second address during the motion was lost: ${errors.slice(0, 2).join(' | ')}`);
-  await ctx.close();
-});
-
-// ---------- what is written on the stone can be read where the stone is least kind to it
-job(3, async () => {
-  const { ctx, page } = await open(SIZES[0], '/');
-  const worst = await page.evaluate(async () => {
-    const root = document.documentElement, out = [];
-    const load = src => new Promise((r, x) => { const i = new Image(); i.onload = () => r(i); i.onerror = x; i.src = src; });
-    const lin = v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }, lum = (r, g, b) => .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b);
-    const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-    for (const theme of ['light', 'dark', 'usa']) {
-      if (theme === 'light') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', theme);
-      const css = getComputedStyle(root);
-      for (const which of ['--wide', '--tall']) {
-        const stone = await load('/v5/' + /stone\/[a-z-]+\.webp/.exec(css.getPropertyValue(which))[0]), grain = await load('/v5/stone/grain.webp');
-        const c = document.createElement('canvas'); c.width = innerWidth; c.height = innerHeight;
-        const x = c.getContext('2d'); x.drawImage(stone, 0, 0, c.width, c.height);
-        for (let a = 0; a < c.width; a += 112) for (let b = 0; b < c.height; b += 112) x.drawImage(grain, a, b, 112, 112);
-        const d = x.getImageData(0, 0, c.width, c.height).data, all = [];
-        for (let i = 0; i < d.length; i += 4) all.push(lum(d[i], d[i + 1], d[i + 2]));
-        all.sort((a, b) => a - b);
-        const ground = all[Math.floor(all.length * (theme === 'dark' ? .99 : .01))];
-        for (const ink of ['--ink', '--soft', '--mark']) { const l = lum(...rgb(css.getPropertyValue(ink).trim())); out.push([theme, which, ink, +((Math.max(l, ground) + .05) / (Math.min(l, ground) + .05)).toFixed(2)]); }
-      }
-    }
-    return out;
-  });
-  ok(worst.length === 18, 'stone', 'CONTROL: not every ground was read');
-  for (const [theme, which, ink, r] of worst) ok(r >= 4.5, 'stone', `${theme}${which}: ${ink} reads at ${r} to 1`);
-  await ctx.close();
-});
-
 // ---------- the Astra view, on Vol. 04's files, and the way back
-job(3, async () => {
+job('astra', 3, async () => {
   const { ctx, page, errors } = await open(SIZES[0], '/astra/');
   ok(await sideways(page) <= 0 && await page.locator('[data-entry]').count() >= 20, 'astra', 'the view does not list the work');
   await page.locator('[data-edition=opus]').first().click();
@@ -578,7 +870,7 @@ job(3, async () => {
 
 // ---------- the paper
 for (const size of [SIZES[0], SIZES[2]]) {
-  job(3, async () => {
+  job(`paper, ${size[0]}`, 3, async () => {
   const { ctx, page, errors, name } = await open(size, '/two-stories/#table43');
   const where = `paper, ${name}`;
   ok(await page.evaluate(() => ['part1', 'table43', 'part2', 'sources'].every(id => document.getElementById(id))), where, 'a part address is missing');
@@ -594,7 +886,7 @@ for (const size of [SIZES[0], SIZES[2]]) {
 
 jobs.sort((a, b) => b.weight - a.weight);
 await Promise.all(Array.from({ length: AT_ONCE }, async () => {
-  for (let next; (next = jobs.shift());) await next.run().catch(e => problems.push(`the walk itself stopped at line ${/edition-walk\.mjs:(\d+)/.exec(e.stack || '')?.[1] || '?'}: ${e.message.split('\n').slice(0, 3).join(' ')}`));
+  for (let next; (next = jobs.shift());) await next.run().catch(e => problems.push(`${next.name}: the walk itself stopped at line ${/edition-walk\.mjs:(\d+)/.exec(e.stack || '')?.[1] || '?'}: ${e.message.split('\n').slice(0, 3).join(' ')}`));
 }));
 
 await browser.close();

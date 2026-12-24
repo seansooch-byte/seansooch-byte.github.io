@@ -16,11 +16,12 @@ Expected behaviour:
   - Every string from the record or the ledger is escaped. The only markup a sentence can carry is **bold**;
     a paragraph of the paper may also carry <b> and <a href>.
   - The pages hold no inline script and no inline style: behaviour is /v5/boot.js and /v5/site.js, looks are
-    /v5/site.css, each asked for by a stamp of its bytes (tools/stage.sh refuses a stale one).
+    /v5/site.css, each asked for by a stamp of its bytes (tools/stage.sh refuses a stale one). The front page adds
+    /v5/home.css, /v5/home.js and the scene, /v5/colonnade.js, and names every file the scene fetches, stamped.
   - Both tellings of a sentence (technical and plain) are in the page; <html data-voice> shows one.
-  - The front page is an index and its chapters. Every work, paper and film has one room in one chapter, numbered from it
-    (101, 102); the build stops if one has none or two. Every place an earlier edition's address could name still leads
-    somewhere: to a chapter, to a room, or on to the record page.
+  - The front page is the front and its chapters. Every work, paper and film is in one chapter; the build stops if one is
+    in none or two. Every place an earlier edition's address could name still leads somewhere: to a chapter, to a work,
+    or on to the record page.
   - A work with no capture has a title page in its place, and a volume with none has its name set in type.
   - The record, the plates manifest and the ledger can be changed by a pull request or by a pipeline outside
     this repo, so nothing in them is trusted to be well formed: an id that is not plain lowercase words, an
@@ -60,7 +61,7 @@ HTTPS = re.compile(r'^https://[A-Za-z0-9.-]+(:\d+)?(/[^\\\x00-\x20]*)?\Z')
 PATH = re.compile(r'^/(?![/\\])[^\\\x00-\x20]*\Z')
 DAY = re.compile(r'^\d{4}(-\d{2}){0,2}\Z')
 # Anchors the pages use for themselves: no work, paper or film may take one.
-RESERVED = {'top', 'name', 'work', 'writing', 'guidance', 'films', 'editions', 'record', 'index', 'about', 'course', 'review', 'more',
+RESERVED = {'top', 'foot', 'name', 'work', 'writing', 'guidance', 'films', 'editions', 'record', 'index', 'about', 'course', 'review', 'more',
             'palette', 'ld', 'probes', 'status', 'ch1', 'ch2', 'ch3', 'ch4', 'ch5', 'appa', 'appb', 'indexsec'}
 LAB_PAGES = ('lab/index.html', 'sitemap.xml')    # what a lesson's own deploy rewrites (--lab)
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -150,6 +151,15 @@ def breakable(name):
 def has_kept(w):
     """A work with an earlier edition that is still online at its own address."""
     return any(e.get('url') for e in w['editions'][:-1])
+
+
+def roman(n):
+    """5 -> 'V'."""
+    out = ''
+    for value, letters in ((1000, 'M'), (900, 'CM'), (500, 'D'), (400, 'CD'), (100, 'C'), (90, 'XC'), (50, 'L'), (40, 'XL'), (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')):
+        while n >= value:
+            out, n = out + letters, n - value
+    return out
 
 
 def told(site, key):
@@ -268,6 +278,7 @@ def validate(record, essay, plates):
         if v['status'] != 'awaiting':
             claim(vol_key(v), v['vol'])
         need(HTTPS.match(str(v['href'])) if v.get('href') or v['status'] == 'retired' else True, f"{v['vol']}: a retired volume needs the https address of its archive")
+        need(HTTPS.match(str(v.get('was_href', ''))) if v.get('was') or 'was_href' in v else True, f"{v['vol']}: a volume that was something else needs the https address where that is kept")
         for view in v.get('views', []):
             need(re.match(r'^[A-Z]\Z', str(view.get('siglum', ''))) and re.match(r'^([a-z]+/)*\Z', str(view.get('path', 'x'))), f"{v['vol']}: a view needs a one-letter siglum and a plain path")
             claim(f"{vol_key(v)}-{view['siglum'].lower()}", f"view {view['siglum']}")
@@ -390,12 +401,14 @@ def load(root=ROOT):
 
 # ---------------------------------------------------------------- shared parts
 
-# What a page is dressed in. The edition's own pages wear 'v5'. The Astra view (/astra/, Eclipse) was drawn on Vol. 04's
+# What a page is dressed in: its sheets, its scripts, and its faces, from this origin ('fonts') or from Google Fonts
+# ('web', one address: two families, in the weights the sheets set). The edition's own pages wear 'v5'. The Astra view (/astra/, Eclipse) was drawn on Vol. 04's
 # sheet and scripts and still wears them: they are its files now, and nothing of this edition asks for them.
 DRESS = {
-    # Its faces are the reader's own (Bodoni 72, Georgia, Helvetica Neue), so it holds no font files; and it is ivory by
-    # day and by night until the reader picks another ground, so both of the browser's bars are told the one colour.
+    # It is ivory by day and by night until the reader picks another ground, so both of the browser's bars are told the
+    # one colour.
     'v5': {'sheets': ['/v5/site.css'], 'boot': '/v5/boot.js', 'script': '/v5/site.js', 'fonts': None, 'faces': (),
+           'web': 'https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@500&family=Wix+Madefor+Text:wght@400..600&display=swap',
            'light': '#f6efe3', 'dark': '#f6efe3'},
     'v4': {'sheets': ['/v4/site.css', '/astra/notebook.css'], 'boot': '/v4/boot.js', 'script': '/v4/site.js', 'fonts': 'v4/fonts',
            'faces': ('mona-sans-latin', 'roboto-serif-latin'), 'light': '#d1d1ce', 'dark': '#1b1b1a'},
@@ -425,14 +438,19 @@ def head(site, title, description, path, kind='website', more='', data='', dress
 <meta name="theme-color" content="{wear['light']}" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="{wear['dark']}" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-{preload_fonts(root, wear)}{sheets}
-<script src="{wear['boot']}?v={stamp(root, wear['boot'])}"></script>
+{sheets}
+{ask_fonts(root, wear)}<script src="{wear['boot']}?v={stamp(root, wear['boot'])}"></script>
 <script src="{wear['script']}?v={stamp(root, wear['script'])}" defer></script>{more}'''
 
 
-def preload_fonts(root, wear):
-    """The preload links for the faces a dress paints first. Each file is named <face>.<hash>.woff2; exactly one per face."""
-    links = []
+def ask_fonts(root, wear):
+    """The links for a dress's faces. The ones held here are preloaded: each file is named <face>.<hash>.woff2, exactly
+    one per face. The ones from Google Fonts are one sheet, after a preconnect to the host of the sheet and of the files. A
+    page does not wait for another host: the sheet is written as one for print, which holds nothing up, and boot.js puts
+    it to use when it has come."""
+    links = [f'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+             f'<link rel="stylesheet" href="{esc(wear["web"])}" media="print" data-faces fetchpriority="high">\n'
+             f'<noscript><link rel="stylesheet" href="{esc(wear["web"])}"></noscript>'] if wear.get('web') else []
     for face in wear['faces']:
         found = sorted((root / wear['fonts']).glob(f'{face}.*.woff2'))
         if len(found) != 1:
@@ -442,13 +460,13 @@ def preload_fonts(root, wear):
 
 
 def bar(site, home='/'):
-    """The head of every page but the index itself: the name, and the way back to the index."""
-    return f'<header class="bar"><a href="{home}">{esc(site["record"]["site"]["name"])}</a><a href="{home}">↑ &nbsp; Index</a></header>'
+    """The head of every page but the front page: the name, and the way back to it."""
+    return f'<header class="bar"><a href="{home}">{esc(site["record"]["site"]["name"])}</a><a href="{home}">↑ &nbsp; Front page</a></header>'
 
 
-def foot(site, dated=False):
+def foot(site, dated=False, lead=''):
     """The foot of every page: where the rest is, how the page looks, and who made it. The theme's photographs hang above
-    it, on the page only while the theme is posted."""
+    it, on the page only while the theme is posted. The front page leads it with a line of its own."""
     r = site['record']
     ed, theme = r['edition'], r['theme']
     taken = sorted(p['taken'] for p in site['plates'].values())
@@ -457,7 +475,7 @@ def foot(site, dated=False):
     looks = ' '.join(f'<button class="link" type="button" data-theme-set="{k}" aria-pressed="{"true" if k == "light" else "false"}">{esc(v)}</button>'
                      for k, v in (('light', 'Ivory'), ('dark', 'Night'), (theme['id'], theme['label'])))
     return f'''{posted(site)}
-<footer class="foot wrap">
+<footer class="foot wrap">{lead}
   <nav aria-label="About this site"><button class="link js-only" type="button" data-palette-open aria-haspopup="dialog">Search</button> <a href="/status/">Is everything up?</a> <a href="/record/">How this site is made</a> <a href="/record/#editions">Older versions</a> <a href="/astra/" data-edition="astra">Astra view</a></nav>
   <p class="js-only" role="group" aria-label="Appearance">{looks} <button class="link" type="button" data-voice-toggle aria-pressed="false">Plain language</button></p>
   <p class="soft">{told(site, 'colophon')} {esc(ed['vol'])}, {esc(ed['name'])}.{when} © 2026 {esc(r['site']['name'])}.</p>
@@ -559,15 +577,22 @@ def plate_img(site, name, alt, sizes):
 QUARTER = '(max-width: 800px) 45vw, 23vw'
 
 
-# ---------------------------------------------------------------- the front page: an index, and its chapters
+# ---------------------------------------------------------------- the front page: the front, and its chapters
 
-ARROW = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2V22M3 13L12 22L21 13"/></svg>'
-SHOT = '(max-width: 800px) 90vw, min(48vw, 783px)'
+SHOT = '(max-width: 700px) 92vw, 420px'
 # Names of places on the front page that earlier editions used, and where each leads now. Lesson pages and old links ask
 # for them. The worlds are the record's own grouping (the Astra view is still set by them); a chapter takes theirs over.
 WORK_ALIASES = ('work', 'ch3', 'ch5')
 CHAPTER_ALIASES = {'I': ('world-medicine',), 'II': ('world-military',), 'III': ('world-machines',), 'IV': ('world-sports',),
                    'V': ('world-humanities', 'world-music'), 'VI': ('writing', 'ch4'), 'VII': ('films', 'appb')}
+OUT = '<svg class="way" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 12 4M5 4h7v7"/></svg>'
+PLAY = '<svg class="way is-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 13 8l-9 5.5z"/></svg>'
+BACK = '<svg class="way" viewBox="0 0 16 16" aria-hidden="true"><path d="M14 8H2.5M7 3.5 2.5 8 7 12.5"/></svg>'
+# The two letters the numerals are made of, as they stand in the scene (/v5/colonnade.js), on a cap height of 1000: how
+# wide each is, where its outline starts and the outline.
+LETTERS = {'I': (212, 0, 'h212v-30c-23-6-44-34-47-80c-3.5-250-3.5-530 0-780c3-46 24-74 47-80v-30h-212v30c23 6 44 34 47 80c3.5 250 3.5 530 0 780c-3 46-24 74-47 80z'),
+           'V': (585.1, 260.8, 'h45.8l188.7-892c12.9-60.8 32.6-78 89.8-78v-30h-181.9v30c45.6 0 54.9 17.2 42 78l-133.3 630.5l-126.7-630.5c-12.2-60.8-3-78 41.8-78v-30h-227v30c51.4 0 69.4 17.2 81.6 78z')}
+LETTER_GAP = 0
 
 
 def outside(href):
@@ -575,16 +600,27 @@ def outside(href):
     return '' if href.startswith(('/', '#')) else ' target="_blank" rel="noopener"'
 
 
-def rooms(site, chapter, n):
-    """A chapter's rooms in order: what each is called, what a reader does there, and the thing in the record it shows. A
-    work's figures are the record's; a room may ask for fewer, where the later ones mean something only to a builder."""
+def numeral(s):
+    """A Roman numeral as a drawing: (its width, its outline) on a cap height of 1000."""
+    x, d = 0, ''
+    for c in s:
+        if c not in LETTERS:
+            raise ValueError(f'the numeral {s} needs the letter {c}, which nobody has drawn')
+        wide, start, outline = LETTERS[c]
+        d += f'M{x + start:g} 1000{outline}'
+        x += wide + LETTER_GAP
+    return round(x - LETTER_GAP), d
+
+
+def works_of(site, chapter):
+    """A chapter's works in order: what each is called, what a reader does there, and the thing in the record it is. A
+    work's figures are the record's; a chapter may ask for fewer, where the later ones mean something only to a builder."""
     r = site['record']
     held = {x['id']: (kind, x) for kind in ('works', 'papers', 'films') for x in r[kind]}
-    for i, room in enumerate(chapter['rooms']):
+    for room in chapter['rooms']:
         kind, item = held[room['of']] if room.get('of') else ('part', room)
-        yield {'no': n * 100 + i + 1, 'id': item['id'], 'kind': kind, 'item': item, 'name': item['name'], 'do': room.get('do') or item['name'],
-               'sub': item['name'] if room.get('do') else item['length'], 'line': room.get('line') or item['plain'],
-               'figures': room.get('figures', 3)}
+        yield {'id': item['id'], 'kind': kind, 'item': item, 'name': item['name'], 'do': room.get('do') or item['length'],
+               'line': room.get('line') or item['plain'], 'figures': room.get('figures', 3)}
 
 
 def sheet(name, foot):
@@ -609,7 +645,8 @@ def lineage(w):
 
 
 def before(site, w):
-    """The pictures of a work's kept editions, newest first. Lazy, inside a closed summary, so nobody downloads one unasked."""
+    """The pictures of a work's kept editions, newest first. Lazy, and inside a summary that opens when it is asked, so
+    nobody downloads one they did not want."""
     figs = []
     for e in reversed(w['editions'][:-1]):
         img = plate_img(site, f'{w["id"]}-e{e["n"]}', f'{w["name"]}, {edition_label(e)}, as it is kept{plate_note(w, ". ")}', QUARTER) if e.get('url') else None
@@ -619,77 +656,105 @@ def before(site, w):
     return f'<div class="before">{"".join(figs)}</div>' if figs else ''
 
 
-def show(site, room):
-    """What a room holds: its picture, its name, one sentence, its figures, the way in, and the rest behind a summary."""
-    x, kind = room['item'], room['kind']
-    note, figures, more = '', '', ''
+def show(site, work):
+    """One work: its picture, its name (which is its address here), what a reader does there, one sentence, the way in,
+    and the rest about it. The scene draws the picture on its panels, so with it the page keeps this one back; the sheet
+    shows the rest for the work a reader chose."""
+    x, kind, wid = work['item'], work['kind'], work['id']
+    called, note, figures, more = breakable(work['name']), '', '', ''
     if kind == 'films':
-        go, label = '', f'Watch, {x["length"]}'
-        press = f'type="button" data-film="{esc(x["src"])}" data-title="{esc(x["title"])}" data-poster="{esc(x["poster"])}"'
-        picture = (f'<button class="shot" {press} aria-label="Play {esc(x["name"])}, {esc(x["length"])}"><img src="{esc(x["poster"])}" width="1280" height="720" alt="" loading="lazy" decoding="async">'
-                   '<span class="play" aria-hidden="true"></span></button>')
-        way = f'<button class="open js-only" {press}>{esc(label)}</button><noscript><a class="open" href="{esc(x["src"])}">{esc(label)}</a></noscript>'
-        more = said(site, x, 'say') + f'<p class="soft">Made with: {esc(x["made_with"])}.</p>'
+        press = f'href="{esc(x["src"])}" data-film="{esc(x["src"])}" data-title="{esc(x["title"])}" data-poster="{esc(x["poster"])}"'      # a link to the file; site.js opens it in the page
+        picture = f'<a class="shot" {press} aria-label="Play {esc(x["name"])}, {esc(x["length"])}"><img src="{esc(x["poster"])}" width="1280" height="720" alt="" loading="lazy" decoding="async"></a>'
+        way = f'<a class="open" {press}><span>Watch<span class="visually-hidden"> {called}</span></span>{PLAY}</a>'
+        more = said(site, x) + f'<p class="soft">Made with: {esc(x["made_with"])}.</p>'
     else:
         if kind == 'papers':
             go, label = x['links'][0]['href'], x['links'][0]['label']
             drawn = sheet(x['name'], f"{site['record']['site']['name']}, {x['when']}")
-            note = ''.join(f' <a href="{esc(k["href"])}"{outside(k["href"])}>{esc(k["label"])}</a>' for k in x['links'][1:])
-            note = f'<p class="also">{note.strip()}</p>' if note else ''
-            more = said(site, x, 'say') + '<ol class="points">' + ''.join(f'<li><b>{esc(a)}</b> <span>{esc(b)}</span></li>' for a, b in x['points']) + '</ol>'
+            note = '<p class="also">' + ' '.join(f'<a href="{esc(k["href"])}"{outside(k["href"])}>{esc(k["label"])}</a>' for k in x['links'][1:]) + '</p>' if x['links'][1:] else ''
+            more = said(site, x) + '<ol class="points">' + ''.join(f'<li><b>{esc(a)}</b> <span>{esc(b)}</span></li>' for a, b in x['points']) + '</ol>'
         else:
             go, label = x['url'], x.get('go') or 'Open'
-            taken = site['plates'].get(x['id'], {}).get('taken')
-            drawn = plate_img(site, x['id'], (f'{x["name"]}, as it looked on {day(taken)}' if taken else x['name']) + plate_note(x, '. '), SHOT)
+            taken = site['plates'].get(wid, {}).get('taken')
+            drawn = plate_img(site, wid, (f'{x["name"]}, as it looked on {day(taken)}' if taken else x['name']) + plate_note(x, '. '), SHOT)
             drawn = drawn or sheet(x['name'], f"{site['record']['site']['name']}, {x['when']}" if x.get('when') else x.get('sub') or '')
         if kind == 'works':
-            rows = [] if x['stats'] == 'ledger' else x['stats'][:room['figures']]
+            rows = [] if x['stats'] == 'ledger' else x['stats'][:work['figures']]
             # The Lab's lessons ship without this page being rebuilt, so their count is not printed: the browser reads it.
             figures = ('<ul class="figures" data-lessons hidden></ul>' if x['stats'] == 'ledger' else
                        '<ul class="figures">' + ''.join(f'<li><b>{esc(a)}</b> {esc(b)}</li>' for a, b in rows) + '</ul>' if rows else '')
             more = said(site, x) + lineage(x) + before(site, x)
         picture = f'<a class="shot" href="{esc(go)}"{outside(go)}>{drawn}</a>'
-        way = f'<a class="open" href="{esc(go)}"{outside(go)}>{esc(label)}</a>'
+        way = f'<a class="open" href="{esc(go)}"{outside(go)}><span class="short">Open<span class="visually-hidden"> {called}</span></span><span class="full">{esc(label)}<span class="visually-hidden">: {called}</span></span>{OUT}</a>'
     aside = f' <span class="soft">{esc(x["note"][0].upper() + x["note"][1:])}.</span>' if x.get('note') else ''
     more = f'<details class="more"><summary>More about it</summary>{more}</details>' if more else ''
-    return f'''<div class="show" id="{room['id']}-show">
-          {picture}
-          <div class="cap"><div><h3>{breakable(room['name'])}</h3><p>{esc(room['line'])}{aside}</p></div>{way}</div>
-          {figures}{note}{more}
-        </div>'''
+    return f'''<li class="work" id="{wid}">
+        {picture}
+        <a class="name" href="#{wid}"><h3>{called}</h3> <span class="do">{esc(work['do'])}</span></a>
+        <p class="line">{esc(work['line'])}{aside}</p>
+        {way}
+        <div class="about">{figures}{note}{more}</div>
+      </li>'''
 
 
 def chapters(site):
-    """The seven chapters, every room of every one in the page. boot.js says which chapter shows before the first paint;
-    without scripts they follow one another, each room under its name."""
-    chs = site['record']['chapters']
+    """The seven chapters, every work of every one in the page, one after another. Where the scene can be drawn it is the
+    page and each chapter is a column beside it (/v5/home.css, under .place); otherwise this is the page as it reads."""
     out = []
-    for i, c in enumerate(chs):
-        nxt = chs[(i + 1) % len(chs)]
-        rows = ''.join(f'''<li id="{x['id']}"{' class="is-on"' if j == 0 else ''}>
-        <a class="room" href="#{x['id']}" aria-expanded="{'true' if j == 0 else 'false'}" aria-controls="{x['id']}-show"><small>{x['no']}</small><span>{esc(x['do'])}<em>{breakable(x['sub'])}</em></span>{ARROW}</a>
-        {show(site, x)}
-      </li>''' for j, x in enumerate(rooms(site, c, i + 1)))
+    for c in site['record']['chapters']:
+        works = [show(site, x) for x in works_of(site, c)]
         aliases = ''.join(f'<span class="alias" id="{a}"></span>' for a in CHAPTER_ALIASES.get(c['id'], ()))
         note = f'<p class="note">{esc(c["note"])}</p>' if c.get('note') else ''
-        out.append(f'''<section class="chapter wrap" id="{c['id']}" data-name="{esc(c['name'])}" aria-labelledby="{c['id']}-h">
-    {aliases}{bar(site, '#top')}
-    <h2 id="{c['id']}-h" tabindex="-1"><i>{c['id']}</i>{esc(c['name'])}</h2>
-    <ol class="rooms" role="list">{rows}</ol>
-    {note}<p class="turn"><a href="#top">↑ Index</a><a href="#{nxt['id']}">{nxt['id']} &nbsp; {esc(nxt['name'])} →</a></p>
+        wide, _d = numeral(c['id'])
+        out.append(f'''<section class="chapter" id="{c['id']}" data-name="{esc(c['name'])}" aria-labelledby="{c['id']}-h">
+    {aliases}<div class="page wrap">
+      <a class="back" href="#{c['id']}">{BACK}{esc(c['name'])}</a>
+      <h2 id="{c['id']}-h" tabindex="-1"><svg class="num" viewBox="0 0 {wide} 1000" aria-hidden="true"><use href="#n-{c['id']}"/></svg><span class="visually-hidden">{c['id']}. </span>{esc(c['name'])}</h2>
+      {note}<ol class="works{' is-few' if len(works) <= FEW else ''}" role="list">{''.join(works)}</ol>
+    </div>
   </section>''')
     return '\n  '.join(out)
 
 
+# A chapter with this many works or fewer has room to say each one's sentence in the list.
+FEW = 4
+
+
 def front(site):
+    """The first screen: the name, the roles, the volume, and the chapters along the foot of the window."""
     r = site['record']
-    rows = ''.join(f'<a href="#{c["id"]}"><b>{c["id"]}</b>{esc(c["name"])}{ARROW}</a>' for c in r['chapters'])
-    first, last = r['site']['name'].split(' ')
     aliases = ''.join(f'<span class="alias" id="{a}"></span>' for a in WORK_ALIASES)
-    return f'''<section class="front wrap">
-    {aliases}<div><h1>{esc(first)}<br> {esc(last)}</h1><p>{'<br>'.join(told(site, 'front').split(chr(10)))}</p></div>
-    <nav aria-label="Chapters">{rows}</nav>
-  </section>'''
+    roles = ' '.join(f'<span>{esc(x)}</span>' for x in re.split(r'(?<=\.) ', r['site']['roles']))
+    rows = []
+    for c in r['chapters']:
+        wide, d = numeral(c['id'])
+        rows.append(f'<li><a href="#{c["id"]}"><svg class="num" viewBox="0 0 {wide} 1000" aria-hidden="true"><path id="n-{c["id"]}" d="{d}"/></svg><span class="visually-hidden">{c["id"]}. </span><span class="named">{esc(c["name"])}</span></a></li>')
+    return f'''<section class="front">
+    {aliases}<h1 tabindex="-1">{esc(r['site']['name'])}</h1>
+    <p class="roles">{roles}</p>
+    <p class="vol">Vol. {roman(r['edition']['n'])}</p>
+    <p class="rest"><a href="#foot">About this site</a></p>
+  </section>
+  <nav class="numerals" aria-label="Chapters"><ol role="list">{''.join(rows)}</ol></nav>'''
+
+
+STILLS = {'day': '', 'night': '-night', 'usa': '-usa'}      # the scene as it looks from the front, wide and tall, in each look
+
+
+def stage(site):
+    """The place behind the page: a still picture of it, in the HTML, and the canvas the scene is drawn on. The addresses
+    of what the scene fetches (its light) are written here with their stamps, and /v5/home.js reads them."""
+    root = site['root']
+    ask = lambda name: f'/v5/light/{name}?v={stamp(root, f"/v5/light/{name}")}'
+    pictures = []
+    for ground, look in STILLS.items():
+        w, h = webp_size(root / 'v5' / 'light' / f'first-wide{look}.webp')
+        first = 'fetchpriority="high"' if ground == 'day' else 'loading="lazy"'
+        pictures.append(f'<picture class="still {ground}"><source media="(max-aspect-ratio: 1/1)" srcset="{ask(f"first-tall{look}.webp")}">'
+                        f'<img src="{ask(f"first-wide{look}.webp")}" width="{w}" height="{h}" alt="" decoding="async" {first}></picture>')
+    stills = {f'first-{shape}{look}.webp' for look in STILLS.values() for shape in ('wide', 'tall')}
+    light = ' '.join(ask(p.name) for p in sorted((root / 'v5' / 'light').iterdir()) if p.name not in stills)
+    return f'''<div class="stage" aria-hidden="true" data-light="{light}">{''.join(pictures)}<canvas></canvas></div>'''
 
 
 def guidance(site):
@@ -757,11 +822,13 @@ def editions(site):
                  f'<a class="plate" href="{esc(v["href"])}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">{inner}</a>')
         status = 'Current. You are here.' if here else f'Retired with honors{", " + esc(v["retired"]) if v.get("retired") else ""}.'
         link = '' if here else f'<a class="go" href="{esc(v["href"])}" target="_blank" rel="noopener">Open the archive<span aria-hidden="true"> ↗</span></a>'
+        if v.get('was'):
+            link += f'<a class="go" href="{esc(v["was_href"])}" target="_blank" rel="noopener">Open it as first issued<span aria-hidden="true"> ↗</span></a>'
         vols.append(f'''<article class="vol" id="{key}">
         {frame}
         <p class="cap-top lbl"><span>{esc(v['vol'])}</span><span>{esc(v['issued'])}</span></p>
         <h3>{esc(v['name'])}</h3>
-        <p class="say-s">{esc(v['design'][0].upper() + v['design'][1:])}. Designed by {esc(by)}.</p>
+        <p class="say-s">{esc(v['design'][0].upper() + v['design'][1:])}. Designed by {esc(by)}.{' ' + esc(v['was']) if v.get('was') else ''}</p>
         <p class="lbl">{status}</p>
         {link}
       </article>''')
@@ -1088,26 +1155,33 @@ def render_home(site):
     r = site['record']
     ld = json.dumps({'@context': 'https://schema.org', '@type': 'Person', 'name': r['site']['name'], 'url': ORIGIN + '/',
                      'description': r['site']['roles']}, ensure_ascii=False).replace('<', '\\u003c')
+    root = site['root']
     main = f'''{front(site)}
   {chapters(site)}'''
     here = set(anchors(main))
-    # What boot.js needs before the first paint. Every place in a chapter, so an address to one opens that chapter; the
-    # places the front page gave up to the record page, which older pages and the lessons still ask for; and the places
-    # the Astra view also has.
-    inside = ','.join(' '.join([c['id']] + [a for a in anchors(part) if a != c['id'] and not a.endswith(('-h', '-show'))])
+    # What boot.js needs before the first paint, and home.js after it. Every place in a chapter, so an address to one opens
+    # that chapter; the places the front page gave up to the record page, which older pages and the lessons still ask for;
+    # and the places the Astra view also has.
+    inside = ','.join(' '.join([c['id']] + [a for a in anchors(part) if a not in (c['id'], c['id'] + '-h')])
                       for c, part in zip(r['chapters'], re.split(r'(?=<section class="chapter)', main)[1:]))
     moved = sorted(set(anchors(record_parts(site))) - here)
     notebook = ['top', 'work', 'writing', 'films'] + [x['id'] for k in ('works', 'papers', 'films') for x in r[k]] + ['world-' + w['slug'] for w in r['worlds']]
     data = f' data-chapters="{inside}" data-moved="{" ".join(moved)}" data-notebook-anchors="{" ".join(notebook)}"'
-    return f'''{head(site, r['site']['title'], told(site, 'description'), '/', data=data)}
+    more = f'\n<link rel="stylesheet" href="/v5/home.css?v={stamp(root, "/v5/home.css")}">' + ''.join(f'\n<script src="{s}?v={stamp(root, s)}" defer></script>' for s in ('/v5/colonnade.js', '/v5/home.js'))
+    lead = '<p class="lead">' + ' '.join(told(site, 'front').split('\n')) + '</p>'
+    return f'''{head(site, r['site']['title'], told(site, 'description'), '/', more=more, data=data)}
 <script type="application/ld+json" id="ld">{ld}</script>
 </head>
 <body>
-<a class="skip" href="#top">Skip to the page</a>
+<a class="skip" href="#{r['chapters'][0]['id']}">Skip to the work</a>
+{stage(site)}
+<a class="me" href="#top">{esc(r['site']['name'])}</a>
 <main id="top">
   {main}
 </main>
-{foot(site)}
+<div class="end" id="foot">
+{foot(site, lead=lead)}
+</div>
 {film_dialog()}
 {palette(index_entries(site))}
 </body>

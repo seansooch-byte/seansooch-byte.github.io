@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- A bare stage for looking at the scene without the page: serve the repository, open /tools/colonnade/stage.html?at=3&work=0&look=dark&bare=1 -->
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Colonnade, the stage</title>
+<style>
+html{--paper:#f6efe3;--ink:#111d29;--ox:#79222c}html.dark{--paper:#111d29;--ink:#f3ecdf;--ox:#c9646d}
+*{box-sizing:border-box;margin:0}body{background:var(--paper);color:var(--ink);height:100vh;overflow:hidden;font:17px/1.45 "Wix Madefor Text","Helvetica Neue",sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;opacity:0}canvas.on{opacity:1}
+#bar{position:fixed;left:0;right:0;bottom:0;height:72px;background:var(--paper);border-top:1px solid var(--ink)}#col{position:fixed;background:var(--paper);padding:52px 36px;font:500 53px/1.05 "Noto Serif Display",Didot,serif;display:none}
+#name{position:fixed;font-family:"Noto Serif Display",Didot,serif;font-weight:500;letter-spacing:-.012em;line-height:1;white-space:nowrap}#name p{font:500 24px/1.4 "Wix Madefor Text","Helvetica Neue",sans-serif;letter-spacing:0;margin-top:12px}
+.bare #bar,.bare #col,.bare #name{display:none!important}
+</style><canvas id="c"></canvas><div id="name">Sean Sooch<p>Medical student. Military officer. Builder.</p></div><div id="col"></div><div id="bar"></div>
+<script src="/v5/colonnade.js"></script>
+<script>
+const q = new URLSearchParams(location.search), at = +(q.get('at') || 0), $ = s => document.querySelector(s), canvas = $('#c'), dark = q.get('look') === 'dark'; document.documentElement.classList.toggle('dark', dark); document.body.classList.toggle('bare', q.has('bare'));
+(async () => {
+  const rec = await (await fetch('/content/record.json')).json(), man = await (await fetch('/plates/manifest.json')).json(), all = new Map([...rec.works, ...rec.papers, ...rec.films].map(w => [w.id, w]));
+  const sheet = w => async () => { await document.fonts.ready; const c = new OffscreenCanvas(1440, 900), x = c.getContext('2d'); x.fillStyle = '#fbf7ef'; x.fillRect(0, 0, 1440, 900); x.fillStyle = '#111d29'; x.font = '500 170px "Noto Serif Display", Didot, serif'; let y = 220, l = ''; for (const p of (w.name || w.title || w.id).split(' ')) { if (x.measureText(l + ' ' + p).width > 1240) { x.fillText(l, 92, y); y += 175; l = p; } else l = (l + ' ' + p).trim(); } x.fillText(l, 92, y); return createImageBitmap(c); };
+  const works = rec.chapters.map(c => c.rooms.map(r => { const id = r.of || r.id || r, w = all.get(id) || r; return man[id] ? { id, small: `/plates/${id}-720.webp`, big: `/plates/${id}.webp` } : w.poster ? { id, small: w.poster, big: null } : { id, small: sheet(w), big: null }; }));
+  const assets = Object.fromEntries(['light', 'day-atlas', 'day-sun', 'day-sky', 'night-atlas', 'night-sun', 'night-sky'].map(n => [n, `/v5/light/${n}.${n === 'light' ? 'json' : 'webp'}?t=${Date.now()}`]));
+  const W = innerWidth, HH = innerHeight, tall = W < 1000 || W <= HH, u = Math.min(W / 1440, HH / 900), box = tall ? { x: 0, y: HH * .5, width: W, height: HH } : { x: W / 2 + 262 * u, y: 0, width: W / 2 - 262 * u, height: HH };
+  if (tall) $('#bar').style.height = '62px'; Object.assign($('#name').style, tall ? { left: '20px', top: '14px', fontSize: Math.min(W * .285, HH * .132) + 'px', whiteSpace: 'normal', width: 'min-content', lineHeight: .93 } : { left: W / 2 - 720 * u + 584 * u + 'px', top: (HH - 900 * u) / 2 + 44 * u + 'px', fontSize: 152 * u + 'px' }); if (tall) { $('#name p').style.fontSize = '17px'; $('#name p').style.width = '150px'; }
+  Object.assign(window, { stageAssets: assets, stageWorks: works }); const place = window.place = await Colonnade.open({ canvas, assets, works, look: q.get('look') || 'light', reduce: false, onFrame: (c, still, busy) => { window.cam = c; window.frames = (window.frames || 0) + 1; } });
+  window.go = async (i, w = 0, now) => { window.at = i; Object.assign($('#col').style, i ? { display: 'block', left: box.x + 'px', top: box.y + 'px', width: box.width + 'px', height: box.height + 'px' } : { display: 'none' }); $('#name').style.display = i ? 'none' : ''; $('#col').textContent = i ? rec.chapters[i - 1].name : ''; const v = place.view(i, i ? box : undefined); place[now ? 'jump' : 'walk'](v); place.paint(i ? i - 1 : null); return i ? place.show(i - 1, w) : place.home(); };
+  window.settled = () => new Promise(r => { const f = () => place.done ? r(true) : setTimeout(f, 60); f(); });
+  window.works = works; window.box = box; await place.home(); place.size(W, HH); await go(at, +(q.get('work') || 0), true); if (q.has('paint')) place.paint(+q.get('paint')); await settled(); document.title = 'ready';
+})().catch(e => { console.error(e.stack || e); document.title = 'failed'; });
+</script></html>

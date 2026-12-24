@@ -49,10 +49,10 @@ https://:version.:project.pages.dev/*
 /lab/*
   Cache-Control: no-cache
 
-# The stone every page stands on, and the faces of Vol. 04, which the Astra view still wears. Each is asked for by a
-# hash of its bytes (the stone in /v5/site.css as ?v=, a face in its own name), so a changed file is a new address and
+# The light of the front page's colonnade, and the faces of Vol. 04, which the Astra view still wears. Each is asked for
+# by a hash of its bytes (the light in the page as ?v=, a face in its own name), so a changed file is a new address and
 # a browser may keep these for a year.
-/v5/stone/*
+/v5/light/*
   Cache-Control: public, max-age=31536000, immutable
 
 /v4/fonts/*

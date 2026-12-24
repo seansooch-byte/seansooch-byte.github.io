@@ -1,12 +1,7 @@
-// seansooch.dev, Vol. 05 "Travertine". Behaviour for every edition page; the pages are written by tools/build.py.
+// seansooch.dev, Vol. 05 "Colonnade". Behaviour for every edition page; the pages are written by tools/build.py. The walk
+// through the front page is /v5/home.js.
 //
 // Expected behaviour:
-//   - Chapters: the front page shows its index or one chapter, whichever the address names, and Back goes back. The page
-//     starts at its top, the title follows, and the chapter's heading takes the focus. Where the browser can, the numeral
-//     pressed in the index becomes the one the chapter opens with (not for a reader who asked for less motion).
-//   - Rooms: in a wide window one room is always open, its picture at the left of the list. In a narrow one a room opens
-//     under its own line, the line stays under the finger, and pressing it again closes it. The address follows without
-//     filling the history, so an open room can be copied, kept and sent. The up and down arrows move along a list.
 //   - Asking: on the record page each address in #probes is asked once from this tab (an opaque fetch with no cookies
 //     and no referrer, stopped as soon as the host answers, so no page is downloaded). A host that has to wake reads
 //     "waking" after four seconds and gets ninety; the rest get twenty. "Ask them all again" repeats it.
@@ -15,12 +10,13 @@
 //   - Thirty days: where a page carries #status, the status Worker's JSON fills the /status/ page (a mark a day for each
 //     address, full height when every check answered) and the record's 30-day column. If it does not answer, nothing
 //     else is held up.
-//   - Films open in a dialog and stop when it closes.
+//   - Films open in a dialog and stop when it closes. Each is a link to its own file, so without scripts, without the
+//     dialog, or asked for in a new tab, it opens as a file.
 //   - Index: "/" opens it anywhere outside a text field; typing filters every entry by title and keyword; arrows
 //     move, Enter opens, Escape closes. No lesson is typed into its data: the first time it opens it reads the
 //     Lab's ledger, so a lesson shipped after the page was built is found on every page.
-//   - The Lab: the number of lessons in its room on the front page, and the lessons in the record's printed index, are
-//     read from the same ledger. An entry that is not a lesson (a slug that is not plain words, a day that does not
+//   - The Lab: the number of lessons beside it on the front page, and the lessons in the record's printed index, are read
+//     from the same ledger. An entry that is not a lesson (a slug that is not plain words, a day that does not
 //     exist, a title that is not text) is left out, and a title is only ever set as text.
 //   - AMA guidance: two tabs, the framework open first and the timeline beside it. Arrows move between them;
 //     a link to #guidance-timeline (or #guidance-framework) opens that tab. Without scripts both panels show.
@@ -33,12 +29,16 @@
   var store = function (k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* not kept */ } };
   var SVG = 'http://www.w3.org/2000/svg';
 
-  // The other view of the same page, at the place the reader is on.
-  function syncViews() {
-    $$('.foot a[data-edition=astra]').forEach(function (a) { a.href = (location.pathname.indexOf('/record/') === 0 ? '/astra/record/' : '/astra/') + (location.pathname === '/' || location.pathname.indexOf('/record/') === 0 ? location.hash : ''); });
-  }
-  syncViews();
-  addEventListener('hashchange', syncViews);
+  // The other view of the same page, at the place the reader is on when they ask for it. The foot and the front of this
+  // page are places the other does not have.
+  $$('.foot a[data-edition=astra]').forEach(function (a) {
+    ['pointerenter', 'focus', 'click'].forEach(function (near) {
+      a.addEventListener(near, function () {
+        var record = location.pathname.indexOf('/record/') === 0, has = (root.getAttribute('data-notebook-anchors') || '').split(' ');
+        a.href = record ? '/astra/record/' + location.hash : '/astra/' + (has.indexOf(location.hash.slice(1)) > -1 ? location.hash : '');
+      });
+    });
+  });
 
   /* ---------- telling and theme ---------- */
   function drawVoice() {
@@ -129,7 +129,9 @@
   }
   $$('[data-ask]').forEach(function (b) { b.addEventListener('click', askAll); });
   if (probes.length) {
-    if (doc.readyState === 'complete') askAll(); else addEventListener('load', askAll);
+    // The page's own files come first, so the answers are timed fairly. A host that is silent (the faces') is not waited for.
+    var begun = false, begin = function () { if (!begun) { begun = true; askAll(); } };
+    if (doc.readyState === 'complete') begin(); else { addEventListener('load', begin); setTimeout(begin, 3000); }
   }
 
   /* ---------- thirty days of answers ---------- */
@@ -222,81 +224,14 @@
       .catch(statusFailed);
   }
 
-  /* ---------- the index, its chapters and their rooms ---------- */
-  var chapters = (root.getAttribute('data-chapters') || '').split(',').map(function (c) { return c.split(' '); });
-  var moved = (root.getAttribute('data-moved') || '').split(' ');
-  var narrow = matchMedia('(max-width:800px)'), still = matchMedia('(prefers-reduced-motion:reduce)'), name = doc.title;
-
-  function named() { try { return decodeURIComponent(location.hash.slice(1)); } catch (e) { return ''; /* not an address this page made */ } }
-  // The room whose line, or whose place, an address names.
-  function roomOf(id) { var el = id && doc.getElementById(id); return el && el.parentNode.classList.contains('rooms') ? el : null; }
-  function openRoom(li, on) {
-    $$('.rooms > li', li.closest('.chapter')).forEach(function (other) {
-      var is = other === li && on;
-      other.classList.toggle('is-on', is);
-      $('.room', other).setAttribute('aria-expanded', String(is));
-    });
-    if (li.id === 'lab') countLessons();
-  }
-  // Whatever the address names: the index, a chapter, or a chapter with one of its rooms open.
-  function go(first) {
-    var id = named(), li = roomOf(id);
-    // An anchor the home page gave up to the record page (boot.js sends a fresh load on; this catches a hash changed here).
-    if (id && moved.indexOf(id) > -1) { location.replace('/record/#' + id); return; }
-    var holds = chapters.filter(function (c) { return id && c.indexOf(id) > -1; })[0], to = holds ? holds[0] : 'top', from = root.getAttribute('data-at');
-    var numeral = function (at, chapter) { return at === 'top' ? $('.front nav a[href="#' + chapter + '"] b') : $('#' + at + ' h2 i'); };
-    var draw = function () {
-      root.setAttribute('data-at', to);
-      if (li) openRoom(li, true);
-      doc.title = to === 'top' ? name : 'Sean Sooch · ' + $('#' + to).getAttribute('data-name');
-    };
-    var land = function () {
-      if (li && narrow.matches) li.scrollIntoView(); else scrollTo(0, 0);
-      if (!first) (to === 'top' ? $('.front nav a[href="#' + from + '"]') || $('.front nav a') : li && !narrow.matches ? $('.room', li) : $('#' + to + ' h2')).focus({ preventScroll: true });
-    };
-    if (first || from === to || still.matches || !doc.startViewTransition) { draw(); if (!first || li) land(); return; }
-    var pair = from === 'top' || to === 'top' ? [numeral(from, to), numeral(to, from)] : [];
-    if (pair[0]) pair[0].style.viewTransitionName = 'numeral';
-    var turn = doc.startViewTransition(function () {
-      draw();
-      land();
-      if (pair[0]) { pair[0].style.viewTransitionName = ''; pair[1].style.viewTransitionName = 'numeral'; }
-    });
-    turn.ready.catch(function () { /* a reader who turns the page again before it has turned skips the motion, not the page */ });
-    turn.finished.finally(function () { if (pair[1]) pair[1].style.viewTransitionName = ''; });
-  }
-  if (root.hasAttribute('data-chapters')) {
-    history.scrollRestoration = 'manual';
-    addEventListener('hashchange', function () { go(false); });
-    $$('.room').forEach(function (line) {
-      var li = line.parentNode, picture = $('.shot img', li);
-      line.addEventListener('click', function (e) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        var was = line.getBoundingClientRect().top;
-        openRoom(li, !(narrow.matches && li.classList.contains('is-on')));
-        // A room above that closes would carry this line away from the finger that pressed it.
-        if (narrow.matches) scrollBy(0, line.getBoundingClientRect().top - was);
-        history.replaceState(null, '', '#' + li.id);
-        syncViews();
-      });
-      // The picture is asked for when a reader comes near its line, so it is there when they choose it.
-      ['pointerenter', 'focus'].forEach(function (near) { line.addEventListener(near, function () { if (picture) picture.loading = 'eager'; }, { once: true }); });
-    });
-    $$('.rooms, .front nav').forEach(function (list) {
-      list.addEventListener('keydown', function (e) {
-        var step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0, lines = $$('.room, .front nav > a').filter(function (a) { return list.contains(a); }), i = lines.indexOf(doc.activeElement);
-        if (step && i > -1 && lines[i + step]) { e.preventDefault(); lines[i + step].focus(); }
-      });
-    });
-  }
-
   /* ---------- films ---------- */
   var film = $('#film-dialog');
   if (film && film.showModal) {
     var video = $('video', film);
     $$('[data-film]').forEach(function (b) {
-      b.addEventListener('click', function () {
+      b.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
         $('#film-title', film).textContent = b.getAttribute('data-title') || '';
         if (b.getAttribute('data-poster')) video.poster = b.getAttribute('data-poster'); else video.removeAttribute('poster');
         video.src = b.getAttribute('data-film');
@@ -308,9 +243,6 @@
     film.addEventListener('close', function () { video.pause(); video.removeAttribute('src'); video.load(); });
     film.addEventListener('click', function (e) { if (e.target === film) film.close(); });
     $$('[data-film-close]', film).forEach(function (b) { b.addEventListener('click', function () { film.close(); }); });
-  } else {
-    // No dialog element: a film opens as a file.
-    $$('[data-film]').forEach(function (b) { b.addEventListener('click', function () { location.href = b.getAttribute('data-film'); }); });
   }
 
   /* ---------- the Lab's ledger ---------- */
@@ -347,6 +279,8 @@
   try { entries = JSON.parse(($('script#index-data') || {}).textContent || '[]'); } catch (e) { entries = []; }
   if (palette && palette.showModal && entries.length) {
     var q = $('#palette-q'), list = $('#palette-list'), at = 0, shown = [], asked = false;
+    var way = palette.appendChild(doc.createElement('a'));      // never seen: the link an entry is followed by
+    way.hidden = true;
     var draw = function () {
       var terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
       shown = entries.filter(function (e) {
@@ -371,8 +305,11 @@
     };
     var open = function (e) {
       palette.close();
-      // An entry leads to a place on this page or to a path on this site, and nowhere else.
-      if (/^#[\w-]+$/.test(e.h)) { location.hash = e.h; } else if (/^\/(?![\/\\])[^\\\s]*$/.test(e.h)) location.href = e.h;
+      // An entry leads to a place on this page or to a path on this site, and nowhere else. It is followed as a link is,
+      // so the front page walks to its own places instead of jumping.
+      if (!/^#[\w-]+$/.test(e.h) && !/^\/(?![\/\\])[^\\\s]*$/.test(e.h)) return;
+      way.href = e.h;
+      way.click();
     };
     var openPalette = function () {
       if (palette.open) return;
@@ -413,7 +350,8 @@
   }
 
   /* ---------- the lessons, from the ledger ---------- */
-  // The Lab's room says how many there are, the first time it is opened.
+  // The Lab's place on the front page says how many there are, the first time it is opened, or at once where every work is
+  // open.
   var count = $('[data-lessons]');
   function countLessons() {
     if (!count || !count.hidden) return;
@@ -425,6 +363,10 @@
       count.append(li);
       count.hidden = false;
     });
+  }
+  if (count) {
+    count.closest('.work').addEventListener('open', countLessons);
+    if (!root.classList.contains('place')) countLessons();
   }
   // The record's printed index: every lesson under its letter, in its alphabetical place.
   var printed = $('.ix-cols');
@@ -476,5 +418,4 @@
   }
   window.addEventListener('hashchange', tabFromHash);
   tabFromHash();
-  if (root.hasAttribute('data-chapters')) go(true);      // last, when everything a room may ask for is ready
 })();

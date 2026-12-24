@@ -1,0 +1,257 @@
+/* The front page of seansooch.dev, Vol. 05 "Colonnade". Loaded after /v5/site.css, which holds the colours, the faces and
+   the parts every page shares. Designed by Claude Opus 5.6, December 2026.
+
+   Seven numerals stand in a place, and a work stands on a panel before each. The page is that place, and each chapter is
+   a column of paper beside it. /v5/colonnade.js draws it, /v5/home.js walks it, tools/build.py writes the page.
+
+   Two pages in one sheet. First the page as it reads: a still picture, then every chapter with every work and its
+   picture. It is whole by itself, for a reader without scripts or whose browser cannot draw the scene. Then, under
+   .place (boot.js sets it where the scene can be drawn), the same page as a walk. Nothing is hidden outside .place. */
+
+:root{--u:min(100vw / 1440,100svh / 900);--x0:calc(50vw - 720 * var(--u));--y0:calc((100svh - 900 * var(--u)) * .5);--nav:72px;--e:max(1px,var(--u));--cut:0px}
+/* --u is a unit of the picture; --e is a pixel of the text beside it, which grows with the picture and never shrinks */
+html{scroll-padding:0}
+:is(.page,.end) :is(.work,a,button,summary){scroll-margin-bottom:calc(var(--nav) + 8px)}      /* what the keys reach is brought clear of the bar */
+.num{display:block;fill:currentColor}
+.way{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7}
+.way.is-play{fill:currentColor;stroke:none}
+
+/* ---------- the place, as a picture ---------- */
+.stage{position:absolute;inset:0 0 auto;height:100svh;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.stage canvas.on{opacity:1;transition:opacity .5s}      /* it comes softly, and goes at once: the words on it have changed their ink */
+.stage.is-over{cursor:pointer}
+.still img{position:absolute;max-width:none;width:calc(2240 * var(--u));left:calc(var(--x0) - 400 * var(--u));top:calc(var(--y0) - 200 * var(--u))}
+.still:not(.day),[data-theme=dark] .still:not(.night),[data-theme=usa] .still:not(.usa){display:none}
+[data-theme=dark] .still.night,[data-theme=usa] .still.usa{display:block}
+
+/* ---------- the front ---------- */
+main{position:relative}
+.front{position:relative;height:100svh}
+.front > :where(:not(.alias)){position:absolute;left:calc(var(--x0) + 584 * var(--u));white-space:nowrap}
+.front > h1{top:calc(var(--y0) + 44 * var(--u));margin-left:-.035em;font:500 calc(152 * var(--u))/1 var(--name);letter-spacing:-.012em;word-spacing:-.02em}
+.front h1:focus,.chapter h2:focus{outline:0}
+.front :is(.roles,.vol){top:calc(var(--y0) + 218 * var(--u));font-size:max(17px,calc(24 * var(--u)));font-weight:500;line-height:1.45;letter-spacing:-.005em}
+.front :is(.vol,.rest){left:auto;right:calc(var(--x0) + 61 * var(--u))}
+.vol{color:var(--mark)}
+.front .rest{top:calc(var(--y0) + 218 * var(--u) + max(17px,24 * var(--u)) * 1.45);font-size:calc(17 * var(--e))}
+.rest a{display:block;margin-top:-1px;padding:10px 0}
+.me{display:none}
+
+/* ---------- the chapters, along the foot of the window ---------- */
+.numerals{position:fixed;z-index:4;inset:auto 0 0;height:var(--nav);padding:0 max(16px,calc(var(--x0) + 56 * var(--u)));background:var(--ground);border-top:1px solid var(--hard)}
+.numerals ol{display:flex;justify-content:space-between;height:100%}
+.numerals a{position:relative;display:flex;align-items:center;gap:12px;height:100%;padding:0 calc(12 * var(--u));font-size:17px;font-weight:500;white-space:nowrap;text-decoration:none}
+.numerals li:first-child a{padding-left:calc(16 * var(--u))}
+.numerals a:hover{color:inherit}
+.numerals .num{width:auto;height:22px;color:var(--mark)}
+.numerals a::before{content:"";position:absolute;inset:-1px 0 auto;height:4px;background:var(--mark);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.numerals a:is(.is-near,[aria-current])::before{transform:none}
+@media (hover:hover){.numerals a:hover::before{transform:none}}
+.numerals a:focus-visible{outline-offset:-6px}
+
+/* ---------- a chapter, as it reads ---------- */
+.chapter{position:relative;background:var(--ground);border-top:1px solid var(--hard);padding:clamp(40px,6vw,84px) 0}
+.chapter h2{display:flex;align-items:center;gap:.36em;margin-left:-.03em;font:500 clamp(40px,5vw,68px)/1.05 var(--name);letter-spacing:-.012em}
+.chapter h2 .num{height:.78em;color:var(--mark)}
+.note{margin-top:10px;font-size:16px;color:var(--soft);text-wrap:balance}
+.back{display:none}
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:56px 40px;margin-top:36px}
+.shot{display:block;width:100%;margin-bottom:16px;padding:0;border:2px solid var(--hard);background:var(--mount);color:inherit;text-decoration:none;cursor:pointer}
+.shot:hover{color:inherit}
+.shot img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.sheet{display:grid;align-content:space-between;gap:1em;aspect-ratio:16/10;padding:7%;font:500 clamp(26px,2.7vw,40px)/1.04 var(--name);letter-spacing:-.012em}
+.sheet small{font:16px/1.4 var(--text);letter-spacing:0;color:var(--soft)}
+.name{display:block;text-decoration:none}
+.name h3{font-size:18px;font-weight:600;line-height:1.25;letter-spacing:-.008em}
+.do{display:block;font-size:16px;line-height:1.35;color:var(--soft)}
+.line{margin-top:8px;line-height:1.42}
+.line .soft{font-size:inherit}
+.open{display:inline-flex;align-items:center;gap:9px;margin-top:16px}
+.short{display:none}
+.about > *{margin-top:16px}
+.figures{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:16px;color:var(--soft)}
+.figures b{margin-right:3px;font:500 30px/1.15 var(--name);letter-spacing:-.01em;color:var(--ink)}
+.also{display:flex;flex-wrap:wrap;gap:4px 26px}
+.also a{padding:5px 0}
+.more{font-size:16px}
+.more .say{margin-top:10px}
+.more .soft{margin-top:10px}
+.before{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 16px;margin-top:18px}
+.before img{width:100%;border:1px solid var(--rule)}
+.before figcaption{margin-top:6px}
+.points{display:grid;gap:12px;margin-top:16px}
+.points b{display:block}
+.end{position:relative;background:var(--ground);border-top:1px solid var(--hard);padding-bottom:var(--nav)}
+.lead{margin-bottom:12px;font-size:19px;font-weight:500;line-height:1.4}
+
+/* ==================== the walk: the scene is the page, and a chapter is a column beside it ==================== */
+.place{scroll-snap-type:y mandatory;scrollbar-width:none}
+.place::-webkit-scrollbar{display:none}
+.place .stage{position:fixed;height:100lvh}      /* a phone's own bar comes and goes: the picture reaches under it */
+.place main{z-index:2;pointer-events:none}
+.place :is(.front,.me,.back) a,.place :is(.page,.numerals,.end,.me){pointer-events:auto}
+.place .front,.place .chapter{scroll-snap-align:start}
+.place .me{position:fixed;z-index:0;display:block;left:calc(max(24px,3.9vw) - 12px);top:calc(34 * var(--u));padding:6px 12px;font:500 28px/32px var(--name);letter-spacing:-.005em;text-decoration:none;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.place:not([data-at=top]) .me{opacity:1;visibility:visible}
+.place:not([data-at=top]) .still{visibility:hidden}
+.press{position:fixed;z-index:1}
+
+.place .chapter{display:flex;justify-content:flex-end;min-height:100svh;padding:0;border:0;background:none;scroll-snap-stop:always}
+.place .page{display:flex;flex-direction:column;width:max(calc(50vw - 262 * var(--u)),calc(var(--x0) + 92 * var(--u) + 340px));margin:0;padding:calc(52 * var(--u)) max(24px,calc(var(--x0) + 56 * var(--u))) calc(var(--nav) + 20px) calc(36 * var(--u));background:var(--ground)}
+.place .chapter h2{display:block;font-size:max(34px,calc(53 * var(--u)))}
+.place .chapter h2 .num,.place .shot,.place .more summary{display:none}
+.place .works{position:relative;display:block;margin-top:calc(26 * var(--u));border-top:1px solid var(--hard);padding-bottom:104px}
+.place .work{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;border-bottom:1px solid var(--rule)}
+.place .name{align-content:center;min-height:48px;padding:calc(8 * var(--u)) 0 calc(9 * var(--u))}
+.place .open{grid-area:1/2;align-self:stretch;margin:0;padding:0 0 0 12px;gap:6px;background:none;color:var(--soft);font-size:16px;transition:none}
+.place .open:hover{background:none;color:var(--mark)}
+.place .short{display:inline}
+.place .full,.place .about{display:none}
+.place .line{position:absolute;inset:auto 0 0;height:88px;margin:0;font-size:18px;text-wrap:balance;visibility:hidden}
+.place .is-on .line{visibility:visible}
+.place .is-on :is(h3,.open){color:var(--mark)}
+.place .is-on .open > span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+
+/* in a window larger than the one the page was drawn for, the words grow with the picture */
+@media (min-width:1441px) and (min-height:901px){
+  :root{--nav:calc(72 * var(--e))}
+  .numerals a{font-size:calc(17 * var(--e))}
+  .numerals .num{height:calc(22 * var(--e))}
+  .place .me{font-size:calc(28 * var(--e));line-height:calc(32 * var(--e))}
+  .place .page{padding-bottom:calc(92 * var(--e));font-size:calc(17 * var(--e))}
+  .place .works{padding-bottom:calc(104 * var(--e))}
+  .place .page :is(h3,.line){font-size:calc(18 * var(--e))}
+  .place .page :is(.do,.open,.note,.figures,.more,.soft){font-size:calc(16 * var(--e))}
+  .place .page .figures b{font-size:calc(30 * var(--e))}
+  .place .page .way{width:calc(14 * var(--e));height:calc(14 * var(--e))}
+  .place .line{height:calc(88 * var(--e))}
+}
+
+/* a chapter of few works says each one's sentence in its place */
+.place .is-few{padding-bottom:0}
+.place .is-few .name{padding:calc(18 * var(--u)) 0 0}
+.place .page .is-few h3{font:500 max(24px,calc(28 * var(--u)))/1.15 var(--name);letter-spacing:-.008em}
+.place .is-few .do{margin-top:3px}
+.place .is-few .open{align-self:start;min-height:44px;margin-top:calc(12 * var(--u))}
+.place .is-few .line{position:static;grid-column:1/-1;height:auto;padding:10px 0 calc(20 * var(--u));font-size:calc(17 * var(--e));visibility:visible}
+
+/* a work, on the column by itself */
+.place .is-turned h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.place .is-turned .back{display:flex;align-items:center;gap:10px;width:fit-content;min-height:44px;margin:-10px 0 calc(16 * var(--u));font-weight:500;color:var(--soft);text-decoration:none}
+.place .is-turned .back:hover{color:var(--mark)}
+.place .is-turned .note{order:1;margin-top:22px}
+.place .is-turned .works{margin:0;border:0;padding:0}
+.place .is-turned .work{display:none}
+.place .is-turned .work.is-open{display:block;border:0}
+.place .is-open .name{min-height:0;padding:0;cursor:default}
+.place .page.is-turned .is-open h3{margin-left:-.03em;font:500 max(32px,calc(46 * var(--u)))/1.05 var(--name);letter-spacing:-.012em;color:var(--ink);text-wrap:balance}
+.place .page .is-open .do{margin-top:10px;font-size:calc(18 * var(--e))}
+.place .is-open .line{position:static;height:auto;margin-top:18px;padding:0;font-size:calc(18 * var(--e));visibility:visible}
+.place .is-open .open{display:inline-flex;min-height:48px;margin-top:20px;padding:12px 18px;gap:9px;background:var(--press);color:var(--on);font-size:calc(17 * var(--e))}
+.place .is-open .open:hover{background:var(--turn);color:var(--on)}
+.place .is-open .open > span{text-decoration:none}
+.place .is-open .short{display:none}
+.place .is-open .full{display:inline}
+.place .is-open .about{display:block}
+.place .end{z-index:1;scroll-snap-align:end}
+.place .end :is(.foot,.posted){width:auto;margin-inline:max(24px,calc(var(--x0) + 56 * var(--u)))}
+
+@media (prefers-reduced-motion:no-preference){
+  .place .is-new{animation:arrive .4s ease-out}
+  @keyframes arrive{from{opacity:0}}
+}
+
+/* a lower window: the same column, closer */
+@media (min-width:700px) and (min-aspect-ratio:1/1) and (max-height:880px){
+  .place .page{padding-top:22px}
+  .place .works{margin-top:12px;padding-bottom:72px}
+  .place .name{min-height:44px;padding:3px 0}
+  .place .line{height:58px;font-size:17px;line-height:1.35}
+  .place .is-turned .back{margin:0 0 6px}
+  .place .is-few .name{padding:9px 0 0}
+  .place .is-few .open{margin-top:3px}
+  .place .is-few .line{padding:4px 0 9px;font-size:16px}
+}
+/* the lowest that still holds a whole chapter: a line of the list is a name, and what the work is waits until it is opened */
+@media (min-width:1000px) and (min-aspect-ratio:1/1) and (max-height:700px){
+  :root{--nav:62px}
+  .place .page{padding-top:12px;padding-bottom:calc(var(--nav) + 2px)}
+  .place .note{margin-top:4px}
+  .place .works{margin-top:8px;padding-bottom:66px}
+  .place .line{height:63px;font-size:16px;line-height:1.3}
+  .place .works:not(.is-few) .work:not(.is-open) .do{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .place .is-few .name{padding-top:6px}
+  .place .page .is-few h3{font-size:21px}
+  .place .is-few .do{margin-top:0}
+  .place .is-few .open{margin-top:0}
+  .place .is-few .line{padding:1px 0 5px;line-height:1.3}
+}
+@media (max-height:599px){.place{scroll-snap-type:none}}
+
+/* a narrow window: the chapters stand closer, and on a phone the numerals stand without their names */
+@media (max-width:999px),(max-aspect-ratio:1/1){:root{--nav:62px}.numerals .num{height:20px}}
+@media (max-width:999px){
+  .numerals{padding:0 12px}
+  .numerals li a,.numerals li:first-child a{gap:8px;padding:0;font-size:16px}
+}
+@media (max-width:767px){
+  .numerals{padding:0 6px}
+  .numerals li{flex:1}
+  .numerals li a{justify-content:center}
+  .numerals .named{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (max-width:999px) and (min-aspect-ratio:1/1){
+  .place .page{width:max(44vw,330px);padding:18px 20px calc(var(--nav) + 20px)}
+  .place .me{left:8px;top:2px;font-size:20px}
+}
+
+/* a tall window: the first picture is drawn for a tall frame, under a name on two lines that never comes down to the head
+   of the first numeral */
+@media (max-aspect-ratio:1/1){
+  :root{--u:calc(100svh / 1400);--x0:calc(20px - 40 * var(--u));--y0:calc(100svh - 62px - 832 * var(--u));--n:min(28.5vw,13.2svh,max(40px,28.6svh - 100px))}
+  .still img{width:calc(1200 * var(--u));left:calc(var(--x0) - 40 * var(--u));top:calc(var(--y0) + 100 * var(--u))}
+  .front > :where(:not(.alias)){left:20px}
+  .front > h1{top:14px;width:min-content;font-size:var(--n);line-height:.93;white-space:normal}
+  .front :is(.roles,.vol){top:calc(1.86 * var(--n) + 30px);font-size:17px}
+  .front :is(.vol,.rest){left:auto;right:20px}
+  .front .rest{top:calc(1.86 * var(--n) + 30px + 1.45 * 17px)}
+  .roles span{display:block}
+}
+
+/* a small or a low window that is wider than tall: the roles need their whole line, so the volume stands on the next one */
+@media (max-width:699px) and (min-aspect-ratio:1/1),(max-height:430px) and (min-aspect-ratio:1/1){.front .vol{right:calc(var(--x0) + 61 * var(--u) + 130px);top:calc(var(--y0) + 218 * var(--u) + 17px * 1.45 + 9px)}}
+
+/* a tall or a small window: the picture above, its chapter's list below it */
+@media (max-width:699px),(max-aspect-ratio:1/1){
+  .place{--cut:50svh;scroll-snap-type:none;scroll-padding-top:var(--cut)}
+  .place .stage{z-index:2;transition:clip-path .7s cubic-bezier(.3,.1,.2,1);clip-path:inset(0)}
+  .place:not([data-at=top]) .stage{clip-path:inset(0 0 calc(100% - var(--cut)) 0)}
+  .place main{z-index:auto}
+  .press{z-index:2}
+  .place .front{z-index:3}
+  .place .me{z-index:3;left:auto;right:8px;top:0;font-size:20px}      /* over the open sky, right of the numeral */
+  .place .chapter{display:block;min-height:0;z-index:1}
+  .place .page{width:auto;padding:22px 20px 34px}
+  .place .end{z-index:3}
+  .place .chapter:last-child .page{min-height:calc(100svh - var(--cut) - var(--nav))}
+  .place .chapter h2{font-size:44px}
+  .place :is(.works,.is-few){margin-top:16px;padding:0}
+  .place .works:not(.is-few) .name,.place .is-few .name{min-height:0;padding:14px 0 0}
+  .place .works .open{align-self:start;min-height:44px;margin-top:8px}
+  .place .works .line{position:static;grid-column:1/-1;height:auto;padding:6px 0 16px;font-size:16px;line-height:1.42;color:var(--soft);visibility:visible}
+  .place .works h3{font-size:18px}
+  .place .page .is-few h3{font-size:24px}
+  .place .do{color:var(--ink)}
+  .place .is-turned .work.is-open .name{padding:0}
+  .place .page.is-turned .is-open h3{font-size:36px}
+  .place .is-turned .is-open .line{padding:0;font-size:18px;color:var(--ink)}
+  .place .is-turned .is-open .open{margin-top:18px}
+  .place .is-turned .back{margin:-12px 0 6px}
+}
+/* no room for a picture above a list (a small window, enlarged): the list has the window */
+@media (max-width:699px) and (max-height:479px),(max-aspect-ratio:1/1) and (max-height:479px){.place{--cut:0px}}
+
+@media (prefers-reduced-motion:reduce){.numerals a::before,.stage,.stage canvas,.place .me{transition:none!important}}
+@media (forced-colors:active){.num{fill:CanvasText}.place .is-on{outline:2px solid Highlight}.numerals a[aria-current]::before{background:Highlight}}
+@media print{.stage,.numerals,.place .me{display:none!important}.front{height:auto;min-height:12em}.place .chapter{display:block;min-height:0}}
