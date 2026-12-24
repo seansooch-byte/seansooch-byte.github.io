@@ -33,13 +33,19 @@
   "w": 1440,
   "h": 900,
   "url": "https://anatomy-bench.pages.dev/",
-  "taken": "2026-11-10"
+  "taken": "2026-12-24"
+ },
+ "anatomy-e1": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://anatomy-bench-v1.pages.dev",
+  "taken": "2026-12-24"
  },
  "bowlhq": {
   "w": 1440,
   "h": 900,
   "url": "https://bowl.seansooch.dev/",
-  "taken": "2026-12-16"
+  "taken": "2026-12-24"
  },
  "campus": {
   "w": 1440,
