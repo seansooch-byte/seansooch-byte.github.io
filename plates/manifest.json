@@ -3,7 +3,7 @@
   "w": 1440,
   "h": 900,
   "url": "https://differential-c57.pages.dev/?still=1",
-  "taken": "2026-12-22"
+  "taken": "2026-12-23"
  },
  "agi-e2": {
   "w": 1440,
@@ -22,6 +22,12 @@
   "h": 900,
   "url": "https://agi-tracker-v4.pages.dev",
   "taken": "2026-11-23"
+ },
+ "agi-e5": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://agi-tracker-v5.pages.dev",
+  "taken": "2026-12-23"
  },
  "anatomy": {
   "w": 1440,
@@ -51,12 +57,18 @@
   "w": 1440,
   "h": 900,
   "url": "https://detroit-sports.pages.dev/",
-  "taken": "2026-11-09"
+  "taken": "2026-12-23"
  },
  "detroit-e1": {
   "w": 1440,
   "h": 900,
   "url": "https://detroit-sports-v1.pages.dev",
+  "taken": "2026-11-09"
+ },
+ "detroit-e2": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://detroit-sports-v2.pages.dev",
   "taken": "2026-11-09"
  },
  "edge": {
@@ -75,7 +87,7 @@
   "w": 1440,
   "h": 900,
   "url": "https://seansooch.dev/ekg/",
-  "taken": "2026-11-09"
+  "taken": "2026-12-23"
  },
  "ekg-e1": {
   "w": 1440,
@@ -83,11 +95,17 @@
   "url": "https://ekg-v1.pages.dev",
   "taken": "2026-11-09"
  },
+ "ekg-e2": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://ekg-v2.pages.dev",
+  "taken": "2026-12-23"
+ },
  "forge": {
   "w": 1440,
   "h": 900,
   "url": "https://forge-8ce.pages.dev/",
-  "taken": "2026-11-09"
+  "taken": "2026-12-23"
  },
  "forge-e1": {
   "w": 1440,
@@ -95,11 +113,17 @@
   "url": "https://forge-v1.pages.dev",
   "taken": "2026-11-09"
  },
+ "forge-e2": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://forge-v2.pages.dev",
+  "taken": "2026-12-23"
+ },
  "greatbooks": {
   "w": 1440,
   "h": 900,
   "url": "https://great-books.pages.dev/",
-  "taken": "2026-11-09"
+  "taken": "2026-12-23"
  },
  "greatbooks-e1": {
   "w": 1440,
@@ -107,11 +131,17 @@
   "url": "https://great-books-v1.pages.dev",
   "taken": "2026-11-09"
  },
+ "greatbooks-e2": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://great-books-v2.pages.dev",
+  "taken": "2026-12-23"
+ },
  "handoff": {
   "w": 1440,
   "h": 900,
   "url": "https://patient-handoff-tracker.onrender.com/",
-  "taken": "2026-11-09"
+  "taken": "2026-12-23"
  },
  "handoff-e1": {
   "w": 1440,
@@ -119,17 +149,23 @@
   "url": "https://handoff-tracker-v1.pages.dev",
   "taken": "2026-11-09"
  },
+ "handoff-e2": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://handoff-tracker-v2.pages.dev",
+  "taken": "2026-12-23"
+ },
  "lab": {
   "w": 1440,
   "h": 900,
-  "url": "http://localhost:8105/lab/pressure-volume-loop/#step-9",
-  "taken": "2026-12-22"
+  "url": "https://seansooch.dev/lab/",
+  "taken": "2026-12-23"
  },
  "masters": {
   "w": 1440,
   "h": 900,
   "url": "https://masters-2026.pages.dev/",
-  "taken": "2026-11-09"
+  "taken": "2026-12-23"
  },
  "masters-e1": {
   "w": 1440,
@@ -137,17 +173,29 @@
   "url": "https://masters-2026-v1.pages.dev",
   "taken": "2026-11-09"
  },
+ "masters-e2": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://masters-2026-v2.pages.dev",
+  "taken": "2026-12-23"
+ },
  "microtd": {
   "w": 1440,
   "h": 900,
   "url": "https://micro-td.pages.dev/",
-  "taken": "2026-11-09"
+  "taken": "2026-12-23"
  },
  "microtd-e1": {
   "w": 1440,
   "h": 900,
   "url": "https://micro-td-v1.pages.dev",
   "taken": "2026-11-09"
+ },
+ "microtd-e2": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://micro-td-v2.pages.dev",
+  "taken": "2026-12-23"
  },
  "multipliers": {
   "w": 1440,
@@ -165,7 +213,7 @@
   "w": 1440,
   "h": 900,
   "url": "https://ncaat-bracket-2026.pages.dev/",
-  "taken": "2026-11-09"
+  "taken": "2026-12-23"
  },
  "ncaat-e1": {
   "w": 1440,
@@ -173,11 +221,17 @@
   "url": "https://ncaat-bracket-2026-v1.pages.dev",
   "taken": "2026-11-09"
  },
+ "ncaat-e2": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://ncaat-bracket-2026-v2.pages.dev",
+  "taken": "2026-12-23"
+ },
  "philosophy": {
   "w": 1440,
   "h": 900,
   "url": "https://philosophy-room.pages.dev/",
-  "taken": "2026-11-09"
+  "taken": "2026-12-23"
  },
  "philosophy-e1": {
   "w": 1440,
@@ -185,11 +239,17 @@
   "url": "https://philosophy-room-v1.pages.dev",
   "taken": "2026-11-09"
  },
+ "philosophy-e2": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://philosophy-room-v2.pages.dev",
+  "taken": "2026-12-23"
+ },
  "reading": {
   "w": 1440,
   "h": 900,
   "url": "https://reading-room.pages.dev/",
-  "taken": "2026-11-09"
+  "taken": "2026-12-23"
  },
  "reading-e1": {
   "w": 1440,
@@ -197,11 +257,17 @@
   "url": "https://reading-room-v1.pages.dev",
   "taken": "2026-11-09"
  },
+ "reading-e2": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://reading-room-v2.pages.dev",
+  "taken": "2026-12-23"
+ },
  "sims": {
   "w": 1440,
   "h": 900,
   "url": "https://simulators-4lb.pages.dev/",
-  "taken": "2026-11-09"
+  "taken": "2026-12-23"
  },
  "sims-e1": {
   "w": 1440,
@@ -209,17 +275,23 @@
   "url": "https://simulators-v1.pages.dev",
   "taken": "2026-11-09"
  },
+ "sims-e2": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://simulators-v2.pages.dev",
+  "taken": "2026-12-23"
+ },
  "situation": {
   "w": 1440,
   "h": 900,
   "url": "https://situation.seansooch.dev/",
-  "taken": "2026-11-14"
+  "taken": "2026-12-23"
  },
  "space": {
   "w": 1440,
   "h": 900,
   "url": "https://cic-dashboard.pages.dev/",
-  "taken": "2026-11-09"
+  "taken": "2026-12-23"
  },
  "space-e1": {
   "w": 1440,
@@ -227,11 +299,17 @@
   "url": "https://cic-dashboard-v1.pages.dev",
   "taken": "2026-11-09"
  },
+ "space-e2": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://cic-dashboard-v2.pages.dev",
+  "taken": "2026-12-23"
+ },
  "step2": {
   "w": 1440,
   "h": 900,
   "url": "https://step2-ck.pages.dev/",
-  "taken": "2026-11-09"
+  "taken": "2026-12-23"
  },
  "step2-e1": {
   "w": 1440,
@@ -239,23 +317,35 @@
   "url": "https://step2-ck-v1.pages.dev",
   "taken": "2026-11-09"
  },
+ "step2-e2": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://step2-ck-v2.pages.dev",
+  "taken": "2026-12-23"
+ },
  "tccc": {
   "w": 1440,
   "h": 900,
   "url": "https://seansooch.dev/tccc/",
-  "taken": "2026-12-22"
+  "taken": "2026-12-23"
  },
  "toolkit": {
   "w": 1440,
   "h": 900,
   "url": "https://seansooch.dev/toolkit/",
-  "taken": "2026-11-09"
+  "taken": "2026-12-23"
  },
  "toolkit-e1": {
   "w": 1440,
   "h": 900,
   "url": "https://toolkit-v1.pages.dev/toolkit/",
   "taken": "2026-11-09"
+ },
+ "toolkit-e2": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://field-toolkit-v2.pages.dev/toolkit/",
+  "taken": "2026-12-23"
  },
  "vehiclebench": {
   "w": 1440,
@@ -321,12 +411,18 @@
   "w": 1440,
   "h": 900,
   "url": "https://warrior-ready.pages.dev/",
-  "taken": "2026-11-09"
+  "taken": "2026-12-23"
  },
  "warrior-e1": {
   "w": 1440,
   "h": 900,
   "url": "https://warrior-ready-v1.pages.dev",
   "taken": "2026-11-09"
+ },
+ "warrior-e2": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://warrior-ready-v2.pages.dev",
+  "taken": "2026-12-23"
  }
 }

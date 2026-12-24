@@ -137,8 +137,8 @@
    "plain": "Every time a new class of Claude comes out, I have it redesign this entire site. The old version gets retired and archived, not deleted. Compare any two editions side by side and you can see how much better the models are getting: **taste is harder to fake than a test score**. The last edition set old and new side by side. This one is an index on stone, and it started from a prototype I made."
   },
   "since": {
-   "tech": "What changed since Vol. 04 was issued in November, beyond the design. Open Campus, Vehicle Bench and BowlHQ joined the work. The AGI tracker, Monitoring the Situation and Edge Draft Terminal were each redesigned, and {kept} apps now have an earlier edition kept at its own address. A status page began asking every address around the clock, a section now sets this site against the AMA's guidance on AI, and GPT-6.3 Astra drew a second view of the front page. The lines were recounted from source: {lines} in {files} files, up from {previous_lines} in {previous_files}. What this edition adds is order: {chapters} numbered chapters, and in each one a list on one side and one large picture on the other.",
-   "plain": "Since the last edition: an online college that is still being built, a driving and flying game and a bowl pick'em were added. Three of the apps were redesigned, and their old versions are still online. A status page now checks every app all day long, and a new section measures this site against the AMA's guidance on AI. In this edition, everything sits in {chapters} numbered chapters, and each app has one large picture, one sentence and its main numbers."
+   "tech": "What changed since Vol. 04 was issued in November, beyond the design. Open Campus, Vehicle Bench and BowlHQ joined the work. The AGI tracker, Monitoring the Situation and Edge Draft Terminal were each redesigned; in December Claude Opus 5.6 redesigned most of the others and those first two again, and {kept} apps now have an earlier edition kept at its own address. A status page began asking every address around the clock, a section now sets this site against the AMA's guidance on AI, and GPT-6.3 Astra drew a second view of the front page. The lines were recounted from source: {lines} in {files} files, up from {previous_lines} in {previous_files}. What this edition adds is order: {chapters} numbered chapters, and in each one a list on one side and one large picture on the other.",
+   "plain": "Since the last edition: an online college that is still being built, a driving and flying game and a bowl pick'em were added. Most of the apps were redesigned, and the old versions of {kept} are still online. A status page now checks every app all day long, and a new section measures this site against the AMA's guidance on AI. In this edition, everything sits in {chapters} numbered chapters, and each app has one large picture, one sentence and its main numbers."
   },
   "status_method": {
    "tech": "A Cloudflare Worker on a five-minute cron sends a GET to each address, follows redirects, and counts the address up if a status below 400 arrives within a quarter of a minute (a full minute for a server that has to wake). Unlike the probe in your browser it sees the real status code, so an error page counts as down. Each answer is one row in D1; thirty-five days are kept.",
@@ -175,8 +175,8 @@
    "host": "step2-ck.pages.dev",
    "wake": false,
    "note": null,
-   "tech": "Public study site over seven Anki-derived banks: 12,972 board-style questions and 12,357 guide facts across eight subjects, a UWorld-style test engine with tutor and exam modes, per-system performance, and three drill tools. Built by a chunk, author, review, adversarial-triage pipeline that caught and corrected about 100 factual errors in the commercial source decks during authoring and 90 more in triage.",
-   "plain": "Free practice questions and study guides for the Step 2 CK and COMLEX subjects: nearly 13,000 questions, every one checked against its source card and most read again by an independent reviewer, plus a test mode that works like the commercial question banks.",
+   "tech": "Public study site over seven Anki-derived banks: 12,972 board-style questions and 12,357 guide facts across eight subjects. Every question is one mark on a single field: it fills when you answer it, fades day by day, and is due again when only its outline is left. Today builds a 20-question block from what has faded, what you miss and what is new. Tutor and exam modes, and three drill tools. The questions went through a chunk, author, review and triage pipeline that corrected about 190 factual errors in the source decks.",
+   "plain": "Free practice questions and study guides for Step 2 CK and COMLEX: nearly 13,000 questions on one page. Each one you get right fades over the following days, so you can see what you are about to forget, and a 20-question block brings it back.",
    "stats": [
     [
      "12,972",
@@ -207,6 +207,13 @@
      "name": "Workroom",
      "by": "Claude Opus 5.5",
      "date": "2026-09-22",
+     "url": "https://step2-ck-v2.pages.dev"
+    },
+    {
+     "n": 3,
+     "name": "Retention",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-23",
      "current": true
     }
    ]
@@ -225,15 +232,15 @@
    "wake": true,
    "note": "30 to 60 s to wake",
    "plate_note": "Synthetic patients, no real data",
-   "tech": "Full-stack I-PASS/SBAR handoff system built as an emergency medicine QI project: named-receiver read-back that only the receiver can acknowledge and verify, action items, Joint Commission compliance metrics with CSV export, and HIPAA-conscious audit logging over synthetic patients. Flask and SQLite on a free tier, so the first load wakes the server.",
-   "plain": "A digital checklist for doctors handing off patients between shifts, a step the Joint Commission names as a leading cause of serious safety events. Built as an emergency medicine quality improvement project, with made-up patients only. The first load can take 30 to 60 seconds while the free server wakes up.",
+   "tech": "Full-stack I-PASS and SBAR handoff system built as an emergency medicine QI project, redrawn around one heavy line for now: what is known on the left, what comes next on the right. Only the named receiver can accept, after opening the chart and saying it back in their own words; questions stay on the chart, a sent handoff cannot be edited, and an append-only log records who read what. A three-minute public page lets anyone try to carry three patients across a shift change. Synthetic patients. Flask and SQLite on a free tier, so the first load wakes the server.",
+   "plain": "When one doctor goes home, the next has to know everything that matters. Try it: read three made-up patients once, then see what you kept by morning. Behind it is a working handoff system for an emergency department. The first load can take 30 to 60 seconds while the free server wakes up.",
    "stats": [
     [
-     "22",
+     "31",
      "API endpoints"
     ],
     [
-     "8",
+     "11",
      "DB tables"
     ],
     [
@@ -257,6 +264,13 @@
      "name": "Chart Tab",
      "by": "Claude Opus 5.5",
      "date": "2026-09-22",
+     "url": "https://handoff-tracker-v2.pages.dev"
+    },
+    {
+     "n": 3,
+     "name": "The 23:30 Line",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-23",
      "current": true
     }
    ]
@@ -274,20 +288,20 @@
    "host": "seansooch.dev/ekg",
    "wake": false,
    "note": null,
-   "tech": "Pattern-interpretation trainer: 28 procedurally generated rhythm strips at 25 mm/s with calipers and a live monitor, a fixed 8-step read of 14 twelve-lead cases with MI localization by territory, and an outside-in chest film read over synthesized radiographs and real films. Every case sourced.",
-   "plain": "Learn to read heart tracings and chest X-rays the same disciplined way every time. Draws realistic EKGs from medical criteria, then quizzes you.",
+   "tech": "A trainer for ECGs and chest films. Each of 14 twelve-lead cases is one moving heart vector projected onto all twelve leads through Dower's matrix, so the leads agree with each other and an infarct shows up wherever its injury arrow points. 28 rhythm strips with calipers and a live monitor, 18 drawn chest films and 5 real ones, all read in the same eight steps with the finding marked on the record. Every case is sourced.",
+   "plain": "Learn to read heart tracings and chest X-rays the same way every time. Watch one heartbeat from twelve sides at once, see where a heart attack shows up and why, then read a case yourself.",
    "stats": [
     [
      "28",
      "rhythms"
     ],
     [
-     "8",
-     "read steps"
+     "14",
+     "twelve-lead cases"
     ],
     [
-     "100%",
-     "sourced"
+     "23",
+     "chest films"
     ]
    ],
    "go": "Open the trainer",
@@ -306,6 +320,13 @@
      "name": "Reading Room",
      "by": "Claude Opus 5.5",
      "date": "2026-09-22",
+     "url": "https://ekg-v2.pages.dev"
+    },
+    {
+     "n": 3,
+     "name": "Projection",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-23",
      "current": true
     }
    ]
@@ -323,8 +344,8 @@
    "host": "micro-td.pages.dev",
    "wake": false,
    "note": "best on desktop",
-   "tech": "Tower defense where the body is the map: 16 guideline cases as levels, 34 real drugs as towers against 25 organisms, damage set by coverage and site penetration, resistance bred by antibiotic pressure, and organ toxicity, plus a one-patient Ward Rounds mode. TypeScript and Canvas, every fact sourced, 104 tests.",
-   "plain": "Treat infections as a tower defense game: every tower is a real antibiotic that only works where it reaches and against the germs it covers. Broad drugs breed resistance, and every drug costs the patient something. Built to make studying infectious disease feel like a game.",
+   "tech": "Tower defense on a disk diffusion plate: antibiotics are paper disks, and what they stop is the clear zone around them. 16 guideline cases as levels, 34 real drugs against 25 organisms, with coverage, site penetration, resistance bred by too few working drugs, and organ toxicity, plus a one-patient Ward Rounds mode and an atlas of every fact with its source. TypeScript and Canvas.",
+   "plain": "Treat infections as a tower defense game played on a lab plate. Every disk is a real antibiotic that only works where it reaches and against the germs it covers. Use too few and the germs become resistant; use too much and the patient pays for it.",
    "stats": [
     [
      "16",
@@ -355,6 +376,13 @@
      "name": "Oil Immersion",
      "by": "Claude Opus 5.5",
      "date": "2026-09-22",
+     "url": "https://micro-td-v2.pages.dev"
+    },
+    {
+     "n": 3,
+     "name": "Zone of Inhibition",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-23",
      "current": true
     }
    ]
@@ -414,15 +442,14 @@
    "host": "seansooch.dev/lab",
    "wake": false,
    "note": null,
-   "tech": "A course in core medicine, taught one picture at a time. Each lesson takes a single idea, starting with how the heart fills and empties, builds it step by step in plain language with animated visuals, then shows how disease and common drug classes change the picture. Educational only, not for clinical use.",
-   "plain": "Short visual lessons that teach how the body works, one step at a time and in plain language. Start with the heart, then see what common medicines do to it. For learning only, not for patient care.",
+   "tech": "A course in core medicine, taught one picture at a time and opened from a drawing of the body. Each lesson takes a single idea, starting with how the heart fills and empties, builds it step by step in plain language with animated visuals, then shows how disease and common drug classes change the picture. Educational only, not for clinical use.",
+   "plain": "Short visual lessons that teach how the body works, one step at a time and in plain language. Pick a part of the body and open its lesson, then see what disease and common medicines do to it. For learning only, not for patient care.",
    "stats": "ledger",
    "go": "Start the course",
    "index": "The Lab",
    "kw": "lab course lessons core medicine physiology pharmacology drugs teaching visual students",
    "editions": [],
-   "plate_url": "/lab/pressure-volume-loop/#step-9",
-   "plate_scroll": "#lesson"
+   "plate_url": "/lab/"
   },
   {
    "id": "admissions",
@@ -474,8 +501,8 @@
    "host": "seansooch.dev/toolkit",
    "wake": false,
    "note": null,
-   "tech": "Clinical calculators, antibiotic coverage matrix, differentials, lab reference with the CBC + CMP decoder, and TCCC MARCH: five tools, one hub.",
-   "plain": "Five quick medical references in one place: calculators, which antibiotic covers which bug, likely causes for common complaints, normal lab values with a decoder for the two most common blood panels, and a battlefield first-aid checklist. Teaching aids, not medical advice.",
+   "tech": "One patient, 29 clinical scores at once. Each score is a bar of every result still possible, and it closes from both ends as you type what you know; no number or verdict is shown until it is settled. With lab ranges that read typed results, an antibiotic coverage table, differentials for 20 complaints, and the TCCC steps.",
+   "plain": "Type what you know about a patient and watch 29 bedside scores narrow at the same time. Also normal lab values, which antibiotic covers which germ, likely causes for 20 common complaints, and a battlefield first-aid checklist. Teaching aids, not medical advice.",
    "stats": [],
    "go": "Open the toolkit",
    "index": "Hospital and Field Toolkit",
@@ -493,6 +520,13 @@
      "name": "Pocket Cards",
      "by": "Claude Opus 5.5",
      "date": "2026-09-22",
+     "url": "https://field-toolkit-v2.pages.dev/toolkit/"
+    },
+    {
+     "n": 3,
+     "name": "Closing Range",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-23",
      "current": true
     }
    ]
@@ -510,12 +544,12 @@
    "host": "warrior-ready.pages.dev",
    "wake": false,
    "note": null,
-   "tech": "All-branch PT scorecard at 2026 standards: six services scored from their official charts with the source cited, per-service body composition screens, run pacer with lap splits, ruck planner, and score history. The build refuses to ship unless 72 spot checks read off the printed charts pass.",
-   "plain": "A fitness test calculator for every U.S. military branch, scored from each service's official 2026 charts with the source shown. Enter your numbers, see your score instantly. No account needed.",
+   "tech": "One plank time read against six services at once: every tick is a row of that service's official chart, and each bar starts at its minimum. Then a full score card per service, goals that name the next printed row, body composition for all six, a run pacer, a ruck planner and score history. The build refuses to ship unless 72 spot checks read off the printed charts pass.",
+   "plain": "The same plank can pass in five services and fail in the sixth. Move one line to see how all six score it, then score a whole fitness test from the official 2026 charts, with the source shown. No account needed.",
    "stats": [
     [
      "6",
-     "branches"
+     "services"
     ],
     [
      "72",
@@ -542,6 +576,13 @@
      "name": "Scorecard",
      "by": "Claude Opus 5.5",
      "date": "2026-09-22",
+     "url": "https://warrior-ready-v2.pages.dev"
+    },
+    {
+     "n": 3,
+     "name": "Six Rulers",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-23",
      "current": true
     }
    ]
@@ -559,8 +600,8 @@
    "host": "differential-c57.pages.dev",
    "wake": false,
    "note": null,
-   "tech": "Run the Frontier Clock back to March 2023 or compare 87 models across 15 benchmarks. The December 21 update moves the lead to Claude Opus 5.6, 65 to Fable 5.2's 62 on version 5.1 of the independent Intelligence Index, and prints what it lost beside what it won: 57.8 on PhysicianBench, where Opus 5.5 scored 68.8. The ten-sector index of public tests reads 66, up from 64, set against Jack Clark's claim that the singularity began this summer.",
-   "plain": "Follow 87 AI models across 15 tests. People building AI now say the singularity has started; this page sets that claim against what public tests show, which is 66 of 100. Claude Opus 5.6 leads by three points overall, and the page also shows where it got worse.",
+   "tech": "One question, whether this is the singularity, with two answers side by side: Jack Clark's claim that it began this summer, and 66 of 100 on public tests. The best score on each of 15 tests is drawn month by month. Line the reasoning tests up at their first score and the time to reach 80 falls from 25 months to 14 to 7 in this tracker's table. 87 models, with the score table, the method and what each release lost as well as won.",
+   "plain": "Is this the singularity? One of the people building AI says yes. Public tests say 66 out of 100. See how fast each test fell, compare 87 models, and read how the number is worked out.",
    "stats": [
     [
      "87",
@@ -612,6 +653,13 @@
      "name": "Event Horizon",
      "by": "Claude Fable 5.2",
      "date": "2026-11-23",
+     "url": "https://agi-tracker-v5.pages.dev"
+    },
+    {
+     "n": 6,
+     "name": "Asymptote",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-23",
      "current": true
     }
    ],
@@ -633,20 +681,20 @@
    "host": "simulators-4lb.pages.dev",
    "wake": false,
    "note": null,
-   "tech": "Four sims, one umbrella: the Alignment Simulator (run a frontier lab, 12 decisions, 6 endings, built from the Risk Stack paper), Code Blue (spacebar CPR with live rate and depth feedback, AHA 2020), Half-Life Tracker (caffeine, hydration, and BAC pharmacokinetics), and Pocket Telescope (live night-sky ID and star quizzes).",
-   "plain": "Four browser tools: run an AI lab and live with your choices, perform CPR with real-time coaching, watch caffeine or alcohol clear your system over time, and learn tonight's sky from your location.",
+   "tech": "Four sims on one set of tested engines. Alignment draws every way its twelve decisions can go, 531,441 runs as one picture with eight endings, and follows yours through it. Code Blue marks each push of CPR on a paper strip across four scenes, on 2025 resuscitation guidance. Half-Life follows caffeine, alcohol and water through a day, each with its range. The Telescope places 1,689 stars, the Moon and the planets for your sky tonight, checked against NASA's own positions.",
+   "plain": "Run an AI lab and see every way it could have gone. Practice CPR and see each push you make. Watch coffee or alcohol leave your body. Find what is in the sky over your city tonight. Teaching tools, not medical advice.",
    "stats": [
     [
      "4",
      "sims"
     ],
     [
-     "24",
-     "decisions"
+     "531,441",
+     "ways to run an AI lab"
     ],
     [
-     "11",
-     "endings"
+     "1,689",
+     "stars"
     ]
    ],
    "go": "Run a simulator",
@@ -665,6 +713,13 @@
      "name": "Drawing Set",
      "by": "Claude Opus 5.5",
      "date": "2026-09-22",
+     "url": "https://simulators-v2.pages.dev"
+    },
+    {
+     "n": 3,
+     "name": "Ensemble",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-23",
      "current": true
     }
    ]
@@ -682,8 +737,8 @@
    "host": "situation.seansooch.dev",
    "wake": false,
    "note": null,
-   "tech": "A daily newspaper of what every corner of the internet paid attention to. Grok reads X each hour across nineteen desks; Claude confirms every post with X and writes the news; each Eastern day becomes an edition whose front page is ranked by the views its stories gained, with the posts nobody has covered yet printed beside them. The live pulse is its wire, and the Newsletter beside it is Soochiebot's letter on each day, a program writing in Sean's voice, with Harvard references.",
-   "plain": "Open it and see what the whole internet paid attention to yesterday, ranked by how many people actually saw it, not by anyone's choice. Each story is checked and explained, with how different groups see it, and the big posts nobody has reported yet are shown too. Or flip to the Newsletter: a letter on the same day, written in Sean's voice by a program.",
+   "tech": "A daily newspaper of what every corner of the internet paid attention to. Grok reads X each hour across nineteen desks, Claude confirms the posts and writes the news, and each Eastern day becomes an edition. The front page opens on its lead story, then draws the whole day to scale: every post that gained a million views is a box as large as its views, left blank if nobody has written about it. Back issues are calendars of small front pages, every story, day and letter can be searched, and the paper lists its own corrections. The live pulse is its wire, and the Newsletter beside it is Soochiebot's letter on each day, a program writing in Sean's voice.",
+   "plain": "Open it and see what the whole internet paid attention to yesterday, ranked by how many people actually saw it, not by anyone's choice. The biggest posts are drawn to size, and the ones nobody has explained yet are left blank. Search any story or day, or flip to the Newsletter: a letter on the same day, written in Sean's voice by a program.",
    "stats": [
     [
      "19",
@@ -721,10 +776,17 @@
      "name": "The Broadsheet",
      "by": "Claude Opus 5.5",
      "date": "2026-11-14",
+     "url": null
+    },
+    {
+     "n": 4,
+     "name": null,
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-23",
      "current": true
     }
    ],
-   "editions_note": "Edition 1, Record Section, was replaced the day it shipped, and Edition 2, Glossy, the day the site became a newspaper; neither was kept."
+   "editions_note": "Edition 1, Record Section, was replaced the day it shipped, and Edition 2, Glossy, the day the site became a newspaper; neither was kept. Edition 4 keeps the look of Edition 3, The Broadsheet, and rebuilds what is inside it. It takes in the clearer dates Claude Fable 5.2 added on 4 December."
   },
   {
    "id": "campus",
@@ -818,8 +880,8 @@
    "host": "forge-8ce.pages.dev",
    "wake": false,
    "note": null,
-   "tech": "Prompt-to-HTML site builder on the Anthropic streaming API, clone mode, component injector, live theme controls.",
-   "plain": "Type what you want and it writes a web page for you, using Claude. It can also copy the look of a screenshot, and you can restyle the result live.",
+   "tech": "Takes a finished web page apart into its own pieces, all at one scale, each named and measured. Drag them, type on them, recolor them, carry one to another page, check the page at phone width and download it, all without a key. With your own Claude key it changes one part or the whole page, adds a part or writes a new page, and shows the cost before and after. Six sample pages to start from.",
+   "plain": "Make a web page, or take one apart. Start from a finished page, pull it into pieces, move them, change the words and colors, and keep the result. With your own Claude key, ask for changes in plain words.",
    "stats": [],
    "go": "Open",
    "index": "Forge",
@@ -837,6 +899,13 @@
      "name": "Casting Floor",
      "by": "Claude Opus 5.5",
      "date": "2026-09-22",
+     "url": "https://forge-v2.pages.dev"
+    },
+    {
+     "n": 3,
+     "name": "Cutting Mat",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-23",
      "current": true
     }
    ]
@@ -854,8 +923,8 @@
    "host": "cic-dashboard.pages.dev",
    "wake": false,
    "note": null,
-   "tech": "Live dashboard in eight sections over twelve public feeds, seven of them NASA's: APOD, the ISS over a map with its ground track, launch countdowns, EPIC Earth imagery and events, the Sun and its flares, near-Earth approaches, deep space, news.",
-   "plain": "A live space dashboard: today's astronomy picture, where the space station is right now, upcoming rocket launches, fresh pictures of Earth and the Sun, asteroids passing by, and space news, mostly from NASA's public data.",
+   "tech": "One line from the ground under you to Voyager 1, each step ten times farther, with satellites, the Moon, the Sun and three spacecraft at their real distance from your city right now. Satellite passes are worked out in the browser for the next two days, in that city's own time. Ten sections follow in order of distance: launches, the station, Earth, the Moon, asteroids, the Sun, deep space, the picture of the day and news. No key and no library.",
+   "plain": "How far is everything in space from where you are, right now? See the space station, the Moon, the Sun and Voyager 1 on one line, and when to look up tonight to see a station cross your sky.",
    "stats": [],
    "go": "Explore",
    "index": "Space Explorer",
@@ -873,6 +942,13 @@
      "name": "Flight Plan",
      "by": "Claude Opus 5.5",
      "date": "2026-09-22",
+     "url": "https://cic-dashboard-v2.pages.dev"
+    },
+    {
+     "n": 3,
+     "name": "How Far",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-23",
      "current": true
     }
    ]
@@ -969,8 +1045,8 @@
    "host": "ncaat-bracket-2026.pages.dev",
    "wake": false,
    "note": null,
-   "tech": "Archive of the finished 2026 men's tournament: all 67 games from a frozen ESPN snapshot, every first-edition model graded against the results, and an interactive bracket that scores your own picks. A sourced fact-check found 531 first-edition claims to correct, all listed on the page.",
-   "plain": "The finished 2026 March Madness, kept as an archive: every game, plus a report card on how each prediction model actually did. Fill in your own bracket to see how it would have scored.",
+   "tech": "The 2026 men's bracket drawn as 63 score lines on one scale, each running from tip-off to buzzer and leaning toward the team in front. Choose who called it, the better seed, KenPom, the first edition's own model or the betting line, and the wrong calls turn clay; pull back the clock to see how often the team ahead went on to win. All 67 games open and run back. 516 corrections are listed.",
+   "plain": "March Madness 2026 on one page, with every game drawn as the score moved. See who predicted it best, replay any game, and fill in your own bracket to find out how you would have done.",
    "stats": [
     [
      "67",
@@ -978,10 +1054,10 @@
     ],
     [
      "4",
-     "models graded"
+     "forecasts graded"
     ],
     [
-     "531",
+     "516",
      "corrections"
     ]
    ],
@@ -1001,6 +1077,13 @@
      "name": "Studio",
      "by": "Claude Opus 5.5",
      "date": "2026-09-23",
+     "url": "https://ncaat-bracket-2026-v2.pages.dev"
+    },
+    {
+     "n": 3,
+     "name": "Score Lines",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-23",
      "current": true
     }
    ]
@@ -1018,20 +1101,20 @@
    "host": "masters-2026.pages.dev",
    "wake": false,
    "note": null,
-   "tech": "Archive of the 2026 Masters as a hand-operated leaderboard: the final board for all 91 players with hole-by-hole cards from a frozen ESPN snapshot, an 18-hole yardage-book course guide, a searchable field, the champions' roll, and a Remotion film rendered from code. 137 corrections to the first edition are listed.",
-   "plain": "The 2026 Masters, kept as a finished scoreboard: every player's final card hole by hole, all 18 holes at Augusta with notes, the full field and past champions, and a short video made in code.",
+   "tech": "The 2026 Masters as one leaderboard that plays: all four days, hole by hole, with the lead in red as it passes from Young to Rose to McIlroy. Behind it are 290 rounds and 5,220 holes from an ESPN snapshot, with Sunday checked against a second source. Then how hard each hole played, all 90 champions on one board, the field of 91, and 83 likely players for April 2027.",
+   "plain": "Watch the 2026 Masters again on the scoreboard, one hole at a time, and see the lead change hands. Also every player's card, how hard each hole at Augusta played, every past champion, and who is likely to play next April.",
    "stats": [
     [
      "91",
      "players"
     ],
     [
-     "18",
-     "holes"
+     "5,220",
+     "holes played"
     ],
     [
-     "600",
-     "frames"
+     "90",
+     "champions"
     ]
    ],
    "go": "Open the board",
@@ -1050,6 +1133,13 @@
      "name": "Big Board",
      "by": "Claude Opus 5.5",
      "date": "2026-09-22",
+     "url": "https://masters-2026-v2.pages.dev"
+    },
+    {
+     "n": 3,
+     "name": "Running Board",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-23",
      "current": true
     }
    ]
@@ -1067,15 +1157,15 @@
    "host": "detroit-sports.pages.dev",
    "wake": false,
    "note": null,
-   "tech": "Hub board for the Lions, Tigers, Pistons and Red Wings plus three trackers: a new Lions app (live down and distance on a drawn field, drive charts, win probability), Tigers with pitch-by-pitch tracking, Statcast and a 30-prospect farm system, and an archive of the Pistons' 14-68 to East #1 seed run with injury watch and a 2004 tribute.",
-   "plain": "Detroit's teams on one board, with three full trackers: a new Lions app with live drive charts and win probability, a Tigers tracker with live game updates and prospect rankings, and a Pistons page on last season's worst-to-first turnaround. Zero frameworks.",
+   "tech": "Tonight's Detroit games first, then one bar for every finished game of the Lions, Tigers, Pistons and Red Wings this season. Four live trackers on one engine: drives on a drawn field, every shot on a drawn court and a drawn rink, and pitch-by-pitch baseball with the farm system. The Pistons' 2026 playoff run has its own page.",
+   "plain": "Who plays tonight, how every game this season went, and a full live page for each of the four teams, including a new one for the Red Wings.",
    "stats": [
     [
-     "3",
-     "trackers"
+     "4",
+     "live trackers"
     ],
     [
-     "29",
+     "25",
      "tabs"
     ],
     [
@@ -1099,6 +1189,13 @@
      "name": "Woodward",
      "by": "Claude Opus 5.5",
      "date": "2026-09-22",
+     "url": "https://detroit-sports-v2.pages.dev"
+    },
+    {
+     "n": 3,
+     "name": null,
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-23",
      "current": true
     }
    ]
@@ -1150,15 +1247,15 @@
    "host": "great-books.pages.dev",
    "wake": false,
    "note": null,
-   "tech": "Continuous-zoom library of 46 works across existentialism, political order, liberty, machines, knowledge, and reality.",
-   "plain": "Explore 46 major books at any depth, from a one-sentence overview to detailed chapter maps.",
+   "tech": "56 great books on seven shelves, each spine as thick as the book is long. Read one as a sentence, a paragraph, a few pages or chapter by chapter, with a bar that shows every chapter at its true length. Search looks inside the summaries and quotations. Quotations are matched against public-domain texts, and any that could not be are marked. The summaries were written by AI.",
+   "plain": "56 great books, drawn to their real thickness. Read each in a sentence, in a paragraph, or one chapter at a time, and search inside all of them.",
    "stats": [
     [
-     "46",
+     "56",
      "books"
     ],
     [
-     "5",
+     "7",
      "shelves"
     ],
     [
@@ -1182,6 +1279,13 @@
      "name": "Tri-band",
      "by": "Claude Opus 5.5",
      "date": "2026-09-22",
+     "url": "https://great-books-v2.pages.dev"
+    },
+    {
+     "n": 3,
+     "name": "True Length",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-23",
      "current": true
     }
    ]
@@ -1199,9 +1303,17 @@
    "host": "reading-room.pages.dev",
    "wake": false,
    "note": null,
-   "tech": "An annotated card catalogue of 64 AI papers, X threads and blog posts collected through April 2026, each with a technical summary, a plain-language version and a note on why it matters.",
-   "plain": "A catalogue of 64 AI papers, threads and blog posts, each explained twice, once technically and once in plain language, with a note on why it matters.",
+   "tech": "Seven claims about AI, and what each one rests on. Every source cited for a claim is a line that drops as far as its evidence goes: someone said it, it was announced or measured, or a paper shows it. Of 51 lines, 29 stop short. Behind them is the shelf of 64 papers, posts and blogs collected through April 2026, each with its note checked against the original and dated facts from since.",
+   "plain": "Seven claims about AI, each shown with how well its sources really support it. More than half of the links do not hold, and the page says which. Behind them are 64 papers and posts, explained once technically and once in plain language.",
    "stats": [
+    [
+     "7",
+     "claims"
+    ],
+    [
+     "51",
+     "sources weighed"
+    ],
     [
      "64",
      "entries"
@@ -1223,6 +1335,13 @@
      "name": "The Stacks",
      "by": "Claude Opus 5.5",
      "date": "2026-09-22",
+     "url": "https://reading-room-v2.pages.dev"
+    },
+    {
+     "n": 3,
+     "name": "Plumb Line",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-23",
      "current": true
     }
    ]
@@ -1240,20 +1359,20 @@
    "host": "philosophy-room.pages.dev",
    "wake": false,
    "note": null,
-   "tech": "One thesis: every great question converges on alignment, whether we can build minds that want what we want. Cosmology, consciousness, AI, identity, theology and game theory, each question read twice: as the classical problem and through the AI lens.",
-   "plain": "Nineteen short essays arguing that the big questions, from the origin of the universe to consciousness and God, all lead back to one: can we build minds that want what we want? Each question is read the classic way and then through AI.",
+   "tech": "Twenty-six questions, each answered by an argument in three or four numbered steps. Refuse a step and the conclusion falls, and stays down until you take it back. Start instead from nine beliefs and see which arguments they bring down. Every entry gives the strongest objection, what that objection costs, and its sources, at two reading levels.",
+   "plain": "Twenty-six big questions, from why there is anything to whether a machine could matter. Each answer is laid out in steps, so you can find the exact step where you disagree.",
    "stats": [
     [
-     "19",
-     "essays"
+     "26",
+     "questions"
     ],
     [
-     "6",
-     "sections"
+     "9",
+     "beliefs"
     ],
     [
-     "30 min",
-     "to read"
+     "2",
+     "reading levels"
     ]
    ],
    "go": "Enter",
@@ -1272,6 +1391,13 @@
      "name": "Black-Figure",
      "by": "Claude Opus 5.5",
      "date": "2026-09-22",
+     "url": "https://philosophy-room-v2.pages.dev"
+    },
+    {
+     "n": 3,
+     "name": "In Good Order",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-23",
      "current": true
     }
    ]
@@ -1804,8 +1930,8 @@
     },
     {
      "of": "lab",
-     "do": "Learn how the heart works",
-     "line": "Short visual lessons on how the body works, starting with the heart."
+     "do": "Learn how the body works",
+     "line": "Pick a part of the body and open its lesson. Short, visual, with a quiz."
     },
     {
      "of": "anatomy",
@@ -1888,8 +2014,8 @@
     },
     {
      "of": "forge",
-     "do": "Make a web page by describing it",
-     "line": "Type what you want and Claude writes the page."
+     "do": "Make a web page",
+     "line": "Take a finished page apart and rebuild it, or have Claude write one."
     },
     {
      "of": "space",
@@ -1922,7 +2048,7 @@
     {
      "of": "detroit",
      "do": "Follow Detroit's teams",
-     "line": "Detroit's teams on one board, with full Lions, Tigers and Pistons pages.",
+     "line": "Detroit's teams on one board, with a full page for the Lions, Tigers, Pistons and Red Wings.",
      "figures": 2
     },
     {
@@ -1950,13 +2076,13 @@
     },
     {
      "of": "reading",
-     "do": "Read AI research in plain words",
-     "line": "AI papers and posts, each explained twice: technical and plain."
+     "do": "Check seven claims about AI",
+     "line": "What people say about AI, and what each claim really rests on."
     },
     {
      "of": "philosophy",
      "do": "Think about the big questions",
-     "line": "Short essays, from the origin of the universe to consciousness."
+     "line": "Big questions answered in numbered steps. Disagree with a step and see what falls."
     },
     {
      "of": "music",

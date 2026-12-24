@@ -229,8 +229,9 @@ The current edition is **Vol. 05, "Travertine"** (Claude Opus 5.6, December 2026
   numpy, cwebp) into `v4/usa/`, where both views find them; they are lazy, so a reader who never posts the theme downloads nothing. Aircraft only:
   no photograph shows a person.
 - **Plates.** Every capture on the page is taken by `node tools/plates.mjs` from the record's addresses with the
-  installed Chrome (1440 by 900, light, reduced motion, naming itself as the ordinary Chrome it is, because some feeds
-  refuse a headless one) and written twice as WebP into `plates/`, with `plates/manifest.json` saying which exist,
+  installed Chrome (1440 by 900, light, reduced motion, saying that it is headless) and written twice as WebP into `plates/`,
+  or, for a work whose feeds refuse a headless browser (Detroit), entered with `--png` from a picture taken in an ordinary
+  window, with `plates/manifest.json` saying which exist,
   from what address and on what day. The builder only uses plates the manifest lists, and dates each on the page from
   the manifest; a work or a volume without one has its name set in type. A picture on the home page is lazy: it loads when its
   chapter is opened, or when a reader comes near its line, and a kept edition's only when "More about it" is opened. A room
