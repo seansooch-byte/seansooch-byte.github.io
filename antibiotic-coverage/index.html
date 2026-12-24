@@ -2,175 +2,69 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Antibiotic Coverage Matrix | Sean Sooch</title>
-<meta name="description" content="Interactive antibiotic spectrum matrix: see which drugs cover which organisms, from gram-positives to anaerobes. A fast bug-drug reference for students and clinicians.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Antibiotic Coverage | Sean Sooch</title>
+<meta name="description" content="Which antibiotics cover which organisms: 13 drugs against 8 kinds, from MRSA to anaerobes. Choose what you need to cover and the drugs sort themselves.">
 <link rel="canonical" href="https://seansooch.dev/antibiotic-coverage/">
-<meta name="theme-color" content="#0a0a0f">
+<meta name="theme-color" content="#3F4E57" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B2328" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://seansooch.dev/antibiotic-coverage/">
-<meta property="og:title" content="Antibiotic Coverage Matrix | Sean Sooch">
-<meta property="og:description" content="Interactive antibiotic spectrum matrix: which drugs cover which organisms, from gram-positives to anaerobes.">
-<meta property="og:image" content="https://seansooch.dev/screenshots/space.png">
-<meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="800">
+<meta property="og:title" content="Antibiotic Coverage | Sean Sooch">
+<meta property="og:description" content="Which antibiotics cover which organisms: 13 drugs against 8 kinds, from MRSA to anaerobes. Choose what you need to cover and the drugs sort themselves.">
+<meta property="og:image" content="https://seansooch.dev/antibiotic-coverage/link.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Antibiotic Coverage Matrix | Sean Sooch">
-<meta name="twitter:description" content="Interactive antibiotic spectrum matrix: which drugs cover which organisms, from gram-positives to anaerobes.">
-<meta name="twitter:image" content="https://seansooch.dev/screenshots/space.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/toolkit/pocket.css">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400..700&family=Inclusive+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/toolkit/range.css?v=0417dcbdfd">
+<link rel="stylesheet" href="/toolkit/refs.css?v=9ad889aef1">
+<script>document.documentElement.className = "js"</script>
 </head>
-<body data-tool="antibiotic-coverage">
-<!--pc:chrome--><header class="pc-bar"><div class="in"><a class="pc-home" href="/">&larr; seansooch.dev</a><a class="pc-kit" href="/toolkit/">Field Toolkit</a><nav class="pc-tools" aria-label="Tools"><a href="/calculators/"><i style="background:#1F5FA8"></i>Calculators</a><a href="/lab-values/"><i style="background:#1E7A4C"></i>Lab values</a><a href="/antibiotic-coverage/" aria-current="page"><i style="background:#6B3FA0"></i>Antibiotics</a><a href="/differentials/"><i style="background:#B86E00"></i>Differentials</a><a href="/tccc/"><i style="background:#B3261E"></i>TCCC</a></nav></div></header><div class="pc-review"><p>Some coverage cells were flagged for clinician review (site audit, 28 May 2026). Always check your local antibiogram and current guidelines.</p></div><!--/pc:chrome-->
-<div class="wrap">
-  <header>
-    <h1>Antibiotic Coverage Matrix</h1>
-    <p>The thing you actually want at 2am on call.</p>
-  </header>
-
-  <div class="controls">
-    <div class="filters" id="filters">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="gram+">Gram +</button>
-      <button class="filter-btn" data-filter="gram-">Gram −</button>
-      <button class="filter-btn" data-filter="anaerobes">Anaerobes</button>
-      <button class="filter-btn" data-filter="atypicals">Atypicals</button>
-    </div>
-    <input type="text" class="search" id="search" placeholder="Filter antibiotics…">
-  </div>
-
-  <div class="legend">
-    <div class="legend-item"><span class="dot full"></span> Reliable coverage</div>
-    <div class="legend-item"><span class="dot partial"></span> Partial / variable</div>
-    <div class="legend-item"><span class="dot none"></span> No meaningful coverage</div>
-  </div>
-
-  <div class="table-wrap">
-    <table id="matrix">
-      <thead>
-        <tr id="head-row"></tr>
-      </thead>
-      <tbody id="body"></tbody>
-    </table>
-    <div class="empty-state" id="empty" style="display:none;">No antibiotics match that filter.</div>
-  </div>
-
-  <footer>
-    <p>Educational use only. Coverage is generalized — always check local antibiogram and clinical guidelines.</p>
-    <p style="margin-top:0.4rem;"><a href="../">← Back to seansooch.dev</a></p>
-  </footer>
-</div>
-
-<script>
-  // Organism columns with group tags
-  const ORGANISMS = [
-    { key: 'mssa',    name: 'MSSA',         group: 'gram+' },
-    { key: 'mrsa',    name: 'MRSA',         group: 'gram+' },
-    { key: 'strep',   name: 'Strep',        group: 'gram+' },
-    { key: 'entero',  name: 'Enterococcus', group: 'gram+' },
-    { key: 'gnr',     name: 'GNR / Enteric',group: 'gram-' },
-    { key: 'pseudo',  name: 'Pseudomonas',  group: 'gram-' },
-    { key: 'anaer',   name: 'Anaerobes',    group: 'anaerobes' },
-    { key: 'atyp',    name: 'Atypicals',    group: 'atypicals' }
-  ];
-
-  // Coverage: 2 = full, 1 = partial, 0 = none
-  // Columns in ORGANISMS order: mssa, mrsa, strep, entero, gnr, pseudo, anaer, atyp
-  const DRUGS = [
-    { name: 'Penicillin G',   klass: 'Natural penicillin',     cov: [0, 0, 2, 1, 0, 0, 1, 0] },
-    { name: 'Amox-Clav',      klass: 'Aminopenicillin + BLI',  cov: [2, 0, 2, 2, 1, 0, 2, 0] },
-    { name: 'Nafcillin',      klass: 'Antistaph penicillin',   cov: [2, 0, 2, 0, 0, 0, 0, 0] },
-    { name: 'Pip-Tazo',       klass: 'Antipseudomonal PCN',    cov: [2, 0, 2, 2, 2, 2, 2, 0] },
-    { name: 'Ceftriaxone',    klass: '3rd-gen cephalosporin',  cov: [2, 0, 2, 0, 2, 0, 1, 0] },
-    { name: 'Cefepime',       klass: '4th-gen cephalosporin',  cov: [2, 0, 2, 0, 2, 2, 0, 0] },
-    { name: 'Meropenem',      klass: 'Carbapenem',             cov: [2, 0, 2, 1, 2, 2, 2, 0] },
-    { name: 'Vancomycin',     klass: 'Glycopeptide',           cov: [2, 2, 2, 2, 0, 0, 1, 0] },
-    { name: 'Azithromycin',   klass: 'Macrolide',              cov: [1, 0, 1, 0, 0, 0, 0, 2] },
-    { name: 'Doxycycline',    klass: 'Tetracycline',           cov: [1, 1, 1, 0, 1, 0, 1, 2] },
-    { name: 'Ciprofloxacin',  klass: 'Fluoroquinolone',        cov: [1, 0, 0, 0, 2, 2, 0, 1] },
-    { name: 'Metronidazole',  klass: 'Nitroimidazole',         cov: [0, 0, 0, 0, 0, 0, 2, 0] },
-    { name: 'TMP-SMX',        klass: 'Folate antagonist',      cov: [2, 2, 1, 0, 2, 0, 0, 0] }
-  ];
-
-  // Build header row
-  const headRow = document.getElementById('head-row');
-  const drugTh = document.createElement('th');
-  drugTh.className = 'drug-col';
-  drugTh.textContent = 'Antibiotic';
-  headRow.appendChild(drugTh);
-  ORGANISMS.forEach(org => {
-    const th = document.createElement('th');
-    th.dataset.group = org.group;
-    th.innerHTML = '<span class="group">' + org.group.replace('gram+','Gram +').replace('gram-','Gram −').replace('anaerobes','Anaerobe').replace('atypicals','Atypical') + '</span>' + org.name;
-    headRow.appendChild(th);
-  });
-
-  // Build body rows
-  const body = document.getElementById('body');
-  DRUGS.forEach(drug => {
-    const tr = document.createElement('tr');
-    tr.dataset.name = drug.name.toLowerCase();
-
-    const nameTd = document.createElement('td');
-    nameTd.className = 'drug-name';
-    nameTd.innerHTML = drug.name + '<span class="klass">' + drug.klass + '</span>';
-    tr.appendChild(nameTd);
-
-    drug.cov.forEach((c, i) => {
-      const td = document.createElement('td');
-      td.dataset.group = ORGANISMS[i].group;
-      const cls = c === 2 ? 'full' : c === 1 ? 'partial' : 'none';
-      const title = (c === 2 ? 'Reliable' : c === 1 ? 'Partial / variable' : 'No coverage') + ' — ' + ORGANISMS[i].name;
-      td.innerHTML = '<span class="dot ' + cls + '" title="' + title + '"></span>';
-      tr.appendChild(td);
-    });
-
-    body.appendChild(tr);
-  });
-
-  // Filtering
-  let activeFilter = 'all';
-  let searchTerm = '';
-
-  function applyFilters() {
-    // Column filter
-    const cells = document.querySelectorAll('[data-group]');
-    cells.forEach(c => {
-      const show = activeFilter === 'all' || c.dataset.group === activeFilter;
-      c.classList.toggle('hidden-col', !show);
-    });
-
-    // Row filter (search)
-    const rows = document.querySelectorAll('#body tr');
-    let visibleCount = 0;
-    rows.forEach(r => {
-      const match = !searchTerm || r.dataset.name.includes(searchTerm);
-      r.classList.toggle('hidden-row', !match);
-      if (match) visibleCount++;
-    });
-
-    document.getElementById('empty').style.display = visibleCount === 0 ? 'block' : 'none';
-    document.getElementById('matrix').style.display = visibleCount === 0 ? 'none' : 'table';
-  }
-
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeFilter = btn.dataset.filter;
-      applyFilters();
-    });
-  });
-
-  document.getElementById('search').addEventListener('input', (e) => {
-    searchTerm = e.target.value.trim().toLowerCase();
-    applyFilters();
-  });
-</script>
-<!--pc:chrome--><div class="pc-foot"><span>Educational reference. Not a substitute for clinical judgment.</span><span>Edition 2 by Claude Opus 5.5 · <a href="https://toolkit-v1.pages.dev/toolkit/">Edition 1</a></span></div><!--/pc:chrome-->
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top ground">
+<a class="top-kit" href="/toolkit/">Hospital and Field Toolkit</a>
+<nav class="top-nav" aria-label="Tools"><a href="/calculators/">Scores</a><a href="/lab-values/">Labs</a><a href="/antibiotic-coverage/" aria-current="page">Antibiotics</a><a href="/differentials/">Differentials</a><a href="/tccc/">TCCC</a></nav>
+<button class="top-find" type="button" id="find" aria-label="Search the toolkit"><span>Search scores, labs, drugs, causes</span><kbd aria-hidden="true">/</kbd></button>
+</header>
+<p class="lost no-print" id="lost" role="alert" hidden>This page did not load completely, so it will not answer. Check the connection and reload the page.</p>
+<main id="main">
+<div class="head head--row ground"><h1>Antibiotic coverage</h1><p>Choose what you need to cover. The drugs that do it come first.</p></div>
+<div class="want ground no-card" role="group" aria-label="Organisms to cover"><div class="want-set" style="--n:4"><p>Gram-positive</p><div><button type="button" aria-pressed="false" data-want="mssa">MSSA</button><button type="button" aria-pressed="false" data-want="mrsa">MRSA</button><button type="button" aria-pressed="false" data-want="strep">Strep</button><button type="button" aria-pressed="false" data-want="entero">Enterococcus</button></div></div><div class="want-set" style="--n:2"><p>Gram-negative</p><div><button type="button" aria-pressed="false" data-want="gnr">GNR / Enteric</button><button type="button" aria-pressed="false" data-want="pseudo">Pseudomonas</button></div></div><div class="want-set" style="--n:1"><p></p><div><button type="button" aria-pressed="false" data-want="anaer">Anaerobes</button></div></div><div class="want-set" style="--n:1"><p></p><div><button type="button" aria-pressed="false" data-want="atyp">Atypicals</button></div></div></div>
+<section class="sheet no-card" aria-labelledby="answer">
+<div class="bar-top"><h2 id="answer" aria-live="polite">13 antibiotics, 8 kinds of organism</h2><span><button class="link" type="button" id="clear" hidden>Clear</button><button class="link" type="button" id="print">Print as pocket cards</button></span></div>
+<div class="pairs" id="pairs" role="status" hidden></div>
+<ul class="cov-key cells-key"><li><span class="cell cell--2"><i></i></span>Reliable coverage</li><li><span class="cell cell--1"><i></i></span>Partial / variable</li><li><span class="cell cell--0"><i></i></span>No meaningful coverage</li></ul>
+<table class="cells" role="table" aria-label="Coverage" id="grid">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Drug</th><th role="columnheader" scope="col" data-o="mssa"><span class="long">MSSA</span><span class="tiny" aria-hidden="true">MSSA</span></th><th role="columnheader" scope="col" data-o="mrsa"><span class="long">MRSA</span><span class="tiny" aria-hidden="true">MRSA</span></th><th role="columnheader" scope="col" data-o="strep"><span class="long">Strep</span><span class="tiny" aria-hidden="true">Strep</span></th><th role="columnheader" scope="col" data-o="entero"><span class="long">Enterococcus</span><span class="tiny" aria-hidden="true">Entero</span></th><th role="columnheader" scope="col" data-o="gnr"><span class="long">GNR / Enteric</span><span class="tiny" aria-hidden="true">GNR</span></th><th role="columnheader" scope="col" data-o="pseudo"><span class="long">Pseudomonas</span><span class="tiny" aria-hidden="true">Pseud</span></th><th role="columnheader" scope="col" data-o="anaer"><span class="long">Anaerobes</span><span class="tiny" aria-hidden="true">Anaer</span></th><th role="columnheader" scope="col" data-o="atyp"><span class="long">Atypicals</span><span class="tiny" aria-hidden="true">Atyp</span></th><th role="columnheader" scope="col"><span class="sr">Lay together</span></th></tr></thead>
+<tbody role="rowgroup" id="both" hidden></tbody>
+<tbody role="rowgroup" id="penicillin-g" class="drug"><tr role="row"><th role="rowheader" scope="row">Penicillin G<span>Natural penicillin</span></th><td role="cell" class="cell cell--0" data-o="mssa"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="mrsa"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--2" data-o="strep"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--1" data-o="entero"><i></i><span class="sr">Partial / variable</span></td><td role="cell" class="cell cell--0" data-o="gnr"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="pseudo"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--1" data-o="anaer"><i></i><span class="sr">Partial / variable</span></td><td role="cell" class="cell cell--0" data-o="atyp"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="add"><button class="link" type="button" aria-pressed="false" data-add="penicillin-g">Combine<span class="sr"> Penicillin G with another</span></button></td></tr></tbody>
+<tbody role="rowgroup" id="amox-clav" class="drug"><tr role="row"><th role="rowheader" scope="row">Amox-Clav<span>Aminopenicillin + BLI</span></th><td role="cell" class="cell cell--2" data-o="mssa"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="mrsa"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--2" data-o="strep"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--2" data-o="entero"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--1" data-o="gnr"><i></i><span class="sr">Partial / variable</span></td><td role="cell" class="cell cell--0" data-o="pseudo"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--2" data-o="anaer"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="atyp"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="add"><button class="link" type="button" aria-pressed="false" data-add="amox-clav">Combine<span class="sr"> Amox-Clav with another</span></button></td></tr></tbody>
+<tbody role="rowgroup" id="nafcillin" class="drug"><tr role="row"><th role="rowheader" scope="row">Nafcillin<span>Antistaph penicillin</span></th><td role="cell" class="cell cell--2" data-o="mssa"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="mrsa"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--2" data-o="strep"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="entero"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="gnr"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="pseudo"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="anaer"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="atyp"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="add"><button class="link" type="button" aria-pressed="false" data-add="nafcillin">Combine<span class="sr"> Nafcillin with another</span></button></td></tr></tbody>
+<tbody role="rowgroup" id="pip-tazo" class="drug"><tr role="row"><th role="rowheader" scope="row">Pip-Tazo<span>Antipseudomonal PCN</span></th><td role="cell" class="cell cell--2" data-o="mssa"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="mrsa"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--2" data-o="strep"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--2" data-o="entero"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--2" data-o="gnr"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--2" data-o="pseudo"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--2" data-o="anaer"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="atyp"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="add"><button class="link" type="button" aria-pressed="false" data-add="pip-tazo">Combine<span class="sr"> Pip-Tazo with another</span></button></td></tr></tbody>
+<tbody role="rowgroup" id="ceftriaxone" class="drug"><tr role="row"><th role="rowheader" scope="row">Ceftriaxone<span>3rd-gen cephalosporin</span></th><td role="cell" class="cell cell--2" data-o="mssa"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="mrsa"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--2" data-o="strep"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="entero"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--2" data-o="gnr"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="pseudo"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--1" data-o="anaer"><i></i><span class="sr">Partial / variable</span></td><td role="cell" class="cell cell--0" data-o="atyp"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="add"><button class="link" type="button" aria-pressed="false" data-add="ceftriaxone">Combine<span class="sr"> Ceftriaxone with another</span></button></td></tr></tbody>
+<tbody role="rowgroup" id="cefepime" class="drug"><tr role="row"><th role="rowheader" scope="row">Cefepime<span>4th-gen cephalosporin</span></th><td role="cell" class="cell cell--2" data-o="mssa"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="mrsa"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--2" data-o="strep"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="entero"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--2" data-o="gnr"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--2" data-o="pseudo"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="anaer"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="atyp"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="add"><button class="link" type="button" aria-pressed="false" data-add="cefepime">Combine<span class="sr"> Cefepime with another</span></button></td></tr></tbody>
+<tbody role="rowgroup" id="meropenem" class="drug"><tr role="row"><th role="rowheader" scope="row">Meropenem<span>Carbapenem</span></th><td role="cell" class="cell cell--2" data-o="mssa"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="mrsa"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--2" data-o="strep"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--1" data-o="entero"><i></i><span class="sr">Partial / variable</span></td><td role="cell" class="cell cell--2" data-o="gnr"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--2" data-o="pseudo"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--2" data-o="anaer"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="atyp"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="add"><button class="link" type="button" aria-pressed="false" data-add="meropenem">Combine<span class="sr"> Meropenem with another</span></button></td></tr></tbody>
+<tbody role="rowgroup" id="vancomycin" class="drug"><tr role="row"><th role="rowheader" scope="row">Vancomycin<span>Glycopeptide</span></th><td role="cell" class="cell cell--2" data-o="mssa"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--2" data-o="mrsa"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--2" data-o="strep"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--2" data-o="entero"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="gnr"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="pseudo"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--1" data-o="anaer"><i></i><span class="sr">Partial / variable</span></td><td role="cell" class="cell cell--0" data-o="atyp"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="add"><button class="link" type="button" aria-pressed="false" data-add="vancomycin">Combine<span class="sr"> Vancomycin with another</span></button></td></tr><tr role="row" class="cells-note"><td role="cell" colspan="10"><p class="review"><b>Under review:</b> the drug label says it is not active against gram-negative bacilli, and Bacteroides is one. <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1bda7fa4-fdee-410a-a216-02cfbf91632f">Vancomycin injection prescribing information, DailyMed</a></p></td></tr></tbody>
+<tbody role="rowgroup" id="azithromycin" class="drug"><tr role="row"><th role="rowheader" scope="row">Azithromycin<span>Macrolide</span></th><td role="cell" class="cell cell--1" data-o="mssa"><i></i><span class="sr">Partial / variable</span></td><td role="cell" class="cell cell--0" data-o="mrsa"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--1" data-o="strep"><i></i><span class="sr">Partial / variable</span></td><td role="cell" class="cell cell--0" data-o="entero"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="gnr"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="pseudo"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="anaer"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--2" data-o="atyp"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="add"><button class="link" type="button" aria-pressed="false" data-add="azithromycin">Combine<span class="sr"> Azithromycin with another</span></button></td></tr></tbody>
+<tbody role="rowgroup" id="doxycycline" class="drug"><tr role="row"><th role="rowheader" scope="row">Doxycycline<span>Tetracycline</span></th><td role="cell" class="cell cell--1" data-o="mssa"><i></i><span class="sr">Partial / variable</span></td><td role="cell" class="cell cell--1" data-o="mrsa"><i></i><span class="sr">Partial / variable</span></td><td role="cell" class="cell cell--1" data-o="strep"><i></i><span class="sr">Partial / variable</span></td><td role="cell" class="cell cell--0" data-o="entero"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--1" data-o="gnr"><i></i><span class="sr">Partial / variable</span></td><td role="cell" class="cell cell--0" data-o="pseudo"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--1" data-o="anaer"><i></i><span class="sr">Partial / variable</span></td><td role="cell" class="cell cell--2" data-o="atyp"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="add"><button class="link" type="button" aria-pressed="false" data-add="doxycycline">Combine<span class="sr"> Doxycycline with another</span></button></td></tr></tbody>
+<tbody role="rowgroup" id="ciprofloxacin" class="drug"><tr role="row"><th role="rowheader" scope="row">Ciprofloxacin<span>Fluoroquinolone</span></th><td role="cell" class="cell cell--1" data-o="mssa"><i></i><span class="sr">Partial / variable</span></td><td role="cell" class="cell cell--0" data-o="mrsa"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="strep"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="entero"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--2" data-o="gnr"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--2" data-o="pseudo"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="anaer"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--1" data-o="atyp"><i></i><span class="sr">Partial / variable</span></td><td role="cell" class="add"><button class="link" type="button" aria-pressed="false" data-add="ciprofloxacin">Combine<span class="sr"> Ciprofloxacin with another</span></button></td></tr></tbody>
+<tbody role="rowgroup" id="metronidazole" class="drug"><tr role="row"><th role="rowheader" scope="row">Metronidazole<span>Nitroimidazole</span></th><td role="cell" class="cell cell--0" data-o="mssa"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="mrsa"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="strep"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="entero"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="gnr"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="pseudo"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--2" data-o="anaer"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="atyp"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="add"><button class="link" type="button" aria-pressed="false" data-add="metronidazole">Combine<span class="sr"> Metronidazole with another</span></button></td></tr></tbody>
+<tbody role="rowgroup" id="tmp-smx" class="drug"><tr role="row"><th role="rowheader" scope="row">TMP-SMX<span>Folate antagonist</span></th><td role="cell" class="cell cell--2" data-o="mssa"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--2" data-o="mrsa"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--1" data-o="strep"><i></i><span class="sr">Partial / variable</span></td><td role="cell" class="cell cell--0" data-o="entero"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--2" data-o="gnr"><i></i><span class="sr">Reliable coverage</span></td><td role="cell" class="cell cell--0" data-o="pseudo"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="anaer"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="cell cell--0" data-o="atyp"><i></i><span class="sr">No meaningful coverage</span></td><td role="cell" class="add"><button class="link" type="button" aria-pressed="false" data-add="tmp-smx">Combine<span class="sr"> TMP-SMX with another</span></button></td></tr><tr role="row" class="cells-note"><td role="cell" colspan="10"><p class="review"><b>Under review:</b> the drug label says not to use it for group A strep. <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f59d0c04-9c66-4d53-a0e1-cb55570deb62">Bactrim prescribing information, DailyMed</a></p><p class="review"><b>Under review:</b> the cystitis guideline uses it only where E. coli resistance is under 20%. <a href="https://www.aafp.org/pubs/afp/issues/2011/1001/p771.html">American Family Physician 2011, IDSA cystitis guideline summary</a></p></td></tr></tbody>
+</table>
+<div class="note"><p>Some coverage cells were flagged for clinician review (site audit, 28 May 2026). Always check your local antibiogram and current guidelines.</p><p>Coverage is generalized. "Combine" lays two or more drugs together and shows the better of them for each organism; it says nothing about dose, site, allergy or interaction.</p></div>
+</section>
+<div class="cards print-only" id="cards"></div>
+</main>
+<footer class="foot ground">
+<p>Educational reference. Not a substitute for clinical judgment.</p>
+<p>Edition 3, Claude Opus 5.6, December 2026. <a href="https://field-toolkit-v2.pages.dev/toolkit/">Edition 2</a> <a href="https://toolkit-v1.pages.dev/toolkit/">Edition 1</a> <a href="https://seansooch.dev/">seansooch.dev</a></p>
+</footer>
+<script>addEventListener('error', e => { if (e.target.type === 'module') document.getElementById('lost').hidden = false; }, true)</script>
+<script type="module" src="/antibiotic-coverage/page.js?v=78b9156b5a"></script>
 </body>
 </html>
