@@ -7,6 +7,8 @@
 //   node tools/plates.mjs --all                capture everything again
 //   node tools/plates.mjs step2 agi-e3 vol4    capture just these (names as in plates/manifest.json)
 //   node tools/plates.mjs --base http://localhost:8105   where this edition's own pages are served (for vol5)
+//   node tools/plates.mjs detroit --png ~/detroit.png    enter this 1440 by 900 picture, taken in an ordinary browser window,
+//                                                        for a work whose feeds refuse the headless one
 //
 // Expected behaviour:
 //   - The list of plates comes from content/record.json: a work is <id>, its kept editions are <id>-e<n>, a room of the front
@@ -41,12 +43,14 @@ const root = new URL('..', import.meta.url).pathname;
 const argv = process.argv.slice(2);
 const opt = k => { const i = argv.indexOf('--' + k); return i > -1 ? argv[i + 1] : null; };
 const base = opt('base') || 'http://localhost:8105';
-const only = argv.filter((a, i) => !a.startsWith('--') && argv[i - 1] !== '--base');
+const given = opt('png');
+const only = argv.filter((a, i) => !a.startsWith('--') && !['--base', '--png'].includes(argv[i - 1]));
+if (given && only.length !== 1) { console.error('--png goes with exactly one name'); process.exit(1); }
 const all = argv.includes('--all');
 const record = JSON.parse(fs.readFileSync(root + 'content/record.json', 'utf8'));
 const manifestPath = root + 'plates/manifest.json';
 const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
-const today = new Date().toISOString().slice(0, 10);
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
 
 const targets = [];
 const at = u => (u.startsWith('/') ? base + u : u);   // a path is one of this edition's own pages
@@ -72,19 +76,28 @@ if (!want.length) { console.log('plates: nothing to capture'); process.exit(0); 
 fs.mkdirSync(root + 'plates', { recursive: true });
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'plates-'));
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
-// Some public feeds refuse a browser that says it is headless, and a page then shows "feed unavailable".
-// The plate should show what a reader's browser shows, so the capture names itself as the ordinary Chrome it is.
-const userAgent = `Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${browser.version().split('.')[0]}.0.0.0 Safari/537.36`;
+// The browser says what it is. A feed that refuses a headless browser is not to be talked round: that work's plate comes
+// from a picture taken in an ordinary window (--png below).
 const failed = [];
 const allowed = u => /^https:\/\/[A-Za-z0-9.-]+(:\d+)?(\/|$)/.test(u) || u.startsWith(base + '/');
+function enter(t, png) {
+  execFileSync('cwebp', ['-quiet', '-q', '80', '-m', '6', '-sharp_yuv', '-resize', '1440', '900', png, '-o', `${root}plates/${t.name}.webp`]);
+  execFileSync('cwebp', ['-quiet', '-q', '80', '-m', '6', '-sharp_yuv', '-resize', '720', '0', png, '-o', `${root}plates/${t.name}-720.webp`]);
+  manifest[t.name] = { w: 1440, h: 900, url: t.url, taken: today };
+  console.log(`plate ${t.name}  ${t.url}`);
+}
 for (const t of want) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(t.name) || !allowed(t.url)) {
     failed.push(t.name);
     console.error(`REFUSED ${t.name}  ${t.url}  (a plate is a plain name, taken from https or from --base)`);
     continue;
   }
+  if (given) {
+    enter(t, given);
+    continue;
+  }
   const size = t.card ? { width: 1200, height: 630 } : { width: 1440, height: 900 };
-  const ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, colorScheme: 'light', reducedMotion: 'reduce', userAgent });
+  const ctx = await browser.newContext({ viewport: size, deviceScaleFactor: 1, colorScheme: 'light', reducedMotion: 'reduce' });
   const page = await ctx.newPage();
   try {
     await page.goto(t.url, { waitUntil: 'load', timeout: 100000 });
@@ -123,10 +136,7 @@ for (const t of want) {
     }
     const png = path.join(tmp, t.name + '.png');
     await page.screenshot({ path: png });
-    execFileSync('cwebp', ['-quiet', '-q', '80', '-m', '6', '-sharp_yuv', png, '-o', `${root}plates/${t.name}.webp`]);
-    execFileSync('cwebp', ['-quiet', '-q', '80', '-m', '6', '-sharp_yuv', '-resize', '720', '0', png, '-o', `${root}plates/${t.name}-720.webp`]);
-    manifest[t.name] = { w: 1440, h: 900, url: t.url, taken: today };
-    console.log(`plate ${t.name}  ${t.url}`);
+    enter(t, png);
   } catch (e) {
     failed.push(t.name);
     console.error(`FAILED ${t.name}  ${t.url}  ${String(e.message).split('\n')[0]}`);
