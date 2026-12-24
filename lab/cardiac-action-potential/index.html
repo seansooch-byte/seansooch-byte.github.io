@@ -10,10 +10,13 @@
 <meta property="og:description" content="Sodium up, calcium flat, potassium down: the ion currents behind each heartbeat, and how antiarrhythmic drugs reshape them, one picture at a time.">
 <meta property="og:url" content="https://seansooch.dev/lab/cardiac-action-potential/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css?v=2">
-<script type="module" src="app.js?v=2"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/heart.js":"/lab/kit/art/heart.js?v=9e759d8f55","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=5e07739c54">
+<script type="module" src="app.js?v=a63e6ab53a"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -32,7 +35,7 @@
 <main id="main" data-slug="cardiac-action-potential">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#signals">Unit 2: Nerves, rhythm and muscle</a> / Lesson 7</p>
-    <h1>The cardiac<br><span>action potential.</span></h1>
+    <h1>The cardiac action potential.</h1>
     <p class="lede">Every heartbeat begins as a tiny voltage swing inside each heart cell. Watch three kinds of charged particle draw that swing, phase by phase, in the cells that set the pace and the cells that squeeze, then see how four classes of heart-rhythm drugs reshape it.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -51,13 +54,13 @@
       <p class="eyebrow">Build the beat</p>
       <h2 tabindex="-1">Every heartbeat starts as an electrical signal</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Your heart is built from millions of <dfn data-part="cells">heart muscle cells</dfn>, joined end to end. Before each beat, a tiny electrical signal sweeps from cell to cell, and each cell squeezes as it passes. This lesson follows that signal inside one cell.</p>
+      <p class="caption">Your heart is built from millions of <dfn data-part="cells" data-def="The cells, joined end to end, that the heart is built from.">heart muscle cells</dfn>, joined end to end. Before each beat, a tiny electrical signal sweeps from cell to cell, and each cell squeezes as it passes. This lesson follows that signal inside one cell.</p>
     </article>
     <article data-step="2" data-step-title="Each cell is a tiny battery" data-kind="battery" hidden>
       <p class="eyebrow">Build the beat</p>
       <h2 tabindex="-1">Each cell is a tiny battery</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Each cell is wrapped in a thin skin, the <dfn data-part="membrane">cell membrane</dfn>. The inside carries a different electrical charge from the outside, like a tiny battery. That difference is the cell’s <dfn data-part="voltage">voltage</dfn>. At rest, the inside is negative.</p>
+      <p class="caption">Each cell is wrapped in a thin skin, the <dfn data-part="membrane" data-def="The thin skin that wraps each cell and separates its charge from the outside.">cell membrane</dfn>. The inside carries a different electrical charge from the outside, like a tiny battery. That difference is the cell’s <dfn data-part="voltage" data-def="The difference in electric charge between the inside and the outside of the cell.">voltage</dfn>. At rest, the inside is negative.</p>
     </article>
     <article data-step="3" data-step-title="Three charged particles do the work" data-kind="ions" hidden>
       <p class="eyebrow">Build the beat</p>
@@ -69,7 +72,7 @@
       <p class="eyebrow">Build the beat</p>
       <h2 tabindex="-1">Doors in the membrane set the voltage</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="doors">Ion channels</dfn> are doors in the membrane, each letting one kind of ion through when open. In a resting heart muscle cell, potassium doors are the main ones open. Potassium seeps out, taking positive charge with it, and that leaves the <dfn data-part="rest">resting potential</dfn>: negative inside.</p>
+      <p class="caption"><dfn data-part="doors">Ion channels</dfn> are doors in the membrane, each letting one kind of ion through when open. In a resting heart muscle cell, potassium doors are the main ones open. Potassium seeps out, taking positive charge with it, and that leaves the <dfn data-part="rest" data-def="The voltage between beats, negative inside because potassium seeps out.">resting potential</dfn>: negative inside.</p>
     </article>
     <article data-step="5" data-step-title="One beat, drawn as a line: phases 0 to 4" data-kind="outline" hidden>
       <p class="eyebrow">Build the beat</p>
@@ -81,13 +84,13 @@
       <p class="eyebrow">Build the beat</p>
       <h2 tabindex="-1">Phase 0: sodium rushes in</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">When the signal arrives from a neighbouring cell, fast sodium doors snap open. Sodium floods in and the voltage leaps from negative to slightly positive in a blink: phase 0, the upswing, or <dfn data-part="phase0">depolarization</dfn>. It passes the signal on to the next cell.</p>
+      <p class="caption">When the signal arrives from a neighbouring cell, fast sodium doors snap open. Sodium floods in and the voltage leaps from negative to slightly positive in a blink: phase 0, the upswing, or <dfn data-part="phase0" data-def="The leap of the voltage from negative to slightly positive: phase 0, the upswing.">depolarization</dfn>. It passes the signal on to the next cell.</p>
     </article>
     <article data-step="7" data-step-title="Phases 1 and 2: calcium holds it up" data-kind="ca" hidden>
       <p class="eyebrow">Build the beat</p>
       <h2 tabindex="-1">Phases 1 and 2: calcium holds it up</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The sodium doors shut almost at once. A few potassium doors open briefly: a small dip, phase 1. Then slower calcium doors open; calcium trickles in while potassium leaks out, and the two balance in a long flat stretch, the <dfn data-part="phase2">plateau</dfn> (phase 2). That calcium also triggers the squeeze.</p>
+      <p class="caption">The sodium doors shut almost at once. A few potassium doors open briefly: a small dip, phase 1. Then slower calcium doors open; calcium trickles in while potassium leaks out, and the two balance in a long flat stretch, the <dfn data-part="phase2" data-def="The long flat stretch, phase 2, when calcium coming in balances potassium going out.">plateau</dfn> (phase 2). That calcium also triggers the squeeze.</p>
     </article>
     <article data-step="8" data-step-title="Phases 3 and 4: potassium brings it back" data-kind="k" hidden>
       <p class="eyebrow">Build the beat</p>
@@ -99,7 +102,7 @@
       <p class="eyebrow">Build the beat</p>
       <h2 tabindex="-1">A built-in pause</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">From the upswing until the voltage is most of the way down, the sodium doors stay locked and no new upswing can start: the <dfn data-part="refractory">refractory period</dfn>. Late in phase 3, only a stronger-than-usual signal can start one. This pause keeps the muscle from being driven into one long, unbroken squeeze.</p>
+      <p class="caption">From the upswing until the voltage is most of the way down, the sodium doors stay locked and no new upswing can start: the <dfn data-part="refractory" data-def="The time after an upswing when the sodium doors stay locked and no new one can start.">refractory period</dfn>. Late in phase 3, only a stronger-than-usual signal can start one. This pause keeps the muscle from being driven into one long, unbroken squeeze.</p>
     </article>
     <article data-step="10" data-step-title="Pacemaker cells start each beat on their own" data-kind="pm" hidden>
       <p class="eyebrow">The pacemaker and the trace</p>
@@ -111,7 +114,7 @@
       <p class="eyebrow">The pacemaker and the trace</p>
       <h2 tabindex="-1">A gentler phase 0, powered by calcium</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Pacemaker cells have few working fast sodium doors. Their phase 0 is carried by <dfn data-part="phase0">calcium doors</dfn> instead, so it rises gently rather than leaping. Potassium then brings the voltage back down (phase 3), and the slow drift of phase 4 starts again. There is no plateau.</p>
+      <p class="caption">Pacemaker cells have few working fast sodium doors. Their phase 0 is carried by <dfn data-part="phase0" data-def="Channels that let calcium in; in pacemaker cells they carry the gentle rise of phase 0.">calcium doors</dfn> instead, so it rises gently rather than leaping. Potassium then brings the voltage back down (phase 3), and the slow drift of phase 4 starts again. There is no plateau.</p>
     </article>
     <article data-step="12" data-step-title="Nerves set the pace" data-kind="nerves" hidden>
       <p class="eyebrow">The pacemaker and the trace</p>
@@ -123,13 +126,13 @@
       <p class="eyebrow">The pacemaker and the trace</p>
       <h2 tabindex="-1">The signal spreads, with a pause in the AV node</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">From the <dfn data-part="sa">sinoatrial node</dfn> the signal spreads across the upper chambers, the atria. It then crosses the <dfn data-part="av">atrioventricular (AV) node</dfn>, whose calcium-powered cells pass it on slowly: a pause that lets the atria finish filling the <dfn data-part="ventricles">ventricles</dfn>. Fast wiring then carries it through the ventricles’ muscle.</p>
+      <p class="caption">From the <dfn data-part="sa" data-def="The heart’s own pacemaker, where each beat’s signal begins.">sinoatrial node</dfn> the signal spreads across the upper chambers, the atria. It then crosses the <dfn data-part="av" data-def="The slow crossing between atria and ventricles, which holds the signal for a moment.">atrioventricular (AV) node</dfn>, whose calcium-powered cells pass it on slowly: a pause that lets the atria finish filling the <dfn data-part="ventricles" data-def="The two lower chambers of the heart, which pump blood to the lungs and the body.">ventricles</dfn>. Fast wiring then carries it through the ventricles’ muscle.</p>
     </article>
     <article data-step="14" data-step-title="A trace on the skin: the electrocardiogram" data-kind="ecg" hidden>
       <p class="eyebrow">The pacemaker and the trace</p>
       <h2 tabindex="-1">A trace on the skin: the electrocardiogram</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">An <dfn data-part="ecg">electrocardiogram</dfn> records the heart’s signal through skin pads. The P wave is the atria; the <dfn data-part="pr">PR interval</dfn> includes the AV node’s pause. The <dfn data-part="qrs">QRS complex</dfn> is the ventricles’ phase 0 and the T wave their phase 3, so the <dfn data-part="qt">QT interval</dfn> spans their whole action potential.</p>
+      <p class="caption">An <dfn data-part="ecg" data-def="A recording of the heart’s electrical signal through pads on the skin; ECG for short.">electrocardiogram</dfn> records the heart’s signal through skin pads. The P wave is the atria; the <dfn data-part="pr" data-def="The stretch of the ECG from the start of the atria’s signal to the start of the ventricles’.">PR interval</dfn> includes the AV node’s pause. The <dfn data-part="qrs" data-def="The sharp spikes on the ECG as the signal spreads through the ventricles: their phase 0.">QRS complex</dfn> is the ventricles’ phase 0 and the T wave their phase 3, so the <dfn data-part="qt" data-def="The stretch of the ECG that spans the ventricles’ whole action potential.">QT interval</dfn> spans their whole action potential.</p>
     </article>
     <article data-step="15" data-step-title="The whole picture" data-kind="whole" hidden>
       <p class="eyebrow">The pacemaker and the trace</p>
@@ -159,7 +162,7 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Class II: beta-blockers slow the pacemaker</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Noradrenaline acts on pacemaker cells through <dfn data-part="pm">beta-1 receptors</dfn>. Beta-blockers (class II) cover them, so the phase 4 drift flattens, each beat comes later and the heart rate falls. The signal also crosses the AV node more slowly, so the PR interval lengthens, and muscle cells squeeze less hard.</p>
+      <p class="caption">Noradrenaline acts on pacemaker cells through <dfn data-part="pm" data-def="Docking sites on pacemaker cells through which noradrenaline speeds the heart.">beta-1 receptors</dfn>. Beta-blockers (class II) cover them, so the phase 4 drift flattens, each beat comes later and the heart rate falls. The signal also crosses the AV node more slowly, so the PR interval lengthens, and muscle cells squeeze less hard.</p>
     </article>
     <article data-step="20" data-step-title="Class III: potassium blockers stretch the beat" data-kind="class3" hidden>
       <p class="eyebrow">What changes it</p>
@@ -175,9 +178,9 @@
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 21</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down; phase 0 plays in slow motion. Underlined terms light up their part of the picture. Shapes and timings are illustrative, not measurements.</p>
   </section>

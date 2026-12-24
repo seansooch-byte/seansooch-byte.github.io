@@ -145,7 +145,7 @@ test('ionLabel: kit text class per species and a vector charge', () => {
   }
   const ca = ionLabel('ca', { x: 0, y: 30 });
   ok(/data-charge="2\+"/.test(ca.svg), 'Ca label carries a 2+ mark');
-  ok(/stroke="#ecefe5"/.test(ca.svg), 'charge has the panel halo');
+  ok(/stroke="#ffffff"/.test(ca.svg), 'charge has the panel halo');
   ok(!/font-size|style=/.test(ca.svg), 'no inline sizes');
   const a = ionLabel('na', { x: 0, y: 30 }), b = ionLabel('na', { x: 0, y: 30, cls: 'lg b' });
   ok(b.box[2] > a.box[2] && b.box[3] > a.box[3], 'charge grows with the class');
@@ -290,6 +290,36 @@ const ALL = () => {
     ...L.DRUG_FAMILIES.map(k => ['drug ' + k, o => L.drug({ family: k, ...o })]),
   ];
 };
+test('messenger: a sphere in a messenger colour (a P key or a literal colour), its own part', () => {
+  const { messenger } = loaded();
+  const a = messenger('noradrenaline', { x: 10, y: 20 });
+  ok(a.svg.includes(P.noradrenaline.base) && a.svg.includes(P.noradrenaline.line), 'fill and line from P');
+  ok(/data-part="noradrenaline"/.test(a.svg), 'part is the key');
+  near(a.at.centre[0], 10, 1e-6, 'centre x'); near(a.at.centre[1], 20, 1e-6, 'centre y');
+  near(a.box[2], 10, 0.3, 'r 5 by default: 10 across');
+  const h = messenger(P.ach.base, { r: 4 });
+  ok(h.svg.includes(P.ach.base) && /data-part="messenger"/.test(h.svg), 'a literal colour draws, part messenger');
+  near(h.box[2], 8, 0.3, 'r sets the size');
+  ok(!/data-part/.test(messenger('ach', { part: false }).svg), 'part: false draws no part (for a primitive that names the group)');
+});
+test('species: one call for any small species at a common size (ions, glucose, water, else a messenger)', () => {
+  const { species, ION } = loaded();
+  const w = a => a.box[2];
+  near(w(species('na', { r: 4.5 })), 9, 0.2, 'r is sodium radius: Na 9 across at r 4.5');
+  ok(w(species('k', { r: 4.5 })) > w(species('h', { r: 4.5 })), 'species keep their sizes relative to sodium');
+  ok(/data-part="glucose"/.test(species('glucose').svg) && /data-part="water"/.test(species('water').svg), 'glucose and water glyphs');
+  ok(/data-part="insulin"/.test(species('insulin').svg) && species('insulin').svg.includes(P.insulin.base), 'a messenger key is its sphere');
+  near(w(species('glucose', { r: 6 })), 13.2, 0.4, 'glucose ring 2.2 sodium radii across');
+  near(w(species('na', { r: 6, s: 2 })), 24, 0.3, 's scales on top of r');
+  ok(!/data-part/.test(species('k', { part: false }).svg), 'part: false passes through');
+  ok(ION.na.r === 6, 'sodium radius 6 is the reference');
+});
+test('ion and steroid: part: false for nesting, steroid rings carry data-ring hooks', () => {
+  const { ion, steroid } = loaded();
+  ok(!/data-part/.test(ion('na', { part: false }).svg) && /data-part="sodium"/.test(ion('na').svg), 'ion part: false drops only the part');
+  const rings = [...steroid({ kind: 'cortisol' }).svg.matchAll(/data-ring="([A-D])"/g)].map(m => m[1]).join('');
+  ok(rings === 'ABCD', `four rings A to D (${rings})`);
+});
 test('common: placement, outline in picture coordinates, purity', () => {
   for (const [name, fn] of ALL()) {
     const a = fn(), b = fn({ x: 300, y: 200, s: 2 });

@@ -312,7 +312,7 @@ function compareRows(m, n) {
 const describe = (m, n) => compareRows(m, n).map(([k, , w]) => `${k.toLowerCase()} ${w}`).join('; ');
 
 // The dashboard: one potassium leak channel with its push, sodium channels, the split of charge and the ruler.
-function dash(m, { ghost = null, nNa = 2, words = [], wordsOp = 1, arrowWords = null, h = 384 } = {}) {
+function dash(m, { ghost = null, nNa = 2, words = [], wordsOp = 1, arrowWords = null, h = arrowWords ? 394 : 384 } = {}) {
   const top = 56, my = 150, bot = 242, kx = 96, len = clamp(60 * m.push - 10, 30, 110);
   const shut = Math.round(nNa * (1 - m.ready));
   const na = Array.from({ length: nNa }, (_, i) => naDoor(nNa === 2 ? 270 + i * 120 : 262 + i * 76, my, { inactivated: i < shut ? 1 : 0 }));

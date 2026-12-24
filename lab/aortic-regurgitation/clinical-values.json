@@ -1,1 +1,107 @@
-{"disclaimer":"Typical adult reference ranges; labs vary; not for clinical decisions.","sources":{"openstax":"Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. OpenStax, Rice University; 2022. Section 20.2, Blood Flow, Blood Pressure, and Resistance.","cardiac":"Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. OpenStax, Rice University; 2022. Section 19.3, Cardiac Cycle, Ventricular Diastole.","ar":"Malik A, Tivakaran VS. Aortic Insufficiency. StatPearls. StatPearls Publishing; 2023. NCBI Bookshelf NBK557428."},"values":[{"id":"pulse","label":"Pulse pressure","unit":"mm Hg","low":30,"high":40,"source":"openstax","where":"Section 20.2, Pulse Pressure: 'resting pulse pressure of 30–40 mm Hg'","modelKey":"pulse"}],"states":[{"id":"normal","label":"Normal valve","kind":"physiologic","summary":"The aortic valve closes during relaxation.","shifts":{"pulse":"none"},"source":"cardiac","where":"Section 19.3, Ventricular Diastole: 'The semilunar valves close to prevent backflow into the heart.'"},{"id":"chronic","label":"Chronic aortic regurgitation","kind":"disease","summary":"Chronic leakage can widen pulse pressure.","shifts":{"pulse":"up"},"source":"ar","where":"Physical Examination: 'widened pulse pressure'"}]}
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "sources": {
+    "openstax": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. OpenStax, Rice University; 2022. Section 20.2, Blood Flow, Blood Pressure, and Resistance. https://openstax.org/books/anatomy-and-physiology-2e/pages/20-2-blood-flow-blood-pressure-and-resistance",
+    "cardiac": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. OpenStax, Rice University; 2022. Section 19.3, Cardiac Cycle, Ventricular Diastole. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle",
+    "ar": "Heaton J, Azzam JS. Aortic Regurgitation. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. NCBI Bookshelf NBK557428. https://www.ncbi.nlm.nih.gov/books/NBK557428/",
+    "archived": "Dewaswala N, Chait R. Aortic Regurgitation (Archived). In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2023. NCBI Bookshelf NBK555944. https://www.ncbi.nlm.nih.gov/books/NBK555944/",
+    "msd": "Aortic Regurgitation. MSD Manual, Professional Version. https://www.msdmanuals.com/professional/cardiovascular-disorders/valvular-disorders/aortic-regurgitation",
+    "cvphys": "Klabunde RE. Valvular Insufficiency (Regurgitation). Cardiovascular Physiology Concepts. Revised January 23, 2024. https://cvphysiology.com/heart-disease/hd005",
+    "cvloop": "Klabunde RE. Pressure-Volume Loops in Aortic Regurgitation. Cardiovascular Physiology Concepts. Revised January 27, 2023. https://cvphysiology.com/heart-disease/hd009d",
+    "coronary": "Klabunde RE. Coronary Anatomy and Blood Flow. Cardiovascular Physiology Concepts. https://cvphysiology.com/blood-flow/bf001",
+    "rate": "Firth BG, Dehmer GJ, Nicod P, Willerson JT, Hillis LD. Effect of increasing heart rate in patients with aortic regurgitation. American Journal of Cardiology. 1982;49:1860-1867. PMID 6282104 (abstract read)",
+    "vasodilation": "Gentile F, Ornaghi M, Esposti D, Triulzi MO. Hemodynamic effects of nifedipine in patients with asymptomatic aortic regurgitation: evaluation by Doppler echocardiography. Acta Cardiologica. 1993;48:495-506. PMID 8284990 (abstract read)",
+    "reflex": "Klabunde RE. Pathophysiology of Heart Failure. Cardiovascular Physiology Concepts. Revised November 5, 2023. https://cvphysiology.com/heart-failure/hf003 (falling output: arteries and veins are tightened)"
+  },
+  "values": [
+    {
+      "id": "pulse",
+      "label": "Pulse pressure",
+      "unit": "mmHg",
+      "low": 30,
+      "high": 40,
+      "source": "openstax",
+      "where": "Section 20.2, Pulse Pressure: a resting pulse pressure of 30 to 40 mmHg.",
+      "modelKey": "pp",
+      "scale": [
+        0,
+        120
+      ],
+      "decimals": 0,
+      "display": "30 to 40",
+      "bandName": "cited resting range"
+    }
+  ],
+  "states": [
+    {
+      "id": "regurgitation",
+      "label": "Aortic regurgitation",
+      "kind": "disease",
+      "summary": "A long-standing leak. The ventricle has grown, each squeeze is larger, and part of it comes back: the top of the pressure is high and the bottom is low.",
+      "context": "The source lists a widened pulse pressure among the signs of chronic aortic regurgitation. No number is given for the model to match.",
+      "shifts": {
+        "pulse": "up"
+      },
+      "scenario": "leak",
+      "source": "ar",
+      "where": "History and Physical, chronic aortic insufficiency: \"a widened pulse pressure\"."
+    },
+    {
+      "id": "sudden-leak",
+      "label": "Sudden severe leak",
+      "kind": "disease",
+      "summary": "The same valve fails at once. The ventricle has not grown, so less goes forward, and the pulse pressure widens less than it does with a slow leak.",
+      "context": "The source says that in an acute leak the pulse pressure may be normal or only mildly raised. This model shows it raised, by less than in the long-standing leak.",
+      "shifts": {
+        "pulse": "up"
+      },
+      "scenario": "sudden",
+      "source": "ar",
+      "where": "History and Physical, acute aortic insufficiency: \"a normal or mildly elevated pulse pressure\"."
+    }
+  ],
+  "modelBaseline": {
+    "about": "Illustrative settings for the shared left-heart model (lab/kit/leftbeat.js). They are not reference values.",
+    "scenarios": {
+      "leak": {
+        "label": "A long-standing leak",
+        "settings": {
+          "aorticLeak": 0.22,
+          "lvRemodel": 0.5
+        }
+      },
+      "fresh": {
+        "label": "The same leak when it began",
+        "settings": {
+          "aorticLeak": 0.22
+        }
+      },
+      "sudden": {
+        "label": "A sudden severe leak",
+        "settings": {
+          "aorticLeak": 0.35,
+          "hr": 96,
+          "arteries": 1.2,
+          "veins": 1.25,
+          "grip": 0.5
+        }
+      },
+      "relaxed": {
+        "label": "Leak, arteries widened",
+        "settings": {
+          "aorticLeak": 0.22,
+          "lvRemodel": 0.5,
+          "arteries": 0.7
+        }
+      },
+      "slow": {
+        "label": "Leak, slow heart",
+        "settings": {
+          "aorticLeak": 0.22,
+          "lvRemodel": 0.5,
+          "hr": 50
+        }
+      }
+    }
+  }
+}

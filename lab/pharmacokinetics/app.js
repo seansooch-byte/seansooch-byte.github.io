@@ -48,7 +48,8 @@ function flowGhost(x1, y1, x2, y2, w, extra = '') {
   const pts = [[x1 - uy * h, y1 + ux * h], [bx - uy * h, by + ux * h], [bx - uy * hw, by + ux * hw], [x2, y2], [bx + uy * hw, by - ux * hw], [bx + uy * h, by - ux * h], [x1 + uy * h, y1 - ux * h]];
   return `<path ${extra} d="M${pts.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L')} Z" fill="none" stroke="${C.ink}" stroke-width="1.6" stroke-dasharray="4 3"/>`;
 }
-const drugDot = (x, y, r = 5.5) => circle(x, y, r, C.blue, '#fff', 1.4, 'data-drug');
+const DRUG = C.purple;   // the drug, wherever it is: in the gut, in the blood, on the curve. Blue is only ever a change.
+const drugDot = (x, y, r = 5.5) => circle(x, y, r, DRUG, '#fff', 1.4, 'data-drug');
 // An arrow that names a change, with its words beside the arrow's end.
 function named(x1, y1, x2, y2, rows, { anchor = 'start', dx = 8, dy = 6, cls = 'xs b blue', lh = 21 } = {}) {
   const tx = x2 + (anchor === 'start' ? dx : anchor === 'end' ? -dx : 0);
@@ -57,13 +58,14 @@ function named(x1, y1, x2, y2, rows, { anchor = 'start', dx = 8, dy = 6, cls = '
 
 /* The body strip: gut, liver, blood, tissues and kidneys, with flows whose widths follow the model. Each box keeps its
    name in its top half and its drug dots in its bottom half, so a moving dot never crosses a name. */
-const STRIP_H = 116;
+const ROOM = 16;       // clear space above the strip, for the arrows and words that come in from the top
+const lowered = body => `<g transform="translate(0 ${ROOM})">${body}</g>`;
 const BOX = {   // [x, y, w, h, fill, name baseline, dot lane]
   gut: [6, 30, 76, 54, GUT, 52, 70], liver: [104, 30, 82, 54, LIVER, 52, 70], blood: [208, 18, 108, 70, BLOOD, 40, 58],
   tissues: [350, 2, 92, 42, TISSUE, 24, 35], kidneys: [350, 54, 92, 42, KIDNEY, 76, 87]
 };
 const FLOWS = {   // [x1, y1, x2, y2, colour, width key, part]
-  swallow: [44, -2, 44, 28, C.amber, 'swallow', 'gut'],
+  swallow: [44, -10, 44, 28, C.amber, 'swallow', 'gut'],
   absorb: [82, 64, 102, 64, C.amber, 'absorb', 'gut'],
   pass: [186, 46, 206, 46, C.amber, 'pass', 'lost'],
   cleared: [206, 70, 188, 70, C.ink, 'cleared', 'cleared'],
@@ -72,7 +74,7 @@ const FLOWS = {   // [x1, y1, x2, y2, colour, width key, part]
   spreadBack: [348, 36, 318, 42, C.muted, 'spread', 'tissues'],
   kidney: [318, 70, 348, 76, C.ink, 'kidney', 'cleared'],
   urine: [396, 98, 396, 116, C.ink, 'kidney', 'kidneys'],
-  vein: [262, -2, 262, 16, C.blue, 'vein', 'vein']
+  vein: [262, -12, 262, 16, DRUG, 'vein', 'vein']
 };
 function widths(p) {
   const oral = 1 - p.iv;
@@ -103,7 +105,7 @@ function strip(p, opt = {}) {
   let s = '';
   for (const [k, [x, y, bw, bh, fill, nameY]] of Object.entries(BOX)) {
     const on = hi.includes(k);
-    s += part(k, rect(x, y, bw, bh, fill, on ? C.blue : C.ink, on ? 3.5 : 1.6, 'rx="12"'));
+    s += part(k, rect(x, y, bw, bh, fill, C.ink, on ? 3.5 : 1.6, 'rx="12"'));
     s += text(x + bw / 2, nameY, k, `sm b${k === 'blood' ? ' red' : ''}`);
   }
   for (const [k, n] of Object.entries(dots)) s += dotsIn(k, n);
@@ -112,8 +114,8 @@ function strip(p, opt = {}) {
     s += part(pt, flow(x1, y1, x2, y2, w[wk], col, `data-flow="${k}" data-w="${f(w[wk])}"`));
   }
   if (words) {
-    if (w.swallow > 0) s += text(56, 16, 'swallowed', 'xs b amber', 'start', fade(Math.min(1, w.swallow / 4)));
-    if (w.vein > 0) s += text(250, 13, 'into a vein', 'xs b blue', 'end', fade(Math.min(1, w.vein / 4)));
+    if (w.swallow > 0) s += text(56, 12, 'swallowed', 'xs b amber', 'start', fade(Math.min(1, w.swallow / 4)));
+    if (w.vein > 0) s += text(250, 8, 'into a vein', 'xs b blue', 'end', fade(Math.min(1, w.vein / 4)));
     s += text(156, 106, 'broken down', 'xs', 'start') + text(406, 113, 'urine', 'xs', 'start');
   }
   return s;
@@ -135,11 +137,11 @@ function pathOf(p, fr, upTo = fr.span) {
   if (upTo > 0 && last < upTo - 1e-6) d += `${d ? ' L' : 'M'}${f(fr.xOf(upTo))} ${f(fr.yOf(PK.level(p, upTo)))}`;
   return d || `M${fr.x0} ${fr.PB}`;
 }
-const curve = (p, fr, upTo, extra = '') => part('level', path(pathOf(p, fr, upTo), C.blue, 4, `data-curve ${extra}`));
+const curve = (p, fr, upTo, extra = '') => part('level', path(pathOf(p, fr, upTo), DRUG, 4, `data-curve ${extra}`));
 const ghostCurve = (p, fr) => path(pathOf(p, fr), C.ink, 2.2, 'stroke-dasharray="7 5" data-ghost-curve');
 const dotted = (p, fr, upTo, extra = '') => path(pathOf(p, fr, upTo), C.muted, 3, `stroke-dasharray="1 6" ${extra}`);
 // The dot that rides the tip of a curve as it draws.
-const tip = (p, fr, at) => at > 0 && at < fr.span ? circle(fr.xOf(at), fr.yOf(PK.level(p, at)), 6.5, C.blue, '#fff', 2, 'data-now') : '';
+const tip = (p, fr, at) => at > 0 && at < fr.span ? circle(fr.xOf(at), fr.yOf(PK.level(p, at)), 6.5, DRUG, '#fff', 2, 'data-now') : '';
 function axes(fr, { ruler = false, yWord = '↑ level in the blood', xWord = 'time →' } = {}) {
   let s = path(`M${fr.x0} ${fr.PT - 14} V${fr.PB} H${fr.x1 + 8}`, C.ink, 2);
   s += text(8, fr.PT - 22, yWord, 'xs b', 'start');
@@ -164,9 +166,9 @@ function band(fr, words = false) {
   if (words) s += text(fr.x0 + 10, y1 + 21, 'working range', 'xs b amber', 'start');
   return s;
 }
-const ssLine = (x, fr, col, extra = '') => path(`M${f(x)} ${fr.PT - 6} V${fr.PB}`, col, col === C.blue ? 2.5 : 1.8, `${col === C.blue ? '' : 'stroke-dasharray="4 4"'} ${extra}`);
-// A steady-state mark on the time axis: a blue triangle for this curve, a dashed one for normal.
-const ssTick = (x, fr, normal = false) => `<path ${normal ? 'data-ghost-ss' : 'data-ss'} d="M${f(x)} ${fr.PB + 1} L${f(x - 7)} ${fr.PB + 13} H${f(x + 7)} Z" fill="${normal ? 'none' : C.blue}" stroke="${normal ? C.ink : C.blue}" stroke-width="1.8" ${normal ? 'stroke-dasharray="3 2"' : ''}/>`;
+const ssLine = (x, fr, col, extra = '') => path(`M${f(x)} ${fr.PT - 6} V${fr.PB}`, col, col === DRUG ? 2.5 : 1.8, `${col === DRUG ? '' : 'stroke-dasharray="4 4"'} ${extra}`);
+// A steady-state mark on the time axis: a purple triangle for this curve, a dashed one for normal.
+const ssTick = (x, fr, normal = false) => `<path ${normal ? 'data-ghost-ss' : 'data-ss'} d="M${f(x)} ${fr.PB + 1} L${f(x - 7)} ${fr.PB + 13} H${f(x + 7)} Z" fill="${normal ? 'none' : DRUG}" stroke="${normal ? C.ink : DRUG}" stroke-width="1.8" ${normal ? 'stroke-dasharray="3 2"' : ''}/>`;
 
 /* ---------- Build the idea: the step pictures ---------- */
 // Step 1, moving: drug dots ride round the body, in by the gut and out by the liver or the kidneys.
@@ -196,7 +198,7 @@ function journeyPicture(t) {
   s += text(8, 156, 'four things happen to every drug', 'xs b muted', 'start');
   let x = 8;
   for (const [w, col, pt, cw] of CHIPS) { s += part(pt, rect(x, 170, cw, 40, '#fff', col, 2.2, 'rx="20"') + text(x + cw / 2, 196, w, 'xs b')); x += cw + 10; }
-  return s;
+  return lowered(s);
 }
 // Step 2, moving: blood tests taken one by one, then joined into a curve.
 const SAMPLE_T = [0.15, 0.4, 0.7, 1.1, 1.6, 2.2, 3, 3.9].map(x => x * H);
@@ -204,7 +206,7 @@ function levelPicture(t) {
   const fr = frame({ span: SPAN_ONE, ymax: SO.peak * 1.22, ...FULL });
   let s = axes(fr);
   const shown = SAMPLE_T.filter((_, i) => t >= 0.06 + 0.72 * i / (SAMPLE_T.length - 1));
-  s += `<g ${fade(span(t, .84, .98))}>${part('level', path(pathOf(ONCE, fr), C.blue, 3.5, 'data-curve'))}</g>`;
+  s += `<g ${fade(span(t, .84, .98))}>${part('level', path(pathOf(ONCE, fr), DRUG, 3.5, 'data-curve'))}</g>`;
   shown.forEach(x => { s += circle(fr.xOf(x), fr.yOf(PK.level(ONCE, x)), 7.5, C.red, '#fff', 2, 'data-sample'); });
   // A drop of the latest blood test, magnified: its drug dots match the height of its mark.
   const last = shown.at(-1), lv = last === undefined ? 0 : PK.level(ONCE, last), n = Math.round(12 * lv / SO.peak);
@@ -249,7 +251,7 @@ function oncePicture(kind, t) {
   }
   if (at >= SO.peakAt) s += part('peak', circle(px, py, 6, C.ink)) + (kind === 'absorb' ? text(px + 10, py - 14, 'peak: in and out balance', 'xs b', 'start') : '');
   s += curve(ONCE, fr, at) + tip(ONCE, fr, at);
-  return s;
+  return lowered(s);
 }
 // Step 7, moving: after the peak, each half-life halves the level again.
 function halfLifePicture(t) {
@@ -265,10 +267,10 @@ function halfLifePicture(t) {
     const X = fr.xOf(x), Y = fr.yOf(lvl(x));
     s += path(`M${fr.x0} ${f(Y)} H${f(X)}`, C.muted, 1.4, 'stroke-dasharray="2 4"') + circle(X, Y, 6.5, C.ink, '#fff', 2);
     s += text(X + 12, Y - 12, words[i], 'xs b', 'start');
-    if (i > 0) s += part('halflife', path(`M${f(fr.xOf(x - H) + 3)} ${fr.PB + 8} V${fr.PB + 14} H${f(X - 3)} V${fr.PB + 8}`, C.blue, 2.5) + text((fr.xOf(x - H) + X) / 2, fr.PB + 36, 'half-life', 'xs b blue'));
+    if (i > 0) s += part('halflife', path(`M${f(fr.xOf(x - H) + 3)} ${fr.PB + 8} V${fr.PB + 14} H${f(X - 3)} V${fr.PB + 8}`, C.ink, 2.5) + text((fr.xOf(x - H) + X) / 2, fr.PB + 36, 'half-life', 'xs b'));
   }
-  s += part('level', path(d, C.blue, 4, 'data-curve'));
-  if (at > 0 && at < sp) s += circle(fr.xOf(at), fr.yOf(lvl(at)), 6.5, C.blue, '#fff', 2, 'data-now');
+  s += part('level', path(d, DRUG, 4, 'data-curve'));
+  if (at > 0 && at < sp) s += circle(fr.xOf(at), fr.yOf(lvl(at)), 6.5, DRUG, '#fff', 2, 'data-now');
   return s;
 }
 // Step 8, moving: one bar per half-life, each half the one before.
@@ -279,7 +281,7 @@ function gonePicture(t) {
   for (let i = 0; i < 6; i++) {
     const x = x0 + i * (bw + gap), full = PB - PT, h = full / Math.pow(2, i), a = span(t, .06 + i * .13, .14 + i * .13);
     s += rect(x, PT, bw, full, 'none', C.rule, 1.5, 'stroke-dasharray="4 3"');
-    s += `<g ${fade(a)}>${part('halflife', rect(x, PB - h * ease(a), bw, h * ease(a), C.blue, 'none', 0, `data-bar="${i}"`))}${text(x + bw / 2, PB - h - 10, left[i], 'xs b')}</g>`;
+    s += `<g ${fade(a)}>${part('halflife', rect(x, PB - h * ease(a), bw, h * ease(a), DRUG, 'none', 0, `data-bar="${i}"`))}${text(x + bw / 2, PB - h - 10, left[i], 'xs b')}</g>`;
     s += text(x + bw / 2, PB + 24, String(i), 'xs muted');
   }
   s += text(468, PB + 50, 'half-lives passed →', 'xs b', 'end');
@@ -300,11 +302,11 @@ function repeatPicture(kind, t = 1) {
     s += `<g ${fade(span(t, .1, .2))}>${text(fr.x1, fr.PT - 32, '▼ each amount taken', 'xs b amber', 'end')}</g>`;
   } else {
     const x = fr.xOf(NS.ssTime), y = fr.yOf(NS.plateau), a = kind === 'range' ? 1 : span(at / sp, NS.ssTime / sp, NS.ssTime / sp + .06);
-    s += `<g ${fade(a)}>${kind === 'range' ? '' : ssLine(x, fr, C.blue, 'data-ss')}${part('plateau', path(`M${f(x)} ${f(y)} H${fr.x1}`, C.blue, 2.2, 'stroke-dasharray="2 4"'))}`;
+    s += `<g ${fade(a)}>${kind === 'range' ? '' : ssLine(x, fr, DRUG, 'data-ss')}${part('plateau', path(`M${f(x)} ${f(y)} H${fr.x1}`, C.ink, 2.2, 'stroke-dasharray="2 4"'))}`;
     if (kind === 'steady') {
-      s += part('plateau', path(`M${fr.x0 + 2} ${fr.PB - 12} H${f(x - 2)}`, C.blue, 2.5) + path(`M${fr.x0 + 2} ${fr.PB - 18} V${fr.PB - 6} M${f(x - 2)} ${fr.PB - 18} V${fr.PB - 6}`, C.blue, 2.5));
-      s += text((fr.x0 + x) / 2, fr.PB - 22, 'about 4 to 5 half-lives', 'xs b blue');
-      s += text(x + 8, fr.PT + 8, 'steady state', 'xs b blue', 'start') + text(fr.x1, y - 40, 'plateau', 'xs b blue', 'end');
+      s += part('plateau', path(`M${fr.x0 + 2} ${fr.PB - 12} H${f(x - 2)}`, C.ink, 2.5) + path(`M${fr.x0 + 2} ${fr.PB - 18} V${fr.PB - 6} M${f(x - 2)} ${fr.PB - 18} V${fr.PB - 6}`, C.ink, 2.5));
+      s += text((fr.x0 + x) / 2, fr.PB - 22, 'about 4 to 5 half-lives', 'xs b');
+      s += text(x + 8, fr.PT + 8, 'steady state', 'xs b', 'start') + text(fr.x1, y - 40, 'plateau', 'xs b', 'end');
     } else {
       s += text(fr.x1, fr.yOf(RANGE[1]) - 10, 'too high: harm more likely', 'xs b', 'end') + text(fr.x1, fr.yOf(RANGE[0]) + 24, 'too low: may not work well', 'xs b', 'end');
     }
@@ -327,21 +329,21 @@ function statePicture(cur, opt = {}) {
   if (stripNote) b += stripNote;
   if (ghost) b += `<g class="ghost" data-ghost="normal">${ghostCurve(ghost, fr)}${Number.isFinite(gs.ssTime) && gs.ssTime <= fr.span ? ssTick(fr.xOf(gs.ssTime), fr, true) : ''}</g>`;
   const ssShown = cur.repeat && Number.isFinite(s.ssTime) && s.ssTime <= fr.span && at >= s.ssTime;
-  b += `<g data-new-state="${esc(short || 'current')}">${ssShown ? (ghost ? ssTick(fr.xOf(s.ssTime), fr) : ssLine(fr.xOf(s.ssTime), fr, C.blue, 'data-ss')) : ''}${curve(cur, fr, at)}${tip(cur, fr, at)}</g>`;
+  b += `<g data-new-state="${esc(short || 'current')}">${ssShown ? (ghost ? ssTick(fr.xOf(s.ssTime), fr) : ssLine(fr.xOf(s.ssTime), fr, DRUG, 'data-ss')) : ''}${curve(cur, fr, at)}${tip(cur, fr, at)}</g>`;
   if (whole) {
     const y = fr.yOf(s.plateau), x = fr.xOf(s.ssTime);
-    b += part('plateau', path(`M${f(x)} ${f(y)} H${fr.x1}`, C.blue, 2.2, 'stroke-dasharray="2 4"'));
-    b += text(x + 10, fr.PT + 10, 'steady state, after', 'xs b blue', 'start') + text(x + 10, fr.PT + 31, '4 to 5 half-lives', 'xs b blue', 'start');
-    b += text(fr.x1, fr.yOf(RANGE[1]) - 12, 'steady-state level ↓', 'xs b blue', 'end');
-    b += part('lost', text(270, 12, 'bioavailability', 'xs b blue', 'middle') + path('M198 8 Q190 10 194 38', C.blue, 2));
+    b += part('plateau', path(`M${f(x)} ${f(y)} H${fr.x1}`, C.ink, 2.2, 'stroke-dasharray="2 4"'));
+    b += text(x + 10, fr.PT + 10, 'steady state, after', 'xs b', 'start') + text(x + 10, fr.PT + 31, '4 to 5 half-lives', 'xs b', 'start');
+    b += text(fr.x1, fr.yOf(RANGE[1]) - 12, 'steady-state level ↓', 'xs b', 'end');
+    b += part('lost', text(270, 6, 'bioavailability', 'xs b', 'middle') + path('M206 0 Q192 6 195 36', C.ink, 2));
   }
   if (words) b += `<g ${fade(a)}>${words(fr, s, gs)}</g>`;
   let h = fr.PB + 32;
   if (ghost) {
-    const k = legend(8, h + 18, [{ mark: 'dash', words: 'normal' }, { mark: 'line', col: C.blue, words: short || 'these settings' }, { mark: 'box', fill: BAND, col: C.amber, words: 'working range' }], { maxX: 476, gap: 16 });
+    const k = legend(8, h + 18, [{ mark: 'dash', words: 'normal' }, { mark: 'line', col: DRUG, words: short || 'these settings' }, { mark: 'box', fill: BAND, col: C.amber, words: 'working range' }], { maxX: 476, gap: 16 });
     b += k.body; h += 6 + k.height;
   }
-  return { body: b, h };
+  return { body: lowered(b), h: h + ROOM };
 }
 
 /* ---------- What changes it ---------- */
@@ -375,7 +377,7 @@ const CHANGE_WHERE = {
   inducer: 'In the body strip the liver’s breakdown and clearing arrows thicken past their dashed normal outlines and the arrow from the liver into the blood thins: liver enzymes switched up. On the graph the new curve settles lower, below the dashed normal curve and below the working range, and its steady-state mark on the time axis moves earlier: sooner.',
   inhibitor: 'In the body strip the liver’s breakdown and clearing arrows thin inside their dashed normal outlines and the arrow from the liver into the blood thickens: liver enzymes slowed. On the graph the new curve keeps climbing for longer and settles higher, above the working range, and its steady-state mark moves later.',
   kidney: 'In the body strip the arrows into the kidneys and out in urine thin inside their dashed normal outlines: kidneys clear less. The liver arrows are unchanged. On the graph the new curve keeps climbing for longer and settles higher, above the working range, and its steady-state mark moves later.',
-  iv: 'Each amount is now a quick injection: in the body strip a blue arrow feeds the drug straight into the blood, and the gut, absorption and first-pass arrows fade to dashed outlines. On the graph each amount makes the new curve jump straight up to a higher peak, then fall at the same pace as the dashed normal curve, reaching steady state at the same time.'
+  iv: 'Each amount is now a quick injection: in the body strip a purple arrow feeds the drug straight into the blood, and the gut, absorption and first-pass arrows fade to dashed outlines. On the graph each amount makes the new curve jump straight up to a higher peak, then fall at the same pace as the dashed normal curve, reaching steady state at the same time.'
 };
 const TITLE = { inducer: 'Enzyme inducers', inhibitor: 'Enzyme inhibitors', kidney: 'Weaker kidneys', iv: 'Quick injections into a vein' };
 function change(kind) {
@@ -429,16 +431,16 @@ function rangeWords(s) {
 /* ---------- The lesson's scenes, one per step kind ---------- */
 const moving = (duration, label, draw, h, loop = false) => ({ duration, loop, render: t => svg(label, draw(t), { h }) });
 const scenes = {
-  journey: moving(7200, 'The body as five boxes: gut, liver, blood, tissues and kidneys. Blue drug dots are swallowed into the gut, pass the liver, where some are broken down on the way, and reach the blood. From the blood they spread into the tissues and back, and leave either by the liver, broken down, or by the kidneys, in urine. Underneath, four labels name what happens to every drug: taken in, spreads out, broken down, sent out.', journeyPicture, 214, true),
-  level: moving(5200, 'An empty graph: level in the blood upward, time to the right. Red marks appear one at a time, one per blood test: they rise quickly at first, then sink slowly, and a blue curve joins them. A magnified drop of blood holds as many blue drug dots as the latest mark is high.', levelPicture, 344),
-  absorb: moving(5200, 'The body strip with the gut outlined. Below, the blood level after one amount by mouth draws itself: it climbs steeply while drug comes in faster than it leaves, reaches a rounded peak, then falls as removal wins. As it draws, drug dots empty out of the gut and fill, then leave, the blood.', t => oncePicture('absorb', t), 368),
-  firstpass: moving(5200, 'The body strip with the liver outlined. Below, two curves draw themselves: a dotted one, if none of the drug were lost, and the real blue one, lower, because the liver breaks part of each amount down on its first pass. A blue arrow between their peaks is labelled lost on the first pass.', t => oncePicture('firstpass', t), 368),
-  spread: moving(5200, 'The body strip with the tissues outlined and arrows carrying drug into them and back. Below, the blue curve and a dotted curve for a drug that spreads more widely draw themselves: the dotted one peaks lower, then falls more slowly, so later it sits above the blue one.', t => oncePicture('spread', t), 368),
-  remove: moving(5200, 'The body strip with the liver and kidneys outlined, clearing the drug from the blood. Below, the curve draws itself; after its peak an arrow follows the falling level, labelled liver and kidneys clear it.', t => oncePicture('remove', t), 368),
-  halflife: moving(5200, 'A graph of the falling blood level after the peak. As it draws itself, four dots appear on it, labelled start, half, a quarter and an eighth, and under the time axis three equal blue brackets, each labelled half-life, span the gaps between them: every half-life halves the level again.', halfLifePicture, 340),
+  journey: moving(7200, 'The body as five boxes: gut, liver, blood, tissues and kidneys. Blue drug dots are swallowed into the gut, pass the liver, where some are broken down on the way, and reach the blood. From the blood they spread into the tissues and back, and leave either by the liver, broken down, or by the kidneys, in urine. Underneath, four labels name what happens to every drug: taken in, spreads out, broken down, sent out.', journeyPicture, 214 + ROOM, true),
+  level: moving(5200, 'An empty graph: level in the blood upward, time to the right. Red marks appear one at a time, one per blood test: they rise quickly at first, then sink slowly, and a purple curve joins them. A magnified drop of blood holds as many purple drug dots as the latest mark is high.', levelPicture, 344),
+  absorb: moving(5200, 'The body strip with the gut outlined. Below, the blood level after one amount by mouth draws itself: it climbs steeply while drug comes in faster than it leaves, reaches a rounded peak, then falls as removal wins. As it draws, drug dots empty out of the gut and fill, then leave, the blood.', t => oncePicture('absorb', t), 368 + ROOM),
+  firstpass: moving(5200, 'The body strip with the liver outlined. Below, two curves draw themselves: a dotted one, if none of the drug were lost, and the real purple one, lower, because the liver breaks part of each amount down on its first pass. A blue arrow between their peaks is labelled lost on the first pass.', t => oncePicture('firstpass', t), 368 + ROOM),
+  spread: moving(5200, 'The body strip with the tissues outlined and arrows carrying drug into them and back. Below, the purple curve and a dotted curve for a drug that spreads more widely draw themselves: the dotted one peaks lower, then falls more slowly, so later it sits above the purple one.', t => oncePicture('spread', t), 368 + ROOM),
+  remove: moving(5200, 'The body strip with the liver and kidneys outlined, clearing the drug from the blood. Below, the curve draws itself; after its peak an arrow follows the falling level, labelled liver and kidneys clear it.', t => oncePicture('remove', t), 368 + ROOM),
+  halflife: moving(5200, 'A graph of the falling blood level after the peak. As it draws itself, four dots appear on it, labelled start, half, a quarter and an eighth, and under the time axis three equal brackets, each labelled half-life, span the gaps between them: every half-life halves the level again.', halfLifePicture, 340),
   gone: moving(5200, 'Six bars, one per half-life passed, from 0 to 5. The first is full, labelled all; each next bar appears at half the height of the one before: half, a quarter, an eighth, then 6 and 3 percent. The last two are labelled all but gone.', gonePicture, 344),
   buildup: moving(5200, 'A graph of the blood level when the same amount is taken at regular times, marked by amber triangles. The curve draws itself: after each amount it rises and falls, but each new rise starts from a higher low point, and an amber arrow along the low points says it builds up.', t => repeatPicture('buildup', t), 314),
-  steady: moving(6400, 'The same regular amounts over nine half-lives, counted along the time axis. The curve draws itself, builds up and levels off: a blue line marks steady state after about 4 to 5 half-lives, and from there it rises and falls around a flat dotted plateau.', t => repeatPicture('steady', t), 344),
+  steady: moving(6400, 'The same regular amounts over nine half-lives, counted along the time axis. The curve draws itself, builds up and levels off: a purple line marks steady state after about 4 to 5 half-lives, and from there it rises and falls around a flat dotted plateau.', t => repeatPicture('steady', t), 344),
   range: () => svg('The same graph with a pale amber band across the middle, the working range, with too high: harm more likely above it and too low: may not work well below it. At steady state the curve rises and falls inside the band.', repeatPicture('range'), { h: 344 }),
   whole: () => { const p = statePicture(NORMAL_P, { whole: true, hi: ['blood'] }); return svg(`The whole picture. The body strip shows the drug swallowed into the gut, partly broken down by the liver on the first pass, the rest reaching the blood, spreading into the tissues and being cleared by the liver and kidneys. Below, amounts taken at regular times build up to a steady state that ${rangeWords(NS)}, after 4 to 5 half-lives, with a dotted steady-state level. Labels name the three key measures: the bioavailability, the half-life (steady state after 4 to 5 of them) and the steady-state level.`, p.body, { h: p.h }); },
   inducer: change('inducer'),

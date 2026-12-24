@@ -21,6 +21,8 @@ flowchart LR
   subgraph Repo["this repo, branch main"]
     R["content/record.json<br>content/two-stories.json<br>the record"]
     L["lab/: syllabus, ledger,<br>lessons, kit"]
+    Art["lab/kit/art/: the Lab's<br>illustration library"] -->|"tools/lab-atlas.mjs"| Atlas["lab/kit/atlas/: the body on the<br>course page, and its places"]
+    Kit["lab/kit/: the lessons' shell"] -->|"tools/lab-shell.mjs: stamps<br>in every lesson's head"| L
     P["plates/: captures,<br>their manifest, the share card"]
     B["tools/build.py"]
     E["index.html (the index and its seven chapters),<br>record/ (the site), status/,<br>two-stories/, lab/index.html, 404.html, sitemap.xml"]
@@ -29,6 +31,7 @@ flowchart LR
     V4["v4/: Vol. 04's sheet, scripts and faces,<br>and the theme's photographs"]
     R --> B
     L --> B
+    Atlas --> B
     P -->|"the manifest: which plates<br>exist, their size and day"| B
     V -->|"a stamp of each file's bytes"| B
     B --> E
@@ -41,6 +44,8 @@ flowchart LR
   end
   R -->|"which addresses<br>to capture"| Cap["tools/plates.mjs<br>installed Chrome"]
   Cap -->|"every work, kept edition<br>and volume, 1440 by 900"| P
+  L -.->|"each lesson, served locally"| LCap["tools/lab-plates.mjs<br>installed Chrome"]
+  LCap -->|"plate.webp, plate-s.webp"| L
   E -.->|"this edition's own pages, served locally:<br>the plates named vol5, lab and card"| Cap
   subgraph Outside["Sources outside this repo (Sean's laptop)"]
     T["~/app-redesign/work/toolkit<br>seven tool pages"]
@@ -358,16 +363,31 @@ builder's, the course page's sheet lives outside `lab/`, and `tools/lab-check.mj
   adds the module it builds, with a proposed unit, and Sean places the lesson by merging (`lab/FORMAT.md`, "Where a
   lesson comes from"). A lesson never ships unplaced.
 - **The course page** `/lab/` is one of the edition's pages. `tools/build.py` writes all of `lab/index.html` from the
-  syllabus, the ledger and each lesson's `plan.json` and steps: the course's facts, a map of the units with a dot per
-  lesson, every unit with its lessons (time, steps, questions, what each builds on, its goals), the mixed review, and a
-  table of each lesson's step numbers. A shipped lesson the syllabus does not place is never dropped: it is numbered
-  after the placed ones, has its dot on the map under "Newest" and its row under "Added since the units were set"
-  (`#more`). `node tools/lab-index.mjs` still exists because the pipeline runs it after adding a lesson: it calls
-  `python3 -I tools/build.py --lab`, which writes the Lab page and the sitemap and nothing else, so a lab change still
-  touches only `lab/` and the sitemap. `lab/kit/course.js` draws the reader's own progress over the page (bars, the
-  map's dots, "pick up where you left off") and runs the mixed review. What it reads from the page is a contract: a
-  `.lesson[data-slug][data-steps][data-quiz]` row with a `.no` (the lesson's number, two digits), an `h3` and a
-  `[data-lab-progress]` holding `.bar i` and `.state`; a `[data-lab-dot]` per lesson, with a `title`;
+  syllabus, the ledger, the figure's places and each lesson's `plan.json` and steps: the body that is the course's
+  index, the course's facts, a list of the units, every unit with its lessons (picture, time, steps, questions, what
+  each builds on, its goals) and the lessons still to come folded under it, the mixed review, and a table of each
+  lesson's step numbers.
+- **The body is the index.** `lab/kit/art/body.js` draws it from the lessons' own art and names its `PLACES`;
+  `tools/lab-atlas.mjs` writes the drawing (`lab/kit/atlas/body.svg`, no words in it) and where each place is
+  (`body.json`); a module's `place` in the syllabus says where its lesson stands; the builder adds the words as real
+  links, spaced so that none touch, in three figures (`body_figure`), of which the sheet shows one. A wide screen with a
+  mouse has a number per lesson at the end of a line. A tablet, or any wide touch screen, has the parts of the body named
+  down both sides; a phone has them down one side. A name is a finger tall and opens the list of its lessons, by address,
+  with no script, and no two lead lines cross (`tools/edition_test.py`). A lesson with no place, or
+  a place nobody drew, is numbered beside the body under "Newest", so none is dropped; one the syllabus does not hold
+  also keeps its row under "Added since the units were set" (`#more`). A lesson's own picture there is `plate.webp`
+  (800 px wide, shown large) and `plate-s.webp` (288 px, in its row): one crop in two sizes, both without words, taken by
+  `tools/lab-plates.mjs` from its first step or from the step the module's `plate` names. The heart lessons each name one,
+  so no two rows show the same heart.
+- **One command after any change to a lesson or the kit**: `node tools/lab-index.mjs` writes the figure, then every
+  lesson's head (`tools/lab-shell.mjs`), then the course page and the sitemap (`python3 -I tools/build.py --lab`), and
+  nothing else, so a lab change still touches only `lab/` and the sitemap. The pipeline runs it after adding a lesson.
+- **What the course page's script reads is a contract.** `lab/kit/course.js` draws the reader's own progress over the
+  page (the numbers on the body, the rows' lines, "pick up where you left off"), shows a lesson's picture in the resume
+  card while its number is pointed at, and runs the mixed review. It needs: a
+  `.lesson[data-slug][data-steps][data-quiz]` row (`data-plate`, its large picture, when there is one) with a `.no` (the
+  lesson's number, two digits), an `h3`, a `.meta` and a `[data-lab-progress]` holding `.bar i` and `.state`; a
+  `[data-lab-dot]` per lesson, as often as it is listed, named by its `title` or `aria-label`; `[data-lab-atlas]`;
   `[data-lab-resume]`; `[data-lab-review]` holding `[data-lab-review-start]`, inside `#review`; and the `#lab-steps`
   table. `v5/lab.css` styles only what the course page adds to the edition's sheet.
 - **The ledger is an interface, and it is not trusted.** The home page types no lesson and no lesson count. When the Lab's
@@ -381,25 +401,47 @@ builder's, the course page's sheet lives outside `lab/`, and `tools/lab-check.mj
   picture each, the last stage "What changes it" with one step per drug class or disease state, a prediction before each
   of those changes plays, a quiz of 6 to 10 questions tied to the goals and to the steps that teach them, a summary
   (takeaways, the reader's score on each goal, every term the lesson defines, the next lesson; it prints on its own), a
-  Clinical values tab and an Explore freely tab. **Three shipped lessons are placed and not yet on the kit.**
-  `adh-water-balance` (2026-11-07) and `calcium-pth-vitamin-d` (2026-11-11) are lessons 22 and 23, in
-  `water-and-calcium`. `spirometry-lung-volumes` (2026-11-14) is lesson 24, in `lung-volumes`, after that unit
-  and before the unshipped batch: it is the lung-volumes lesson, and appending it to `breath-and-blood` would
-  split that unit or renumber lessons 1 to 23. The ADH lesson has its own `js/` and `data/` folders and its own
-  copy of the top bar's CSS; the calcium and spirometry pages are shells of their own. `tools/lab-check.mjs`
-  reports a lesson until it is rebuilt on the kit. A shipped lesson the syllabus has not placed is still listed
-  after the units, under "Added since the units were set"; with these three placed, that section is empty.
+  Clinical values tab and an Explore freely tab. **A lesson not yet on the kit** would wear its
+  shell (head, bar, faces, colours) and be named in `tools/lab-owed.json` with what it owes. Since 22 and 23 were rebuilt
+  (2026-12-22) none is: the list is empty, and it only shrinks.
+  `spirometry-lung-volumes` (24) has a unit to itself because appending it to `breath-and-blood` would
+  renumber lessons 12 to 23.
 - **The kit** (`lab/kit/`) runs all of that, so a lesson holds only its words, pictures, model and reference tabs:
   `kit.js` (tabs, steps, the step rail, the picture player, predictions, quiz, summary, glossary, terms that light parts
-  of a picture), `kit.css` (the lessons' own design system, including the shared vocabulary of the Clinical values and
-  Explore tabs), `draw.js` (SVG helpers and the colour set), `quiz.js` (choices in a fixed shuffled order per question),
-  `progress.js` (the reader's progress, in their browser only) and `course.js` (the course page). A picture is
+  of a picture), `kit.css` (the shell, called Atlas: the lessons' own design system, including the shared vocabulary of
+  the Clinical values and Explore tabs), `look.js` (Night before the first paint, its switch in the bar, and the foot's
+  credit), `draw.js` (SVG helpers and the colour set), `art/` (the illustration library: every tissue colour is
+  `P` in `art/core.js`; `art/docs/LIBRARY-API.md` lists what it draws), `quiz.js` (choices in a fixed shuffled order per question; a saved answer
+  keeps its verdict when a lesson's choices have since moved, `node --test tools/lab-quiz-test.mjs`), `sources.js` (turns a source's id into its
+  name and a link to its line, on every Clinical values tab, `node --test tools/lab-sources-test.mjs`),
+  `progress.js` (the reader's progress, in their browser only: opening a lesson writes nothing down, turning from a step counts it as
+  seen, and a lesson is finished when every step is; `node --test tools/lab-progress-test.mjs`, and `tools/lab-walk.mjs` reads each lesson
+  through) and `course.js` (the course page). One heart serves every lesson: `art/heart.js` draws
+  it cut open along the left side (`leftHeart`, which moves with a beat and can be ill in either valve), through all four
+  chambers (`heartSection`), from outside (`heartExterior`) and as a small mark (`heartIcon`), and a label for a chamber is
+  placed by the drawing (`bloodAt`), not by hand. A lesson draws no heart of its own. `clinical.js` runs the Clinical values
+  tab of a lesson whose changes are directions and not modelled numbers (22, 23, 47, 48). The three valve lessons
+  (43 to 45) also share `leftbeat.js`, one modelled beat of the left heart with a valve that leaks or will not open (no DOM;
+  `node --test tools/lab-leftbeat-test.mjs`), and `valves.js`, which draws the heart, the tracings and the sounds from that
+  beat and runs their two reference tabs, so a jet, a pressure line and a murmur cannot disagree. Every setting a lesson uses is in its
+  `clinical-values.json` and has a control in Explore freely, so a starting point named there stays chosen (the same test, and the walk). Lesson 44 draws fluid in the lungs only past the
+  pressures its `clinical-values.json` cites (`lungs.js`, `node --test tools/lab-lungs-test.mjs`). A murmur is drawn while
+  the modelled pressures drive it, and as loud as the flow makes it. Lessons 47 and 48 share one plaque, `plaque.js`, and
+  every picture bends it along a wall or round a ring (`node --test tools/lab-plaque-test.mjs`). In 48 one clot, how much of
+  the artery it closes and for how long, decides which layers of the wall run short of blood, and the ST segment and the
+  troponin curve are read from that (`node --test tools/lab-troponin-test.mjs`). The models of 13 and 46 have tests of
+  their own (`lab-insulin-test.mjs`, `lab-coronary-test.mjs`). Kept in the browser: `lab-progress-v1` and the site's own
+  `theme`. A picture is
   `render(t)` on a timeline from 0 to 1 (or a scene that mounts its SVG once and updates it), 480 units wide and at most
   420 tall, with type that reads at 12 px or more on a 375 px phone. The lessons are an app with an edition of its own:
-  a new site edition restyles the course page, not the lessons.
+  a new site edition restyles the course page, not the lessons. `lab/kit/ATLAS.md` is one page on how to draw and write in it.
+  The day colours are written three times and must agree (`kit.css` tokens, `C` in `draw.js`, `P.ui` in `art/core.js`);
+  `tools/lab-art-test.mjs` holds the last two to their values. Its faces, Libre Baskerville and Commissioner, are named in
+  one block of `kit.css`; `node tools/lab-fonts.mjs` moves them from Google's servers onto this site.
 - **`lab/<slug>/`** is one lesson: `index.html`, `app.js` (an ES module that imports the kit and calls `lesson()`),
-  `plan.json`, `clinical-values.json`, `style.css` (only its pictures' classes) and, where it has one, a model. Static
-  files from this origin only, no third-party requests except Google Fonts, no data sent anywhere. Each opens with a
+  `plan.json`, `clinical-values.json`, `style.css` (only its pictures' classes) and, where it has one, a model and drawing modules built on
+  `lab/kit/art/` (`pictures.js`; Lesson 15 adds `steps.js` and `axis.js`). Static
+  files from this origin only, no third-party requests except Google Fonts (from `kit.css`, until `tools/lab-fonts.mjs` is run), no data sent anywhere. Each opens with a
   top bar that names the site ("Sean Sooch", no edition number, so an edition never has to touch a lesson) and links
   `/#work`, `/#writing`, `/#films`, `/#editions` and `/lab/`; its CSS is part of `kit.css`. `/#editions` now lives at
   `/record/#editions`, and the home page sends it on (see the edition above), so no lesson needs rebuilding; the
@@ -411,23 +453,35 @@ builder's, the course page's sheet lives outside `lab/`, and `tools/lab-check.mj
   styles is four hours), because lesson pages ask for their files by plain names and are edited often. That holds on
   the `*.pages.dev` hosts; on seansooch.dev the Cloudflare zone's Browser Cache TTL (four hours, checked 2026-11-06)
   rewrites it to `max-age=14400` for scripts and styles, so until that setting is "Respect Existing Headers" an edited
-  lesson script can reach a returning reader up to four hours late. Lessons ask for `style.css?v=2`, `app.js?v=2` and
-  `model.js?v=2` to retire older copies; bump the number when one changes. The course page's own sheet is
-  `/v5/lab.css`, stamped like the edition's other assets.
+  lesson script could reach a returning reader up to four hours late, and could meet a page or a kit from another day. So no
+  file is asked for by its plain name: `tools/lab-shell.mjs` stamps every script and sheet in a lesson's head with its
+  bytes (the site's own rule), and an import map does the same for the kit's modules, which import each other plainly.
+  Nobody types a stamp; `tools/lab-check.mjs` fails a head that is behind the kit.
 - **Checks.** `node tools/lab-check.mjs` checks every lesson against the format (structure, the plan's schema, answer
   keys, that every goal is tested and every change has a prediction, no em dashes, nothing that looks like a dose).
   `node tools/lab-walk.mjs <served base> [slug ...]` walks every step of every lesson in installed Chrome at 1280 x 900
   and 375 x 553: one picture per step within its size, predictions holding the picture, no overlapping labels, no label
-  under 12 px on the phone, no sideways scroll, a working quiz and summary, no console errors. It plants a defect first
+  under 12 px on the phone, no label past the picture's edge, at least two steps in five moving, no sideways scroll, a
+  working quiz, a summary that leads only to lessons that exist, no console errors. It plants a defect first
   to prove its own detectors can fail. `lab-check` is a gate (since 2026-11-16, after lessons 22 to 25 shipped off the
   syllabus and off the kit): it runs on every pull request that touches the Lab (`.github/workflows/lab-check.yml`,
   tests in `tools/lab-check-test.mjs`) and `tools/stage.sh` refuses a deploy it fails. It also fails a lesson folder
-  with no ledger entry and a ledger entry with no folder. Lessons that went live before the gate and do not follow
+  with no ledger entry and a ledger entry with no folder. Since Atlas (2026-12-22) it holds a floor under the teaching
+  too, because lessons had begun to pass with captions of fifteen words: captions average 35 words or more, 15 terms are
+  defined, each term has a definition of its own (six words or more, its `data-def` or its sentence, shared with no other term),
+  pressure is written mmHg, art that is imported is drawn, the lesson has a place and a picture on the
+  course page, and nothing from the old look is left. It also keeps count of who has read what. A reading is of the lesson
+  as it stands, its last revision, by someone other than the tool that built it. A first build without one fails. A
+  revision must say who read it, or say `null`; then the gate passes and prints `owed:` with that lesson's name, on every
+  run, until a second tool or Sean has read it. With `--base` (every pull request) a lesson new since the base cannot ship
+  owing one. Lessons that went live before the gate and do not follow
   the format are listed with what each owes in `tools/lab-owed.json`; their problems print as notes, the list only
   shrinks (a pull request that adds to it fails), and an owed lesson that passes must leave it. `lab-walk` needs a
   browser and still runs by hand: run it before a lab change ships.
 - `lab/apps.json` is the ledger of shipped lessons (slug, title, date, description, builder, reviewer, and `revisions`:
-  later rebuilds, each with its date, what changed, builder and reviewer). `lab/rejected.json` lists lessons Sean turned
+  later rebuilds, each with its date, what changed, builder and reviewer). A builder is `{ tool, model }`; a reviewer is
+  that, or `{ person }` when Sean reads it himself, or in a revision `null` until somebody has. Nobody writes a reading that
+  did not happen. `lab/rejected.json` lists lessons Sean turned
   down and why. A withdrawn lesson is deleted from `lab/` and the ledger in the same pull request that records it there,
   and the next build drops it from the course page and the sitemap, so the pipeline never proposes it, or anything like
   it, again. Withdrawing a lesson, renaming one, moving one to another unit and renaming

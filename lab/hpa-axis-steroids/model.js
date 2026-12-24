@@ -1,5 +1,5 @@
 'use strict';
-/* An illustrative steady-state model of the hypothalamus–pituitary–adrenal (HPA) axis.
+/* An illustrative steady-state model of the hypothalamus-pituitary-adrenal (HPA) axis.
    Every level is relative to the normal body (1 = normal). Nothing here is a lab number.
 
    - The hypothalamus's CRH rises with stress and falls as the glucocorticoid signal in the blood (E) rises.

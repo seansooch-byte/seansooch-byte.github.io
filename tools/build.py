@@ -42,6 +42,7 @@ if sys.path and os.path.realpath(sys.path[0]) == os.path.dirname(os.path.realpat
 
 import datetime  # noqa: E402
 import hashlib   # noqa: E402
+import math      # noqa: E402
 import html      # noqa: E402
 import json      # noqa: E402
 import re        # noqa: E402
@@ -341,13 +342,17 @@ def read_lab(root):
         facts[a['slug']] = {'plan': plan, 'steps': len(kinds), 'step_of': dict(kinds)}
     groups = [{'unit': u, 'mods': [m for m in mods if m.get('unit') == u['id']]} for u in units]
     groups = [g for g in groups if g['mods']] or [{'unit': {'id': 'course', 'title': 'Core medicine', 'summary': ''}, 'mods': mods}]
+    # The places on the course page's figure (tools/lab-atlas.mjs writes them), and the pictures each lesson has.
+    atlas = json.loads((lab / 'kit' / 'atlas' / 'body.json').read_text(encoding='utf-8'))
+    for item in mods + extra:
+        item['plates'] = [n for n in ('plate-s.webp', 'plate.webp') if (lab / item['slug'] / n).is_file()]
     minutes = sum(f['plan']['minutes'] for f in facts.values())
     n_quiz = sum(len(f['plan']['quiz']) for f in facts.values())
     n_checks = sum(len(f['plan']['checks']) for f in facts.values())
     dates = sorted(a['date'] for a in apps)
     out = {
         'apps': apps, 'mods': mods, 'units': [g['unit'] for g in groups], 'groups': groups, 'extra': extra, 'by': by,
-        'number': number, 'facts': facts, 'n_lessons': len(apps), 'n_units': len(groups), 'minutes': minutes,
+        'number': number, 'facts': facts, 'atlas': atlas, 'n_lessons': len(apps), 'n_units': len(groups), 'minutes': minutes,
         'n_quiz': n_quiz, 'n_checks': n_checks, 'first': dates[0] if dates else None, 'latest': dates[-1] if dates else None,
     }
     return out
@@ -1257,14 +1262,22 @@ def render_essay(site):
 
 # ---------------------------------------------------------------- the Lab's course page
 
+def lesson_picture(site, m):
+    """A lesson's own small picture (tools/lab-plates.mjs takes it), or nothing when it has not been taken. Its title
+    is always beside it, so it is not described twice."""
+    if 'plate-s.webp' not in m['plates']:
+        return ''
+    src = f'/lab/{m["slug"]}/plate-s.webp'
+    w, h = webp_size(site['root'] / src.lstrip('/'))
+    return f'<img src="{src}?v={stamp(site["root"], src)}" width="{w}" height="{h}" alt="" decoding="async" loading="lazy">'
+
+
 def lesson_row(site, m, n):
     lab = site['lab']
     app = lab['by'].get(m['slug'])
     if not app:
-        return f'''<li class="lesson soon">
-        <span class="no" aria-hidden="true">{n:02d}</span>
-        <div><h3>{esc(m['title'])}</h3><p class="desc">{esc(m['description'])}</p><p class="meta lbl">Lesson {n} · Coming soon</p></div>
-      </li>'''
+        return f"""<li class="lesson soon"><span class="no" aria-hidden="true">{n:02d}</span>
+          <div><h3>{esc(m['title'])}</h3><p class="desc">{esc(m['description'])}</p></div></li>"""
     f = lab['facts'][m['slug']]
     plan = f['plan']
     quiz = len(plan['quiz'])
@@ -1278,85 +1291,256 @@ def lesson_row(site, m, n):
     meta = ' · '.join(x for x in [f"{plan['minutes']} min" if plan['minutes'] else '', f"{f['steps']} steps", f'{quiz} questions' if quiz else '', on] if x)
     goals = ''
     if plan['objectives']:
-        goals = '<details class="goals"><summary>What you will be able to do</summary><ol>' + ''.join(f'<li>{esc(o)}</li>' for o in plan['objectives']) + '</ol></details>'
-    return f'''<li class="lesson" data-slug="{m['slug']}" data-steps="{f['steps']}" data-quiz="{quiz}">
-        <span class="no" aria-hidden="true">{n:02d}</span>
+        goals = '<details class="goals"><summary>Goals</summary><ol>' + ''.join(f'<li>{esc(o)}</li>' for o in plan['objectives']) + '</ol></details>'
+    large = f' data-plate="/lab/{m["slug"]}/plate.webp?v={stamp(site["root"], "/lab/" + m["slug"] + "/plate.webp")}"' if 'plate.webp' in m['plates'] else ''
+    return f"""<li class="lesson" data-slug="{m['slug']}" data-steps="{f['steps']}" data-quiz="{quiz}"{large}>
+        <div class="pic">{lesson_picture(site, m)}</div>
         <div>
+          <span class="no" aria-hidden="true">{n:02d}</span>
           <h3><a href="/lab/{m['slug']}/">{esc(m['title'])}</a></h3>
           <p class="desc">{esc(m['description'])}</p>
-          <p class="meta lbl">{esc(meta)}</p>{goals}
           <p class="progress lbl" data-lab-progress><span class="track" aria-hidden="true"><span class="bar"><i></i></span></span><span class="state">Not started</span></p>
+          <div class="under"><p class="meta lbl">{esc(meta)}</p>{goals}</div>
         </div>
-      </li>'''
+      </li>"""
+
+
+# The course page's figure. The drawing is lab/kit/atlas/body.svg; everything here is the words and lines round it, in
+# the drawing's own units (1000 x 800), so a number is a link a keyboard and a screen reader can use.
+CHIP, ROW, NAME = 38, 45, 8.9      # a number's width, a label's height, and about a letter of its name, in those units
+LEFT, RIGHT = 182, 556             # where the labels at the reader's left end, and where those at the right begin
+
+
+def spread(wanted, sizes, top, bottom):
+    """Where to stand things of these heights so that none overlap and each is as near as can be to where it wants to
+    be, in their order: neighbours that press on each other move as one block (pool adjacent violators)."""
+    blocks = []
+    offset = 0
+    for i, (y, size) in enumerate(zip(wanted, sizes)):
+        blocks.append([y - size / 2 - offset, 1])       # the shift this one would like for everything laid end to end
+        offset += size
+        while len(blocks) > 1 and blocks[-2][0] > blocks[-1][0]:
+            shift, n = blocks.pop()
+            blocks[-1] = [(blocks[-1][0] * blocks[-1][1] + shift * n) / (blocks[-1][1] + n), blocks[-1][1] + n]
+    shifts = [min(max(s, top), bottom - offset) for s, n in blocks for _ in range(n)]
+    out, offset = [], 0
+    for s, size in zip(shifts, sizes):
+        out.append(s + offset + size / 2)
+        offset += size
+    return out
+
+
+def sight(a, b):
+    """The two lines from a small circle to the round picture that is a closer look at it: (x, y, r) each."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    way, half = math.atan2(dy, dx), math.acos((b[2] - a[2]) / math.hypot(dx, dy))
+    ends = [[c[i] - c[2] * f(way + k * half) for c in (a, b) for i, f in ((0, math.cos), (1, math.sin))] for k in (1, -1)]
+    return f'<circle class="sight" cx="{a[0]:g}" cy="{a[1]:g}" r="{a[2]:g}"/><path class="sight" d="' + ''.join('M{:.1f} {:.1f}L{:.1f} {:.1f}'.format(*e) for e in ends) + '"/>'
+
+
+def crosses(a, b):
+    """Whether two straight lines, each a pair of points, cross."""
+    turn = lambda p, q, r: (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+    return turn(*a, b[0]) * turn(*a, b[1]) < 0 and turn(*b, a[0]) * turn(*b, a[1]) < 0
+
+
+def untangle(ends, tips):
+    """Which tip each end is joined to, so that no two straight lines cross: start in order and swap any two that do.
+    Every swap makes the lines shorter together, so it ends. A tip of None (nothing to point at) keeps its place."""
+    order, moved = list(range(len(ends))), True
+    while moved:
+        moved = False
+        for i in range(len(ends)):
+            for j in range(i + 1, len(ends)):
+                a, b = tips[order[i]], tips[order[j]]
+                if a and b and crosses((ends[i], a), (ends[j], b)):
+                    order[i], order[j], moved = order[j], order[i], True
+    return order
+
+
+def chip(site, m, x, y):
+    n = site['lab']['number'][m['slug']]
+    return (f'<a class="chip" href="/lab/{m["slug"]}/" data-lab-dot="{m["slug"]}" transform="translate({x:g} {y:g})" aria-label="Lesson {n}: {esc(m["title"])}">'
+            f'<rect x="{-CHIP / 2:g}" y="{-ROW / 2:g}" width="{CHIP}" height="{ROW}"/><circle r="15.5"/><path d="M0 -15.5A15.5 15.5 0 0 0 0 15.5Z"/><text y="5.3">{n}</text></a>')
+
+
+def body_figure(site, lessons):
+    """The course's map: the body with a line to each part a lesson teaches and the lessons' numbers at its end. On a
+    phone, and on a tablet, where a number is too small to press, the parts are named instead, and each name opens the
+    list of its lessons."""
+    lab = site['lab']
+    atlas = lab['atlas']
+    art = f'/lab/kit/atlas/body.svg?v={stamp(site["root"], "/lab/kit/atlas/body.svg")}'
+    # A lesson the syllabus has not placed, or placed somewhere nobody drew, is numbered beside the figure instead.
+    drawn, here = {p['id'] for p in atlas['places']}, {}
+    for m in lessons:
+        here.setdefault(m.get('place') if m.get('place') in drawn else None, []).append(m)
+    places = [p for p in atlas['places'] if p['id'] in here]
+
+    def label(p, x, y, lead, side, wide):
+        """One place: its name, its numbers (in rows of what fits) and its line. (x, y) is the end nearest the body."""
+        mods = here[p['id']]
+        beside = side != 'over' and len(p['name']) * NAME + 8 + len(mods) * CHIP <= wide
+        per = len(mods) if beside else max(1, wide // CHIP)
+        rows = [mods[i:i + per] for i in range(0, len(mods), per)]
+        height = 44 if beside else 24 + ROW * len(rows)
+        sign = -1 if side == 'left' else 1
+        top = y - height / 2
+        out = []
+        for r, row in enumerate(rows):
+            cy = y if beside else top + 24 + ROW * (r + .5)
+            for i, m in enumerate(row):
+                k = i if sign > 0 else len(row) - 1 - i
+                out.append(chip(site, m, round(x + sign * (k + .5) * CHIP, 1), round(cy, 1)))
+        tx, ty = (x + sign * (len(mods) * CHIP + 7), y + 5.5) if beside else (x + sign * 3, top + 17)
+        name = f'<text class="name{" end" if sign < 0 else ""}" x="{tx:g}" y="{ty:.1f}">{esc(p["name"])}</text>'
+        ax, ay = p['at']
+        return f'<g class="at">{lead(ax, ay)}<circle class="tip" cx="{ax:g}" cy="{ay:g}" r="3.5"/>{name}{"".join(out)}</g>'
+
+    def bent(x, y, sign):
+        # level from the label, then down or up to the place at 45 degrees where there is room for it
+        def go(ax, ay):
+            ex = ax + sign * abs(ay - y)
+            via = f'L{ex:g} {y:g}' if (x - ex) * sign > 0 else ''
+            return f'<path class="lead" d="M{x:g} {y:g}{via}L{ax:g} {ay:g}"/>'
+        return go
+
+    marks = []
+    for side, x, top, bottom, wide in (('left', LEFT, 10, 790, LEFT - 4), ('right', RIGHT, 10, 478, 380)):
+        mine = sorted((p for p in places if p['side'] == side), key=lambda p: p['at'][1])
+        sizes = [ROW if len(p['name']) * NAME + 8 + len(here[p['id']]) * CHIP <= wide else 24 + ROW * -(-len(here[p['id']]) // (wide // CHIP)) for p in mine]
+        for p, y in zip(mine, spread([p['at'][1] for p in mine], sizes, top, bottom)):
+            y = round(y, 1)
+            marks.append(label(p, x, y, bent(x + (4 if side == 'left' else -4), y, -1 if side == 'left' else 1), side, wide))
+    for p in (p for p in places if p['side'] == 'cell'):
+        x, y, how = p['seat']
+        if how == 'over':       # the numbers under the name, the line from whichever edge faces the cell
+            start = (x + 60, y + 35) if y < atlas['lens']['y'] - atlas['lens']['r'] else (x - 5, y + 11)
+        else:
+            start = (x + 40, y - 17)
+        marks.append(label(p, x, y, lambda ax, ay, s=start: f'<path class="lead" d="M{s[0]:g} {s[1]:g}L{ax:g} {ay:g}"/>', how, 300 if y < atlas['lens']['y'] - atlas['lens']['r'] else 114 if how == 'over' else 300))
+    loose = here.get(None, [])
+    if loose:
+        marks.append('<g class="at"><text class="name" x="559" y="26">Newest</text>' + ''.join(chip(site, m, RIGHT + 90 + (i % 8) * CHIP, 20 + ROW * (i // 8)) for i, m in enumerate(loose)) + '</g>')
+    lens = atlas['lens']
+    wide = f"""<svg class="atlas-wide" viewBox="0 0 {atlas['w']} {atlas['h']}" role="group" aria-label="The body, with the number of each lesson at the part it teaches">
+      <image href="{art}" width="{atlas['w']}" height="{atlas['h']}"/>{sight(tuple(lens['from'][k] for k in 'xyr'), (lens['x'], lens['y'], lens['r']))}{''.join(marks)}</svg>"""
+
+    # Where a number is too small to press, the parts by name: down one side on a phone, down both on a tablet.
+    parts = []
+    for o in atlas['organs']:
+        mods = [m for p in atlas['places'] if p['organ'] == o['name'] for m in here.get(p['id'], [])]
+        if mods:
+            parts.append((o['name'], o['at'], sorted(mods, key=lambda m: lab['number'][m['slug']])))
+    if loose:
+        parts.append(('Newest', None, loose))
+    key_of = lambda name: 'at-' + re.sub(r'[^a-z]+', '-', name.lower())
+    cx, cy, cw, ch = atlas['crop']
+
+    def named(cls, w, h, body, glass, sides):
+        """body (x, y, height) and glass (x, y, r) place the two pictures; sides are the columns of names: (the line's
+        end, where the names start, how wide, which way, the parts)."""
+        bx, by, bh = body
+        k = bh / ch
+        seen = lambda p: (bx + (p[0] - cx) * k, by + (p[1] - cy) * k)
+        rows = []
+        for x, tx, wide, way, mine in sides:
+            step = h / len(mine)
+            slots = [round((i + .5) * step, 1) for i in range(len(mine))]
+            tips = [None if at is None else (glass[0] + way * glass[2] * .97, glass[1]) if at[0] > cx + cw else seen(at) for _n, at, _m in mine]
+            for y, i in zip(slots, untangle([(x, y) for y in slots], tips)):
+                name, _at, mods = mine[i]
+                line = f'<path class="lead" d="M{x:g} {y:g}L{tips[i][0]:.1f} {tips[i][1]:.1f}"/><circle class="tip" cx="{tips[i][0]:.1f}" cy="{tips[i][1]:.1f}" r="2.5"/>' if tips[i] else ''
+                left = tx if way > 0 else tx - wide
+                rows.append(f'<a class="part-of-body" href="#{key_of(name)}">{line}<rect x="{left:g}" y="{y - step / 2:.1f}" width="{wide:g}" height="{step:.1f}"/>'
+                            f'<text{"" if way > 0 else " class=" + chr(34) + "end" + chr(34)} x="{tx + 5 * way:g}" y="{y + 5:g}">{esc(name)}<tspan class="count" dx="8">{len(mods)}</tspan></text></a>')
+        gx, gy, gr = glass
+        r = lens['r'] + 2
+        small = (*seen((lens['from']['x'], lens['from']['y'])), 5)
+        return f"""<svg class="{cls}" viewBox="0 0 {w:g} {h:g}" role="group" aria-label="The body, by part">
+      <svg x="{bx:g}" y="{by:g}" width="{cw * k:.1f}" height="{bh:g}" viewBox="{cx} {cy} {cw} {ch}"><image href="{art}" width="{atlas['w']}" height="{atlas['h']}"/></svg>
+      <svg x="{gx - gr:g}" y="{gy - gr:g}" width="{2 * gr:g}" height="{2 * gr:g}" viewBox="{lens['x'] - r} {lens['y'] - r} {2 * r} {2 * r}"><image href="{art}" width="{atlas['w']}" height="{atlas['h']}"/></svg>{sight(small, (gx, gy, gr - 1)) if len(sides) > 1 else ''}{''.join(rows)}</svg><!-- {cls} -->"""
+
+    tall = max(500, 44 * len(parts) + 4)
+    narrow = named('atlas-narrow', 343, tall, (0, 0, 404), (83, 455, 37), [(184, 184, 159, 1, parts)])
+    middle = cx + cw / 2 - 8
+    west = [p for p in parts if p[1] and p[1][0] < middle]
+    mid = named('atlas-mid', 744, 600, (190, 0, 600), (498, 534, 54), [(172, 172, 172, -1, west), (558, 558, 186, 1, [p for p in parts if p not in west])])
+    panels = []
+    for name, _at, mods in parts:
+        items = ''.join(f"""<li><a href="/lab/{m['slug']}/" data-lab-dot="{m['slug']}" title="Lesson {lab['number'][m['slug']]}: {esc(m['title'])}"><span class="pic">{lesson_picture(site, m)}</span><b>{lab['number'][m['slug']]}</b><span>{esc(m['title'])}</span></a></li>""" for m in mods)
+        panels.append(f'<section class="organ" id="{key_of(name)}" aria-label="{esc(name)}"><h2 class="lbl">{esc(name)}</h2><ol>{items}</ol></section>')
+    return f"""<figure class="atlas" data-lab-atlas>
+      {wide}
+      {mid}
+      {narrow}
+      <div>{''.join(panels)}</div>
+      <figcaption class="lbl map-key"><span><i class="dot"></i>not started</span><span><i class="dot is-wake"></i>started</span><span><i class="dot is-yes"></i>every step seen</span></figcaption>
+    </figure>"""
 
 
 def render_lab(site):
     lab = site['lab']
     r = site['record']
-    shipped = [m for m in lab['mods'] if m['slug'] in lab['by']]
-    total = len(shipped) + len(lab['extra'])
-    planned = len(lab['mods']) + len(lab['extra'])
-    # The units, then whatever shipped since the units were set: one shape for both, on the map and in the list.
+    shipped = [m for m in lab['mods'] if m['slug'] in lab['by']] + lab['extra']
+    total = len(shipped)
+    # The units, then whatever shipped since the units were set: one shape for both, in the index and in the list.
     sections = [(f'Unit {i + 1}', g['unit']['id'], g['unit']['title'], esc(g['unit'].get('summary') or ''), g['mods']) for i, g in enumerate(lab['groups'])]
     if lab['extra']:
         sections.append(('Newest', 'more', 'Added since the units were set', told(site, 'lab_newest'), lab['extra']))
-
-    def dot(m):
-        name = f'Lesson {lab["number"][m["slug"]]}: {esc(m["title"])}'
-        if m['slug'] not in lab['by']:
-            return f'<li><span class="soon" title="{name}, coming soon"></span></li>'
-        return f'<li><a href="/lab/{m["slug"]}/" data-lab-dot="{m["slug"]}" title="{name}"><span class="visually-hidden">{name}</span></a></li>'
-
-    course_map = ''.join(
-        f'''<li><a class="map-unit" href="#{uid}"><span class="map-no lbl">{label}</span><span class="map-title">{esc(title)}</span></a>
-          <ol class="map-lessons">{''.join(dot(m) for m in mods)}</ol></li>''' for label, uid, title, _summary, mods in sections)
-    units = []
+    index, units = [], []
     for label, uid, title, summary, mods in sections:
-        mins = sum(lab['facts'][m['slug']]['plan']['minutes'] for m in mods if m['slug'] in lab['facts'])
-        units.append(f'''<section class="unit pair" id="{uid}" aria-labelledby="unit-{uid}">
-    <header class="unit-head">
-      <p class="lbl">{label} · {len(mods)} lesson{'' if len(mods) == 1 else 's'}{' · ' + duration(mins) if mins else ''}</p>
-      <h2 id="unit-{uid}">{esc(title)}</h2>
+        ready = [m for m in mods if m['slug'] in lab['by']]
+        coming = [m for m in mods if m['slug'] not in lab['by']]
+        mins = sum(lab['facts'][m['slug']]['plan']['minutes'] for m in ready)
+        count = ', '.join(x for x in (f"{len(ready)} lesson{'' if len(ready) == 1 else 's'}" if ready else '', f'{len(coming)} to come' if coming else '') if x)
+        index.append(f'<li><a href="#{uid}"><small>{label.replace("Unit ", "")}</small><span>{esc(title)}<em>{count}</em></span></a></li>')
+        planned = f"""<details class="planned"><summary>{len(coming)} more to come</summary><ol>
+      {''.join(lesson_row(site, m, lab['number'][m['slug']]) for m in coming)}</ol></details>""" if coming else ''
+        units.append(f"""<section class="unit" id="{uid}" aria-labelledby="unit-{uid}">
+    <header class="unit-head pair">
+      <div><p class="lbl">{label} · {count}{' · ' + duration(mins) if mins else ''}</p>
+      <h2 id="unit-{uid}">{esc(title)}</h2></div>
       {f'<p class="say-s">{summary}</p>' if summary else ''}
     </header>
     <ol class="lessons">
-      {''.join(lesson_row(site, m, lab['number'][m['slug']]) for m in mods)}
-    </ol>
-  </section>''')
+      {''.join(lesson_row(site, m, lab['number'][m['slug']]) for m in ready)}
+    </ol>{planned}
+  </section>""")
     steps = json.dumps({a['slug']: lab['facts'][a['slug']]['step_of'] for a in lab['apps']}, separators=(',', ':')).replace('<', '\\u003c')
     root = site['root']
     title = 'The Lab · ' + r['site']['name']
     description = (f"The Lab: a course in core medicine in {word(lab['n_units'])} units, taught one picture at a time. Step-by-step visual lessons in plain "
                    'language, each with goals, predictions, a quiz and a summary. Educational only, not for clinical use.')
+    course_js = ''.join(f'<link rel="modulepreload" href="/lab/kit/{n}.js">' for n in ('progress', 'quiz'))
     page_head = head(site, title, description, '/lab/', more=(
-        f'\n<link rel="stylesheet" href="/v5/lab.css?v={stamp(root, "/v5/lab.css")}">\n<script type="module" src="/lab/kit/course.js"></script>'))
-    return f'''{page_head}
+        f'\n<link rel="stylesheet" href="/v5/lab.css?v={stamp(root, "/v5/lab.css")}">\n{course_js}\n<script type="module" src="/lab/kit/course.js?v={stamp(root, "/lab/kit/course.js")}"></script>'))
+    return f"""{page_head}
 </head>
 <body>
 <a class="skip" href="#course">Skip to the lessons</a>
 <main class="wrap" id="top">
   {bar(site)}
-  <header class="mast pair lab-mast">
-    <div>
+  <header class="mast lab-mast">
+    <div class="lab-say">
       <p class="lbl">A course in core medicine · since {month(lab['first'])}</p>
       <h1>The Lab</h1>
       <p class="lede">{told(site, 'lab_lede')}</p>
-      <p class="say-s">{told(site, 'lab_rules')}</p>
-    </div>
-    <aside class="lab-facts">
-      <dl class="facts">
-        <div><dt>Lessons</dt><dd>{total}</dd></div>
-        <div><dt>Units</dt><dd>{lab['n_units']}</dd></div>
-        <div><dt>To work through</dt><dd>{duration(lab['minutes']).replace('about ', '')}</dd></div>
-        <div><dt>Practice questions</dt><dd>{lab['n_quiz'] + lab['n_checks']}</dd></div>
-      </dl>
-      <p class="lbl tally"><span>{total} of {planned} lessons ready</span><span>Latest: {day(lab['latest'])}</span></p>
       <div class="resume" data-lab-resume></div>
-    </aside>
+    </div>
+    {body_figure(site, shipped)}
   </header>
-  <nav class="map sec" aria-label="The course at a glance">
-    <ol>{course_map}</ol>
-    <p class="lbl map-key"><span><i class="dot"></i>not started</span><span><i class="dot is-wake"></i>started</span><span><i class="dot is-yes"></i>every step seen</span></p>
+  <section class="lab-facts pair" aria-label="About the course">
+    <dl class="facts">
+      <div><dt>Lessons</dt><dd>{total}</dd></div>
+      <div><dt>Units</dt><dd>{lab['n_units']}</dd></div>
+      <div><dt>To work through</dt><dd>{duration(lab['minutes']).replace('about ', '')}</dd></div>
+      <div><dt>Practice questions</dt><dd>{lab['n_quiz'] + lab['n_checks']}</dd></div>
+    </dl>
+    <p class="say-s">{told(site, 'lab_rules')}</p>
+  </section>
+  <nav class="unit-index" aria-label="Units">
+    <ol>{''.join(index)}</ol>
   </nav>
   <div id="course">
   {''.join(units)}
@@ -1374,7 +1558,7 @@ def render_lab(site):
 {palette(index_entries(site))}
 </body>
 </html>
-'''
+"""
 
 
 # ---------------------------------------------------------------- not found, sitemap

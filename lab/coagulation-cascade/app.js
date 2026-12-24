@@ -1,6 +1,7 @@
 // Lesson 12: The coagulation cascade. The kit (/lab/kit/kit.js) runs the page; this file is the model, the pictures
 // and the Clinical values and Explore freely tabs.
 import { lesson } from '/lab/kit/kit.js';
+import { textWidth } from '/lab/kit/art/core.js';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -15,7 +16,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replac
    Everything is relative to a normal clot, which scores 1 on each part. plt is the platelet count as a multiple of the
    baseline; the six drug strengths run from 0 (absent) to 1 (on board). The sizes are illustrative; only directions teach.
    Heparin works through antithrombin, the natural brake: it speeds the brake, which switches off factor Xa and thrombin.
-   Vitamin K antagonists leave the vitamin K–dependent factors (II, VII, IX, X) and brakes (proteins C and S) unfinished. */
+   Vitamin K antagonists leave the vitamin K-dependent factors (II, VII, IX, X) and brakes (proteins C and S) unfinished. */
 const NORMAL = { plt: 1, hep: 0, vka: 0, xai: 0, dti: 0, apl: 0, lys: 0 };
 function model(s) {
   const plug = (s.plt * 1.5 / (s.plt + 0.5)) * (1 - 0.6 * s.apl);     // more platelets, bigger plug, levelling off
@@ -35,8 +36,8 @@ const leakOf = o => clamp(1.1 - o.plug - 0.5 * o.mesh, 0, 1);
 
 /* ---------- Drawing ----------
    Every picture is 480 wide and at most 420 tall, with the kit's type (20 / .sm 18 / .xs 17). */
-const INK = '#171916', BLUE = '#254dff', RED = '#b3261e', FIB = '#8a4f00', RULE = '#babeb3', MUTED = '#53584d', AMBER = '#a34700';
-const LUMEN = '#f6e4df', WALL = '#e2ada1', TISSUE = '#e9e1cf', CELL = '#cf5a4c', CELLD = '#962a1f', CELLC = '#e48b7f', PLT = '#bac6ff', COLL = '#7c6036';
+const INK = '#111d29', BLUE = '#0a6ebd', RED = '#b3261e', FIB = '#8a4f00', RULE = '#cfc6b8', MUTED = '#5b554c', AMBER = '#a34700';
+const LUMEN = '#f6e4df', WALL = '#e2ada1', TISSUE = '#e9e1cf', CELL = '#cf5a4c', CELLD = '#962a1f', CELLC = '#e48b7f', PLT = '#b5d5ef', COLL = '#7c6036';
 let pictureId = 0;  // each picture gets its own ids, so a marker or clip in a hidden step never goes missing
 const svg = (label, body, h) => { const id = `p${++pictureId}-`; return `<svg viewBox="0 0 480 ${f(h)}" role="img" aria-label="${esc(label)}">${body.replace(/ah-/g, id + 'ah-')}</svg>`; };
 const text = (x, y, s, cls = '', anchor = 'middle', extra = '') => `<text x="${f(x)}" y="${f(y)}" text-anchor="${anchor}" class="${cls}" ${extra}>${s}</text>`;
@@ -185,10 +186,10 @@ function needMeshPicture() {
 // Moving: one switch turns on two, those turn on four, and so on down the waterfall.
 function switchesPicture(t) {
   let b = DEFS;
-  const sw = (x, y, on) => `<rect x="${f(x - 17)}" y="${y - 9}" width="34" height="18" rx="9" fill="${on ? BLUE : '#d5d8ce'}" stroke="${INK}" stroke-width="1.5"/><circle cx="${f(on ? x + 8 : x - 8)}" cy="${y}" r="6.5" fill="#fff" stroke="${INK}" stroke-width="1.2"/>`;
+  const sw = (x, y, on) => `<rect x="${f(x - 17)}" y="${y - 9}" width="34" height="18" rx="9" fill="${on ? BLUE : '#dbd6ce'}" stroke="${INK}" stroke-width="1.5"/><circle cx="${f(on ? x + 8 : x - 8)}" cy="${y}" r="6.5" fill="#fff" stroke="${INK}" stroke-width="1.2"/>`;
   const ys = [70, 140, 210, 280], xsOf = n => { const gap = Math.min(160, 416 / n); return Array.from({ length: n }, (_, i) => 240 + (i - (n - 1) / 2) * gap); };
   const lit = k => t > .08 + k * .2;
-  ys.forEach((y, k) => { b += `<rect x="${f(240 - 30 - k * 64)}" y="${y - 24}" width="${f(60 + k * 128)}" height="48" fill="#dfe5ff" opacity="${lit(k) ? .7 : .25}"/>`; });
+  ys.forEach((y, k) => { b += `<rect x="${f(240 - 30 - k * 64)}" y="${y - 24}" width="${f(60 + k * 128)}" height="48" fill="#deecf8" opacity="${lit(k) ? .7 : .25}"/>`; });
   ys.forEach((y, k) => {
     const xs = xsOf(2 ** k);
     if (k < ys.length - 1) { const next = xsOf(2 ** (k + 1)); xs.forEach((x, i) => { [next[2 * i], next[2 * i + 1]].forEach(nx => { b += arrow(`M${f(x)} ${y + 11} L${f(nx)} ${ys[k + 1] - 13}`, lit(k + 1) ? BLUE : INK, 1.6); }); }); }
@@ -214,7 +215,7 @@ function box(key, title, act, ghostAct, { mark = null, kTag = false, faulty = fa
   if (sub) s += text(x + w / 2, y + 41, sub, 'xs on-white');
   if (act != null) {
     const bx = x + 10, bw = w - 20, pos = a => f(bx + bw * clamp(a / 1.6, 0, 1));
-    s += `<rect x="${bx}" y="${y + 28}" width="${bw}" height="6" fill="#e1e4da"/><rect data-act="${key}" x="${bx}" y="${y + 28}" width="${f(pos(act) - bx)}" height="6" fill="${BLUE}"/>`;
+    s += `<rect x="${bx}" y="${y + 28}" width="${bw}" height="6" fill="#e7e2da"/><rect data-act="${key}" x="${bx}" y="${y + 28}" width="${f(pos(act) - bx)}" height="6" fill="${BLUE}"/>`;
     if (ghostAct != null) s += `<path class="ghost" d="M${pos(ghostAct)} ${y + 24} V${y + 38}" stroke="${INK}" stroke-width="2" stroke-dasharray="2 2"/>`;
   }
   if (kTag) s += `<g data-k><circle cx="${x + w - 2}" cy="${y + 2}" r="11" fill="${faulty ? '#fff' : AMBER}" stroke="${AMBER}" stroke-width="2" ${faulty ? 'stroke-dasharray="3 2"' : ''}/>${text(x + w - 2, y + 8, 'K', `xs b ${faulty ? 'amber' : 'on-badge'}`)}</g>`;
@@ -269,7 +270,7 @@ function cascadePicture(o, opt = {}) {
   const { level = 5, ghost = null, words = '', plug, mesh } = opt;
   let b = DEFS + ladder(o, opt);
   b += clotBand(o, { ghost, plug: plug ?? o.plug, mesh: level >= 3 ? (mesh ?? o.mesh) : 0 });
-  if (words) b += `<g data-named>${text(16, 294, words, 'xs b blue', 'start')}</g>`;
+  if (words) b += `<g data-named><rect x="0" y="276" width="${f(textWidth(words, 'xs b') + 24)}" height="25" fill="#fff"/>${text(16, 294, words, 'xs b blue', 'start')}</g>`;
   return b;
 }
 

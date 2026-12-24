@@ -1000,6 +1000,80 @@ class Lab(Base):
         for a in self.site['lab']['apps']:
             self.assertIn(a['slug'], dots, f"{a['slug']} has no dot on the course map")
 
+    def figure(self, page):
+        """The numbers on the course page's figure: {slug: (x, y, spoken name)}, from the wide drawing."""
+        wide = re.search(r'<svg class="atlas-wide".*?</svg>', page, re.S)
+        self.assertTrue(wide, 'the course page has no figure')
+        found = re.findall(r'<a class="chip" href="/lab/([a-z0-9-]+)/" data-lab-dot="\1" transform="translate\(([\d.]+) ([\d.]+)\)" aria-label="([^"]*)"', wide.group())
+        self.assertEqual(len(found), len({f[0] for f in found}), 'a lesson has two numbers on the figure')
+        return {slug: (float(x), float(y), html.unescape(name)) for slug, x, y, name in found}
+
+    def test_the_figure_numbers_every_lesson_once_and_apart(self):
+        lab, page = self.site['lab'], self.out['lab/index.html']
+        chips = self.figure(page)
+        self.assertEqual(set(chips), {a['slug'] for a in lab['apps']})
+        for slug, (x, y, name) in chips.items():
+            self.assertTrue(name.startswith(f"Lesson {lab['number'][slug]}: "), name)
+            self.assertTrue(18 <= x <= 982 and 18 <= y <= 782, f'{slug} is off the plate at {x}, {y}')
+        spots = sorted((x, y, s) for s, (x, y, _n) in chips.items())
+        for i, (x, y, s) in enumerate(spots):
+            for x2, y2, s2 in spots[i + 1:]:
+                self.assertTrue(abs(x - x2) >= 36 or abs(y - y2) >= 40, f'the numbers of {s} and {s2} touch')
+        self.assertGreaterEqual(len(re.findall(r'<path class="lead"', page)), len({m['place'] for m in lab['mods'] if m['slug'] in lab['by']}))
+
+    def test_a_narrow_screen_gets_the_same_lessons_by_part_of_the_body(self):
+        page, lab = self.out['lab/index.html'], self.site['lab']
+        d = Doc(page)
+        ids = set(d.attr('id'))
+        named = [re.findall(r'<a class="part-of-body" href="#(at-[a-z-]+)"', self.drawing(page, n)) for n in ('atlas-narrow', 'atlas-mid')]
+        parts = named[0]
+        self.assertGreaterEqual(len(parts), 8)
+        self.assertEqual(len(parts), len(set(parts)))
+        self.assertEqual(sorted(parts), sorted(named[1]), 'the tablet and the phone name different parts')
+        self.assertTrue(set(parts) <= ids, 'a part of the body opens nothing')
+        listed = [s for p in parts for s in re.findall(r'data-lab-dot="([a-z0-9-]+)"', re.search(rf'<section class="organ" id="{p}".*?</section>', page, re.S).group())]
+        self.assertEqual(sorted(listed), sorted(a['slug'] for a in lab['apps']))
+
+    def drawing(self, page, name):
+        self.assertIn(f'<svg class="{name}"', page)
+        return page[page.index(f'<svg class="{name}"'):page.index(f'</svg><!-- {name} -->')]
+
+    def test_the_named_figures_lines_never_cross_and_every_name_is_a_finger_wide(self):
+        """The phone's figure is shown from 320 px wide, the tablet's from 632 (a 700 px window less its margins)."""
+        page = self.out['lab/index.html']
+        for name, shown in (('atlas-narrow', 320), ('atlas-mid', 632)):
+            part = self.drawing(page, name)
+            width = float(re.search(r'viewBox="0 0 ([\d.]+) ', part).group(1))
+            lines = [tuple(map(float, m)) for m in re.findall(r'<path class="lead" d="M([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)"/>', part)]
+            self.assertGreaterEqual(len(lines), 8)
+            for i, a in enumerate(lines):
+                for b in lines[i + 1:]:
+                    self.assertFalse(build.crosses((a[:2], a[2:]), (b[:2], b[2:])), f'{name}: two lines cross at {a} and {b}')
+            for w, h in re.findall(r'<rect x="[\d.]+" y="[\d.]+" width="([\d.]+)" height="([\d.]+)"/>', part):
+                self.assertGreaterEqual(float(h) * shown / width, 41 if name == 'atlas-narrow' else 44, f'{name}: a name too low to press')
+                self.assertGreaterEqual(float(w) * shown / width, 44)
+
+    def test_a_lesson_not_drawn_on_the_body_still_has_its_number(self):
+        site = copy.copy(self.site)
+        site['lab'] = lab = copy.deepcopy(self.site['lab'])
+        first = next(m for m in lab['mods'] if m['slug'] in lab['by'])
+        first['place'] = 'left-elbow'
+        self.assertIn(first['slug'], self.figure(build.render_lab(site)), 'a place nobody drew lost its lesson')
+
+    def test_each_row_has_its_picture_when_the_picture_was_taken(self):
+        page, lab = self.out['lab/index.html'], self.site['lab']
+        for a in lab['apps']:
+            row = re.search(rf'<li class="lesson" data-slug="{a["slug"]}".*?</li>', page, re.S).group()
+            small = ROOT / 'lab' / a['slug'] / 'plate-s.webp'
+            self.assertEqual(f'/lab/{a["slug"]}/plate-s.webp?v={build.stamp(ROOT, f"/lab/{a["slug"]}/plate-s.webp")}' in row if small.is_file() else '<img' not in row, True, a['slug'])
+
+    def test_lessons_still_to_come_are_folded_and_counted(self):
+        page, lab = self.out['lab/index.html'], self.site['lab']
+        folds = re.findall(r'<details class="planned"><summary>(\d+) more to come</summary>(.*?)</details>', page, re.S)
+        self.assertEqual(sum(int(n) for n, _ in folds), len(lab['mods']) - len([m for m in lab['mods'] if m['slug'] in lab['by']]))
+        for n, inside in folds:
+            self.assertEqual(int(n), inside.count('<li class="lesson soon">'))
+
     def test_units_keep_the_addresses_lessons_link_to(self):
         ids = set(Doc(self.out['lab/index.html']).attr('id'))
         for u in self.site['lab']['units']:
@@ -1314,7 +1388,7 @@ class Ledger(Base):
         self.assertEqual((site['lab']['number']['aa-newer'], site['lab']['number']['zz-newest']), (last + 1, last + 2), 'oldest first')
         page = build.pages(site)['lab/index.html']
         for slug, n in (('aa-newer', last + 1), ('zz-newest', last + 2)):
-            self.assertRegex(page, rf'<li class="lesson" data-slug="{slug}"[^>]*>\s*<span class="no" aria-hidden="true">{n:02d}</span>')
+            self.assertRegex(page, rf'<li class="lesson" data-slug="{slug}"[^>]*>\s*<div class="pic">.*?</div>\s*<div>\s*<span class="no" aria-hidden="true">{n:02d}</span>')
             self.assertIn(f'data-lab-dot="{slug}" title="Lesson {n}: ', page)
         self.assertIn(site['record']['text']['lab_newest'], page, 'an unplaced lesson is listed without the line that introduces it')
 

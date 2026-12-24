@@ -10,10 +10,13 @@
 <meta property="og:description" content="Watch water follow particles across a membrane, then see where an isotonic, hypotonic or hypertonic fluid, a colloid and free water end up in the body, one picture at a time.">
 <meta property="og:url" content="https://seansooch.dev/lab/diffusion-osmosis-iv-fluids/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css?v=2">
-<script type="module" src="app.js?v=2"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/diffusion-osmosis-iv-fluids/model.js":"/lab/diffusion-osmosis-iv-fluids/model.js?v=6d5552d588","/lab/kit/art/cell.js":"/lab/kit/art/cell.js?v=992c370ba9","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/art/molecules.js":"/lab/kit/art/molecules.js?v=ee157e85a5","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=af259b3ddc">
+<script type="module" src="app.js?v=e77983e461"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -32,7 +35,7 @@
 <main id="main" data-slug="diffusion-osmosis-iv-fluids">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#cells-membranes-signals">Unit 9: Cells, membranes and signals</a> / Lesson 25</p>
-    <h1>Diffusion, osmosis<br><span>and IV fluids.</span></h1>
+    <h1>Diffusion, osmosis and IV fluids.</h1>
     <p class="lede">Particles spread out, and water follows the ones that cannot cross a membrane. See why that decides whether a cell swells, shrinks or keeps its size, then follow five kinds of fluid dripped into a vein to where they end up.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -51,61 +54,61 @@
       <p class="eyebrow">Particles and membranes</p>
       <h2 tabindex="-1">A cell is a tiny bag of water</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Your body is built from cells. Each one holds watery <dfn data-part="icf">fluid inside the cell</dfn>, wrapped in a thin, oily skin, the <dfn data-part="membrane">cell membrane</dfn>. More water, the <dfn data-part="ecf">fluid outside the cell</dfn>, bathes every cell from the outside.</p>
+      <p class="caption">Your body is built from cells. Each one holds watery <dfn data-part="icf" data-def="The watery fluid each cell holds, where potassium is the main solute.">fluid inside the cell</dfn>, wrapped in a thin, oily skin, the <dfn data-part="membrane" data-def="The thin, oily skin that wraps each cell.">cell membrane</dfn>. More water, the <dfn data-part="ecf">fluid outside the cell</dfn>, bathes every cell from the outside.</p>
     </article>
     <article data-step="2" data-step-title="Things dissolve in that water" data-kind="solute" hidden>
       <p class="eyebrow">Particles and membranes</p>
       <h2 tabindex="-1">Things dissolve in that water</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Salts, sugars and proteins are dissolved in the water on both sides. Anything dissolved is a <dfn data-part="sodium potassium">solute</dfn>. Outside cells the main solute particle is <dfn data-part="sodium">sodium</dfn>; inside cells it is <dfn data-part="potassium">potassium</dfn>. Water fills every gap between the particles.</p>
+      <p class="caption">Salts, sugars and proteins are dissolved in the water on both sides. Anything dissolved is a <dfn data-part="sodium potassium" data-def="Anything that is dissolved in a liquid.">solute</dfn>. Outside cells the main solute particle is <dfn data-part="sodium" data-def="The main solute particle outside cells.">sodium</dfn>; inside cells it is <dfn data-part="potassium" data-def="The main solute particle inside cells.">potassium</dfn>. Water fills every gap between the particles.</p>
     </article>
     <article data-step="3" data-step-title="Diffusion: a crowd spreads out" data-kind="diffusion" hidden>
       <p class="eyebrow">Particles and membranes</p>
       <h2 tabindex="-1">Diffusion: a crowd spreads out</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Dissolved particles jiggle all the time, so a crowded patch spreads until it is evenly mixed, like sugar through tea. A difference in crowding from one place to another is a <dfn data-part="gradient">concentration gradient</dfn>. Drifting down it, from crowded to sparse, with no energy spent, is <dfn>diffusion</dfn>. It stops when the crowding is level.</p>
+      <p class="caption">Dissolved particles jiggle all the time, so a crowded patch spreads until it is evenly mixed, like sugar through tea. A difference in crowding from one place to another is a <dfn data-part="gradient" data-def="A difference in crowding from one place to another.">concentration gradient</dfn>. Drifting down it, from crowded to sparse, with no energy spent, is <dfn data-def="Drifting from crowded to sparse, with no energy spent.">diffusion</dfn>. It stops when the crowding is level.</p>
     </article>
     <article data-step="4" data-step-title="A membrane chooses what crosses" data-kind="membrane" hidden>
       <p class="eyebrow">Particles and membranes</p>
       <h2 tabindex="-1">A membrane chooses what crosses</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The cell membrane is <dfn data-part="membrane">semipermeable</dfn>: some things pass, others are held back. Water crosses easily, much of it through <dfn data-part="pore">water channels</dfn>. Sodium cannot cross freely: the little that leaks in is pumped straight back out, so it behaves as if held outside.</p>
+      <p class="caption">The cell membrane is <dfn data-part="membrane" data-def="Letting some things pass and holding others back.">semipermeable</dfn>: some things pass, others are held back. Water crosses easily, much of it through <dfn data-part="pore" data-def="Protein openings in the membrane that let water through.">water channels</dfn>. Sodium cannot cross freely: the little that leaks in is pumped straight back out, so it behaves as if held outside.</p>
     </article>
     <article data-step="5" data-step-title="Osmosis: water follows solute" data-kind="osmosis" hidden>
       <p class="eyebrow">Particles and membranes</p>
       <h2 tabindex="-1">Osmosis: water follows solute</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">When a solute cannot cross, water moves instead, toward the side with more of it. Water crossing a membrane toward the more crowded side is <dfn data-part="water-flow">osmosis</dfn>. The salt stays put; the salty side's level rises until the weight of its taller column pushes back as hard as osmosis pulls.</p>
+      <p class="caption">When a solute cannot cross, water moves instead, toward the side with more of it. Water crossing a membrane toward the more crowded side is <dfn data-part="water-flow" data-def="Water crossing a membrane toward the more crowded side.">osmosis</dfn>. The salt stays put; the salty side's level rises until the weight of its taller column pushes back as hard as osmosis pulls.</p>
     </article>
     <article data-step="6" data-step-title="Only particles that stay put move water" data-kind="effective" hidden>
       <p class="eyebrow">Particles and membranes</p>
       <h2 tabindex="-1">Only particles that stay put move water</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn>Osmolality</dfn> counts every dissolved particle in each kilogram of water. But <dfn data-part="urea">urea</dfn>, a waste product, crosses cell membranes freely, evens out and pulls no water. Particles held on one side, such as sodium, are <dfn data-part="sodium">effective osmoles</dfn>: they move water. Counting only them gives <dfn>tonicity</dfn>, which decides whether a cell swells or shrinks.</p>
+      <p class="caption"><dfn>Osmolality</dfn> counts every dissolved particle in each kilogram of water. But <dfn data-part="urea" data-def="A waste product that crosses cell membranes freely, so it pulls no water.">urea</dfn>, a waste product, crosses cell membranes freely, evens out and pulls no water. Particles held on one side, such as sodium, are <dfn data-part="sodium" data-def="Particles held on one side of the membrane, which therefore move water.">effective osmoles</dfn>: they move water. Counting only them gives <dfn data-def="The crowding of the particles that cannot cross; it decides whether a cell swells or shrinks.">tonicity</dfn>, which decides whether a cell swells or shrinks.</p>
     </article>
     <article data-step="7" data-step-title="Same tonicity on both sides: isotonic" data-kind="iso" hidden>
       <p class="eyebrow">Particles and membranes</p>
       <h2 tabindex="-1">Same tonicity on both sides: isotonic</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A fluid whose tonicity matches the inside of the cell is <dfn data-part="water-flow">isotonic</dfn>. Water still crosses all the time, but as much moves in as moves out, so the cell keeps its size. The dashed outline is its normal size.</p>
+      <p class="caption">A fluid whose tonicity matches the inside of the cell is <dfn data-part="water-flow" data-def="Said of a fluid whose tonicity matches the inside of the cell.">isotonic</dfn>. Water still crosses all the time, but as much moves in as moves out, so the cell keeps its size. The dashed outline is its normal size.</p>
     </article>
     <article data-step="8" data-step-title="Fewer particles outside: hypotonic" data-kind="hypo" hidden>
       <p class="eyebrow">Particles and membranes</p>
       <h2 tabindex="-1">Fewer particles outside: hypotonic</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A <dfn>hypotonic</dfn> fluid has fewer effective particles than the inside of the cell. Water moves into the cell by osmosis, and the cell <dfn data-part="water-flow">swells</dfn>. Swell far enough and a cell can burst; brain cells, boxed in by the skull, are the ones that matter most.</p>
+      <p class="caption">A <dfn>hypotonic</dfn> fluid has fewer effective particles than the inside of the cell. Water moves into the cell by osmosis, and the cell <dfn data-part="water-flow" data-def="What a cell does when water moves in, as in a hypotonic fluid.">swells</dfn>. Swell far enough and a cell can burst; brain cells, boxed in by the skull, are the ones that matter most.</p>
     </article>
     <article data-step="9" data-step-title="More particles outside: hypertonic" data-kind="hyper" hidden>
       <p class="eyebrow">Particles and membranes</p>
       <h2 tabindex="-1">More particles outside: hypertonic</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A <dfn>hypertonic</dfn> fluid has more effective particles than the inside of the cell. Water moves out of the cell by osmosis, and the cell <dfn data-part="water-flow">shrinks</dfn>. Water always moves toward the side with the higher tonicity.</p>
+      <p class="caption">A <dfn>hypertonic</dfn> fluid has more effective particles than the inside of the cell. Water moves out of the cell by osmosis, and the cell <dfn data-part="water-flow" data-def="What a cell does when water moves out, as in a hypertonic fluid.">shrinks</dfn>. Water always moves toward the side with the higher tonicity.</p>
     </article>
     <article data-step="10" data-step-title="The body's three water compartments" data-kind="rooms" hidden>
       <p class="eyebrow">Body water</p>
       <h2 tabindex="-1">The body's three water compartments</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Body water sits in three compartments. Most is <dfn data-part="icf">intracellular fluid</dfn>, inside cells. The rest is outside cells: <dfn data-part="isf">interstitial fluid</dfn> in the spaces between cells, and <dfn data-part="plasma">plasma</dfn>, the liquid part of blood, inside the vessels. The bar shows their sizes; sodium fills the fluid outside cells, potassium the fluid inside.</p>
+      <p class="caption">Body water sits in three compartments. Most is <dfn data-part="icf" data-def="The fluid inside cells, which is most of the body's water.">intracellular fluid</dfn>, inside cells. The rest is outside cells: <dfn data-part="isf" data-def="The fluid in the spaces between cells, outside the vessels.">interstitial fluid</dfn> in the spaces between cells, and <dfn data-part="plasma" data-def="The liquid part of blood, inside the vessels.">plasma</dfn>, the liquid part of blood, inside the vessels. The bar shows their sizes; sodium fills the fluid outside cells, potassium the fluid inside.</p>
     </article>
     <article data-step="11" data-step-title="The capillary wall holds big molecules" data-kind="wall" hidden>
       <p class="eyebrow">Body water</p>
@@ -117,7 +120,7 @@
       <p class="eyebrow">Body water</p>
       <h2 tabindex="-1">Where a drip of fluid ends up</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">An <dfn>intravenous (IV) fluid</dfn> is a liquid dripped straight into a vein. Where it ends up depends on what is dissolved in it: <dfn data-part="route-sodium">sodium</dfn> spreads through all the fluid outside cells, <dfn data-part="route-protein">protein</dfn> stays mostly in the vessels, and plain water with nothing holding it, <dfn data-part="route-water">free water</dfn>, goes everywhere, cells included.</p>
+      <p class="caption">An <dfn>intravenous (IV) fluid</dfn> is a liquid dripped straight into a vein. Where it ends up depends on what is dissolved in it: <dfn data-part="route-sodium">sodium</dfn> spreads through all the fluid outside cells, <dfn data-part="route-protein" data-def="Large molecules that stay mostly in the vessels and hold water there.">protein</dfn> stays mostly in the vessels, and plain water with nothing holding it, <dfn data-part="route-water" data-def="Plain water with nothing holding it, which spreads everywhere, cells included.">free water</dfn>, goes everywhere, cells included.</p>
     </article>
     <article data-step="13" data-step-title="Isotonic crystalloid" data-kind="isotonic" hidden>
       <p class="eyebrow">What changes it</p>
@@ -147,13 +150,13 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Free water: a glucose solution once the sugar is used</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">D5W is <dfn data-part="glucose">glucose</dfn>, a sugar, in water. In the bag it is about as concentrated as blood, but cells take the sugar up and use it, leaving free water. That spreads into every compartment, most of it into cells, which swell a little. In a real body the dilution switches ADH off, so the kidney passes the extra water (<a href="/lab/adh-water-balance/">Lesson 22</a>).</p>
+      <p class="caption">D5W is <dfn data-part="glucose" data-def="A simple sugar; in a D5W drip cells take it up and leave the water behind.">glucose</dfn>, a sugar, in water. In the bag it is about as concentrated as blood, but cells take the sugar up and use it, leaving free water. That spreads into every compartment, most of it into cells, which swell a little. In a real body the dilution switches ADH off, so the kidney passes the extra water (<a href="/lab/adh-water-balance/">Lesson 22</a>).</p>
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 17</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Sizes and particle counts are illustrative, and the body pictures draw each change larger than life so it can be seen.</p>
   </section>

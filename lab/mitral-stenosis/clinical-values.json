@@ -1,43 +1,173 @@
 {
   "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
   "sources": {
-    "ms": "Haleem SM, Ahmed I, Kanmanthareddy A. Catheter-Based Management of Mitral Stenosis. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2026 Jan. Updated 2025 Sep 16. NCBI Bookshelf NBK538483. https://www.ncbi.nlm.nih.gov/books/NBK538483/."
+    "ms": "Haleem SM, Ahmed I, Kanmanthareddy A. Catheter-Based Management of Mitral Stenosis. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2025. NCBI Bookshelf NBK538483. https://www.ncbi.nlm.nih.gov/books/NBK538483/",
+    "statpearls": "Alahmadi MH, Haleem SM, Sharma S. Mitral Stenosis. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. NCBI Bookshelf NBK430742. https://www.ncbi.nlm.nih.gov/books/NBK430742/",
+    "bse": "Robinson S, Ring L, Augustine DX, Rekhraj S, Oxborough D, Harkness A, Lancellotti P, Rana B. The assessment of mitral valve disease: a guideline from the British Society of Echocardiography. Echo Research and Practice. 2021;8:G87-G136. https://doi.org/10.1530/ERP-20-0034",
+    "msd": "Mitral Stenosis. MSD Manual, Professional Version. https://www.msdmanuals.com/professional/cardiovascular-disorders/valvular-disorders/mitral-stenosis",
+    "cvphys": "Klabunde RE. Valvular Stenosis. Cardiovascular Physiology Concepts. Revised November 7, 2023. https://cvphysiology.com/heart-disease/hd004",
+    "cvflow": "Klabunde RE. Hemodynamics of Stenotic Valves. Cardiovascular Physiology Concepts. Revised December 27, 2022. https://cvphysiology.com/hemodynamics/h010",
+    "openstax": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. OpenStax, Rice University; 2022. Section 19.3, Cardiac Cycle. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle",
+    "fishmouth": "Chen CC, Lu TC, Wang YL, Niu YL, Hung HC. Bilateral renal infarction unmasking rheumatic mitral valve disease with left atrial appendage thrombus in sinus rhythm: a case report. European Heart Journal: Case Reports. 2026;10:ytag821. https://doi.org/10.1093/ehjcr/ytag821 (names the fish-mouth opening; abstract read)",
+    "lungs": "Davila CD, Forfia PR. Management of severe pulmonary hypertension in patients undergoing mitral valve surgery. Current Treatment Options in Cardiovascular Medicine. 2015;17:382. https://doi.org/10.1007/s11936-015-0382-1 (the small lung arteries thicken; abstract read)",
+    "wedge": "Klabunde RE. Pulmonary Capillary Wedge Pressure. Cardiovascular Physiology Concepts. Revised October 27, 2023. https://cvphysiology.com/heart-failure/hf008",
+    "imaging": "Barile M. Pulmonary Edema: A Pictorial Review of Imaging Manifestations and Current Understanding of Mechanisms of Disease. European Journal of Radiology Open. 2020;7:100274. https://doi.org/10.1016/j.ejro.2020.100274",
+    "flooding": "Zanza C, Saglietti F, Tesauro M, et al. Cardiogenic Pulmonary Edema in Emergency Medicine. Advances in Respiratory Medicine. 2023;91:445-463. https://doi.org/10.3390/arm91050034"
   },
   "values": [
     {
       "id": "area",
       "label": "Mitral valve orifice area",
-      "unit": "cm\u00b2",
+      "unit": "cm²",
       "low": 4,
       "high": 6,
       "typical": null,
       "source": "ms",
-      "where": "Anatomy and Physiology: \"The normal mitral valve orifice area is 4 to 6 cm2\"",
-      "modelKey": "area"
+      "where": "Section “Anatomy and Physiology”",
+      "modelKey": "area",
+      "scale": [
+        0,
+        8
+      ],
+      "decimals": 1,
+      "display": "4 to 6",
+      "bandName": "cited normal range",
+      "excerpt": "The normal mitral valve orifice area is 4 to 6 cm2"
     }
   ],
   "states": [
     {
-      "id": "normal",
-      "label": "Normal opening",
-      "kind": "physiologic",
-      "summary": "The open valve offers little resistance to filling.",
-      "shifts": {
-        "area": "none"
-      },
-      "source": "ms",
-      "where": "Anatomy and Physiology: \"The normal mitral valve orifice area is 4 to 6 cm2\""
-    },
-    {
-      "id": "stenosis",
-      "label": "Mitral stenosis",
+      "id": "narrowing",
+      "label": "Narrowing begins to matter",
       "kind": "disease",
-      "summary": "A narrowed valve resists forward filling.",
+      "summary": "The opening is down to 2 cm², where the effects on pressure start.",
+      "context": "The source says the consequences for blood flow start when the opening is reduced to 2 cm².",
       "shifts": {
         "area": "down"
       },
+      "scenario": {
+        "mitralArea": 2
+      },
       "source": "ms",
-      "where": "Anatomy and Physiology: \"a reduction in the mitral valve opening during diastole\""
+      "where": "Section “Anatomy and Physiology”: \"hemodynamic consequences start when the mitral orifice area is reduced to 2 cm2\"."
+    },
+    {
+      "id": "stenosis",
+      "label": "Severe mitral stenosis",
+      "kind": "disease",
+      "summary": "A valve that opens to 1.5 cm² or less is called severely narrowed. The atrium runs at a higher pressure and has stretched.",
+      "context": "The source lists severe mitral stenosis as an area of 1.5 cm² or less, with a severely enlarged left atrium.",
+      "shifts": {
+        "area": "down"
+      },
+      "scenario": {
+        "mitralArea": 1.2,
+        "laRemodel": 0.8
+      },
+      "source": "statpearls",
+      "where": "Table, Classification of Severity of Mitral Stenosis: \"Mitral valve area ≤1.5 cm2\"; \"Severe left atrial enlargement\"."
     }
-  ]
+  ],
+  "referenceValues": [
+    {
+      "label": "Average gradient, mild stenosis",
+      "unit": "mmHg",
+      "low": 0,
+      "high": 5,
+      "source": "bse",
+      "display": "below 5",
+      "where": "Table 11, Grading MS severity, mean gradient"
+    },
+    {
+      "label": "Average gradient, moderate stenosis",
+      "unit": "mmHg",
+      "low": 5,
+      "high": 10,
+      "source": "bse",
+      "display": "5 to 10",
+      "where": "Table 11, Grading MS severity, mean gradient"
+    },
+    {
+      "label": "Average gradient, severe stenosis",
+      "unit": "mmHg",
+      "low": 10,
+      "high": null,
+      "source": "bse",
+      "display": "above 10",
+      "where": "Table 11, Grading MS severity, mean gradient"
+    },
+    {
+      "id": "lung-normal",
+      "label": "Pressure in the lung's finest vessels, normal",
+      "unit": "mmHg",
+      "low": 6,
+      "high": 13,
+      "source": "flooding",
+      "display": "6 to 13",
+      "where": "Section 2, Pathophysiology: “the pulmonary capillary hydrostatic pressure ranges from 6 to 13 mmHg”"
+    },
+    {
+      "id": "lung-walls",
+      "label": "Pressure at which fluid starts to leave those vessels for the lung's walls",
+      "unit": "mmHg",
+      "low": 20,
+      "high": 25,
+      "source": "imaging",
+      "display": "about 20",
+      "where": "Pulmonary edema is “likely to occur” above 20 mmHg [wedge]. When the pressure rises suddenly it can start as low as 18 mmHg [flooding]. On fluid entering the lung's walls: “As the hydrostatic pressure increases to 20-25 mmHg, fluid is driven from the intravascular space into the surrounding interstitium.”"
+    },
+    {
+      "id": "lung-sacs",
+      "label": "Pressure at which fluid reaches the air sacs",
+      "unit": "mmHg",
+      "low": 25,
+      "high": null,
+      "source": "flooding",
+      "display": "above 25",
+      "where": "After a long time at high pressure, lymph vessels carry more fluid away, and edema comes only at “significantly higher” pressures (Section 2). Table 4, on fluid in the air sacs seen on a chest film: “It correlates with pulmonary capillary hydrostatic greater than 25 mmHg.”"
+    }
+  ],
+  "modelBaseline": {
+    "about": "Illustrative settings for the shared left-heart model (lab/kit/leftbeat.js). They are not reference values.",
+    "scenarios": {
+      "narrow": {
+        "label": "A long-standing narrow valve",
+        "settings": {
+          "mitralArea": 1,
+          "laRemodel": 0.8
+        }
+      },
+      "tight": {
+        "label": "A tightly narrowed valve",
+        "settings": {
+          "mitralArea": 0.8,
+          "laRemodel": 0.8
+        }
+      },
+      "fast": {
+        "label": "Narrow valve, fast heart",
+        "settings": {
+          "mitralArea": 1,
+          "laRemodel": 0.8,
+          "hr": 116
+        }
+      },
+      "fibrillation": {
+        "label": "Narrow valve, no atrial squeeze, fast",
+        "settings": {
+          "mitralArea": 1,
+          "laRemodel": 0.8,
+          "hr": 104,
+          "atrial": 0
+        }
+      },
+      "backed": {
+        "label": "A very tight valve, fluid in the lungs",
+        "settings": {
+          "mitralArea": 0.45,
+          "laRemodel": 0.8
+        }
+      }
+    }
+  }
 }

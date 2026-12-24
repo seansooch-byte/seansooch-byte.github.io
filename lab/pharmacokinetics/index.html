@@ -10,11 +10,14 @@
 <meta property="og:description" content="How a drug's level rises, plateaus and falls in the blood: absorption, distribution, half-life and steady state, drawn as curves.">
 <meta property="og:url" content="https://seansooch.dev/lab/pharmacokinetics/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="model.js?v=2" defer></script>
-<script type="module" src="app.js?v=2"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=e2ebeb4aa8">
+<script src="model.js?v=6f421b5fa6" defer></script>
+<script type="module" src="app.js?v=77a83a717b"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -33,7 +36,7 @@
 <main id="main" data-slug="pharmacokinetics">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#drug-handling">Unit 5: The gut and drug handling</a> / Lesson 17</p>
-    <h1>Drug levels <span>over time</span>.</h1>
+    <h1>Drug levels over time.</h1>
     <p class="lede">Swallow a tablet and its level in your blood climbs, peaks and fades. Take it again and again and the level settles on a plateau. Watch that curve draw itself, one piece at a time, then see what liver enzymes, weaker kidneys and a vein do to it.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -52,37 +55,37 @@
       <p class="eyebrow">Build the curve</p>
       <h2 tabindex="-1">A drug’s journey through the body</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn>Pharmacokinetics</dfn> is what the body does to a drug over time. A swallowed drug passes from the <dfn data-part="gut">gut</dfn> (stomach and intestines) into the blood and spreads around the body. Most drugs are then removed mainly by the <dfn data-part="liver">liver</dfn>, which breaks them down, and the <dfn data-part="kidneys">kidneys</dfn>, which send them out in urine; some also leave by other routes, such as bile.</p>
+      <p class="caption"><dfn>Pharmacokinetics</dfn> is what the body does to a drug over time. A swallowed drug passes from the <dfn data-part="gut" data-def="The stomach and intestines, where a swallowed drug gets into the blood.">gut</dfn> (stomach and intestines) into the blood and spreads around the body. Most drugs are then removed mainly by the <dfn data-part="liver" data-def="The organ that breaks most drugs down.">liver</dfn>, which breaks them down, and the <dfn data-part="kidneys" data-def="The organs that send drugs and what is left of them out in urine.">kidneys</dfn>, which send them out in urine; some also leave by other routes, such as bile.</p>
     </article>
     <article data-step="2" data-step-title="The blood level" data-kind="level" hidden>
       <p class="eyebrow">Build the curve</p>
       <h2 tabindex="-1">The blood level</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">What matters is the drug’s <dfn data-part="level">blood level</dfn>: how much drug there is in each drop of blood. Test a drop now and then, mark each result against time, and the marks trace a curve. Every graph in this lesson is that curve.</p>
+      <p class="caption">What matters is the drug’s <dfn data-part="level" data-def="How much of a drug there is in each drop of blood.">blood level</dfn>: how much drug there is in each drop of blood. Test a drop now and then, mark each result against time, and the marks trace a curve. Every graph in this lesson is that curve.</p>
     </article>
     <article data-step="3" data-step-title="Swallowed: absorption" data-kind="absorb" hidden>
       <p class="eyebrow">Build the curve</p>
       <h2 tabindex="-1">Swallowed: absorption</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A swallowed tablet dissolves in the gut, and the drug crosses the gut wall into the blood: <dfn data-part="gut">absorption</dfn>. While drug comes in faster than the body removes it, the level climbs. The <dfn data-part="peak">peak</dfn> comes when the two balance; after it, the level falls.</p>
+      <p class="caption">A swallowed tablet dissolves in the gut, and the drug crosses the gut wall into the blood: <dfn data-part="gut">absorption</dfn>. While drug comes in faster than the body removes it, the level climbs. The <dfn data-part="peak" data-def="The highest level, when drug coming in and drug leaving balance.">peak</dfn> comes when the two balance; after it, the level falls.</p>
     </article>
     <article data-step="4" data-step-title="The liver’s first pass" data-kind="firstpass" hidden>
       <p class="eyebrow">Build the curve</p>
       <h2 tabindex="-1">The liver’s first pass</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Blood from the gut flows through the liver before it joins the <dfn>general circulation</dfn>, the blood that goes round the whole body. Liver <dfn>enzymes</dfn>, proteins that speed up chemical changes, break some drug down (<dfn>metabolism</dfn>) on this <dfn data-part="liver">first pass</dfn>, and some may never be absorbed. The share of each amount that reaches the general circulation unchanged is its <dfn data-part="lost">bioavailability</dfn>.</p>
+      <p class="caption">Blood from the gut flows through the liver before it joins the <dfn data-def="The blood that goes round the whole body.">general circulation</dfn>, the blood that goes round the whole body. Liver <dfn data-def="Proteins that speed up chemical changes; the liver’s break drugs down.">enzymes</dfn>, proteins that speed up chemical changes, break some drug down (<dfn data-def="The breaking down or changing of a drug, done mostly by the liver.">metabolism</dfn>) on this <dfn data-part="liver" data-def="A swallowed drug’s trip through the liver before it reaches the rest of the body, which removes some of it.">first pass</dfn>, and some may never be absorbed. The share of each amount that reaches the general circulation unchanged is its <dfn data-part="lost" data-def="The share of each amount that reaches the general circulation unchanged.">bioavailability</dfn>.</p>
     </article>
     <article data-step="5" data-step-title="Spreading out: distribution" data-kind="spread" hidden>
       <p class="eyebrow">Build the curve</p>
       <h2 tabindex="-1">Spreading out: distribution</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">From the blood, drug spreads into the body’s tissues: <dfn data-part="tissues">distribution</dfn>. A drug that spreads widely has a large <dfn data-part="wide">volume of distribution</dfn>: less of the same amount stays in the blood, so its level is lower. If clearance is unchanged, less of it passes the liver and kidneys at any moment, so it also falls more slowly.</p>
+      <p class="caption">From the blood, drug spreads into the body’s tissues: <dfn data-part="tissues">distribution</dfn>. A drug that spreads widely has a large <dfn data-part="wide" data-def="How widely a drug spreads out of the blood; the wider, the lower its level.">volume of distribution</dfn>: less of the same amount stays in the blood, so its level is lower. If clearance is unchanged, less of it passes the liver and kidneys at any moment, so it also falls more slowly.</p>
     </article>
     <article data-step="6" data-step-title="Removal: elimination" data-kind="remove" hidden>
       <p class="eyebrow">Build the curve</p>
       <h2 tabindex="-1">Removal: elimination</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The blood keeps carrying drug past the liver, which breaks it down, and the kidneys, which pass it into urine: <dfn data-part="kidneys">excretion</dfn>. These two, with smaller routes such as bile, make up <dfn>elimination</dfn>. <dfn data-part="cleared">Clearance</dfn> says how much blood is cleaned of the drug in a given time.</p>
+      <p class="caption">The blood keeps carrying drug past the liver, which breaks it down, and the kidneys, which pass it into urine: <dfn data-part="kidneys">excretion</dfn>. These two, with smaller routes such as bile, make up <dfn data-def="Everything that takes a drug out of the body: metabolism and leaving in urine or bile.">elimination</dfn>. <dfn data-part="cleared" data-def="How much blood is cleaned of the drug in a given time.">Clearance</dfn> says how much blood is cleaned of the drug in a given time.</p>
     </article>
     <article data-step="7" data-step-title="Half-life" data-kind="halflife" hidden>
       <p class="eyebrow">Build the curve</p>
@@ -100,7 +103,7 @@
       <p class="eyebrow">Build the curve</p>
       <h2 tabindex="-1">Taken again and again: build-up</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Many drugs are taken at regular times. Each new amount arrives before the last has gone, so it adds to what is left: <dfn data-part="troughs">build-up</dfn>, or accumulation. The level does not climb forever, because the more drug there is in the blood, the more is removed in each gap.</p>
+      <p class="caption">Many drugs are taken at regular times. Each new amount arrives before the last has gone, so it adds to what is left: <dfn data-part="troughs" data-def="The rise in level when each new amount arrives before the last has gone; also called accumulation.">build-up</dfn>, or accumulation. The level does not climb forever, because the more drug there is in the blood, the more is removed in each gap.</p>
     </article>
     <article data-step="10" data-step-title="Steady state: the plateau" data-kind="steady" hidden>
       <p class="eyebrow">Build the curve</p>
@@ -112,13 +115,13 @@
       <p class="eyebrow">Build the curve</p>
       <h2 tabindex="-1">The working range</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">For some drugs the blood level guides treatment. Too low, the drug may not work well enough; too high, harm becomes more likely. The band between is the <dfn data-part="band">working range</dfn>, or therapeutic range, and the aim is a steady state that stays inside it. Many drugs have no such useful range.</p>
+      <p class="caption">For some drugs the blood level guides treatment. Too low, the drug may not work well enough; too high, harm becomes more likely. The band between is the <dfn data-part="band" data-def="The band of levels where a drug works without doing harm; also called the therapeutic range.">working range</dfn>, or therapeutic range, and the aim is a steady state that stays inside it. Many drugs have no such useful range.</p>
     </article>
     <article data-step="12" data-step-title="The whole picture: the key measures" data-kind="whole" hidden>
       <p class="eyebrow">Build the curve</p>
       <h2 tabindex="-1">The whole picture: the key measures</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Absorbed, trimmed by the first pass, spread out, then removed: the curve sums it all up. Three measures tell the story: the bioavailability, the half-life, and the <dfn data-part="plateau">steady-state level</dfn>. Next, see what changes them.</p>
+      <p class="caption">Absorbed, trimmed by the first pass, spread out, then removed: the curve sums it all up. Three measures tell the story: the bioavailability, the half-life, and the <dfn data-part="plateau" data-def="The level a drug settles at when each day’s intake matches its removal.">steady-state level</dfn>. Next, see what changes them.</p>
     </article>
     <article data-step="13" data-step-title="Enzyme inducers: cleared faster" data-kind="inducer" hidden>
       <p class="eyebrow">What changes it</p>
@@ -136,19 +139,19 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Weaker kidneys: less removed in urine</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">When kidney disease leaves the kidneys passing less drug into urine, that is <dfn data-part="kidneys">reduced kidney clearance</dfn>. A drug the kidneys remove gets a longer half-life: it builds up for longer, so steady state comes later and higher, and can rise above the working range.</p>
+      <p class="caption">When kidney disease leaves the kidneys passing less drug into urine, that is <dfn data-part="kidneys" data-def="Kidneys that pass less drug into urine, so its level climbs.">reduced kidney clearance</dfn>. A drug the kidneys remove gets a longer half-life: it builds up for longer, so steady state comes later and higher, and can rise above the working range.</p>
     </article>
     <article data-step="16" data-step-title="Into a vein instead of by mouth" data-kind="iv" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Into a vein instead of by mouth</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="vein">Intravenous</dfn> means into a vein. Given as a quick injection, the drug skips absorption and the liver’s first pass, and all of it enters the general circulation at once: each amount makes the level jump straight up, usually to a higher peak. Removal is unchanged, so the half-life stays the same.</p>
+      <p class="caption"><dfn data-part="vein" data-def="Given straight into a vein, so it skips the gut and the first pass.">Intravenous</dfn> means into a vein. Given as a quick injection, the drug skips absorption and the liver’s first pass, and all of it enters the general circulation at once: each amount makes the level jump straight up, usually to a higher peak. Removal is unchanged, so the half-life stays the same.</p>
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 16</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Curves are illustrative shapes, with time counted in half-lives, not measurements.</p>
   </section>

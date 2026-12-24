@@ -1,395 +1,274 @@
 {
-  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "disclaimer": "Typical adult reference ranges. Laboratories vary. For learning, not for clinical decisions.",
+  "healthy": "Calcium sits in its healthy band. The four glands let out a little PTH, and bone, kidney and gut keep the blood supplied.",
   "sources": {
-    "NBK430912": "Anastasopoulou C, Goyal A. Hypocalcemia. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2026. NCBI Bookshelf NBK430912 (abstract as indexed by Europe PMC, PMID 28613662).",
-    "NBK532266": "Kaur J, Khare S, Givler A. Vitamin D Deficiency. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2025. NCBI Bookshelf NBK532266 (abstract as indexed by Europe PMC, PMID 30335299).",
-    "NBK493172": "Kaur J, Castro D. Hypophosphatemia. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2024. NCBI Bookshelf NBK493172 (abstract as indexed by Europe PMC, PMID 29630224).",
-    "NBK482423": "Anastasopoulou C, Mewawalla P. Malignancy-Related Hypercalcemia. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2025. NCBI Bookshelf NBK482423 (abstract as indexed by Europe PMC, PMID 29494030).",
-    "NBK441895": "Helbing A, Leslie SW, Levine SN. Primary Hyperparathyroidism. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2026. NCBI Bookshelf NBK441895 (abstract as indexed by Europe PMC, PMID 28722924).",
-    "NBK441899": "Hans SK, Levine SN. Hypoparathyroidism. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2024. NCBI Bookshelf NBK441899 (abstract as indexed by Europe PMC, PMID 28722928).",
+    "samanci2026": "Samanci R. How deficient are we? A retrospective analysis of vitamin D status in 85,892 Turkish adults. BMC Public Health. 2026;26:856. https://doi.org/10.1186/s12889-026-26583-2",
+    "NBK430912": "Anastasopoulou C, Goyal A. Hypocalcemia. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2026. NCBI Bookshelf NBK430912 (read through Europe PMC, PMID 28613662).",
+    "NBK532266": "Kaur J, Khare S, Givler A. Vitamin D Deficiency. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2025. NCBI Bookshelf NBK532266 (read through Europe PMC, PMID 30335299).",
+    "NBK493172": "Kaur J, Castro D. Hypophosphatemia. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2024. NCBI Bookshelf NBK493172 (read through Europe PMC, PMID 29630224).",
+    "NBK482423": "Anastasopoulou C, Mewawalla P. Malignancy-Related Hypercalcemia. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2025. NCBI Bookshelf NBK482423 (read through Europe PMC, PMID 29494030).",
+    "NBK441895": "Helbing A, Leslie SW, Levine SN. Primary Hyperparathyroidism. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2026. NCBI Bookshelf NBK441895 (read through Europe PMC, PMID 28722924).",
+    "NBK441899": "Hans SK, Levine SN. Hypoparathyroidism. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2024. NCBI Bookshelf NBK441899 (read through Europe PMC, PMID 28722928).",
     "OpenStax-26.3": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e, section 26.3 Electrolyte Balance. OpenStax, Rice University; 2022 (CC BY 4.0).",
-    "OpenStax-17.5": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e, section 17.5 The Parathyroid Glands. OpenStax, Rice University; 2022 (CC BY 4.0)."
+    "OpenStax-17.5": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e, section 17.5 The Parathyroid Glands. OpenStax, Rice University; 2022 (CC BY 4.0).",
+    "NBK499940": "Physiology, Parathyroid Hormone. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing. NCBI Bookshelf NBK499940 (read through Europe PMC).",
+    "NBK482128": "Physiology, Calcium. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing. NCBI Bookshelf NBK482128 (read through Europe PMC)."
+  },
+  "markers": {
+    "pth": "PTH",
+    "phosphate": "Phosphate",
+    "calcitriol": "Calcitriol"
   },
   "values": [
     {
       "id": "total_ca",
       "label": "Total serum calcium",
-      "unit": "mg/dL (mmol/L)",
+      "unit": "mg/dL",
+      "kind": "range",
       "low": 8.5,
       "high": 10.5,
-      "lowAlt": 2.12,
-      "highAlt": 2.62,
-      "unitMain": "mg/dL",
-      "unitAlt": "mmol/L",
-      "zones": [
-        "below range",
-        "normal range",
-        "above range"
+      "typical": null,
+      "display": "8.5 to 10.5",
+      "scale": [
+        6,
+        13
       ],
       "source": "NBK430912",
-      "where": "StatPearls NBK430912, Hypocalcemia, abstract",
-      "quoteId": "q912_total",
-      "modelKey": null,
-      "note": "Read with albumin: see the quoted correction below."
+      "where": "StatPearls NBK430912, Hypocalcemia",
+      "excerpt": "Most laboratories report total serum calcium concentration, with a normal range of 8.5 to 10.5 mg/dL (2.12-2.62 mmol/L).",
+      "note": "That is 2.12 to 2.62 mmol/L. Read it beside the albumin result: “The corrected calcium could also be calculated using the below formula: Serum calcium + 0.8 × (4 − patient’s albumin level), where 4.0 g/dL is the normal albumin level.” StatPearls NBK482423, Malignancy-Related Hypercalcemia."
     },
     {
       "id": "ionized_ca",
-      "label": "Ionized calcium",
-      "unit": "mg/dL (mmol/L)",
+      "label": "Ionized calcium, the active part",
+      "unit": "mg/dL",
+      "kind": "range",
       "low": 4.65,
       "high": 5.25,
-      "lowAlt": 1.16,
-      "highAlt": 1.31,
-      "unitMain": "mg/dL",
-      "unitAlt": "mmol/L",
-      "zones": [
-        "below range",
-        "normal range",
-        "above range"
+      "typical": null,
+      "display": "4.65 to 5.25",
+      "scale": [
+        3.6,
+        6.3
       ],
       "source": "NBK430912",
-      "where": "StatPearls NBK430912, Hypocalcemia, abstract",
-      "quoteId": "q912_ionized",
-      "modelKey": null
+      "where": "StatPearls NBK430912, Hypocalcemia",
+      "excerpt": "Ionized calcium can also be measured, with a normal range of 4.65 to 5.25 mg/dL (1.16-1.31 mmol/L).",
+      "note": "That is 1.16 to 1.31 mmol/L."
     },
     {
-      "id": "vitd25",
-      "label": "25-hydroxyvitamin D",
+      "id": "vitdLow",
+      "label": "Vitamin D deficiency (25-hydroxyvitamin D)",
       "unit": "ng/mL",
-      "low": 30,
-      "high": null,
-      "unitMain": "ng/mL",
-      "cuts": [
-        12,
-        30
-      ],
-      "zones": [
-        "deficiency",
-        "insufficiency",
-        "sufficiency"
-      ],
-      "zoneText": [
-        "below 12",
-        "12 to 30",
-        "greater than 30"
+      "kind": "threshold",
+      "low": null,
+      "high": 12,
+      "typical": null,
+      "display": "under 12",
+      "scale": [
+        0,
+        50
       ],
       "source": "NBK532266",
-      "where": "StatPearls NBK532266, Vitamin D Deficiency, abstract (2019 Endocrine Society definitions)",
-      "quoteId": [
-        "q266_suff",
-        "q266_insuff",
-        "q266_def"
-      ],
-      "modelKey": null,
-      "note": "Three zones by definition: the band marks sufficiency."
-    }
-  ],
-  "definitions": [
-    {
-      "id": "hypophos",
-      "label": "Hypophosphatemia (adult)",
-      "text": "serum phosphate less than 2.5 mg/dL",
-      "source": "NBK493172",
-      "where": "StatPearls NBK493172, Hypophosphatemia, abstract",
-      "quoteId": "q172_def"
-    }
-  ],
-  "albuminNote": {
-    "source": "NBK430912",
-    "where": "StatPearls NBK430912, Hypocalcemia, abstract (why); StatPearls NBK482423, Malignancy-Related Hypercalcemia, abstract (the correction, in mg/dL)",
-    "quoteIds": [
-      "q912_albumin1",
-      "q423_albumin"
-    ]
-  },
-  "states": [
-    {
-      "id": "normal",
-      "label": "Normal",
-      "short": "Normal",
-      "kind": "physiologic",
-      "summary": "The teaching baseline: calcium inside its normal range, PTH answering the calcium sensors.",
-      "shifts": {},
-      "quotes": {},
-      "directions": {},
-      "source": "NBK430912",
-      "where": "StatPearls NBK430912, Hypocalcemia, abstract (normal ranges)"
+      "where": "StatPearls NBK532266, Vitamin D Deficiency",
+      "excerpt": "while vitamin D deficiency is defined as having a level below 12 ng/mL",
+      "note": "Sources draw these lines in different places. Many call under 20 ng/mL deficiency and 20 to 30 insufficiency, as a 2026 study of 85,892 adults does ([samanci2026]). Use the lines your own laboratory or guideline gives.",
+      "side": "below"
     },
     {
+      "id": "vitdMid",
+      "label": "Vitamin D insufficiency (25-hydroxyvitamin D)",
+      "unit": "ng/mL",
+      "kind": "range",
+      "low": 12,
+      "high": 30,
+      "typical": null,
+      "display": "12 to 30",
+      "scale": [
+        0,
+        50
+      ],
+      "source": "NBK532266",
+      "where": "StatPearls NBK532266, Vitamin D Deficiency",
+      "excerpt": "Vitamin D insufficiency is defined as having a total 25-hydroxyvitamin D level between 12 and 30 ng/mL"
+    },
+    {
+      "id": "vitdEnough",
+      "label": "Vitamin D sufficiency (25-hydroxyvitamin D)",
+      "unit": "ng/mL",
+      "kind": "threshold",
+      "low": 30,
+      "high": null,
+      "typical": null,
+      "display": "over 30",
+      "scale": [
+        0,
+        50
+      ],
+      "source": "NBK532266",
+      "where": "StatPearls NBK532266, Vitamin D Deficiency",
+      "excerpt": "According to the 2019 Endocrine Society guidelines, vitamin D sufficiency is defined as having a serum total 25-hydroxyvitamin D level greater than 30 ng/mL.",
+      "side": "above"
+    },
+    {
+      "id": "hypophos",
+      "label": "Hypophosphatemia: phosphate too low (adult)",
+      "unit": "mg/dL",
+      "kind": "threshold",
+      "low": null,
+      "high": 2.5,
+      "typical": null,
+      "display": "under 2.5",
+      "scale": [
+        0,
+        6
+      ],
+      "source": "NBK493172",
+      "where": "StatPearls NBK493172, Hypophosphatemia",
+      "excerpt": "Hypophosphatemia is defined as an adult serum phosphate level of less than 2.5 mg/dL.",
+      "side": "below"
+    }
+  ],
+  "states": [
+    {
       "id": "phpt",
-      "label": "Primary hyperparathyroidism",
-      "short": "Primary hyperparathyroidism",
-      "kind": "disease",
-      "summary": "A parathyroid gland overproduces PTH on its own and keeps secreting it even though calcium is already high.",
-      "shifts": {
-        "total_ca": "up"
-      },
-      "quotes": {
-        "total_ca": [
-          "q895_def",
-          "q895_dx"
-        ]
-      },
-      "directions": {
-        "calcium": {
+      "label": "Primary hyperparathyroidism (a gland that ignores calcium)",
+      "summary": "One gland makes PTH on its own. Bone, kidney and gut all send more calcium to the blood, and the kidney sheds phosphate.",
+      "arrows": {
+        "total_ca": {
           "dir": "up",
-          "word": "calcium",
-          "quotes": [
-            "q895_def",
-            "q263_hypercalc"
-          ]
+          "words": "rises",
+          "source": "NBK499940",
+          "where": "StatPearls NBK499940, Physiology, Parathyroid Hormone",
+          "excerpt": "This is characterized by lab values that show elevated PTH levels, hypercalcemia, and hypophosphatemia."
         },
         "pth": {
           "dir": "up",
-          "word": "PTH",
-          "note": "elevated or inappropriately elevated",
-          "quotes": [
-            "q895_dx"
-          ]
+          "words": "high, although calcium is high",
+          "source": "NBK499940",
+          "where": "StatPearls NBK499940, Physiology, Parathyroid Hormone",
+          "excerpt": "This is characterized by lab values that show elevated PTH levels, hypercalcemia, and hypophosphatemia."
         },
-        "boneRelease": {
-          "dir": "up",
-          "word": "bone resorption",
-          "quotes": [
-            "q895_mech"
-          ]
+        "phosphate": {
+          "dir": "down",
+          "words": "lost in urine",
+          "source": "NBK499940",
+          "where": "StatPearls NBK499940, Physiology, Parathyroid Hormone",
+          "excerpt": "This is characterized by lab values that show elevated PTH levels, hypercalcemia, and hypophosphatemia."
         },
-        "kidneyCa": {
+        "calcitriol": {
           "dir": "up",
-          "word": "renal calcium reabsorption",
-          "quotes": [
-            "q895_mech"
-          ]
-        },
-        "gutCa": {
-          "dir": "up",
-          "word": "intestinal calcium absorption",
-          "quotes": [
-            "q895_mech"
-          ]
+          "words": "the kidney makes more",
+          "source": "NBK441895",
+          "where": "StatPearls NBK441895, Primary Hyperparathyroidism",
+          "excerpt": "PTH hypersecretion subsequently promotes bone resorption, renal tubular calcium reabsorption, and increased intestinal calcium absorption via enhanced renal production of 1,25-dihydroxyvitamin D, while simultaneously reducing renal phosphate reabsorption."
         }
-      },
-      "source": "NBK441895",
-      "where": "StatPearls NBK441895, Primary Hyperparathyroidism, abstract"
+      }
     },
     {
       "id": "hypopara",
-      "label": "Hypoparathyroidism",
-      "short": "Hypoparathyroidism",
-      "kind": "disease",
-      "summary": "The parathyroid glands make too little PTH, most often after injury during neck surgery.",
-      "shifts": {
-        "total_ca": "down"
-      },
-      "quotes": {
-        "total_ca": [
-          "q899_dx"
-        ]
-      },
-      "directions": {
-        "calcium": {
+      "label": "Hypoparathyroidism (too little PTH)",
+      "summary": "With little PTH, bone and kidney stop defending calcium and the kidney stops switching vitamin D on. Phosphate is kept.",
+      "arrows": {
+        "total_ca": {
           "dir": "down",
-          "word": "calcium",
-          "quotes": [
-            "q899_def",
-            "q899_dx"
-          ]
+          "words": "falls",
+          "source": "NBK441899",
+          "where": "StatPearls NBK441899, Hypoparathyroidism",
+          "excerpt": "Subsequently, this absence or decreased level of parathyroid hormone results in hypocalcemia, hyperphosphatemia, and increased neuromuscular irritability."
         },
         "pth": {
           "dir": "down",
-          "word": "PTH",
-          "note": "decreased or undetectable",
-          "quotes": [
-            "q899_dx"
-          ]
+          "words": "missing",
+          "source": "NBK441899",
+          "where": "StatPearls NBK441899, Hypoparathyroidism",
+          "excerpt": "Hypoparathyroidism is typically diagnosed with laboratory studies confirming a low corrected calcium level as well as a decreased or undetectable parathyroid hormone level."
         },
         "phosphate": {
           "dir": "up",
-          "word": "phosphorus",
-          "note": "hyperphosphatemia; elevated serum phosphorus",
-          "quotes": [
-            "q899_def",
-            "q899_dx"
-          ]
+          "words": "kept by the kidney",
+          "source": "NBK441899",
+          "where": "StatPearls NBK441899, Hypoparathyroidism",
+          "excerpt": "Subsequently, this absence or decreased level of parathyroid hormone results in hypocalcemia, hyperphosphatemia, and increased neuromuscular irritability."
         },
         "calcitriol": {
           "dir": "down",
-          "word": "calcitriol",
-          "note": "decreased 1,25-dihydroxyvitamin D",
-          "quotes": [
-            "q899_dx"
-          ]
+          "words": "not switched on",
+          "source": "NBK441899",
+          "where": "StatPearls NBK441899, Hypoparathyroidism",
+          "excerpt": "Since patients with hypoparathyroidism have low levels of PTH and hyperphosphatemia, the production of 1,25-dihydroxyvitamin D is markedly reduced."
         }
-      },
-      "source": "NBK441899",
-      "where": "StatPearls NBK441899, Hypoparathyroidism, abstract"
+      }
     },
     {
       "id": "vitd",
       "label": "Vitamin D deficiency",
-      "short": "Vitamin D deficiency",
-      "kind": "disease",
-      "summary": "Too little vitamin D, so the gut absorbs less calcium from food.",
-      "shifts": {
-        "vitd25": "down",
-        "total_ca": "down"
-      },
-      "quotes": {
-        "vitd25": [
-          "q266_def"
-        ],
-        "total_ca": [
-          "q912_def",
-          "q912_causes"
-        ]
-      },
-      "directions": {
-        "calcium": {
+      "summary": "The gut takes in less calcium and phosphate. PTH rises to defend calcium, and it sheds still more phosphate.",
+      "arrows": {
+        "total_ca": {
           "dir": "down",
-          "word": "calcium",
-          "note": "vitamin D deficiency is a common cause of low calcium",
-          "quotes": [
-            "q912_def",
-            "q912_causes"
-          ]
+          "words": "falls",
+          "source": "NBK532266",
+          "where": "StatPearls NBK532266, Vitamin D Deficiency",
+          "excerpt": "In cases of chronic or severe vitamin D deficiency, reduced intestinal absorption of calcium and phosphorus leads to lower blood calcium levels."
         },
-        "vitd25": {
+        "vitdLow": {
           "dir": "down",
-          "word": "25-hydroxyvitamin D",
-          "note": "in the deficiency zone, by definition",
-          "quotes": [
-            "q266_def"
-          ]
+          "words": "falls below this line",
+          "source": "NBK532266",
+          "where": "StatPearls NBK532266, Vitamin D Deficiency",
+          "excerpt": "while vitamin D deficiency is defined as having a level below 12 ng/mL"
         },
-        "boneStore": {
-          "dir": "down",
-          "word": "calcium stores in bone, over time",
-          "quotes": [
-            "q263_vitd"
-          ]
+        "pth": {
+          "dir": "up",
+          "words": "answers low calcium",
+          "source": "NBK499940",
+          "where": "StatPearls NBK499940, Physiology, Parathyroid Hormone",
+          "excerpt": "In the setting of malabsorption and vitamin D deficiency, there will be elevated PTH but decreased calcium and phosphate."
         },
-        "gutCa": {
+        "phosphate": {
           "dir": "down",
-          "word": "calcium absorbed from food",
-          "quotes": [
-            "q263_vitd"
-          ]
+          "words": "falls as well",
+          "source": "NBK499940",
+          "where": "StatPearls NBK499940, Physiology, Parathyroid Hormone",
+          "excerpt": "In the setting of malabsorption and vitamin D deficiency, there will be elevated PTH but decreased calcium and phosphate."
         }
-      },
-      "source": "NBK532266",
-      "where": "StatPearls NBK532266, Vitamin D Deficiency, abstract; NBK430912, Hypocalcemia, abstract"
+      }
     },
     {
       "id": "ckd",
-      "label": "Decreased renal function / CKD",
-      "short": "Decreased renal function",
-      "kind": "disease",
-      "summary": "The kidneys work less well, so they handle ions less well.",
-      "shifts": {
-        "total_ca": "down"
-      },
-      "quotes": {
-        "total_ca": [
-          "q912_def",
-          "q912_causes"
-        ]
-      },
-      "directions": {
-        "calcium": {
+      "label": "Chronic kidney disease",
+      "summary": "The kidneys cannot shed phosphate or switch vitamin D on. Calcium drifts down, and PTH climbs to answer it.",
+      "arrows": {
+        "total_ca": {
           "dir": "down",
-          "word": "calcium",
-          "note": "chronic kidney disease is a common cause of low calcium",
-          "quotes": [
-            "q912_def",
-            "q912_causes"
-          ]
+          "words": "falls",
+          "source": "NBK499940",
+          "where": "StatPearls NBK499940, Physiology, Parathyroid Hormone",
+          "excerpt": "In chronic renal failure, there will be elevated PTH but with decreased calcium and elevated phosphate."
+        },
+        "pth": {
+          "dir": "up",
+          "words": "climbs to answer it",
+          "source": "NBK499940",
+          "where": "StatPearls NBK499940, Physiology, Parathyroid Hormone",
+          "excerpt": "In chronic renal failure, there will be elevated PTH but with decreased calcium and elevated phosphate."
         },
         "phosphate": {
           "dir": "up",
-          "word": "phosphate",
-          "note": "hyperphosphatemia",
-          "quotes": [
-            "q263_hyperphos"
-          ]
+          "words": "builds up",
+          "source": "NBK499940",
+          "where": "StatPearls NBK499940, Physiology, Parathyroid Hormone",
+          "excerpt": "In chronic renal failure, there will be elevated PTH but with decreased calcium and elevated phosphate."
         },
-        "kidneyFn": {
+        "calcitriol": {
           "dir": "down",
-          "word": "kidney function",
-          "quotes": [
-            "q263_hyperphos"
-          ]
+          "words": "not switched on",
+          "source": "NBK430912",
+          "where": "StatPearls NBK430912, Hypocalcemia",
+          "excerpt": "CKD impairs phosphate excretion and hydroxylation of 25-hydroxyvitamin D to its active form, 1,25-dihydroxyvitamin D."
         }
-      },
-      "source": "NBK430912",
-      "where": "StatPearls NBK430912, Hypocalcemia, abstract; OpenStax A&P 2e 26.3, Phosphate"
+      }
     }
-  ],
-  "directionNote": "States: every displayed direction (hormones, ions and processes) with the SOURCES records that state it. Anything absent is not stated in the sources. The bar shifts above (shifts) are the same directions applied to the rows that have a range.",
-  "sourceRecords": {
-    "q175_calcitriol": {
-      "file": "openstax-ap2e-17-5-the-parathyroid-glands.txt",
-      "section": "OpenStax A&P 2e, 17.5 The Parathyroid Glands, paragraph before Figure 17.16",
-      "quote": "In addition, PTH initiates the production of the steroid hormone calcitriol (also known as 1,25-dihydroxyvitamin D), which is the active form of vitamin D 3 , in the kidneys."
-    },
-    "q912_total": {
-      "file": "statpearls-NBK430912-abstract.txt",
-      "section": "StatPearls NBK430912, Hypocalcemia, abstract",
-      "quote": "Most laboratories report total serum calcium concentration, with a normal range of 8.5 to 10.5 mg/dL (2.12-2.62 mmol/L)."
-    },
-    "q912_ionized": {
-      "file": "statpearls-NBK430912-abstract.txt",
-      "section": "StatPearls NBK430912, Hypocalcemia, abstract",
-      "quote": "Ionized calcium can also be measured, with a normal range of 4.65 to 5.25 mg/dL (1.16-1.31 mmol/L)."
-    },
-    "q128_ionized": {
-      "file": "statpearls-NBK482128-abstract.txt",
-      "section": "StatPearls NBK482128, Physiology, Calcium, abstract",
-      "quote": "Ionized calcium, which comprises roughly 50% of total serum calcium, is the biologically active form and is tightly regulated by parathyroid hormone (PTH), vitamin D metabolites, and, to a lesser extent, calcitonin."
-    },
-    "q128_complexed": {
-      "file": "statpearls-NBK482128-abstract.txt",
-      "section": "StatPearls NBK482128, Physiology, Calcium, abstract",
-      "quote": "The remaining 9% of serum calcium exists in complexes with small anions, such as phosphate, bicarbonate, citrate, and oxalate. This fraction is diffusible but not biologically active."
-    },
-    "q128_fractions": {
-      "file": "statpearls-NBK482128-abstract.txt",
-      "section": "StatPearls NBK482128, Physiology, Calcium, abstract",
-      "quote": "Serum calcium exists in 3 distinct fractions in the extracellular fluid: ionized (free), protein-bound, and complexed (chelated)."
-    },
-    "q940_kidneys": {
-      "file": "statpearls-NBK499940-abstract.txt",
-      "section": "StatPearls NBK499940, Physiology, Parathyroid Hormone, abstract",
-      "quote": "PTH facilitates the synthesis of active vitamin D and calcitriol (1,25-dihydroxycholecalciferol) in the kidneys."
-    },
-    "q899_dx": {
-      "file": "statpearls-NBK441899-abstract.txt",
-      "section": "StatPearls NBK441899, Hypoparathyroidism, abstract",
-      "quote": "Hypoparathyroidism is typically diagnosed with laboratory studies confirming a low corrected calcium level as well as a decreased or undetectable parathyroid hormone level. Other findings that support this diagnosis include elevated serum phosphorus, decreased 1,25-dihydroxyvitamin D, and elevated urinary fractional calcium excretion levels."
-    },
-    "q266_suff": {
-      "file": "statpearls-NBK532266-abstract.txt",
-      "section": "StatPearls NBK532266, Vitamin D Deficiency, abstract",
-      "quote": "According to the 2019 Endocrine Society guidelines, vitamin D sufficiency is defined as having a serum total 25-hydroxyvitamin D level greater than 30 ng/mL"
-    },
-    "q266_insuff": {
-      "file": "statpearls-NBK532266-abstract.txt",
-      "section": "StatPearls NBK532266, Vitamin D Deficiency, abstract",
-      "quote": "Vitamin D insufficiency is defined as having a total 25-hydroxyvitamin D level between 12 and 30 ng/mL"
-    },
-    "q266_def": {
-      "file": "statpearls-NBK532266-abstract.txt",
-      "section": "StatPearls NBK532266, Vitamin D Deficiency, abstract",
-      "quote": "while vitamin D deficiency is defined as having a level below 12 ng/mL"
-    },
-    "q172_def": {
-      "file": "statpearls-NBK493172-abstract.txt",
-      "section": "StatPearls NBK493172, Hypophosphatemia, abstract",
-      "quote": "Hypophosphatemia is defined as an adult serum phosphate level of less than 2.5 mg/dL."
-    },
-    "q423_albumin": {
-      "file": "statpearls-NBK482423-abstract.txt",
-      "section": "StatPearls NBK482423, Malignancy-Related Hypercalcemia, abstract",
-      "quote": "The corrected calcium could also be calculated using the below formula: Serum calcium + 0.8 × (4 − patient’s albumin level), where 4.0 g/dL is the normal albumin level."
-    }
-  }
+  ]
 }

@@ -4,8 +4,11 @@
 // Expected behaviour:
 //   - Tabs Lesson, Quiz, Summary, Clinical values, Explore freely: ARIA tabs, arrow keys move between
 //     them, and the address says where you are (#step-N, #quiz, #summary, #clinical, #explore).
-//   - Lesson: one step at a time with Back/Next, the arrow keys, and a rail of every step grouped by
-//     stage. A step's picture comes from scenes[data-kind], in one of three forms:
+//   - Lesson: one step at a time with Back/Next, the left and right arrow keys from anywhere on the page that has no
+//     use of its own for them (stepKey), and a margin that names every step,
+//     grouped by stage. On a wide page the margin is always there; on a narrower one "Step 3 of 18",
+//     between Back and Next, opens it as a sheet (Escape, a press outside it, or a choice closes it).
+//     Next scrolls only when the name and plate it opens are not already whole on the screen. A step's picture comes from scenes[data-kind], in one of three forms:
 //       a function returning SVG markup (a still picture);
 //       { duration, loop, loopFrom, rest, render(t) } returning markup (or { svg, readout }) for
 //         the moment t from 0 to 1, redrawn every frame;
@@ -13,7 +16,8 @@
 //         { render(t) } to update it (for pictures with many moving parts).
 //     loop: after t reaches 1 it starts again from loopFrom (default 0). rest: the moment shown when
 //     nothing may move (reduced motion; default 1). stages: [[t, words], ...] names the parts of a
-//     timeline on the player ("the drug", "the reflex"). A mounted scene may also return readout(t).
+//     timeline on the player ("the drug", "the reflex"); a picture that knows the name of its own moment
+//     (systole, diastole) returns it from render(t) as stage. A mounted scene may also return readout(t).
 //   - A moving picture has one player: play/pause, a scrubber, half speed, replay. It plays when its
 //     step opens; with reduced motion it opens paused on its last frame. Only t moves the picture.
 //   - Predict first: a step with a check in plan.json holds its picture at t = 0 and hides its caption
@@ -22,13 +26,22 @@
 //   - Quiz: plan.json's questions, one try each, choices in a fixed shuffled order per question, each
 //     answer explained with a link back to the step that teaches it. Try again clears the answers and
 //     shuffles every question's choices into a new order.
-//   - Summary: the takeaways, each goal with how many of its questions were answered right, every term
-//     the lesson defines (its <dfn>s) with the sentence that defines it, and the next lesson.
+//   - Summary: the takeaways, each goal with how many of its questions were answered right, the next lesson that is
+//     built (the syllabus also holds planned ones; lab/apps.json says which are live), and a glossary: every term the
+//     lesson defines (its <dfn>s) with its own short definition, the data-def on the first <dfn> of that term. Terms
+//     without one share one entry with the sentence that names them; tools/lab-check.mjs asks every term for its own.
+//   - Clinical values and Explore freely name their sources in words and link them to the list (sources.js).
 //   - A <dfn data-part="x"> in a caption lights the picture's [data-part="x"] on hover, focus or tap.
-//   - Progress (step, steps seen, answers) is kept in this browser only (progress.js).
+//   - The head is one line: Goals, which opens onto the goals and what the lesson builds on, then time, steps and
+//     questions. It offers "Continue at step N" to a reader who left part-way.
+//   - Progress (step, steps seen, answers) is kept in this browser only (progress.js). Opening a lesson at its start writes
+//     nothing down, so it never moves the reader's place; turning from a step (Next, Back, an arrow key, the list) counts it as
+//     seen, the one the lesson opened on included.
 //   - If plan.json or the syllabus cannot be read, the steps still work; the plan parts say so.
-import { lessonRecord, updateLesson, forgetLesson } from './progress.js';
-import { choiceList } from './quiz.js';
+import { lessonRecord, updateLesson, forgetLesson, seenSteps } from './progress.js';
+import { choiceList, chosen } from './quiz.js';
+import { nameSources } from './sources.js';
+import './look.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -36,7 +49,16 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LEAD_IN = 700;   // ms a change holds on "before" when it starts from the beginning
-const PLAY = '▶︎', PAUSE = '❚❚';
+const icon = d => `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="${d}"/></svg>`;
+const PLAY = icon('M3 1.5v13L14 8z'), PAUSE = icon('M3 2h3.5v12H3zM9.5 2H13v12H9.5z');
+const REPLAY = icon('M8 2.2V0L3.6 3.2 8 6.4V4.1a4.4 4.4 0 1 1-4.4 4.6H1.7A6.3 6.3 0 1 0 8 2.2z');
+
+// Which way a key press turns the lesson: 1, -1, or 0 when the key is not an arrow or belongs to what has the focus.
+export function stepKey(e) {
+  const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!by || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return 0;
+  return e.target.closest?.('input, select, textarea, [contenteditable], [role=tab], .lx-choices') ? 0 : by;
+}
 
 async function readJSON(url) {
   const r = await fetch(url);
@@ -52,7 +74,7 @@ export function lesson(cfg = {}) {
   const steps = $$('[data-step][data-step-title]', lessonPanel);
   const tabs = $$('.tabs [role=tab]');
   const backBtn = $('[data-step-back]'), nextBtn = $('[data-step-next]'), progress = $('[data-step-progress]');
-  let plan = null, course = null, current = 0, started = false, raf = 0, last = 0, lit = null;
+  let plan = null, course = null, shipped = null, current = 0, started = false, raf = 0, last = 0, lit = null, listBtn = null, about = false;
   const state = new Map();   // step element -> { t, playing, slow, done, hold }
 
   const visualOf = el => el.querySelector('[data-visual]');
@@ -97,6 +119,7 @@ export function lesson(cfg = {}) {
     try { out = sc.render(moving(el) ? st.t : 1, el); }
     catch (err) { console.error(`scene ${kindOf(el)}:`, err); return; }
     const pic = typeof out === 'string' ? out : out.svg, ro = typeof out === 'string' ? '' : (out.readout || '');
+    st.stage = out.stage;
     let host = v.querySelector(':scope > .lx-pic');
     if (!host) { host = document.createElement('div'); host.className = 'lx-pic'; v.prepend(host); }
     host.innerHTML = pic;
@@ -131,8 +154,8 @@ export function lesson(cfg = {}) {
     p.innerHTML = `<button type="button" data-lx-play aria-label="Pause">${PAUSE}</button>`
       + `<input type="range" min="0" max="1000" step="1" value="0" aria-label="Move through the picture">`
       + `<span class="lx-when" aria-hidden="true"></span>`
-      + `<button type="button" data-lx-slow aria-pressed="false" aria-label="Half speed">½×</button>`
-      + `<button type="button" data-lx-replay aria-label="Replay from the start">↻</button>`;
+      + `<button type="button" data-lx-slow aria-pressed="false" aria-label="Half speed">½</button>`
+      + `<button type="button" data-lx-replay aria-label="Replay from the start">${REPLAY}</button>`;
     v.append(p);
     const st = stState(el);
     p.querySelector('[data-lx-play]').addEventListener('click', () => {
@@ -150,12 +173,14 @@ export function lesson(cfg = {}) {
     if (!p) return;
     const st = stState(el), off = pending(el);
     const btn = p.querySelector('[data-lx-play]'), range = p.querySelector('input');
-    btn.textContent = st.playing ? PAUSE : PLAY;
-    btn.setAttribute('aria-label', st.playing ? 'Pause' : 'Play');
+    const doing = st.playing ? 'Pause' : 'Play';
+    if (btn.getAttribute('aria-label') !== doing || !btn.dataset.set) { btn.innerHTML = st.playing ? PAUSE : PLAY; btn.setAttribute('aria-label', doing); btn.dataset.set = '1'; }
     range.value = String(Math.round(st.t * 1000));
-    const sc = sceneOf(el), named = sc.stages && [...sc.stages].reverse().find(([from]) => st.t >= from);
+    range.style.setProperty('--at', `${(st.t * 100).toFixed(1)}%`);
+    const sc = sceneOf(el), named = st.stage ?? sc.stages?.findLast(([from]) => st.t >= from)?.[1];
+    p.classList.toggle('is-named', !!named);
     // A change that then keeps cycling reads before / changing / after; a plain cycle reads as a share of it.
-    const words = named ? named[1]
+    const words = named ? named
       : sc.loopFrom ? (st.t <= 0 ? 'before' : st.t < sc.loopFrom ? 'changing' : 'after')
       : sc.loop ? `${Math.round(st.t * 100)}% of the cycle` : st.t <= 0 ? 'before' : st.t >= 1 ? 'after' : `${Math.round(st.t * 100)}%`;
     range.setAttribute('aria-valuetext', words);
@@ -223,13 +248,13 @@ export function lesson(cfg = {}) {
     const c = checkOf(el);
     el.querySelector(':scope > .lx-check')?.remove();
     if (!c) return;
-    const kind = kindOf(el), rec = record(), got = rec.checks[kind], pick = rec.picks?.[`check:${kind}`];
+    const kind = kindOf(el), rec = record(), got = rec.checks[kind];
     const box = document.createElement('div');
     box.className = 'lx-check';
     box.innerHTML = `<p class="lx-tag">Predict first</p><p class="lx-q"></p>`;
     box.querySelector('.lx-q').textContent = c.prompt;
     const answered = got !== undefined;
-    box.append(choiceList(`check:${slug}:${kind}`, c.choices, answered && got !== 'skip' ? pick : (got === 'skip' ? -1 : undefined), c.answer, orig => {
+    box.append(choiceList(`check:${slug}:${kind}`, c.choices, chosen(got, rec.picks?.[`check:${kind}`], c.answer), c.answer, orig => {
       updateLesson(slug, l => { l.checks[kind] = orig === c.answer; l.picks = { ...(l.picks || {}), [`check:${kind}`]: orig }; });
       revealAfterCheck(el);
     }));
@@ -289,22 +314,48 @@ export function lesson(cfg = {}) {
         b.type = 'button';
         b.dataset.to = String(i);
         b.setAttribute('aria-label', `Step ${i + 1}: ${steps[i].dataset.stepTitle}`);
-        b.title = `Step ${i + 1}: ${steps[i].dataset.stepTitle}`;
-        b.addEventListener('click', () => showStep(i, true));
+        b.textContent = steps[i].dataset.stepTitle;
+        b.addEventListener('click', () => { openRail(false); turnTo(i); });
         const item = document.createElement('li');
         item.append(b);
         li.querySelector('ol').append(item);
       }
       rail.append(li);
     }
+    rail.id = 'steps';
     lessonPanel.prepend(rail);
+    steps.forEach((el, i) => { const e = el.querySelector('.eyebrow'); if (e) e.dataset.n = String(i + 1); });
+    // "Step 3 of 18" becomes the button that opens the margin where there is no room for it.
+    listBtn = document.createElement('button');
+    listBtn.type = 'button';
+    listBtn.className = 'lx-list';
+    listBtn.setAttribute('aria-expanded', 'false');
+    listBtn.setAttribute('aria-controls', 'steps');
+    progress.replaceWith(listBtn);
+    listBtn.append(progress);
+    listBtn.addEventListener('click', () => openRail(!rail.classList.contains('is-open')));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && rail.classList.contains('is-open')) { openRail(false); listBtn.focus(); } });
+    document.addEventListener('pointerdown', e => { if (rail.classList.contains('is-open') && !rail.contains(e.target) && !listBtn.contains(e.target)) openRail(false); });
+  }
+  function openRail(on) {
+    const rail = $('.lx-rail', lessonPanel);
+    if (!rail || rail.classList.contains('is-open') === on) return;
+    rail.classList.toggle('is-open', on);
+    listBtn.setAttribute('aria-expanded', String(on));
+    if (on) { const here = rail.querySelector('[aria-current=step]'); here?.scrollIntoView({ block: 'center' }); here?.focus({ preventScroll: true }); }
   }
   function syncRail() {
-    const seen = new Set(record().seen);
+    const seen = seenSteps(record());
     for (const b of $$('.lx-rail button', lessonPanel)) {
       const i = +b.dataset.to;
       b.classList.toggle('is-seen', seen.has(i));
       if (i === current) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    }
+    // A long margin has its own scroll: keep the step the reader is on inside it.
+    const rail = $('.lx-rail', lessonPanel), here = rail.querySelector('[aria-current=step]');
+    if (here && rail.scrollHeight > rail.clientHeight) {
+      const top = here.getBoundingClientRect().top - rail.getBoundingClientRect().top;
+      if (top < 40 || top > rail.clientHeight - 80) rail.scrollTop += top - rail.clientHeight / 3;
     }
   }
   // remember: false for the step a page opens on by itself, so opening a lesson never moves the
@@ -316,12 +367,13 @@ export function lesson(cfg = {}) {
     current = clamp(n, 0, steps.length - 1);
     const el = steps[current];
     steps.forEach((s, i) => { s.hidden = i !== current; });
+    backBtn.textContent = 'Back';
     backBtn.disabled = current === 0;
     const lastStep = current === steps.length - 1;
-    nextBtn.textContent = lastStep ? (plan?.quiz?.length ? 'Take the quiz →' : 'Start again ↻') : 'Next →';
+    nextBtn.textContent = lastStep ? (plan?.quiz?.length ? 'Take the quiz' : 'Start again') : 'Next';
     progress.textContent = `Step ${current + 1} of ${steps.length}`;
     if (location.hash !== `#step-${current + 1}` && (remember || location.hash)) history.replaceState(null, '', `#step-${current + 1}`);
-    if (remember) updateLesson(slug, l => { l.step = current; if (!l.seen.includes(current)) l.seen.push(current); });
+    if (remember) updateLesson(slug, l => { l.step = current; see(l, current); });
     renderCheck(el);
     const st = stState(el);
     if (moving(el)) {
@@ -340,14 +392,27 @@ export function lesson(cfg = {}) {
     syncRail();
     renderPlan();
     if (focus) {
-      const h = el.querySelector('h2');
-      h.focus({ preventScroll: true });
-      el.scrollIntoView({ block: 'start' });
+      el.querySelector('h2').focus({ preventScroll: true });
+      bringToView(el);
     }
   }
+  const see = (l, i) => { if (!l.seen.includes(i)) l.seen.push(i); };
+  // The reader's own turn from one step to another: the step they leave has been read.
+  function turnTo(n) {
+    if (!started) return;
+    updateLesson(slug, l => see(l, current));
+    showStep(n, true);
+  }
+  // A step whose name and plate are both whole on the screen stays where it is; otherwise it starts at the top.
+  function bringToView(el) {
+    const v = visualOf(el) || el, beside = getComputedStyle(v).position === 'sticky';
+    // In one column Back and Next stand over the foot of the screen, so the plate has to end above them.
+    const foot = beside ? innerHeight : Math.min(innerHeight, $('.step-nav')?.getBoundingClientRect().top ?? innerHeight);
+    if (el.getBoundingClientRect().top < 0 || v.getBoundingClientRect().bottom > foot) el.scrollIntoView({ block: 'start' });
+  }
   function next() {
-    if (current === steps.length - 1) { if (plan?.quiz?.length) activate(tabByName('quiz'), false, true); else showStep(0, true); }
-    else showStep(current + 1, true);
+    if (current === steps.length - 1) { if (plan?.quiz?.length) activate(tabByName('quiz'), false, true); else turnTo(0); }
+    else turnTo(current + 1);
   }
 
   /* ---------- Tabs ---------- */
@@ -365,7 +430,7 @@ export function lesson(cfg = {}) {
     }
     const name = nameOf(tab);
     if (focusTab) tab.focus();
-    if (name === 'lesson') { if (started && !quiet) showStep(current); }
+    if (name === 'lesson') { if (started && !quiet) showStep(current, false, false); }   // the step already open, so nothing new to remember
     else {
       const el = steps[current];
       if (el && moving(el)) pause(el);
@@ -415,18 +480,21 @@ export function lesson(cfg = {}) {
   function renderPlan() {
     const box = $('[data-lx-plan]');
     if (!box || !plan) return;
-    const rec = record(), seen = new Set(rec.seen).size, q = plan.quiz?.length || 0;
+    const rec = record(), seen = seenSteps(rec).size, q = plan.quiz?.length || 0;
     const right = Object.values(rec.quiz).filter(a => a === true).length, answered = Object.keys(rec.quiz).length;
     const builds = (plan.prerequisites || []).map(s => linkTo(s)).filter(Boolean);
-    const resume = rec.step > 0 && seen < steps.length;
-    box.innerHTML = `<div><h2>You will be able to</h2>${goalsList()}</div>`
-      + `<div><h2>This lesson</h2><p class="lx-facts"><b>${esc(plan.minutes)} min</b>${steps.length} steps · ${q} questions</p>`
-      + (builds.length ? `<h2>Builds on</h2><ul class="lx-builds">${builds.map(b => `<li>${b}</li>`).join('')}</ul>` : `<h2>Builds on</h2><p class="lx-facts">Nothing: a good place to start.</p>`)
-      + `<div class="lx-start"><button type="button" data-lx-go>${resume ? `Continue at step ${rec.step + 1}` : seen >= steps.length ? 'Go through it again' : 'Start the lesson'} →</button>`
-      + `<small>${seen ? `${seen} of ${steps.length} steps seen` : 'Not started'}${answered ? ` · quiz ${right} of ${q} right` : ''}</small></div></div>`;
-    box.querySelector('[data-lx-go]').addEventListener('click', () => {
+    const resume = rec.step > 0 && seen < steps.length && rec.step !== current;
+    box.innerHTML = `<div class="lx-line"><button type="button" class="lx-more" aria-expanded="${about}" aria-controls="lx-about">Goals</button><span>${esc(plan.minutes)} min, ${steps.length} steps, ${q} questions</span>`
+      + (answered ? `<span>Quiz: ${right} of ${q} right</span>` : '')
+      + (resume ? `<button type="button" class="lx-go" data-lx-go>Continue at step ${rec.step + 1}</button>` : '') + `</div>`
+      + `<div class="lx-about" id="lx-about"${about ? '' : ' hidden'}><div><h2>You will be able to</h2>${goalsList()}</div>`
+      + `<div><h2>Builds on</h2>${builds.length ? `<ul class="lx-builds">${builds.map(b => `<li>${b}</li>`).join('')}</ul>` : '<p class="lx-builds">Nothing: a good place to start.</p>'}</div></div>`;
+    main.classList.toggle('is-about', about);
+    box.querySelector('.lx-more').addEventListener('click', () => { about = !about; renderPlan(); box.querySelector('.lx-more').focus(); });
+    box.querySelector('[data-lx-go]')?.addEventListener('click', () => {
+      const to = record().step;
       activate(tabByName('lesson'), false, false, true);
-      showStep(resume ? rec.step : 0, true);
+      showStep(to, true);
     });
   }
 
@@ -443,17 +511,17 @@ export function lesson(cfg = {}) {
     const rec = record();
     const right = qs.filter(q => rec.quiz[q.id] === true).length, answered = qs.filter(q => rec.quiz[q.id] !== undefined).length;
     box.innerHTML = `<div class="lx-quiz-head"><h2 tabindex="-1">Check yourself</h2><p class="lx-score" aria-live="polite"><b>${right}</b> of ${qs.length} right${answered < qs.length ? ` · ${qs.length - answered} to go` : ''}</p></div>`
-      + `<p class="hint">One try each. Every answer explains itself and links back to the step that teaches it.</p><ol class="lx-qs"></ol>`
-      + `<div class="lx-quiz-foot"><p>${answered === qs.length ? (right === qs.length ? 'All right. The summary has the whole lesson on one page.' : 'Review the steps linked above, then try again.') : ''}</p>`
+      + `<p class="hint">One try each. Every answer is explained, with a link to the step that teaches it.</p><ol class="lx-qs"></ol>`
+      + `<div class="lx-quiz-foot"><p>${answered === qs.length ? (right === qs.length ? 'All right. The summary keeps what to remember and every term.' : 'Review the steps linked above, then try again.') : ''}</p>`
       + `<button type="button" data-lx-again>Try again</button><a href="#summary" data-lx-to="summary">Lesson summary</a></div>`;
     const list = box.querySelector('.lx-qs');
     for (const q of qs) {
       const li = document.createElement('li');
       li.dataset.q = q.id;
-      const got = rec.quiz[q.id], pick = rec.picks?.[`quiz:${q.id}`];
+      const got = rec.quiz[q.id];
       li.innerHTML = `<div><p class="lx-meta">Goal ${esc(q.objective)}</p><p class="lx-stem"></p></div>`;
       li.querySelector('.lx-stem').textContent = q.stem;
-      li.firstElementChild.append(choiceList(`quiz:${slug}:${q.id}${rec.round ? `:${rec.round}` : ''}`, q.choices, got === undefined ? undefined : pick, q.answer, orig => {
+      li.firstElementChild.append(choiceList(`quiz:${slug}:${q.id}${rec.round ? `:${rec.round}` : ''}`, q.choices, chosen(got, rec.picks?.[`quiz:${q.id}`], q.answer), q.answer, orig => {
         updateLesson(slug, l => { l.quiz[q.id] = orig === q.answer; l.picks = { ...(l.picks || {}), [`quiz:${q.id}`]: orig }; });
         renderQuiz();
         renderPlan();
@@ -487,23 +555,28 @@ export function lesson(cfg = {}) {
       for (const d of cap.querySelectorAll('dfn')) {
         const term = d.textContent.replace(/\s+/g, ' ').trim(), key = term.toLowerCase();
         if (!term || seen.has(key)) continue;
-        const sentence = sentences.find(s => s.includes(term)) || sentences[0];
-        seen.set(key, { term, sentence, step: i });
+        seen.set(key, { term, def: d.dataset.def || '', sentence: sentences.find(s => s.includes(term)) || sentences[0], step: i });
       }
     });
-    return [...seen.values()];
+    // A term with its own definition stands alone; those that only have the sentence that names them share one entry.
+    const entries = new Map();
+    for (const t of seen.values()) {
+      const own = t.def || t.sentence, e = entries.get(own);
+      if (e) e.terms.push(t.term); else entries.set(own, { terms: [t.term], def: own, step: t.step });
+    }
+    return [...entries.values()];
   }
   function renderSummary() {
     const box = $('#summary');
     if (!box) return;
     if (!plan) { box.innerHTML = '<p class="hint">The summary could not be loaded. Reload the page to try again.</p>'; return; }
-    const terms = glossary(), n = lessonNo(), nextMod = course?.modules[n], prevMod = n > 1 ? course.modules[n - 2] : null;
+    const terms = glossary(), n = lessonNo(), nextMod = course?.modules.slice(n).find(m => !shipped || shipped.has(m.slug)), prevMod = n > 1 ? course.modules[n - 2] : null;
     box.innerHTML = `<div class="lx-sum">`
-      + `<section><h2 tabindex="-1">The lesson in one minute</h2><ol class="lx-takeaways">${(plan.takeaways || []).map(t => `<li>${esc(t)}</li>`).join('')}</ol>`
-      + `<h2 style="margin-top:28px">Your goals</h2>${goalsList()}`
-      + `<div class="lx-next">${nextMod ? `<p><b>Next:</b> ${linkTo(nextMod.slug)}</p>` : '<p><b>This is the last lesson of the course.</b> <a href="/lab/">Back to all lessons</a></p>'}${prevMod ? `<p>Before this: ${linkTo(prevMod.slug)}</p>` : ''}</div>`
+      + `<section><h2 tabindex="-1">The lesson in one minute</h2><ol class="lx-takeaways">${(plan.takeaways || []).map(t => `<li>${esc(t)}</li>`).join('')}</ol></section>`
+      + `<section><h2>Your goals</h2>${goalsList()}`
+      + `<div class="lx-next">${nextMod ? `<p><b>Next:</b> ${linkTo(nextMod.slug)}</p>` : '<p><b>This is the last lesson so far.</b> <a href="/lab/">Back to all lessons</a></p>'}${prevMod ? `<p>Before this: ${linkTo(prevMod.slug)}</p>` : ''}</div>`
       + `<button type="button" class="lx-print" data-lx-print>Print this summary</button></section>`
-      + `<section><h2>Terms</h2><dl class="lx-terms">${terms.map(t => `<dt>${esc(t.term)}</dt><dd>${esc(t.sentence)} <a href="#step-${t.step + 1}">step ${t.step + 1}</a></dd>`).join('')}</dl></section>`
+      + `<section class="lx-glossary"><h2>Terms</h2><dl class="lx-terms">${terms.map(t => `<div>${t.terms.map(w => `<dt>${esc(w)}</dt>`).join('')}<dd>${esc(t.def)} <a href="#step-${t.step + 1}">Step ${t.step + 1}</a></dd></div>`).join('')}</dl></section>`
       + `</div>`;
     box.querySelector('[data-lx-print]').addEventListener('click', () => print());
   }
@@ -511,11 +584,12 @@ export function lesson(cfg = {}) {
   /* ---------- Start ---------- */
   function wire() {
     nextBtn.addEventListener('click', next);
-    backBtn.addEventListener('click', () => showStep(current - 1, true));
-    lessonPanel.addEventListener('keydown', e => {
-      if (e.target.closest('input, select, textarea, .lx-choices') || e.altKey || e.ctrlKey || e.metaKey) return;
-      if (e.key === 'ArrowRight' && current < steps.length - 1) { e.preventDefault(); showStep(current + 1, true); }
-      if (e.key === 'ArrowLeft' && current > 0) { e.preventDefault(); showStep(current - 1, true); }
+    backBtn.addEventListener('click', () => turnTo(current - 1));
+    document.addEventListener('keydown', e => {
+      const by = started && !lessonPanel.hidden ? stepKey(e) : 0, to = current + by;
+      if (!by || to < 0 || to >= steps.length) return;
+      e.preventDefault();
+      turnTo(to);
     });
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => activate(t));
@@ -533,7 +607,7 @@ export function lesson(cfg = {}) {
         e.preventDefault();
         history.pushState(null, '', `#${h}`);
         fromHash();
-        if (/^step-/.test(h)) { const el = steps[current]; el.querySelector('h2').focus({ preventScroll: true }); el.scrollIntoView({ block: 'start' }); }
+        if (/^step-/.test(h)) { const el = steps[current]; el.querySelector('h2').focus({ preventScroll: true }); bringToView(el); }
         else document.getElementById(h)?.querySelector('h2')?.focus();
       }
     });
@@ -553,11 +627,13 @@ export function lesson(cfg = {}) {
 
   (async () => {
     wire();
+    nameSources(...['clinical', 'explore'].map(id => document.getElementById(id)).filter(Boolean));
     buildRail();
     const setup = (async () => { try { await cfg.before?.(api); } catch (err) { console.error('lesson setup:', err); } })();
-    const [p, c] = await Promise.allSettled([readJSON('./plan.json'), readJSON('/lab/syllabus.json'), setup]);
+    const [p, c, l] = await Promise.allSettled([readJSON('./plan.json'), readJSON('/lab/syllabus.json'), readJSON('/lab/apps.json'), setup]);
     plan = p.status === 'fulfilled' ? p.value : null;
     course = c.status === 'fulfilled' && Array.isArray(c.value?.modules) ? c.value : null;
+    shipped = l.status === 'fulfilled' && Array.isArray(l.value) ? new Set(l.value.map(a => a.slug)) : null;
     for (const t of tabs) {
       const n = nameOf(t), count = n === 'quiz' ? plan?.quiz?.length : 0;
       if (count && !t.querySelector('.lx-count')) t.insertAdjacentHTML('beforeend', `<span class="lx-count">${count}</span>`);

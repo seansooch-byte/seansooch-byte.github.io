@@ -53,8 +53,8 @@ const mix = (a, b, t) => { const out = { ...a }; for (const k in b) out[k] = a[k
 
 /* ---------- Drawing ----------
    Every picture is 480 wide and at most 420 tall, with the kit's type (20 / .sm 18 / .xs 17). */
-const INK = '#171916', BLUE = '#254dff', RED = '#b3261e', RULE = '#babeb3', MUTED = '#53584d';
-const HB = '#f6dcd7', CELL = '#efc3bb', CO_BAND = '#dcdfe4', BLUE_FILL = '#d1d8fd';
+const INK = '#111d29', BLUE = '#0a6ebd', RED = '#b3261e', RULE = '#cfc6b8', MUTED = '#5b554c';
+const HB = '#f6dcd7', CELL = '#efc3bb', CO_BAND = '#dcdfe4', BLUE_FILL = '#d6e7f6';
 let pictureId = 0;  // each picture gets its own arrowhead ids: a marker referenced from a hidden step would not draw
 const svg = (label, body, h) => { const id = `p${++pictureId}-`; return `<svg viewBox="0 0 480 ${f(h)}" role="img" aria-label="${label}">${body.replace(/ah-/g, id + 'ah-')}</svg>`; };
 const text = (x, y, s, cls = '', anchor = 'middle', extra = '') => `<text x="${f(x)}" y="${f(y)}" text-anchor="${anchor}" class="${cls}" ${extra}>${s}</text>`;

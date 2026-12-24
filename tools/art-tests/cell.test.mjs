@@ -107,9 +107,24 @@ test('all: parts are leaves, ids unique, every url(#) resolves, no text', () => 
   ok(!/NaN|undefined|Infinity/.test(a.svg), `${tag} has NaN or undefined in its markup`);
   ok(partsOf(a.svg).size >= 1, `${tag} emits no data-part`);
 }));
+// Each stroke width with the product of the scale() transforms around it (the placement's, and the
+// unscaling group a molecules.js glyph sits in), so on-screen weights are measured, not assumed.
+function screenStrokes(markup) {
+  const out = [], stack = [1], re = /<(\/?)([a-zA-Z][\w:-]*)([^>]*?)(\/?)>/g;
+  let m;
+  while ((m = re.exec(markup))) {
+    const [, close, , attrs, self] = m;
+    if (close) { stack.pop(); continue; }
+    const sc = /transform="[^"]*scale\((-?[\d.]+)/.exec(attrs), k = stack[stack.length - 1] * (sc ? Math.abs(+sc[1]) : 1);
+    const w = /stroke-width="([\d.]+)"/.exec(attrs);
+    if (w && !/data-charge/.test(attrs)) out.push([+w[1], +w[1] * k]); // a charge mark is lettering: it scales with its ion
+    if (!self) stack.push(k);
+  }
+  return out;
+}
 test('all: weight strokes stay at least 0.9 on screen at s = 0.6', () => every((n, o) => {
   const a = call(n, { ...o, s: 0.6, key: 'w' });
-  for (const m of a.svg.matchAll(/stroke-width="([\d.]+)"/g)) ok(+m[1] * 0.6 >= 0.89 || +m[1] === 0, `${n}: stroke ${m[1]} at s .6 is ${(+m[1] * 0.6).toFixed(2)} on screen`);
+  for (const [w, on] of screenStrokes(a.svg)) ok(on >= 0.89 || w === 0, `${n}: stroke ${w} at s .6 is ${on.toFixed(2)} on screen`);
 }));
 test('all: pure for a given key', () => every((n, o) => ok(call(n, { ...o, key: 'p' }).svg === call(n, { ...o, key: 'p' }).svg, `${n} is not pure`)));
 test('all: unkeyed instances never share ids', () => {

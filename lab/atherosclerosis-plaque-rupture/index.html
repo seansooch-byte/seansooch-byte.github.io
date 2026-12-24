@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atherosclerosis and plaque rupture · The Lab · Sean Sooch</title>
+<meta name="description" content="A guided visual lesson: how cholesterol gets stuck in an artery wall, how immune cells turn it into a plaque, and what decides whether the plaque sits quietly or tears and blocks the artery with a clot. Then see what a statin and an antiplatelet drug each change.">
+<link rel="canonical" href="https://seansooch.dev/lab/atherosclerosis-plaque-rupture/">
+<meta property="og:title" content="Atherosclerosis and plaque rupture">
+<meta property="og:description" content="Watch a plaque grow inside an artery wall, tear, and fill the artery with a clot, one picture at a time.">
+<meta property="og:url" content="https://seansooch.dev/lab/atherosclerosis-plaque-rupture/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/atherosclerosis-plaque-rupture/model.js":"/lab/atherosclerosis-plaque-rupture/model.js?v=c9996ff2a1","/lab/atherosclerosis-plaque-rupture/pictures.js":"/lab/atherosclerosis-plaque-rupture/pictures.js?v=a976c1e688","/lab/kit/art/blood.js":"/lab/kit/art/blood.js?v=96d7a7720d","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/heart.js":"/lab/kit/art/heart.js?v=9e759d8f55","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/clinical.js":"/lab/kit/clinical.js?v=2b681fcbee","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/plaque.js":"/lab/kit/plaque.js?v=876a93134e","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=9da26cc2ce">
+<script type="module" src="app.js?v=0df740e52a"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="site-top">
+  <div class="site-top-in">
+    <a class="site-brand" href="/" aria-label="Sean Sooch, home">Sean Sooch</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-nav-home" href="/#work">Work</a>
+      <a href="/#writing">Writing</a>
+      <a href="/#films">Films</a>
+      <a href="/#editions">Editions</a>
+      <a class="site-nav-lab" href="/lab/" aria-current="true">The Lab</a>
+    </nav>
+  </div>
+</header>
+<main id="main" data-slug="atherosclerosis-plaque-rupture">
+  <div class="intro">
+    <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#heart-and-vessels">Unit 10: Heart and vessels</a> / Lesson 47</p>
+    <h1>Atherosclerosis and plaque rupture.</h1>
+    <p class="lede">A plaque can sit in an artery wall for years and do little harm. Then its cap tears, and a clot can close the artery. See how the plaque is built, what makes it tear, and which part of the story each medicine changes.</p>
+    <p class="note">Educational, not for clinical use</p>
+    <div class="lx-plan" data-lx-plan></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Lesson views">
+    <button type="button" role="tab" id="tab-lesson" aria-controls="lesson" aria-selected="true">Lesson</button>
+    <button type="button" role="tab" id="tab-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1">Quiz</button>
+    <button type="button" role="tab" id="tab-summary" aria-controls="summary" aria-selected="false" tabindex="-1">Summary</button>
+    <button type="button" role="tab" id="tab-clinical" aria-controls="clinical" aria-selected="false" tabindex="-1">Clinical values</button>
+    <button type="button" role="tab" id="tab-explore" aria-controls="explore" aria-selected="false" tabindex="-1">Explore freely</button>
+  </div>
+
+  <section id="lesson" role="tabpanel" aria-labelledby="tab-lesson">
+    <article data-step="1" data-step-title="An artery carries blood" data-kind="artery">
+      <p class="eyebrow">The artery and its wall</p>
+      <h2 tabindex="-1">An artery carries blood</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">An <dfn data-part="artery" data-def="A vessel that carries blood away from the heart.">artery</dfn> carries blood away from the heart. This one is a <dfn data-part="coronary" data-def="An artery on the surface of the heart that feeds the heart’s own muscle.">coronary artery</dfn>: it runs over the surface of the heart and feeds the heart’s own muscle. Cut across, it is a thick ring of wall around an open passage, the <dfn data-part="lumen" data-def="The open passage inside a vessel, where the blood flows.">lumen</dfn>. In a healthy artery the lumen is wide. This lesson follows one patch of that wall.</p>
+    </article>
+    <article data-step="2" data-step-title="A lining meets the blood" data-kind="lining" hidden>
+      <p class="eyebrow">The artery and its wall</p>
+      <h2 tabindex="-1">A lining meets the blood</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Blood touches only the <dfn data-part="lining" data-def="The lining of a blood vessel, one flat cell thick.">endothelium</dfn>, a lining one cell thick. The lining and the thin layer beneath it make up the <dfn data-part="intima" data-def="The innermost layer of an artery wall: the lining and the thin tissue just beneath it.">intima</dfn>. Then come a springy sheet, a layer of muscle called the <dfn data-part="media" data-def="The middle layer of an artery wall, made mostly of muscle.">media</dfn>, and an outer coat. Keep your eye on the intima. Everything that follows happens there.</p>
+    </article>
+    <article data-step="3" data-step-title="Cholesterol enters the wall" data-kind="ldl" hidden>
+      <p class="eyebrow">How a plaque grows</p>
+      <h2 tabindex="-1">Cholesterol enters the wall</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Cholesterol is a fatty substance, and it travels in blood packed into particles. One kind is <dfn data-part="ldl" data-def="A particle that carries cholesterol in the blood.">low-density lipoprotein (LDL)</dfn>. LDL can cross the lining, and some of it gets stuck in the intima. There it is altered, partly by <dfn data-def="Damage to a substance by reactive forms of oxygen; here it alters trapped LDL.">oxidation</dfn>, shown as a red ring. The more LDL there is in the blood, the more of it enters the wall.</p>
+    </article>
+    <article data-step="4" data-step-title="Immune cells arrive" data-kind="immune" hidden>
+      <p class="eyebrow">How a plaque grows</p>
+      <h2 tabindex="-1">Immune cells arrive</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Altered LDL sets off <dfn data-def="The body’s reaction to harm, which calls immune cells to the spot.">inflammation</dfn>. The lining turns sticky and sends out signals. White blood cells called <dfn data-part="immune-cells" data-def="White blood cells that leave the blood and become macrophages in the tissues.">monocytes</dfn> roll along it, catch hold and squeeze between its cells. Once inside the intima they become <dfn data-part="immune-cells" data-def="Large immune cells that swallow debris and invaders.">macrophages</dfn>, cells that swallow what they find. The <a href="/lab/immune-response/">immune response lesson</a> shows them at their usual work.</p>
+    </article>
+    <article data-step="5" data-step-title="Fat-filled cells collect" data-kind="foam" hidden>
+      <p class="eyebrow">How a plaque grows</p>
+      <h2 tabindex="-1">Fat-filled cells collect</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Macrophages take in altered LDL and keep taking it in. Droplets of fat fill them until they look like foam, so they are called <dfn data-part="foam-cells" data-def="Cells in an artery wall that have swallowed so much fat they look foamy.">foam cells</dfn>. Muscle cells that move in from the media can fill up the same way. A patch of them is a <dfn data-def="A patch of foam cells and fat in an artery wall; the first sign of atherosclerosis.">fatty streak</dfn>, the first sign of <dfn data-def="The slow buildup of fatty plaques inside artery walls.">atherosclerosis</dfn>.</p>
+    </article>
+    <article data-step="6" data-step-title="A plaque takes shape" data-kind="core" hidden>
+      <p class="eyebrow">How a plaque grows</p>
+      <h2 tabindex="-1">A plaque takes shape</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Foam cells die. Healthy tissue clears its dead cells quickly, but here the clearing falls behind. Their fat and remains pool into a soft <dfn data-part="core" data-def="The soft center of a plaque: fat and the remains of dead cells.">lipid core</dfn>. The whole raised patch is now a <dfn data-part="plaque" data-def="A raised patch in an artery wall, holding fat, cells and fibers.">plaque</dfn>. The dashed line is where the surface was. At first the artery can widen to make up for it. Later the plaque takes room from the lumen.</p>
+    </article>
+    <article data-step="7" data-step-title="A cap covers the core" data-kind="cap" hidden>
+      <p class="eyebrow">How a plaque grows</p>
+      <h2 tabindex="-1">A cap covers the core</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Muscle cells climb from the media to the top of the plaque. There they multiply and lay down <dfn data-def="A tough protein that forms strong fibers in the body’s tissues.">collagen</dfn>, a tough protein in long fibers. Cells and fibers together make the <dfn data-part="cap" data-def="The layer of muscle cells and tough fibers over the core of a plaque.">fibrous cap</dfn>. It keeps the core away from the blood, and that matters, because blood clots when it meets the core.</p>
+    </article>
+    <article data-step="8" data-step-title="A tear can block flow" data-kind="clot" hidden>
+      <p class="eyebrow">How a plaque tears</p>
+      <h2 tabindex="-1">A tear can block flow</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">If the cap tears, blood runs in to the collagen and the core. <dfn data-part="platelets clot" data-def="Small pieces of cells in the blood that stick together to plug a leak.">Platelets</dfn> stick to the opening and to one another. <dfn data-part="core" data-def="A protein in the core of a plaque that starts clotting when blood touches it.">Tissue factor</dfn> in the core starts the clotting chain, which spins threads of <dfn data-part="clot" data-def="The sticky protein threads that hold a clot together.">fibrin</dfn>. The clot is a <dfn data-part="clot" data-def="A clot that forms inside a blood vessel.">thrombus</dfn>, and it grows into the lumen. The <a href="/lab/coagulation-cascade/">coagulation lesson</a> follows that chain.</p>
+    </article>
+    <article data-step="9" data-step-title="A stable plaque" data-kind="stable" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">A stable plaque</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">A <dfn data-part="plaque" data-def="A plaque with a thick cap over a small core, which is less likely to tear.">stable plaque</dfn> has a small core under a thick cap. The cap holds, so blood never reaches the core. The plaque still takes up room. If it grows large, too little blood gets through during effort, and the muscle beyond it runs short of oxygen. The chest discomfort this causes is <dfn data-def="Chest discomfort when the heart muscle gets less oxygen than it needs.">angina</dfn>, the subject of <a href="/lab/coronary-flow-oxygen-demand/">Lesson 46</a>.</p>
+    </article>
+    <article data-step="10" data-step-title="A vulnerable plaque" data-kind="vulnerable" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">A vulnerable plaque</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">A <dfn data-part="plaque" data-def="A plaque likely to tear: a thin cap over a large core, with more inflammation.">vulnerable plaque</dfn> has a large core under a thin cap. Inflammation does the thinning. Muscle cells in the cap die, so less collagen is made, and enzymes from dying cells cut the fibers that remain. The bar has not moved: this plaque leaves as much room for blood as the stable one. How narrow an artery looks does not tell you how likely its plaque is to tear.</p>
+    </article>
+    <article data-step="11" data-step-title="A torn plaque can cause a clot" data-kind="rupture" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">A torn plaque can cause a clot</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn data-part="tear" data-def="A tear through the cap of a plaque, which lets blood reach the core.">Rupture</dfn> opens the core to the blood, and a clot builds on the tear: <dfn data-part="clot" data-def="The forming of a clot inside a blood vessel.">thrombosis</dfn>. If it closes a coronary artery, the muscle beyond it gets no oxygen and begins to die. That is a <dfn data-def="A heart attack: heart muscle dies because its blood supply is cut off.">myocardial infarction</dfn>, or heart attack. In an artery to the brain it causes a stroke. A piece can also break off and lodge farther along.</p>
+    </article>
+    <article data-step="12" data-step-title="Statins" data-kind="statin" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Statins</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">A <dfn data-def="A drug that slows cholesterol making in the liver, which lowers LDL in the blood.">statin</dfn> slows the making of cholesterol in the liver. The liver then pulls more LDL out of the blood, so less of it reaches the wall. Over weeks to months inflammation eases, the core shrinks and the cap thickens. Most of the gain is a plaque that is harder to tear. The lumen hardly widens. The picture runs months in a few seconds.</p>
+    </article>
+    <article data-step="13" data-step-title="Antiplatelet drugs" data-kind="antiplatelet" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Antiplatelet drugs</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn data-def="Drugs, such as aspirin, that make platelets less able to stick together.">Antiplatelet drugs</dfn>, such as aspirin, make platelets less able to stick to one another. The cap is torn just as before. The clot still starts, but it grows less than the dashed one, which had no drug, and more room is left for blood. These drugs do not mend the tear, and they do not dissolve a clot that is already there. Platelets also seal everyday cuts, so bleeding becomes easier.</p>
+    </article>
+
+    <div class="step-nav">
+      <button type="button" data-step-back disabled>Back</button>
+      <span data-step-progress aria-live="polite">Step 1 of 13</span>
+      <button type="button" data-step-next>Next</button>
+    </div>
+    <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Yellow is fat, the pale band over it is the cap, and blue marks what changes. The pictures show the pattern; they are not drawn to scale, and years pass in seconds.</p>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></section>
+
+  <section id="summary" role="tabpanel" aria-labelledby="tab-summary" hidden></section>
+
+  <section id="clinical" role="tabpanel" aria-labelledby="tab-clinical" hidden>
+    <h2>Clinical values, beside the plaque.</h2>
+    <div id="clinical-body"><p id="disclaimer" class="disclaimer">Loading reference values…</p></div>
+  </section>
+
+  <section id="explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
+    <h2>Change the plaque. Watch the room left for blood.</h2>
+    <p class="model-intro">An illustrative teaching model of one plaque in one artery. Set its type and size, then tear its cap and see how much room the clot leaves. Dashed lines show a healthy artery.</p>
+    <div class="explore-grid">
+      <div id="explore-visual" class="visual"></div>
+      <div class="controls">
+        <fieldset>
+          <legend>The plaque</legend>
+          <label for="plaque-type">Plaque type</label>
+          <select id="plaque-type"><option value="stable">Stable: small core, thick cap</option><option value="vulnerable">Vulnerable: large core, thin cap</option></select>
+          <label for="size">Plaque size <output id="size-out" for="size"></output></label>
+          <input id="size" type="range" min="0" max="100" step="5" value="60">
+          <label class="choice"><input type="checkbox" id="torn"> The cap has torn</label>
+        </fieldset>
+        <fieldset>
+          <legend>The medicine</legend>
+          <label for="treatment">Treatment</label>
+          <select id="treatment"><option value="baseline">None</option><option value="statin">Statin, taken for months</option><option value="antiplatelet">Antiplatelet drug</option></select>
+        </fieldset>
+        <button type="button" id="reset">Start again</button>
+      </div>
+    </div>
+    <p id="model-results" class="model-results" aria-live="polite"></p>
+    <details>
+      <summary>How this teaching model works</summary>
+      <p>The plaque is one shape in the wall. Its size sets how far it stands into the lumen. Its type sets how much of it is core and how thick the cap is. The two types take up the same room, so the difference between them is hidden until the cap tears.</p>
+      <p>A torn cap starts a clot, and the clot is larger when the core it meets is larger. A statin halves the core, thickens the cap and leaves the plaque a little smaller. An antiplatelet drug keeps the clot to less than half of what it would have been. Those amounts were chosen to show the pattern. They are not measurements, and the model cannot tell anyone whether a plaque will tear.</p>
+      <p>It leaves out much: an artery that widens as its plaque grows, a clot that breaks off, calcium in the plaque, and the clots that form where the lining wears away with no tear at all.</p>
+    </details>
+  </section>
+
+  <footer>Lesson 47 of The Lab · Added 2026-12-22 · <a href="/lab/">All lessons</a></footer>
+</main>
+</body>
+</html>

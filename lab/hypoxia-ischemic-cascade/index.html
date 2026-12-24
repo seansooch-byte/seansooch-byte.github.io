@@ -10,10 +10,13 @@
 <meta property="og:description" content="Follow one cell, minute by minute, after its blood flow stops: ATP falls, sodium and calcium come in, and the membrane fails.">
 <meta property="og:url" content="https://seansooch.dev/lab/hypoxia-ischemic-cascade/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/hypoxia-ischemic-cascade/model.js":"/lab/hypoxia-ischemic-cascade/model.js?v=09a1f1c960","/lab/kit/art/blood.js":"/lab/kit/art/blood.js?v=96d7a7720d","/lab/kit/art/cell.js":"/lab/kit/art/cell.js?v=992c370ba9","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/art/molecules.js":"/lab/kit/art/molecules.js?v=ee157e85a5","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=7fb945f052">
+<script type="module" src="app.js?v=67ce43cccc"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -32,7 +35,7 @@
 <main id="main" data-slug="hypoxia-ischemic-cascade">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#cells-membranes-signals">Unit 9: Cells, membranes and signals</a> / Lesson 38</p>
-    <h1>Hypoxia and the<br><span>ischemic cascade.</span></h1>
+    <h1>Hypoxia and the ischemic cascade.</h1>
     <p class="lede">What a cell does in the minutes after its blood flow stops (ischemia) or it gets too little oxygen (hypoxia): its ATP, the small molecule it spends as energy, falls, sodium and calcium come in, and its outer skin, the membrane, fails. Build the cell's energy budget first, then watch it run out, one picture at a time.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -51,7 +54,7 @@
       <p class="eyebrow">The supply</p>
       <h2 tabindex="-1">A cell lives on a steady supply</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Most cells sit close to a <dfn data-part="capillary">capillary</dfn>, the thinnest kind of blood vessel. Blood flowing through it brings <dfn data-part="oxygen">oxygen</dfn> and <dfn data-part="glucose">glucose</dfn>, a sugar, and carries waste away. This lesson follows one cell through the minutes after that supply changes.</p>
+      <p class="caption">Most cells sit close to a <dfn data-part="capillary">capillary</dfn>, the thinnest kind of blood vessel. Blood flowing through it brings <dfn data-part="oxygen" data-def="What cells need to make enough ATP; blood flow brings it.">oxygen</dfn> and <dfn data-part="glucose" data-def="The sugar that blood brings as fuel.">glucose</dfn>, a sugar, and carries waste away. This lesson follows one cell through the minutes after that supply changes.</p>
     </article>
     <article data-step="2" data-step-title="Oxygen lets mitochondria make ATP" data-kind="mito" hidden>
       <p class="eyebrow">The supply</p>
@@ -63,43 +66,43 @@
       <p class="eyebrow">The supply</p>
       <h2 tabindex="-1">Without oxygen, glycolysis makes only a little</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Before mitochondria get their fuel, glucose is split in the cell's fluid by <dfn data-part="glyco">glycolysis</dfn>. That needs no oxygen but makes only a little ATP. Without oxygen it ends in <dfn data-part="lactate">lactate</dfn>, a waste made along with acid, which flowing blood carries away (<a href="/lab/glycolysis-lactate-lactic-acidosis/">Lesson 35</a>). With oxygen, mitochondria make far more ATP from each glucose; the ATP drawn is not to scale.</p>
+      <p class="caption">Before mitochondria get their fuel, glucose is split in the cell's fluid by <dfn data-part="glyco" data-def="The splitting of glucose in the cell's fluid, which makes a little ATP without oxygen.">glycolysis</dfn>. That needs no oxygen but makes only a little ATP. Without oxygen it ends in <dfn data-part="lactate">lactate</dfn>, a waste made along with acid, which flowing blood carries away (<a href="/lab/glycolysis-lactate-lactic-acidosis/">Lesson 35</a>). With oxygen, mitochondria make far more ATP from each glucose; the ATP drawn is not to scale.</p>
     </article>
     <article data-step="4" data-step-title="ATP runs the sodium-potassium pump" data-kind="pump" hidden>
       <p class="eyebrow">Keeping the balance</p>
       <h2 tabindex="-1">ATP runs the sodium-potassium pump</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The cell's thin outer skin is its <dfn data-part="membrane">membrane</dfn>. <dfn data-part="sodium">Sodium</dfn> is crowded outside it and <dfn data-part="potassium">potassium</dfn> inside. The <dfn data-part="pump">sodium-potassium pump</dfn>, a protein in the membrane, spends ATP to push sodium out and bring potassium in, keeping those differences (<a href="/lab/na-k-pump-digoxin/">Lesson 26</a>).</p>
+      <p class="caption">The cell's thin outer skin is its <dfn data-part="membrane" data-def="The cell's thin outer skin, which keeps its ions apart.">membrane</dfn>. <dfn data-part="sodium" data-def="The ion crowded outside the cell, which leaks in when the pump stops.">Sodium</dfn> is crowded outside it and <dfn data-part="potassium" data-def="The ion crowded inside the cell, which leaks out when the pump stops.">potassium</dfn> inside. The <dfn data-part="pump">sodium-potassium pump</dfn>, a protein in the membrane, spends ATP to push sodium out and bring potassium in, keeping those differences (<a href="/lab/na-k-pump-digoxin/">Lesson 26</a>).</p>
     </article>
     <article data-step="5" data-step-title="Sodium leaks back in all the time" data-kind="leak" hidden>
       <p class="eyebrow">Keeping the balance</p>
       <h2 tabindex="-1">Sodium leaks back in all the time</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The membrane is not sealed. Through <dfn data-part="leak">leak channels</dfn>, small pores in it, a little sodium seeps back in and a little potassium seeps out, all the time. The pump keeps pace, so the levels hold steady, for as long as it has ATP to spend.</p>
+      <p class="caption">The membrane is not sealed. Through <dfn data-part="leak" data-def="Small pores through which a little sodium and potassium seep all the time.">leak channels</dfn>, small pores in it, a little sodium seeps back in and a little potassium seeps out, all the time. The pump keeps pace, so the levels hold steady, for as long as it has ATP to spend.</p>
     </article>
     <article data-step="6" data-step-title="Water follows sodium" data-kind="water" hidden>
       <p class="eyebrow">Keeping the balance</p>
       <h2 tabindex="-1">Water follows sodium</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Water crosses the membrane easily and moves toward the side with more dissolved particles: <dfn data-part="water">osmosis</dfn> (Lesson 25). So if sodium built up inside, water would follow it in and the cell would <dfn data-part="cell">swell</dfn> past its normal size, the dashed outline. This picture shows that on its own; the last stage shows when it happens.</p>
+      <p class="caption">Water crosses the membrane easily and moves toward the side with more dissolved particles: <dfn data-part="water">osmosis</dfn> (Lesson 25). So if sodium built up inside, water would follow it in and the cell would <dfn data-part="cell" data-def="What a cell does when sodium builds up inside and water follows it.">swell</dfn> past its normal size, the dashed outline. This picture shows that on its own; the last stage shows when it happens.</p>
     </article>
     <article data-step="7" data-step-title="Calcium is kept very low inside" data-kind="calcium" hidden>
       <p class="eyebrow">Keeping the balance</p>
       <h2 tabindex="-1">Calcium is kept very low inside</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="calcium">Calcium</dfn> is kept far lower inside the cell than outside. A <dfn data-part="capump">calcium pump</dfn> in the membrane pushes it out, and the <dfn data-part="er">endoplasmic reticulum</dfn>, a network of sacs inside the cell, packs more of it away. Both jobs spend ATP.</p>
+      <p class="caption"><dfn data-part="calcium">Calcium</dfn> is kept far lower inside the cell than outside. A <dfn data-part="capump" data-def="The membrane protein that pushes calcium out of the cell and needs ATP to do it.">calcium pump</dfn> in the membrane pushes it out, and the <dfn data-part="er" data-def="A network of sacs inside the cell that packs calcium away.">endoplasmic reticulum</dfn>, a network of sacs inside the cell, packs more of it away. Both jobs spend ATP.</p>
     </article>
     <article data-step="8" data-step-title="Too much calcium turns on harmful enzymes" data-kind="enzymes" hidden>
       <p class="eyebrow">Injury</p>
       <h2 tabindex="-1">Too much calcium turns on harmful enzymes</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Calcium switches on <dfn data-part="enzyme">enzymes</dfn>, proteins that speed up chemical reactions. A small, brief rise carries a signal. A large, lasting rise switches on enzymes that break down proteins and the fats of the membrane, and loads the mitochondria with calcium, so they make less ATP. That is calcium <dfn data-part="damage">damage</dfn>.</p>
+      <p class="caption">Calcium switches on <dfn data-part="enzyme">enzymes</dfn>, proteins that speed up chemical reactions. A small, brief rise carries a signal. A large, lasting rise switches on enzymes that break down proteins and the fats of the membrane, and loads the mitochondria with calcium, so they make less ATP. That is calcium <dfn data-part="damage" data-def="Here, the harm done when free calcium switches on enzymes that cut up the cell.">damage</dfn>.</p>
     </article>
     <article data-step="9" data-step-title="Past the point of no return" data-kind="pnr" hidden>
       <p class="eyebrow">Injury</p>
       <h2 tabindex="-1">Past the point of no return</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A cell repairs damage while it still has ATP. Beyond a certain amount, the <dfn data-part="pnr">point of no return</dfn>, it can no longer recover, even if its supply comes back. Its membrane fails, its contents spill out and it dies. This swelling, bursting death is <dfn data-part="spill">necrosis</dfn> (<a href="/lab/cell-injury-necrosis-apoptosis/">Lesson 37</a>).</p>
+      <p class="caption">A cell repairs damage while it still has ATP. Beyond a certain amount, the <dfn data-part="pnr">point of no return</dfn>, it can no longer recover, even if its supply comes back. Its membrane fails, its contents spill out and it dies. This swelling, bursting death is <dfn data-part="spill" data-def="Death by swelling and bursting, with the contents spilled.">necrosis</dfn> (<a href="/lab/cell-injury-necrosis-apoptosis/">Lesson 37</a>).</p>
     </article>
     <article data-step="10" data-step-title="Hypoxia or ischemia" data-kind="terms" hidden>
       <p class="eyebrow">Injury</p>
@@ -141,13 +144,13 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Reperfusion injury</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">An ischemic cell needs its flow back, but the return can add harm. Oxygen returning to a badly injured cell, its calcium already high, can form <dfn data-part="radicals">oxygen radicals</dfn>, unstable forms of oxygen that can damage the molecules they meet. In this model, flow restored at minute 28, before the 33.5-minute mark, still tips the cell past the point of no return, at minute 31. That is <dfn>reperfusion injury</dfn>.</p>
+      <p class="caption">An ischemic cell needs its flow back, but the return can add harm. Oxygen returning to a badly injured cell, its calcium already high, can form <dfn data-part="radicals">oxygen radicals</dfn>, unstable forms of oxygen that can damage the molecules they meet. In this model, flow restored at minute 28, before the 33.5-minute mark, still tips the cell past the point of no return, at minute 31. That is <dfn data-def="Extra harm done when blood flow comes back to starved tissue.">reperfusion injury</dfn>.</p>
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 16</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. The bars under the pictures are the lesson's teaching model, with a dashed tick where each level sits normally and, on the damage bar, a red tick at the point of no return. The model's minutes and particle counts are illustrative, not a patient's.</p>
   </section>

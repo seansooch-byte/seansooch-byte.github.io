@@ -22,13 +22,13 @@ recognisable membrane or channel protein anywhere in the lesson.
 ## House style for the redraw (applies to every step)
 
 - Palette: keep the kit colours for meaning (amber `#a34700` Na, red `#b3261e` Ca, green `#2c6a2c` K, blue
-  `#254dff` signal and change, purple `#6b3fa0` drug, ghost dashed ink). Add **tissue tones** for anatomy only:
+  `#0a6ebd` signal and change, purple `#6b3fa0` drug, ghost dashed ink). Add **tissue tones** for anatomy only:
   myocardium `#c96a5b` to `#e9b3a6` (radial gradient, lit from the upper left), epicardial fat `#f1d9a0`
   (sparing, around the AV groove), deoxygenated vessels `#5a6fa8`, oxygenated `#c0392b`, lipid heads `#f2c9a0` with
   tails `#f7e6cf`, protein `#8fa7c4` to `#5f7896`.
   **Trap:** the ion code uses red for calcium and the anatomy uses red for oxygenated blood. Keep anatomical reds
   desaturated or pinkish-brown so a red square never reads as blood.
-- Line weights: outer silhouettes 2.5, internal structures 1.5, leader lines 1.2 in muted `#53584d` ending in a
+- Line weights: outer silhouettes 2.5, internal structures 1.5, leader lines 1.2 in muted `#5b554c` ending in a
   2.5-unit dot on the structure, never touching text.
 - Shading: one `<radialGradient>` per organ fill and a soft inner highlight (white at 0.25, offset towards the
   upper left). There are no drop shadows larger than 2 units. Gradient ids must be unique per render (the lesson

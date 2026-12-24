@@ -4,8 +4,8 @@
     "pressure-volume-loop"
   ],
   "objectives": [
-    "Explain how filling stretches heart muscle so the next beat pumps more: the Frank–Starling mechanism.",
-    "Read the Frank–Starling curve, telling a move along it (a change in filling) apart from a shift of the whole curve (a change in contractility).",
+    "Explain how filling stretches heart muscle so the next beat pumps more: the Frank-Starling mechanism.",
+    "Read the Frank-Starling curve, telling a move along it (a change in filling) apart from a shift of the whole curve (a change in contractility).",
     "Explain how stroke volume and heart rate make cardiac output, and why a very fast heart can pump less.",
     "Predict how IV fluids, diuretics, positive inotropes, beta-blockers, venodilators and heart failure change blood per beat and cardiac output."
   ],
@@ -33,7 +33,7 @@
       "why": "Less filling means less stretch, so the next beat is weaker and pumps less. The muscle's strength is unchanged, so the heart moves down along the same curve rather than onto a new one."
     },
     "inotropes": {
-      "prompt": "A positive inotrope makes the muscle squeeze harder from the same stretch. Filling does not change. What happens on the Frank–Starling chart?",
+      "prompt": "A positive inotrope makes the muscle squeeze harder from the same stretch. Filling does not change. What happens on the Frank-Starling chart?",
       "choices": [
         "The whole curve lifts: more blood per beat from the same filling",
         "The heart moves right along the same curve",
@@ -90,7 +90,7 @@
         "Nerves sense the extra blood and order a stronger squeeze"
       ],
       "answer": 0,
-      "why": "The Frank–Starling mechanism is built into the muscle itself: stretch lines up its filaments better and makes them respond more strongly. It needs no nerves, and it changes the force of each beat, not the heart rate."
+      "why": "The Frank-Starling mechanism is built into the muscle itself: stretch lines up its filaments better and makes them respond more strongly. It needs no nerves, and it changes the force of each beat, not the heart rate."
     },
     {
       "id": "preload",
@@ -110,7 +110,7 @@
       "id": "shift-or-slide",
       "objective": 2,
       "step": "strength",
-      "stem": "After a drug, the heart pumps more blood per beat although it fills no more than before. What happened on the Frank–Starling chart?",
+      "stem": "After a drug, the heart pumps more blood per beat although it fills no more than before. What happened on the Frank-Starling chart?",
       "choices": [
         "The whole curve moved up: contractility rose",
         "The heart moved right along the same curve",
@@ -180,7 +180,7 @@
       "id": "diuretic-congestion",
       "objective": 4,
       "step": "diuretics",
-      "stem": "A patient with heart failure has a weak heart working on the flat part of a low Frank–Starling curve, and fluid in the lungs. A diuretic lowers filling, yet cardiac output barely drops. Why?",
+      "stem": "A patient with heart failure has a weak heart working on the flat part of a low Frank-Starling curve, and fluid in the lungs. A diuretic lowers filling, yet cardiac output barely drops. Why?",
       "choices": [
         "On a flat stretch of the curve, less filling costs little blood per beat",
         "Diuretics make the heart squeeze harder",
@@ -193,8 +193,8 @@
   ],
   "takeaways": [
     "Filling stretches the ventricle's muscle. That stretch before the beat is the preload, usually read as the end-diastolic volume.",
-    "The Frank–Starling mechanism: within the working range, more stretch gives a stronger squeeze, so more filling means more blood per beat.",
-    "The Frank–Starling curve rises and then levels off. Changing filling moves the heart along the curve; changing contractility moves the whole curve.",
+    "The Frank-Starling mechanism: within the working range, more stretch gives a stronger squeeze, so more filling means more blood per beat.",
+    "The Frank-Starling curve rises and then levels off. Changing filling moves the heart along the curve; changing contractility moves the whole curve.",
     "Cardiac output is stroke volume times heart rate. A faster heart pumps more, until the filling time between beats gets too short.",
     "IV fluids move the heart right and up along its curve; diuretics and venodilators move it left and down. Positive inotropes lift the whole curve.",
     "Beta-blockers slow the heart and soften its squeeze. The longer filling between slower beats pushes the other way, so in this model blood per beat changes little; with fewer beats each minute, cardiac output falls.",

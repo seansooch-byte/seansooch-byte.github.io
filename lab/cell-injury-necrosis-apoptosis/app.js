@@ -210,7 +210,7 @@ const describe = m => compareRows(m).map(([k, , w]) => `${k.toLowerCase()}: ${w}
 let anchors = null;   // the data file's modelBaseline once it loads; until then (or if it fails) there is no ALT reading
 const CHANGE = {
   reversible: {
-    set: { stress: 'ischemia', time: 0.4 }, title: 'Low oxygen for a short while',
+    set: { stress: 'ischemia', time: 0.4 }, title: 'low oxygen for a short while',
     stages: [[0, 'oxygen falls'], [0.35, 'water follows sodium in']],
     words(m, r) {
       const { cx, cy, R0 } = CELL, a = -0.6, g = [cx + Math.cos(a) * R0, cy + Math.sin(a) * R0 * 0.96], n = [cx + Math.cos(a) * (r + 4), cy + Math.sin(a) * (r + 4) * 0.96];
@@ -224,7 +224,7 @@ const CHANGE = {
     label: 'A cell short of oxygen, drawn over a dashed outline of its normal size. Blue arrows show water moving in; the cell swells past its outline while its membrane stays whole. The damage bar stays short of the point of no return.',
   },
   coagulative: {
-    set: { stress: 'ischemia', time: 1 }, title: 'Low oxygen that goes on', memPart: 'membrane outline',
+    set: { stress: 'ischemia', time: 1 }, title: 'low oxygen that goes on', memPart: 'membrane outline',
     stages: [[0, 'oxygen falls'], [0.45, 'past the point of no return'], [0.6, 'membrane breaks, nucleus fades']],
     words(m, r) {
       const { cx, cy } = CELL;
@@ -236,7 +236,7 @@ const CHANGE = {
     label: 'A cell after prolonged low oxygen, over a dashed outline of its normal size. Its swollen outline is kept, but the membrane is broken into dashes, small diamonds of its contents have leaked out on the left, and its nucleus has faded away. The damage bar is past the point of no return.',
   },
   liquefactive: {
-    set: { stress: 'infection', time: 1 }, title: 'A bacterial infection',
+    set: { stress: 'infection', time: 1 }, title: 'a bacterial infection',
     stages: [[0, 'the infection'], [0.45, 'past the point of no return'], [0.6, 'enzymes digest the cell']],
     words(m) {
       let s = text(312, 70, '↓ outline', 'sm b blue', 'start') + text(312, 92, 'dissolves', 'sm b blue', 'start');
@@ -248,7 +248,7 @@ const CHANGE = {
     label: 'An infected cell over a dashed outline of its normal size. Its lysosomes open, its membrane breaks and its outline dissolves into a creamy liquid, while neutrophils, white cells with lobed nuclei, gather around it. The damage bar is past the point of no return.',
   },
   apoptosis: {
-    set: { stress: 'apoptosis', time: 1 }, title: 'A death signal', nucPart: 'nucleus chromatin',
+    set: { stress: 'apoptosis', time: 1 }, title: 'a death signal', nucPart: 'nucleus chromatin',
     stages: [[0, 'caspases switch on'], [0.4, 'chromatin condenses'], [0.6, 'blebs and pieces'], [0.85, 'a phagocyte eats them']],
     words() {
       let s = text(312, 70, 'membrane blebs,', 'sm b blue', 'start') + text(312, 92, 'stays closed', 'sm b blue', 'start');
@@ -262,7 +262,7 @@ const CHANGE = {
     label: 'A cell receiving a death signal, over a dashed outline of its normal size. Its chromatin condenses into dark beads, its membrane bulges into blebs but stays closed, and small closed pieces bud off and are eaten by a phagocyte at lower left. Nothing spills. The damage bar fills, but ATP stays normal.',
   },
   radicals: {
-    set: { stress: 'radicals', time: 1 }, title: 'More free radicals than defenses',
+    set: { stress: 'radicals', time: 1 }, title: 'more free radicals than defenses',
     stages: [[0, 'radicals rise'], [0.3, 'defenses used up'], [0.6, 'membrane fails']],
     words(m) {
       let s = text(312, 70, 'radicals', 'sm b blue', 'start') + text(312, 92, 'outrun the', 'sm b blue', 'start') + text(312, 114, 'defenses', 'sm b blue', 'start');
@@ -409,7 +409,7 @@ const ZONES = [[20, 112, 'normal'], [112, 192, 'adapts'], [192, 292, 'reversible
 function stressStill() {
   let b = text(240, 32, 'low oxygen · infection · heat · radiation', 'xs b');
   b += arrowK([40, 96], [456, 96], 2.5) + text(40, 84, 'the stress grows or lasts longer', 'xs muted', 'start');
-  const tones = [P.ui.paper, P.ui.paper, '#e4e9fb', P.ui.redWash, P.ui.redWash];
+  const tones = [P.ui.paper, P.ui.paper, '#e2eef8', P.ui.redWash, P.ui.redWash];
   let track = '';
   ZONES.forEach(([x0, x1], i) => { track += `<rect x="${x0}" y="224" width="${x1 - x0}" height="18" fill="${tones[i]}" stroke="${P.ui.rule}" stroke-width="1.2"/>`; });
   b += track;
@@ -463,7 +463,7 @@ const GR = { x0: 70, x1: 450, y0: 320, y1: 70 };
 const gx = u => lerp(GR.x0, GR.x1, u), gy = v => lerp(GR.y0, GR.y1, v);
 function thresholdPicture(t) {
   const yT = gy(THRESHOLD);
-  let b = `<g data-part="reversible"><rect x="${GR.x0}" y="${f(yT)}" width="${GR.x1 - GR.x0}" height="${f(GR.y0 - yT)}" fill="#e4e9fb"/>${text(GR.x0 + 10, yT + 24, 'reversible', 'xs b', 'start')}</g>`;
+  let b = `<g data-part="reversible"><rect x="${GR.x0}" y="${f(yT)}" width="${GR.x1 - GR.x0}" height="${f(GR.y0 - yT)}" fill="#e2eef8"/>${text(GR.x0 + 10, yT + 24, 'reversible', 'xs b', 'start')}</g>`;
   b += `<g data-part="irreversible"><rect x="${GR.x0}" y="${GR.y1}" width="${GR.x1 - GR.x0}" height="${f(yT - GR.y1)}" fill="${P.ui.redWash}" fill-opacity=".7"/>${text(GR.x0 + 10, GR.y1 + 24, 'irreversible', 'xs b', 'start')}</g>`;
   b += `<path d="M${GR.x0} ${f(yT)} H${GR.x1}" stroke="${INK}" stroke-width="2" stroke-dasharray="7 5"/>`;
   b += text(GR.x1, yT - 8, 'point of no return', 'xs b', 'end');

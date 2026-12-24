@@ -1,5 +1,5 @@
 {
-  "minutes": 22,
+  "minutes": 24,
   "prerequisites": [
     "pressure-volume-loop",
     "frank-starling-cardiac-output",
@@ -7,183 +7,205 @@
     "heart-sounds-murmurs"
   ],
   "objectives": [
-    "Explain the normal valve and the backward route of a leak.",
-    "Trace the volume returning to the heart and its chronic effects.",
-    "Distinguish primary from secondary regurgitation.",
-    "Predict the effect of afterload and a sudden leak."
+    "Explain how the leaflets, cords and papillary muscles seal the mitral valve, and what pushes blood back when they do not.",
+    "Read a leak on the tracings: a holosystolic murmur and a tall v wave at the end of systole.",
+    "Split one squeeze into forward and regurgitant volume, and say why ejection fraction can look good while forward flow is poor.",
+    "Tell primary from secondary regurgitation, and a sudden leak from one the heart has had years to adapt to.",
+    "Predict how wider or tighter arteries change how much blood goes back."
   ],
   "checks": {
     "primary": {
-      "prompt": "A damaged valve no longer seals during a squeeze. Where does some blood go?",
+      "prompt": "A cord to the posterior leaflet tears, so the leaflet's edge flips up into the atrium during the squeeze. What happens?",
       "choices": [
-        "Back into the atrium",
-        "Only into the aorta",
-        "Into the lungs directly"
+        "The other cords pull tighter and the valve still seals",
+        "A jet shoots back past it into the atrium, and atrial pressure climbs",
+        "Less blood leaks, because the leaflet is out of the way",
+        "The ventricle can no longer fill in diastole"
       ],
-      "answer": 0,
-      "why": "A gap in the valve lets blood go back into the atrium during ejection."
+      "answer": 1,
+      "why": "With its edge held by nothing, the leaflet cannot meet its partner. The ventricle's high pressure drives blood through the gap for the whole squeeze, and the atrium takes it all at once."
     },
     "secondary": {
-      "prompt": "The ventricle dilates and pulls otherwise normal leaflets apart. What happens?",
+      "prompt": "The leaflets are perfectly healthy, but the ventricle has stretched and its papillary muscles have moved outward and down. What happens to the valve?",
       "choices": [
-        "The valve leaks backward",
-        "The valve seals more tightly",
-        "Blood stops entering the atrium"
+        "It leaks, because the cords hold the leaflets apart",
+        "It seals better, because the cords are tighter",
+        "It narrows, so the ventricle fills poorly",
+        "Nothing changes, because the leaflets are normal"
       ],
       "answer": 0,
-      "why": "The changed ventricle prevents leaflet closure and allows backward flow."
+      "why": "The cords do not stretch. When the muscles they come from move away, the cords pull the leaflets toward the tip of the heart and hold their edges apart, so a normal pair of leaflets leaks."
     },
     "vasodilation": {
-      "prompt": "Arteries relax, reducing resistance to forward ejection. How does the split change?",
+      "prompt": "The hole in the valve stays the same size, but the small arteries widen and the pressure in the aorta falls. Where does each squeeze go now?",
       "choices": [
-        "More forward and less backward",
-        "Less forward and more backward",
-        "Both directions stop"
+        "More goes back to the atrium and less forward",
+        "The same split, because the hole has not changed",
+        "More goes forward to the aorta and less goes back",
+        "Less goes both ways"
       ],
-      "answer": 0,
-      "why": "In this controlled model, a lower afterload favors forward ejection."
+      "answer": 2,
+      "why": "Both ways out are open together, so blood divides between them. A lower pressure in the aorta makes the forward way easier, and the ventricle needs less pressure to use it, so less is driven through the leak."
     },
     "afterload": {
-      "prompt": "Arterial resistance rises while the leak remains. How does the split change?",
+      "prompt": "Someone with a leaking mitral valve clenches their fists as hard as they can, which tightens the arteries. What happens to the leak and its murmur?",
       "choices": [
-        "More backward and less forward",
-        "More forward and less backward",
-        "No blood moves"
+        "Less blood goes back and the murmur fades",
+        "More blood goes back and the murmur grows louder",
+        "More blood goes forward and the murmur fades",
+        "Nothing, because the murmur depends only on the hole"
       ],
-      "answer": 0,
-      "why": "In this controlled model, higher afterload favors the backward route."
+      "answer": 1,
+      "why": "Tighter arteries make the forward way out harder. The ventricle has to build a higher pressure, and that pressure also pushes on the leak, so more blood goes back and it goes back faster."
     },
     "acute": {
-      "prompt": "A sudden leak sends blood into an atrium that has not had time to enlarge. What rises?",
+      "prompt": "The same size of leak appears overnight in a heart whose atrium has never been stretched. Compared with a leak that built up over years, atrial pressure during the squeeze is",
       "choices": [
-        "Atrial pressure",
-        "The time available for adaptation",
-        "Valve closure"
+        "much higher",
+        "much lower",
+        "the same, because the leak is the same size",
+        "zero, because the atrium is relaxed"
       ],
       "answer": 0,
-      "why": "The small, unadapted atrium accepts the extra blood with a sharp pressure rise."
+      "why": "A small, stiff atrium cannot make room, so each jet raises its pressure steeply. An atrium that has stretched over years takes the same blood at a lower pressure."
     }
   },
   "quiz": [
     {
-      "id": "route",
+      "id": "seal",
       "objective": 1,
-      "step": "leak",
-      "stem": "During ventricular ejection where does the leak go?",
+      "step": "squeeze",
+      "stem": "What keeps the mitral leaflets from turning over into the atrium during the squeeze?",
       "choices": [
-        "Into the left atrium",
-        "Into the right ventricle",
-        "From the aorta into the ventricle",
-        "Into the coronary arteries"
+        "A ring of muscle around the valve that clamps it shut",
+        "Cords held tight by papillary muscles that squeeze with the ventricle",
+        "The atrium squeezing at the same time to push back",
+        "The aortic valve closing first"
       ],
-      "answer": 0,
-      "why": "The leak goes from ventricle to atrium, not from the aorta."
+      "answer": 1,
+      "why": "The ventricle's pressure pushes the leaflets shut, and the chordae, held by the papillary muscles, stop them going farther. That is why a torn cord or muscle makes the valve leak. The atrium is relaxed then, and its pressure is far too low to hold anything."
     },
     {
-      "id": "valve",
-      "objective": 1,
-      "step": "normal",
-      "stem": "What does the mitral valve normally do during ejection?",
-      "choices": [
-        "Closes to limit backflow",
-        "Opens to the atrium",
-        "Opens into the aorta",
-        "Pumps blood itself"
-      ],
-      "answer": 0,
-      "why": "The mitral valve closes during ejection; the aortic valve is the outlet."
-    },
-    {
-      "id": "return",
+      "id": "when",
       "objective": 2,
-      "step": "return",
-      "stem": "Why does the ventricle receive extra blood on the next filling?",
+      "step": "murmur",
+      "stem": "When does blood leak back through a faulty mitral valve?",
       "choices": [
-        "The leaked blood returns along with blood from the lungs",
-        "The aorta empties into the atrium",
-        "The valve makes new blood",
-        "The lungs stop supplying blood"
+        "From the start of the squeeze until ventricular pressure falls back below atrial pressure",
+        "Only while the aortic valve is open",
+        "Only at the end of filling, when the atrium squeezes",
+        "All through diastole"
       ],
       "answer": 0,
-      "why": "Blood that leaked back returns to the ventricle with incoming blood from the lungs."
+      "why": "Blood goes back whenever the ventricle's pressure is above the atrium's and the valve has a gap. That begins before the aortic valve opens and goes on a little after it shuts, so the murmur fills systole. In diastole the pressures are nearly level and the valve is meant to be open."
     },
     {
-      "id": "chronic",
+      "id": "v-wave",
       "objective": 2,
-      "step": "remodel",
-      "stem": "What can sustained volume overload do?",
+      "step": "vwave",
+      "stem": "A pressure tracing from the left atrium shows a tall peak at the end of systole that drops as the mitral valve opens. What does it show?",
       "choices": [
-        "Enlarge the atrium and ventricle",
-        "Immediately shrink both chambers",
-        "Close the aorta",
-        "Prevent any filling"
+        "The atrium squeezing harder than normal",
+        "The aortic valve leaking into the atrium",
+        "Extra blood arriving through a leaking mitral valve",
+        "The ventricle filling too fast"
       ],
-      "answer": 0,
-      "why": "Chronic extra volume can enlarge both chambers; this takes time."
+      "answer": 2,
+      "why": "This is a tall v wave. The atrium fills against a shut valve all through systole; a jet from the ventricle adds to it, so the pressure peaks late and falls when the valve opens. The atrial squeeze makes its own, earlier wave, just before systole."
     },
     {
-      "id": "primary",
+      "id": "fraction",
       "objective": 3,
-      "step": "primary",
-      "stem": "A torn leaflet causes a leak. Which mechanism is this?",
+      "step": "split",
+      "stem": "A ventricle pushes out 120 mL in one squeeze, and 48 mL of it goes back into the atrium. What are the regurgitant fraction and the forward stroke volume?",
       "choices": [
-        "Primary regurgitation",
-        "Secondary regurgitation from dilation",
-        "Aortic stenosis",
-        "Normal filling"
+        "48 percent and 120 mL",
+        "60 percent and 48 mL",
+        "67 percent and 72 mL",
+        "40 percent and 72 mL"
       ],
-      "answer": 0,
-      "why": "The valve apparatus itself is abnormal, which is primary disease."
+      "answer": 3,
+      "why": "48 of 120 is 40 percent, and what is left, 72 mL, goes forward. Dividing the leak by the forward volume gives 67 percent, a common slip: the fraction is a share of everything that left the ventricle."
     },
     {
-      "id": "secondary",
+      "id": "ejection",
       "objective": 3,
+      "step": "ef",
+      "stem": "Someone with severe mitral regurgitation has an ejection fraction of 65 percent. What can you say about how much blood reaches the body?",
+      "choices": [
+        "It must be normal, because the ejection fraction is normal",
+        "It may be low, because the ejection fraction also counts blood that went back",
+        "It must be high, because the ejection fraction is high for a sick heart",
+        "Nothing is leaking, because the ejection fraction is normal"
+      ],
+      "answer": 1,
+      "why": "Ejection fraction asks how much left the ventricle, and does not ask which way it went. With a large leak, much of that 65 percent went into the atrium. A normal value here can even hide a ventricle that has begun to weaken."
+    },
+    {
+      "id": "cause",
+      "objective": 4,
       "step": "secondary",
-      "stem": "A dilated ventricle pulls normal leaflets apart. Which mechanism is this?",
+      "stem": "Which of these is secondary mitral regurgitation?",
       "choices": [
-        "Secondary regurgitation",
-        "Primary leaflet damage",
-        "Normal closure",
-        "Aortic regurgitation"
+        "Normal leaflets held apart by a ventricle that stretched after a heart attack",
+        "A leaflet that flips back because its cord tore",
+        "Leaflets scarred by rheumatic fever",
+        "A hole in a leaflet from an infection"
       ],
       "answer": 0,
-      "why": "Ventricular geometry disrupts closure, making this secondary regurgitation."
+      "why": "Secondary means the leaflets are sound and the chamber around them has changed: the papillary muscles sit farther out and the cords hold the leaflets open. A torn cord, a scar and a hole are all damage to the valve itself, so they are primary."
+    },
+    {
+      "id": "sudden",
+      "objective": 4,
+      "step": "acute",
+      "stem": "Why does a sudden severe leak flood the lungs, when a slow one of the same size may go unnoticed for years?",
+      "choices": [
+        "The hole in the valve is always larger when it is sudden",
+        "The ventricle stops filling altogether",
+        "The atrium has not had time to stretch, so its pressure rises steeply and backs up into the lungs",
+        "The slow leak goes the other way, toward the aorta"
+      ],
+      "answer": 2,
+      "why": "What reaches the lungs is pressure. A stretched atrium takes the extra blood with a modest rise; an unprepared one cannot, so pressure leaps back through the pulmonary veins. The leaks in the question are the same size, so size is not the difference."
     },
     {
       "id": "pressure",
-      "objective": 4,
-      "step": "afterload",
-      "stem": "With the same leak, what does higher arterial resistance favor in this model?",
+      "objective": 5,
+      "step": "vasodilation",
+      "stem": "A leak stays the same size while the small arteries widen. What happens to one squeeze?",
       "choices": [
-        "More backward flow",
-        "More forward flow",
-        "No ejection",
-        "An immediately larger atrium"
+        "More goes to the atrium and less to the aorta",
+        "Both rise by the same amount",
+        "The leak stops while the arteries are wide",
+        "More goes to the aorta and less to the atrium"
       ],
-      "answer": 0,
-      "why": "Higher resistance favors backward flow in this simplified comparison."
+      "answer": 3,
+      "why": "Lower pressure in the aorta makes the forward way easier and lowers the pressure the ventricle has to build, which is also what drives the leak. The hole is still there and the atrium's pressure is still low, so some blood goes on leaking."
     },
     {
-      "id": "acute",
-      "objective": 4,
-      "step": "acute",
-      "stem": "Why can a sudden leak cause a sharp atrial pressure rise?",
+      "id": "murmur-louder",
+      "objective": 5,
+      "step": "afterload",
+      "stem": "Which of these would you expect to make a mitral regurgitation murmur louder?",
       "choices": [
-        "The atrium has not had time to enlarge",
-        "The atrium has adapted over years",
-        "The valve is perfectly sealed",
-        "All blood goes forward"
+        "Standing up quickly",
+        "Clenching both fists hard",
+        "Straining as if lifting, with the breath held",
+        "A drug that widens the small arteries"
       ],
-      "answer": 0,
-      "why": "An unadapted atrium has little time to accommodate the added volume."
+      "answer": 1,
+      "why": "A hard fist clench tightens arteries, so the ventricle pushes at a higher pressure and drives more blood back. Standing and straining both send less blood back to the heart, so there is less to leak and the murmur softens; widening the arteries sends more of it forward."
     }
   ],
   "takeaways": [
-    "The mitral valve normally closes while the left ventricle ejects blood.",
-    "Mitral regurgitation sends some of that stroke backward into the left atrium.",
-    "Leaked blood returns to the ventricle with blood from the lungs, creating extra volume work.",
-    "Over time the atrium and ventricle can enlarge; a sudden leak can sharply raise pressure in an unadapted atrium.",
-    "Primary disease starts in the valve apparatus; secondary disease follows changed chamber geometry.",
-    "In the teaching model, lower afterload favors forward flow and higher afterload favors backward flow."
+    "The ventricle's own pressure shuts the mitral valve; cords and papillary muscles stop the leaflets going too far.",
+    "A leaking mitral valve passes blood back into the atrium for the whole squeeze, which makes a holosystolic murmur and a tall v wave.",
+    "Each squeeze splits into a forward part and a regurgitant part; the regurgitant fraction is the share that goes back.",
+    "Leaked blood returns at the next filling, so the ventricle carries a volume overload and stretches over years.",
+    "Ejection fraction counts blood going both ways, so it can look normal while forward flow is poor.",
+    "Primary means the valve is damaged; secondary means the heart around a normal valve has changed shape.",
+    "Higher arterial pressure sends more blood back; lower arterial pressure sends more forward.",
+    "A sudden leak into an unstretched atrium raises pressure steeply and can flood the lungs."
   ]
 }

@@ -43,7 +43,7 @@ function strands(x0, x1, y, amp, turns, cols = [C.blue, C.amber], w = 3) {
 /* ---------- The ring: the cell cycle ---------- */
 const RC = { x: 176, y: 206, r: 124, w: 40 };
 const PH = {
-  G1: { a0: -90, a1: 40, col: C.blue, tint: '#dde3ff', word: 'grow', cls: 'blue' },
+  G1: { a0: -90, a1: 40, col: C.blue, tint: '#deecf8', word: 'grow', cls: 'blue' },
   S: { a0: 40, a1: 150, col: C.amber, tint: '#f6e2cc', word: 'copy DNA', cls: 'amber' },
   G2: { a0: 150, a1: 220, col: C.purple, tint: '#ebe1f4', word: 'check', cls: 'purple' },
   M: { a0: 220, a1: 270, col: C.green, tint: '#dcebd8', word: 'split', cls: 'green' },

@@ -1,0 +1,187 @@
+{
+  "disclaimer": "For learning, not for clinical decisions. The LDL level is a category in a national guideline. The cap thickness comes from studies of plaques, and it is no test result to ask for.",
+  "healthy": "A thin wall around a wide lumen. There is no core, no cap and no clot.",
+  "sources": {
+    "nhlbi": "National Heart, Lung, and Blood Institute. ATP III Guidelines At-A-Glance Quick Desk Reference. National Institutes of Health; 2001. https://www.nhlbi.nih.gov/files/docs/guidelines/atglance.pdf",
+    "jebari2022": "Jebari-Benslaiman S, Galicia-García U, Larrea-Sebal A, et al. Pathophysiology of Atherosclerosis. International Journal of Molecular Sciences. 2022;23(6):3346 (CC BY 4.0). https://doi.org/10.3390/ijms23063346",
+    "animati2026": "Animati FM, Montone RA, Fracassi F, et al. Intracoronary Imaging for the Management of Vulnerable Plaques. Journal of Clinical Medicine. 2026;15(5) (CC BY 4.0). https://doi.org/10.3390/jcm15051678",
+    "sun2026": "Sun M, Yu Z. Unraveling the temporal sequence of coronary atherosclerosis modification with lipid-lowering therapies through intravascular imaging: a narrative review. Frontiers in Cardiovascular Medicine. 2026;13 (CC BY 4.0). https://doi.org/10.3389/fcvm.2026.1737177",
+    "cannon2026": "Cannon M, Peldyak J, Campbell E, et al. The Liver as the Central Regulator of Cholesterol Homeostasis: Statins, Gut Microbiota, Hepatic Inflammation, and the Proposed Oral-Gut-Liver-Artery Axis in Atherogenesis. Metabolites. 2026;16(7):495 (CC BY 4.0). https://doi.org/10.3390/metabo16070495",
+    "statpearls": "Sizar O, Khare S, Patel P, Talati R. Statin Medications. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2024. NCBI Bookshelf NBK430940 (read through Europe PMC, PMID 28613690).",
+    "openstax-18.5": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e, section 18.5 Hemostasis. OpenStax, Rice University; 2022 (CC BY 4.0). https://openstax.org/books/anatomy-and-physiology-2e/pages/18-5-hemostasis",
+    "openstax-20.1": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e, section 20.1 Structure and Function of Blood Vessels. OpenStax, Rice University; 2022 (CC BY 4.0). https://openstax.org/books/anatomy-and-physiology-2e/pages/20-1-structure-and-function-of-blood-vessels"
+  },
+  "markers": {
+    "core": "Lipid core",
+    "cap": "Fibrous cap",
+    "inflammation": "Inflammation",
+    "clot": "Clot",
+    "room": "Room for blood"
+  },
+  "values": [
+    {
+      "id": "ldl",
+      "label": "LDL cholesterol, optimal level",
+      "unit": "mg/dL",
+      "kind": "threshold",
+      "side": "below",
+      "low": null,
+      "high": 100,
+      "typical": null,
+      "display": "under 100",
+      "scale": [
+        40,
+        200
+      ],
+      "source": "nhlbi",
+      "where": "ATP III Classification of LDL, Total, and HDL Cholesterol, page 1",
+      "excerpt": "<100 Optimal",
+      "note": "The same table calls 100 to 129 near optimal or above optimal, 130 to 159 borderline high, 160 to 189 high, and 190 or more very high."
+    },
+    {
+      "id": "cap",
+      "label": "Fibrous cap of a plaque prone to tearing",
+      "unit": "µm",
+      "kind": "threshold",
+      "side": "below",
+      "low": null,
+      "high": 65,
+      "typical": null,
+      "display": "under 65",
+      "scale": [
+        0,
+        200
+      ],
+      "source": "animati2026",
+      "where": "Animati and colleagues, 2026, on plaque rupture",
+      "excerpt": "This mechanism is typically associated with thin-cap fibroatheroma (TCFA) plaques, characterized by a fibrous cap thickness of less than 65 μm",
+      "note": "A micrometer (µm) is a thousandth of a millimeter. It takes a tiny camera inside the artery to measure this, and a thin cap does not mean that a plaque will tear."
+    }
+  ],
+  "states": [
+    {
+      "id": "stable",
+      "label": "A stable plaque",
+      "against": "Compared with a healthy artery",
+      "summary": "A small core sits under a thick cap. The cap holds, and the plaque takes up some of the lumen.",
+      "arrows": {
+        "cap": {
+          "dir": "up",
+          "words": "covers the core",
+          "source": "jebari2022",
+          "where": "Jebari-Benslaiman and colleagues, 2022, section 4",
+          "excerpt": "To stabilize the plaque, the necrotic core is covered by fibers, thus developing a fibrous cap."
+        },
+        "room": {
+          "dir": "down",
+          "words": "narrowed, if the plaque grows large",
+          "source": "jebari2022",
+          "where": "Jebari-Benslaiman and colleagues, 2022, section 9.1",
+          "excerpt": "an individual plaque enlarges sufficiently to impair blood flow to meet tissue demand"
+        }
+      }
+    },
+    {
+      "id": "vulnerable",
+      "label": "A vulnerable plaque",
+      "against": "Compared with a stable plaque",
+      "summary": "The core is large, the cap over it is thin, and there is more inflammation. The lumen may look no narrower than with a stable plaque.",
+      "arrows": {
+        "core": {
+          "dir": "up",
+          "words": "large",
+          "source": "jebari2022",
+          "where": "Jebari-Benslaiman and colleagues, 2022, section 5.1",
+          "excerpt": "A plaque is considered vulnerable when the lesion shows a large necrotic core, a thin fibrous cap, and an increased inflammatory response"
+        },
+        "cap": {
+          "dir": "down",
+          "words": "thin",
+          "source": "jebari2022",
+          "where": "Jebari-Benslaiman and colleagues, 2022, section 5.1",
+          "excerpt": "A plaque is considered vulnerable when the lesion shows a large necrotic core, a thin fibrous cap, and an increased inflammatory response"
+        },
+        "inflammation": {
+          "dir": "up",
+          "words": "increased",
+          "source": "jebari2022",
+          "where": "Jebari-Benslaiman and colleagues, 2022, section 5.1",
+          "excerpt": "A plaque is considered vulnerable when the lesion shows a large necrotic core, a thin fibrous cap, and an increased inflammatory response"
+        }
+      }
+    },
+    {
+      "id": "rupture",
+      "label": "A torn plaque with a clot",
+      "against": "Compared with the plaque before it tore",
+      "summary": "The cap has torn. Blood has met the core, and a clot stands on the tear and nearly closes the lumen.",
+      "arrows": {
+        "clot": {
+          "dir": "up",
+          "words": "grows on the tear",
+          "source": "jebari2022",
+          "where": "Jebari-Benslaiman and colleagues, 2022, section 5.2",
+          "excerpt": "the tissue factor of the core reacts with factor VII of the plasma, activating the coagulation cascade"
+        },
+        "room": {
+          "dir": "down",
+          "words": "little or none",
+          "source": "jebari2022",
+          "where": "Jebari-Benslaiman and colleagues, 2022, section 5.3",
+          "excerpt": "if the obstruction is complete or almost complete, it leads to myocardial infarction or stroke"
+        }
+      }
+    },
+    {
+      "id": "statin",
+      "label": "A statin, taken for months",
+      "against": "Compared with the vulnerable plaque",
+      "summary": "Less LDL in the blood, less inflammation, a smaller core and a thicker cap. The lumen is hardly wider.",
+      "arrows": {
+        "ldl": {
+          "dir": "down",
+          "words": "falls",
+          "source": "statpearls",
+          "where": "StatPearls NBK430940, Statin Medications, abstract",
+          "excerpt": "lower total cholesterol, low-density lipoprotein (LDL), and triglyceride concentrations"
+        },
+        "core": {
+          "dir": "down",
+          "words": "smaller",
+          "source": "sun2026",
+          "where": "Sun and Yu, 2026, abstract",
+          "excerpt": "Statins induce rapid plaque stabilization within weeks to months via mechanisms such as anti-inflammatory effects, fibrous cap thickening, and reduction of the lipid core."
+        },
+        "cap": {
+          "dir": "up",
+          "words": "thicker",
+          "source": "sun2026",
+          "where": "Sun and Yu, 2026, abstract",
+          "excerpt": "Statins induce rapid plaque stabilization within weeks to months via mechanisms such as anti-inflammatory effects, fibrous cap thickening, and reduction of the lipid core."
+        },
+        "inflammation": {
+          "dir": "down",
+          "words": "eases",
+          "source": "sun2026",
+          "where": "Sun and Yu, 2026, abstract",
+          "excerpt": "Statins induce rapid plaque stabilization within weeks to months via mechanisms such as anti-inflammatory effects, fibrous cap thickening, and reduction of the lipid core."
+        }
+      }
+    },
+    {
+      "id": "antiplatelet",
+      "label": "An antiplatelet drug, after a tear",
+      "against": "Compared with the same tear and no drug",
+      "summary": "Platelets stick together less well, so the clot on the tear stays smaller. The tear itself is the same.",
+      "arrows": {
+        "clot": {
+          "dir": "down",
+          "words": "grows less",
+          "source": "openstax-18.5",
+          "where": "OpenStax Anatomy and Physiology 2e, section 18.5",
+          "excerpt": "Aspirin (acetylsalicylic acid) is very effective at inhibiting the aggregation of platelets."
+        }
+      }
+    }
+  ]
+}

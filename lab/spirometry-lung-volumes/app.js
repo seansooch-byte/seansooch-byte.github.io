@@ -5,7 +5,7 @@ import { svg, text, path, arrowFixed, ghost, part, f, clamp, ease, span, lerpObj
 import { P, smooth, samplePath } from '/lab/kit/art/core.js';
 import { axes, curve, marker } from '/lab/kit/art/chart.js';
 import { lungsFrontal } from '/lab/kit/art/lung.js';
-import { forced, setBaseline, STATES, NORMAL } from './model.js?v=3';
+import { forced, setBaseline, STATES, NORMAL } from './model.js';
 
 const $ = s => document.querySelector(s);
 const INK = P.ui.ink, BLUE = P.ui.blue, MUTED = P.ui.muted, GHOST = P.ui.ghost;

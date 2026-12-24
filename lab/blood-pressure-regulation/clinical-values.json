@@ -10,15 +10,15 @@
   "values": [
     { "id": "map", "label": "Mean arterial pressure", "unit": "mmHg",
       "low": null, "high": null, "typical": 100,
-      "source": "guyton", "where": "Chapter 14, Overview of the Circulation; Biophysics of Pressure, Flow, and Resistance: 'Pressures in the Various Portions of the Circulation' (mean pressure in the aorta averages about 100 mm Hg)",
+      "source": "guyton", "where": "Chapter 14, Overview of the Circulation; Biophysics of Pressure, Flow, and Resistance: 'Pressures in the Various Portions of the Circulation' (mean pressure in the aorta averages about 100 mmHg)",
       "modelKey": "map", "note": "Single typical value; the source gives no range." },
     { "id": "sbp", "label": "Systolic arterial pressure (young adult)", "unit": "mmHg",
       "low": null, "high": null, "typical": 120,
-      "source": "guyton", "where": "Chapter 15, Vascular Distensibility and Functions of the Arterial and Venous Systems: 'Arterial Pressure Pulsations' (in the healthy young adult, systolic pressure about 120 mm Hg)",
+      "source": "guyton", "where": "Chapter 15, Vascular Distensibility and Functions of the Arterial and Venous Systems: 'Arterial Pressure Pulsations' (in the healthy young adult, systolic pressure about 120 mmHg)",
       "modelKey": "sbp" },
     { "id": "dbp", "label": "Diastolic arterial pressure (young adult)", "unit": "mmHg",
       "low": null, "high": null, "typical": 80,
-      "source": "guyton", "where": "Chapter 15, Vascular Distensibility and Functions of the Arterial and Venous Systems: 'Arterial Pressure Pulsations' (in the healthy young adult, diastolic pressure about 80 mm Hg)",
+      "source": "guyton", "where": "Chapter 15, Vascular Distensibility and Functions of the Arterial and Venous Systems: 'Arterial Pressure Pulsations' (in the healthy young adult, diastolic pressure about 80 mmHg)",
       "modelKey": "dbp" },
     { "id": "hr", "label": "Heart rate", "unit": "beats/min",
       "low": null, "high": null, "typical": 72,
@@ -34,8 +34,8 @@
       "modelKey": "co", "note": "Single typical value; it varies with body size, activity and age." },
     { "id": "tpr", "label": "Total peripheral resistance", "unit": "PRU",
       "low": null, "high": null, "typical": 1,
-      "source": "guyton", "where": "Chapter 14, Overview of the Circulation; Biophysics of Pressure, Flow, and Resistance: 'Total Peripheral Vascular Resistance and Total Pulmonary Vascular Resistance' (flow about 100 mL/s and a systemic pressure difference of about 100 mm Hg give a total peripheral resistance of about 100/100, or 1 peripheral resistance unit)",
-      "modelKey": "tpr", "note": "PRU: peripheral resistance unit, mm Hg of pressure difference per mL/s of flow. The source rounds resting flow up to 100 mL/s for this example." }
+      "source": "guyton", "where": "Chapter 14, Overview of the Circulation; Biophysics of Pressure, Flow, and Resistance: 'Total Peripheral Vascular Resistance and Total Pulmonary Vascular Resistance' (flow about 100 mL/s and a systemic pressure difference of about 100 mmHg give a total peripheral resistance of about 100/100, or 1 peripheral resistance unit)",
+      "modelKey": "tpr", "note": "PRU: peripheral resistance unit, mmHg of pressure difference per mL/s of flow. The source rounds resting flow up to 100 mL/s for this example." }
   ],
   "states": [
     { "id": "ccb", "label": "Calcium channel blockers", "kind": "drug",

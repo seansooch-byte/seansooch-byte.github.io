@@ -17,7 +17,8 @@
 //   - Common options { x, y, s, rot, flip, emphasis, parts, key }; every primitive but streamline returns
 //     an Art whose box, at and outline() are in picture coordinates.
 //   - No hex literal here: every colour is a P entry or mixed from P entries.
-import { P, SW, D2, D3, f, pt, mix, uid, artOf, place, samplePath, pathLength, offsetPath, smooth, blob, artGhost, chevron, streamline as coreStreamline, partName, placer } from './core.js';
+import { P, SW, D2, D3, f, pt, mix, uid, artOf, place, samplePath, pathLength, offsetPath, smooth, blob, artGhost, chevron, streamline, partName, placer } from './core.js';
+import { rbcMark } from './blood.js';
 
 /* ---------- colours ----------
    Lymph and the elastic laminae are P.lymph and P.elastic (core.js). Smooth muscle in tone is a
@@ -57,15 +58,14 @@ function lightSide(d) {
 const stroke = (d, col, w, extra = '') => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${f(w)}" stroke-linecap="butt" stroke-linejoin="round"${extra}/>`;
 
 /* ---------- blood ---------- */
-// Oxygen content to colours: 'oxy' (1), 'deoxy' (0), or a 0..1 mix; 'lymph' for a lymphatic.
+// Oxygen content to the lumen's colours: 'oxy' (1), 'deoxy' (0), or a 0..1 mix; 'lymph' for a lymphatic.
+// k is the oxygen fraction (null for lymph); a red cell's own colours are blood.js rbcColours(k).
 export function bloodColour(blood) {
-  if (blood === 'lymph') return { k: null, ...P.lymph, rbcRim: P.rbc.rim, rbcCentre: P.rbc.base };
+  if (blood === 'lymph') return { k: null, ...P.lymph };
   const k = blood === 'oxy' ? 1 : blood === 'deoxy' ? 0 : clamp01(+blood);
   const pick = key => k === 1 ? P.oxy[key] : k === 0 ? P.deoxy[key] : mix(P.deoxy[key], P.oxy[key], k);
   return {
     k, hi: pick('hi'), base: pick('base'), lo: pick('lo'), line: pick('line'), cut: pick('cut'),
-    rbcRim: k === 1 ? P.rbc.rim : k === 0 ? P.rbc.deoxyRim : mix(P.rbc.deoxyRim, P.rbc.rim, k),
-    rbcCentre: k === 1 ? P.rbc.base : k === 0 ? P.rbc.deoxyCentre : mix(P.rbc.deoxyCentre, P.rbc.base, k),
   };
 }
 const kOf = b => b === 'oxy' ? 1 : b === 'deoxy' ? 0 : clamp01(+b);
@@ -100,14 +100,9 @@ function layers(kind, L, rest) {
 export const vesselGeometry = { KINDS, wall, layers, outer: (kind, L, rest) => L + 2 * wall(kind, L, rest) };
 
 /* ---------- red cells in a lumen ---------- */
-// The lumen-scale cell: two ellipses, cheap enough for a capillary bed of dozens per frame. blood.js rbc is
-// the cell-scale primitive (true biconcave views, shading, cutaway); use it where one cell is the subject.
-// A biconcave disc, face on: rim colour with a paler centre, tilted variants for a tumbling stream.
-// squash < 1 shows the disc turned toward edge-on; long > 1 elongates it (deformed in a capillary).
-function rbcGlyph(x, y, ang, r, bc, { squash = 0.86, long = 1, s = 1, opacity = 1 } = {}) {
-  const rx = r * long, ry = r * squash;
-  return `<g data-rbc="" transform="translate(${f(x)} ${f(y)}) rotate(${f(ang)})"${opacity < 1 ? ` opacity="${f(opacity)}"` : ''}><ellipse rx="${f(rx)}" ry="${f(ry)}" fill="${bc.rbcRim}" stroke="${P.rbc.line}" stroke-width="${f(0.9 / s)}"/><ellipse cx="${f(-rx * 0.06)}" cy="${f(-ry * 0.08)}" rx="${f(rx * 0.5)}" ry="${f(ry * 0.44)}" fill="${bc.rbcCentre}"/></g>`;
-}
+// Red cells in a lumen are blood.js rbcMark (two ellipses, cheap enough for a bed of dozens per frame);
+// blood.js rbc is the cell-scale primitive. squash < 1 turns a disc toward edge on; long > 1 elongates it.
+const redCell = (x, y, ang, r, k, { squash = 0.86, long = 1, s = 1, opacity = 1 } = {}) => rbcMark(x, y, { ox: k ?? 1, rx: r * long, ry: r * squash, angle: ang, opacity, s });
 
 /* ---------- vessel ---------- */
 // The drawing parts of one vessel in native coordinates: { wall, lumen, cells, valves } markup strings,
@@ -179,7 +174,7 @@ function vesselLayers(o) {
     }
     if (o.flow && L >= 7) {
       const ph = frac(o.flow.phase || 0);
-      lumenSvg += coreStreamline(d, { phase: ph, opacity: o.flow.opacity ?? 1, w: Math.min(3, L * 0.22) });
+      lumenSvg += streamline(d, { phase: ph, opacity: o.flow.opacity ?? 1, w: Math.min(3, L * 0.22) });
     }
   }
   // cells: a stream of red cells, phase loops every 1
@@ -190,9 +185,9 @@ function vesselLayers(o) {
     for (let i = 0; i < n; i++) {
       const u = frac(i / n + ph), [x, y, a] = w.pos(u);
       const off = cap ? 0 : lane * [0.1, -0.55, 0.45, -0.15, 0.6, -0.4][i % 6], nx = -Math.sin(a) * off, ny = Math.cos(a) * off;
-      const k = range ? range[0] + (range[1] - range[0]) * u : bc.k, c = bloodColour(k ?? 1);
+      const k = range ? range[0] + (range[1] - range[0]) * u : bc.k;
       const fade = Math.min(1, u / 0.06, (1 - u) / 0.06);
-      cells += rbcGlyph(x + nx, y + ny, a * 180 / Math.PI + (cap ? 0 : [0, 25, -20, 10, -30, 15][i % 6]), r, c, { squash: cap ? 0.62 : [0.86, 0.55, 0.8, 0.66, 0.9, 0.6][i % 6], long: cap ? 1.25 : 1, s, opacity: Math.max(0, fade) });
+      cells += redCell(x + nx, y + ny, a * 180 / Math.PI + (cap ? 0 : [0, 25, -20, 10, -30, 15][i % 6]), r, k, { squash: cap ? 0.62 : [0.86, 0.55, 0.8, 0.66, 0.9, 0.6][i % 6], long: cap ? 1.25 : 1, s, opacity: Math.max(0, fade) });
     }
   }
   // venous (and lymphatic) valves: paired cusps whose free edges point downstream (toward the heart)
@@ -324,7 +319,7 @@ export function vesselSection(opts = {}) {
     const rc = kind === 'capillary' ? r * 0.8 : Math.min(7, r * 0.42);
     for (let i = 0; i < n; i++) {
       const a = i * 2.4, q = n === 1 ? 0 : (r - rc) * 0.55;
-      c += rbcGlyph(q * Math.cos(a), q * Math.sin(a), i * 47, rc, bc, { squash: [0.86, 0.6, 0.8, 0.7, 0.9][i % 5], s });
+      c += redCell(q * Math.cos(a), q * Math.sin(a), i * 47, rc, bc.k, { squash: [0.86, 0.6, 0.8, 0.7, 0.9][i % 5], s });
     }
     svg += `<g data-part="${nm('rbc')}">${c}</g>`;
   }
@@ -447,13 +442,9 @@ export function capillaryBed(opts = {}) {
 }
 
 /* ---------- streamline ---------- */
-// streamline({ d, phase, opacity, w = 3, head = true, x, y, s }): translucent white dashes along a path
-// (inside a lumen or a chamber), a small chevron head. phase loops seamlessly every 1. No parts (string).
-export function streamline(opts = {}) {
-  const { d, phase = 0, opacity = 1, w = 3, head = true, x = 0, y = 0, s = 1 } = opts;
-  const svg = coreStreamline(d, { phase: frac(phase), opacity, w, head });
-  return x || y || s !== 1 ? `<g transform="translate(${f(x)} ${f(y)})${s !== 1 ? ` scale(${f(s)})` : ''}">${svg}</g>` : svg;
-}
+// streamline is core.js's (re-exported here): streamline({ d, phase, opacity, w = 3, head = true, x, y, s })
+// or streamline(d, opts). Translucent white dashes along a path (inside a lumen or a chamber), a small
+// chevron head; phase loops seamlessly every 1. No parts (a string).
 
 /* ---------- flowArrow ---------- */
 // flowArrow({ d, w, ghostW, col = 'blue', head: { l, w }, phase, part, attrs, x, y, s, rot, flip, parts })
@@ -500,5 +491,5 @@ export function flowArrow(opts = {}) {
   return finish(art, opts, { shaftW: w, headL: f(hl * s), headW: f(Math.max(hwFix, w + 6 / s) * s) });
 }
 
-// chevron is re-exported for lessons that mark flow direction on a drawn vessel without a streamline.
-export { chevron };
+// chevron and streamline are core.js's, re-exported so a vessel lesson imports its flow marks from one module.
+export { chevron, streamline };

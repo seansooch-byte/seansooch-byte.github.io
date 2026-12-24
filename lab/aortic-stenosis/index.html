@@ -10,10 +10,13 @@
 <meta property="og:description" content="Watch a stiff, narrowed aortic valve turn the outflow into a fast jet, the ventricle build pressure and thicken, and the pulse grow slow and small, one picture at a time.">
 <meta property="og:url" content="https://seansooch.dev/lab/aortic-stenosis/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/aortic-stenosis/model.js":"/lab/aortic-stenosis/model.js?v=590dbcaada","/lab/kit/art/chart.js":"/lab/kit/art/chart.js?v=5d74baf3b7","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/heart.js":"/lab/kit/art/heart.js?v=9e759d8f55","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/leftbeat.js":"/lab/kit/leftbeat.js?v=f7660840e3","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524","/lab/kit/valves.js":"/lab/kit/valves.js?v=dab2a5b649"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=d1941d8d46">
+<script type="module" src="app.js?v=c66813a623"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -32,7 +35,7 @@
 <main id="main" data-slug="aortic-stenosis">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#heart-and-vessels">Unit 10: Heart and vessels</a> / Lesson 42</p>
-    <h1>Aortic<br><span>stenosis.</span></h1>
+    <h1>Aortic stenosis.</h1>
     <p class="lede">The left ventricle pushes every beat of blood through the aortic valve. See what happens when that valve stiffens and narrows: a fast jet, a ventricle that must build a far higher pressure, a pulse that rises slowly and stays small, and a wall that thickens to cope and can then fail. Then see why widened arteries and atrial fibrillation hit this heart hard.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -51,61 +54,61 @@
       <p class="eyebrow">The healthy outflow</p>
       <h2 tabindex="-1">The left heart's way out</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The <dfn data-part="lv">left ventricle</dfn>, the heart's main pumping chamber, fills with blood from the <dfn data-part="la">left atrium</dfn> above it. With each beat it squeezes that blood out through the <dfn data-part="valve">aortic valve</dfn>, a one-way door, into the <dfn data-part="aorta">aorta</dfn>, the great artery that carries it to the whole body.</p>
+      <p class="caption">The <dfn data-part="lv" data-def="The heart's main pumping chamber, which sends blood to the whole body.">left ventricle</dfn>, the heart's main pumping chamber, fills with blood from the <dfn data-part="la" data-def="The chamber above the left ventricle that fills it with blood from the lungs.">left atrium</dfn> above it. With each beat it squeezes that blood out through the <dfn data-part="valve" data-def="The one-way door from the left ventricle into the aorta.">aortic valve</dfn>, a one-way door, into the <dfn data-part="aorta" data-def="The great artery that carries blood from the heart to the whole body.">aorta</dfn>, the great artery that carries it to the whole body.</p>
     </article>
     <article data-step="2" data-step-title="Systole: the valve opens wide" data-kind="eject" hidden>
       <p class="eyebrow">The healthy outflow</p>
       <h2 tabindex="-1">Systole: the valve opens wide</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="lv">Systole</dfn> is the part of each beat when the ventricle squeezes. Its pressure rises and pushes open the valve's thin, flexible flaps, the <dfn data-part="valve">cusps</dfn>, and blood streams out through a wide opening. When the ventricle relaxes, in <dfn>diastole</dfn>, the cusps fall shut, so blood cannot flow back.</p>
+      <p class="caption"><dfn data-part="lv">Systole</dfn> is the part of each beat when the ventricle squeezes. Its pressure rises and pushes open the valve's thin, flexible flaps, the <dfn data-part="valve" data-def="The three thin, flexible flaps of the aortic valve.">cusps</dfn>, and blood streams out through a wide opening. When the ventricle relaxes, in <dfn data-def="The part of the beat when the ventricle relaxes and fills.">diastole</dfn>, the cusps fall shut, so blood cannot flow back.</p>
     </article>
     <article data-step="3" data-step-title="Through an open valve, the pressures stay close" data-kind="pressures" hidden>
       <p class="eyebrow">The healthy outflow</p>
       <h2 tabindex="-1">Through an open valve, the pressures stay close</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Blood flows from higher to lower <dfn data-part="lvp">pressure</dfn>, the push it is under. The graph traces one beat. While the valve is open, the ventricle's pressure runs only just above the aorta's: a wide opening needs a tiny <dfn data-part="gap">pressure difference</dfn> to move the blood. Once the valve shuts, the ventricle's pressure falls away while the aorta's stays high.</p>
+      <p class="caption">Blood flows from higher to lower <dfn data-part="lvp" data-def="The push that blood is under; it flows from higher to lower.">pressure</dfn>, the push it is under. The graph traces one beat. While the valve is open, the ventricle's pressure runs only just above the aorta's: a wide opening needs a tiny <dfn data-part="gap" data-def="The push across the valve; a narrow opening needs a large one.">pressure difference</dfn> to move the blood. Once the valve shuts, the ventricle's pressure falls away while the aorta's stays high.</p>
     </article>
     <article data-step="4" data-step-title="A narrow gap makes a fast jet" data-kind="narrow" hidden>
       <p class="eyebrow">The healthy outflow</p>
       <h2 tabindex="-1">A narrow gap makes a fast jet</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Squeeze the end of a garden hose and the water spurts out faster. The same amount must get through each second, so a smaller opening makes it go faster, as a narrow <dfn data-part="jet">jet</dfn>. Speeding fluid up takes a push: the faster the jet, the bigger the <dfn data-part="push">pressure difference</dfn> needed across the narrowing, and that push grows much faster than the speed does.</p>
+      <p class="caption">Squeeze the end of a garden hose and the water spurts out faster. The same amount must get through each second, so a smaller opening makes it go faster, as a narrow <dfn data-part="jet" data-def="Blood forced through a small opening, narrow and fast.">jet</dfn>. Speeding fluid up takes a push: the faster the jet, the bigger the <dfn data-part="push">pressure difference</dfn> needed across the narrowing, and that push grows much faster than the speed does.</p>
     </article>
     <article data-step="5" data-step-title="The pulse: a quick rise" data-kind="pulse" hidden>
       <p class="eyebrow">The healthy outflow</p>
       <h2 tabindex="-1">The pulse: a quick rise</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Each squeeze sends a pressure wave along the arteries: the <dfn data-part="pulse">pulse</dfn> you feel at the wrist or neck. In a healthy heart it climbs steeply, the <dfn data-part="upstroke">upstroke</dfn>, because blood leaves the ventricle fast early in systole. The gap between its peak and its lowest point is the <dfn data-part="pp">pulse pressure</dfn>; it grows with the blood each beat sends out.</p>
+      <p class="caption">Each squeeze sends a pressure wave along the arteries: the <dfn data-part="pulse" data-def="The pressure wave each squeeze sends along the arteries, felt at the wrist or neck.">pulse</dfn> you feel at the wrist or neck. In a healthy heart it climbs steeply, the <dfn data-part="upstroke">upstroke</dfn>, because blood leaves the ventricle fast early in systole. The gap between its peak and its lowest point is the <dfn data-part="pp" data-def="The gap between the pulse wave's peak and its lowest point.">pulse pressure</dfn>; it grows with the blood each beat sends out.</p>
     </article>
     <article data-step="6" data-step-title="Wall stress: the load on the muscle" data-kind="stress" hidden>
       <p class="eyebrow">Load, muscle and filling</p>
       <h2 tabindex="-1">Wall stress: the load on the muscle</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Pressure inside the ventricle pushes outward on its wall. The pull each bit of muscle must hold against it is <dfn data-part="stress">wall stress</dfn>. It rises with the pressure inside and with the size of the chamber, and falls when the wall is thicker, because more muscle shares the load. The stress the ventricle must overcome to eject is its <dfn data-part="stress">afterload</dfn>.</p>
+      <p class="caption">Pressure inside the ventricle pushes outward on its wall. The pull each bit of muscle must hold against it is <dfn data-part="stress" data-def="The pull each bit of muscle must hold against the pressure inside.">wall stress</dfn>. It rises with the pressure inside and with the size of the chamber, and falls when the wall is thicker, because more muscle shares the load. The stress the ventricle must overcome to eject is its <dfn data-part="stress" data-def="The stress the ventricle must overcome to push blood out.">afterload</dfn>.</p>
     </article>
     <article data-step="7" data-step-title="Filling: most flows in, the atrium tops it up" data-kind="filling" hidden>
       <p class="eyebrow">Load, muscle and filling</p>
       <h2 tabindex="-1">Filling: most flows in, the atrium tops it up</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">In diastole the ventricle relaxes and fills. Most blood flows in on its own as soon as the mitral valve, the door between atrium and ventricle, opens. At the very end the atrium squeezes and adds the last share, about a fifth: the <dfn data-part="kick">atrial kick</dfn>. A supple ventricle fills easily at low pressure, so the kick is only a top-up.</p>
+      <p class="caption">In diastole the ventricle relaxes and fills. Most blood flows in on its own as soon as the mitral valve, the door between atrium and ventricle, opens. At the very end the atrium squeezes and adds the last share, about a fifth: the <dfn data-part="kick" data-def="The last share of filling, about a fifth, added by the atrium's squeeze.">atrial kick</dfn>. A supple ventricle fills easily at low pressure, so the kick is only a top-up.</p>
     </article>
     <article data-step="8" data-step-title="The left ventricle's muscle feeds mostly in diastole" data-kind="coronary" hidden>
       <p class="eyebrow">Load, muscle and filling</p>
       <h2 tabindex="-1">The left ventricle's muscle feeds mostly in diastole</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The <dfn data-part="coronary">coronary arteries</dfn> leave the aorta just above the aortic valve and run over the heart to feed its muscle. In systole the left ventricle's squeezing wall presses on its own vessels, so most of its blood flows in during diastole. This lesson simplifies the push driving that flow to the aorta's pressure in diastole minus the pressure inside the ventricle: the <dfn data-part="cpp">coronary driving pressure</dfn>.</p>
+      <p class="caption">The <dfn data-part="coronary">coronary arteries</dfn> leave the aorta just above the aortic valve and run over the heart to feed its muscle. In systole the left ventricle's squeezing wall presses on its own vessels, so most of its blood flows in during diastole. This lesson simplifies the push driving that flow to the aorta's pressure in diastole minus the pressure inside the ventricle: the <dfn data-part="cpp" data-def="The push behind the heart muscle's own blood flow: the aorta's pressure less the ventricle's, in diastole.">coronary driving pressure</dfn>.</p>
     </article>
     <article data-step="9" data-step-title="Widened arteries: a healthy heart pumps more" data-kind="reflex" hidden>
       <p class="eyebrow">Load, muscle and filling</p>
       <h2 tabindex="-1">Widened arteries: a healthy heart pumps more</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Blood pressure depends on how much blood the heart pumps each minute, its <dfn data-part="co">cardiac output</dfn>, and how hard the small arteries resist that flow. When they widen, <dfn data-part="res">vasodilation</dfn>, resistance falls and pressure starts to drop. Nerve reflexes then make a healthy heart pump more, so output rises and <dfn data-part="map">blood pressure</dfn> holds (<a href="/lab/blood-pressure-regulation/">Lesson 4</a>).</p>
+      <p class="caption">Blood pressure depends on how much blood the heart pumps each minute, its <dfn data-part="co" data-def="How much blood the heart pumps each minute.">cardiac output</dfn>, and how hard the small arteries resist that flow. When they widen, <dfn data-part="res">vasodilation</dfn>, resistance falls and pressure starts to drop. Nerve reflexes then make a healthy heart pump more, so output rises and <dfn data-part="map" data-def="The push of blood on the artery walls, set by output and resistance.">blood pressure</dfn> holds (<a href="/lab/blood-pressure-regulation/">Lesson 4</a>).</p>
     </article>
     <article data-step="10" data-step-title="Fixed outflow obstruction" data-kind="obstruction" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Fixed outflow obstruction</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">In aortic <dfn data-part="valve">stenosis</dfn> the cusps thicken, stiffen and collect calcium, with age or on a valve born with two cusps instead of three, and the opening shrinks. The obstruction is fixed: the valve cannot open wider when more flow is needed. Blood must leave as a fast jet, so the ventricle builds a pressure far above the aorta's to push the same amount out.</p>
+      <p class="caption">In aortic <dfn data-part="valve" data-def="A valve that has narrowed; here the cusps thicken, stiffen and collect calcium.">stenosis</dfn> the cusps thicken, stiffen and collect calcium, with age or on a valve born with two cusps instead of three, and the opening shrinks. The obstruction is fixed: the valve cannot open wider when more flow is needed. Blood must leave as a fast jet, so the ventricle builds a pressure far above the aorta's to push the same amount out.</p>
     </article>
     <article data-step="11" data-step-title="Concentric hypertrophy" data-kind="hypertrophy" hidden>
       <p class="eyebrow">What changes it</p>
@@ -117,13 +120,13 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">A slow-rising, low-volume pulse</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Blood squeezing through the narrow valve leaves slowly instead of in a fast early rush. So the pressure wave in the arteries climbs slowly, peaks late and stays small: a <dfn data-part="pulse">slow-rising, low-volume pulse</dfn>, weak and late under the fingers at the wrist or neck. The small pulse pressure comes from the narrow valve, even while the ventricle behind it builds a high pressure.</p>
+      <p class="caption">Blood squeezing through the narrow valve leaves slowly instead of in a fast early rush. So the pressure wave in the arteries climbs slowly, peaks late and stays small: a <dfn data-part="pulse" data-def="A pulse that climbs slowly, peaks late and stays small.">slow-rising, low-volume pulse</dfn>, weak and late under the fingers at the wrist or neck. The small pulse pressure comes from the narrow valve, even while the ventricle behind it builds a high pressure.</p>
     </article>
     <article data-step="13" data-step-title="Arterial vasodilation" data-kind="vasodilation" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Arterial vasodilation</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Anything that widens the arteries, a vasodilator drug or exercising leg muscles, lowers resistance. A healthy heart would pump more and hold pressure, but through a fixed narrow valve <dfn data-part="co">output</dfn> can barely rise, so <dfn data-part="map">blood pressure</dfn> falls. The aorta's diastolic pressure falls with it, so the <dfn data-part="cpp">coronary driving pressure</dfn> drops just as the thick muscle needs more blood: chest pain or fainting can follow.</p>
+      <p class="caption">Anything that widens the arteries, a vasodilator drug or exercising leg muscles, lowers resistance. A healthy heart would pump more and hold pressure, but through a fixed narrow valve <dfn data-part="co" data-def="How much blood gets through the valve each minute, which a fixed opening caps.">output</dfn> can barely rise, so <dfn data-part="map">blood pressure</dfn> falls. The aorta's diastolic pressure falls with it, so the <dfn data-part="cpp">coronary driving pressure</dfn> drops just as the thick muscle needs more blood: chest pain or fainting can follow.</p>
     </article>
     <article data-step="14" data-step-title="Atrial fibrillation: the kick is lost" data-kind="afib" hidden>
       <p class="eyebrow">What changes it</p>
@@ -133,9 +136,9 @@
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 14</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. The heart is drawn as a simplified long-axis slice with the left atrium above; its sizes, speeds and pressures come from an illustrative teaching model, not a patient.</p>
   </section>

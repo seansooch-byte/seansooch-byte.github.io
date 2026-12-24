@@ -70,7 +70,7 @@ anywhere in an anatomy lesson about those exact organs. Fix the shared `axis()` 
 
 ## Shared visual system (use in every step)
 
-- **Palette (keep the kit's C):** ink #171916, blue #254dff (ACTH, change words), amber #a34700 (cortisol and the
+- **Palette (keep the kit's C):** ink #111d29, blue #0a6ebd (ACTH, change words), amber #a34700 (cortisol and the
   brake), green #2c6a2c (aldosterone, sodium), purple #6b3fa0 (potassium), red #b3261e (blood wall, harm marks).
 - **Tissue tones, shaded with one gradient each (light top-left to darker bottom-right):**
   - adrenal cortex: golden yellow #f2c27a to #d9a24f. The real cortex is yellow from its lipid; keep that.
@@ -82,7 +82,7 @@ anywhere in an anatomy lesson about those exact organs. Fix the shared `axis()` 
   - liver: #b76e5a to #8e4a3a.
   - muscle: #c86b6b, with striations.
   - vessel lumen: #f6dcd6 with a 1.5 unit #b3261e wall and an inner #e9a49a endothelium line.
-- **Line weights:** organ outlines 1.8, internal boundaries 1.2, leader lines 1 in muted #53584d, ending in
+- **Line weights:** organ outlines 1.8, internal boundaries 1.2, leader lines 1 in muted #5b554c, ending in
   a 2.2-unit dot on the structure.
 - **Highlights:** each organ gets one soft white highlight (an ellipse at 25% opacity, top-left).
 - **Shadows:** no drop shadows; one darker inner rim stroke is enough.
@@ -354,7 +354,7 @@ heat, swelling", and "dashed: usual size". The top 40% is empty.
      hyperplasia), and after long glucocorticoid use it thins. Both are true, but neither is in the
      caption, so leave them out unless the text says so.
 8. **Ghost for the change steps:** draw the normal arrows **behind** the live arrows as a grey fill
-   (#8a8f84 at 30%) with a dashed edge, so a thinner live arrow sits inside a visible grey "normal" shape
+   (#8c887e at 30%) with a dashed edge, so a thinner live arrow sits inside a visible grey "normal" shape
    and a thicker one covers it. No dashed outline on top of the live shaft.
 9. **Meters (x 320 to 470):** keep the design.
    - **Layout:** name above the bar at left, word above the bar at right. The word is measured with

@@ -180,7 +180,7 @@ function stage(svg, opts, rx = RX) {
   return { g, st, h };
 }
 // Beside the heart: the phase the valves show and what each valve is doing.
-const PHASE = { fill: 'Filling', contract: 'Squeeze', eject: 'Ejection', relax: 'Relax' };
+const PHASE = { fill: 'filling', contract: 'squeeze', eject: 'ejection', relax: 'relax' };
 // The key's off state: dimmed, but still 2.2:1 against the panel (muted ink at 0.5), so it stays legible.
 const KEY_OFF = 0.5;
 function readout(st) {
@@ -415,11 +415,11 @@ const S1 = { s: 1.42, x: 126, y: 0.9, h: 350 };
 const s1pt = ([x, y]) => [S1.x + (x - 58) * S1.s, S1.y + (y - 17) * S1.s];
 const S1_LABELS = [
   // [name, descriptor lines, side, the art's target name or a fixed point in the art's own frame, options]
-  ['Aorta', ['main pipe', 'to the body'], 'left', [71, 64]],
-  ['Aortic valve', ['outlet door'], 'left', 'aortic-valve'],
-  ['Left atrium', ['holds blood', 'from the lungs'], 'right', [160, 90], { top: 40 }],
-  ['Mitral valve', ['inlet door'], 'right', 'mitral-hinge', { via: [173.5, 118.5] }],
-  ['Left ventricle', ['the main pump'], 'right', 'apex'],
+  ['aorta', ['main pipe', 'to the body'], 'left', [71, 64]],
+  ['aortic valve', ['outlet door'], 'left', 'aortic-valve'],
+  ['left atrium', ['holds blood', 'from the lungs'], 'right', [160, 90], { top: 40 }],
+  ['mitral valve', ['inlet door'], 'right', 'mitral-hinge', { via: [173.5, 118.5] }],
+  ['left ventricle', ['the main pump'], 'right', 'apex'],
 ];
 function nameParts(svg, h) {
   const colL = S1.x - 14, colR = s1pt([214, 0])[0];

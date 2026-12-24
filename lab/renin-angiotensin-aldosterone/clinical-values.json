@@ -12,7 +12,7 @@
   "values": [
     { "id": "map", "label": "Mean arterial pressure", "unit": "mmHg",
       "low": null, "high": null, "typical": 100,
-      "source": "guyton13", "where": "Chapter 14, Overview of the Circulation; Biophysics of Pressure, Flow, and Resistance: 'Pressures in the Various Portions of the Circulation' (mean pressure in the aorta averages about 100 mm Hg)",
+      "source": "guyton13", "where": "Chapter 14, Overview of the Circulation; Biophysics of Pressure, Flow, and Resistance: 'Pressures in the Various Portions of the Circulation' (mean pressure in the aorta averages about 100 mmHg)",
       "modelKey": "map", "note": "Single typical value; the source gives no range." },
     { "id": "na", "label": "Plasma sodium", "unit": "mmol/L",
       "low": 138, "high": 146, "typical": 142,

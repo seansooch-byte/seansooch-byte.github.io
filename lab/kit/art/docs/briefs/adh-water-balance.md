@@ -195,7 +195,7 @@ acting on.
 Problems: ghost only on gauges/flask/sodium; nothing on the cell or pituitary shows "normal";
 legend's black swatch matches nothing; vessel word overlaps dots; SIADH flask text overlaps marks
 and a ghost box overlaps "not stated" in the volume gauge.
-Redraw (shared): at t=0 the illustrated normal; morph to the state over dashed `#8a8f84` ghosts on
+Redraw (shared): at t=0 the illustrated normal; morph to the state over dashed `#8c887e` ghosts on
 (a) flask level line, (b) gauge baseline ticks, (c) sodium marker, and (d) where the baseline is
 stated, nothing else (baseline ADH/aquaporins/concentration are unstated, so no ghost there, which
 is correct). Add one on-picture blue arrow with words per state at the part that moved most:

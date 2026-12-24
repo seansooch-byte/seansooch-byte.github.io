@@ -22,7 +22,7 @@
     sulfonylurea: p => ({ ...p, su: p.su + 0.8 }),                                                  // beta cells pushed to release insulin
     sglt2: p => ({ ...p, renal: 1 }),                                                               // kidneys stop carrying glucose back
     glp1: p => ({ ...p, glp1: p.glp1 + 1.5, empty: p.empty * 0.8, gnMult: p.gnMult * 0.75 }),       // more insulin when glucose is high, less glucagon, slower stomach
-    dpp4: p => ({ ...p, inc: p.inc * 1.8 })                                                         // the body's own incretins last longer
+    dpp4: p => ({ ...p, inc: p.inc * 1.8, gnMult: p.gnMult * 0.85 })                                // the body's own incretins last longer: more insulin, a little less glucagon
   });
   const G0 = 88;                        // the model's normal fasting glucose (a teaching choice that sits inside the quoted reference ranges)
   const HGP0 = 1.2, UIND0 = 0.6, UINS0 = 0.6, MEAL = 280, KT = 35, K_HILL = 170, KR = 0.006, INJ_BASAL = 0.9, INJ_MEAL = 1.6;

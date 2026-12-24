@@ -10,10 +10,13 @@
 <meta property="og:description" content="Watch drug fill receptors and the effect climb to its ceiling, then see a full agonist, a partial agonist, two kinds of antagonist and spare receptors move the dose-response curve, one picture at a time.">
 <meta property="og:url" content="https://seansooch.dev/lab/dose-response-curve/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/dose-response-curve/model.js":"/lab/dose-response-curve/model.js?v=61c45fe949","/lab/kit/art/cell.js":"/lab/kit/art/cell.js?v=992c370ba9","/lab/kit/art/chart.js":"/lab/kit/art/chart.js?v=5d74baf3b7","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/art/molecules.js":"/lab/kit/art/molecules.js?v=ee157e85a5","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=39e60c1505">
+<script type="module" src="app.js?v=98f2b29f28"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -32,7 +35,7 @@
 <main id="main" data-slug="dose-response-curve">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#cells-membranes-signals">Unit 9: Cells, membranes and signals</a> / Lesson 32</p>
-    <h1>Dose-response:<br><span>agonists and antagonists.</span></h1>
+    <h1>Dose-response: agonists and antagonists.</h1>
     <p class="lede">More drug fills more receptors, and the effect climbs until it reaches a ceiling. See how to read that curve, then watch a full agonist, a partial agonist, two kinds of antagonist and spare receptors each move it.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -51,7 +54,7 @@
       <p class="eyebrow">Drug meets receptor</p>
       <h2 tabindex="-1">A receptor waits on the cell</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Many drugs work by binding a <dfn data-part="receptor">receptor</dfn>, a protein in the cell membrane that picks up a chemical signal from outside the cell. It has a <dfn data-part="pocket">binding site</dfn>, a pocket on its outer face that only molecules of the right shape fit. Switched on, this kind (<a href="/lab/gpcrs-second-messengers/">Lesson 31</a>) hands the signal to a <dfn data-part="gprotein">G protein</dfn>, a partner protein waiting underneath that carries the message on inside the cell.</p>
+      <p class="caption">Many drugs work by binding a <dfn data-part="receptor">receptor</dfn>, a protein in the cell membrane that picks up a chemical signal from outside the cell. It has a <dfn data-part="pocket" data-def="A pocket on the receptor's outer face that only molecules of the right shape fit.">binding site</dfn>, a pocket on its outer face that only molecules of the right shape fit. Switched on, this kind (<a href="/lab/gpcrs-second-messengers/">Lesson 31</a>) hands the signal to a <dfn data-part="gprotein" data-def="The partner protein under the receptor that carries its signal on inside the cell.">G protein</dfn>, a partner protein waiting underneath that carries the message on inside the cell.</p>
     </article>
     <article data-step="2" data-step-title="An agonist binds and switches it on" data-kind="agonist" hidden>
       <p class="eyebrow">Drug meets receptor</p>
@@ -63,7 +66,7 @@
       <p class="eyebrow">Drug meets receptor</p>
       <h2 tabindex="-1">More drug fills more receptors</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A cell carries many receptors. The more drug around them, the more of them hold a drug molecule at any moment. The share of receptors holding the drug is its <dfn data-part="occupancy">occupancy</dfn>. Here every filled receptor adds the same push, so the <dfn data-part="effect">effect</dfn>, how much the cell's response changes, grows with occupancy. Once nearly every receptor is filled, more drug adds almost nothing.</p>
+      <p class="caption">A cell carries many receptors. The more drug around them, the more of them hold a drug molecule at any moment. The share of receptors holding the drug is its <dfn data-part="occupancy">occupancy</dfn>. Here every filled receptor adds the same push, so the <dfn data-part="effect" data-def="How much the cell's response changes when receptors are filled.">effect</dfn>, how much the cell's response changes, grows with occupancy. Once nearly every receptor is filled, more drug adds almost nothing.</p>
     </article>
     <article data-step="4" data-step-title="Plot the effect against the dose" data-kind="curve" hidden>
       <p class="eyebrow">The dose-response curve</p>
@@ -81,25 +84,25 @@
       <p class="eyebrow">The dose-response curve</p>
       <h2 tabindex="-1">The ceiling: efficacy</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">However much more drug is given, the effect stops at a top level: the curve's <dfn data-part="ceiling">ceiling</dfn>, also called its maximal effect. The height of a drug's ceiling measures its <dfn data-part="ceiling">efficacy</dfn>: how big an effect it can produce at all. Here the ceiling is 100%, the most this tissue can do.</p>
+      <p class="caption">However much more drug is given, the effect stops at a top level: the curve's <dfn data-part="ceiling" data-def="The top level a drug's effect can reach; also called its maximal effect.">ceiling</dfn>, also called its maximal effect. The height of a drug's ceiling measures its <dfn data-part="ceiling">efficacy</dfn>: how big an effect it can produce at all. Here the ceiling is 100%, the most this tissue can do.</p>
     </article>
     <article data-step="7" data-step-title="Half the top effect: potency" data-kind="ec50" hidden>
       <p class="eyebrow">The dose-response curve</p>
       <h2 tabindex="-1">Half the top effect: potency</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The concentration that gives half of a drug's own top effect is its <dfn data-part="ec50">EC50</dfn>, in the steep middle of the S. A lower EC50 means less drug does the job: the drug is more <dfn data-part="ec50">potent</dfn>. Potency says where the curve sits from left to right; efficacy says how high it reaches. The two are separate.</p>
+      <p class="caption">The concentration that gives half of a drug's own top effect is its <dfn data-part="ec50">EC50</dfn>, in the steep middle of the S. A lower EC50 means less drug does the job: the drug is more <dfn data-part="ec50" data-def="Said of a drug that does its job at a low concentration.">potent</dfn>. Potency says where the curve sits from left to right; efficacy says how high it reaches. The two are separate.</p>
     </article>
     <article data-step="8" data-step-title="Fully on, partly on, or blocked" data-kind="kinds" hidden>
       <p class="eyebrow">Agonists and antagonists</p>
       <h2 tabindex="-1">Fully on, partly on, or blocked</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Drugs that bind the same receptor can do different things once there. A <dfn data-part="full">full agonist</dfn> switches each receptor it holds fully on. A <dfn data-part="partial">partial agonist</dfn> switches it only partly on, however tightly it binds. An <dfn data-part="antag">antagonist</dfn> switches nothing on and stops or reduces an agonist's switching on. This one holds the binding site; later steps meet one that acts from elsewhere.</p>
+      <p class="caption">Drugs that bind the same receptor can do different things once there. A <dfn data-part="full">full agonist</dfn> switches each receptor it holds fully on. A <dfn data-part="partial" data-def="A drug that switches its receptor only partly on, however tightly it binds.">partial agonist</dfn> switches it only partly on, however tightly it binds. An <dfn data-part="antag" data-def="A drug that sits on a receptor without switching it on, and gets in an agonist's way.">antagonist</dfn> switches nothing on and stops or reduces an agonist's switching on. This one holds the binding site; later steps meet one that acts from elsewhere.</p>
     </article>
     <article data-step="9" data-step-title="Two drugs, one site" data-kind="compete" hidden>
       <p class="eyebrow">Agonists and antagonists</p>
       <h2 tabindex="-1">Two drugs, one site</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Binding comes and goes, so an agonist and an antagonist that fit the same site take turns at it. Raise the agonist and it wins more of the turns: here it goes from 1 receptor in 8 to 7 in 8, against the same amount of antagonist. An antagonist that shares the site this way is a <dfn data-part="antag-held">competitive antagonist</dfn>.</p>
+      <p class="caption">Binding comes and goes, so an agonist and an antagonist that fit the same site take turns at it. Raise the agonist and it wins more of the turns: here it goes from 1 receptor in 8 to 7 in 8, against the same amount of antagonist. An antagonist that shares the site this way is a <dfn data-part="antag-held" data-def="An antagonist that shares the agonist's site, so enough agonist can win it back.">competitive antagonist</dfn>.</p>
     </article>
     <article data-step="10" data-step-title="Full agonists" data-kind="full" hidden>
       <p class="eyebrow">What changes it</p>
@@ -129,13 +132,13 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Spare receptors</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Some tissues have <dfn data-part="spare-mark">spare receptors</dfn>: more than their top effect needs, because each receptor's signal is multiplied inside the cell (<a href="/lab/gpcrs-second-messengers/">Lesson 31</a>). Here there are ten times more. The effect reaches half with only 1 receptor in 20 filled, so the curve slides left of the dashed curve of receptors filled. A noncompetitive antagonist here first slides the curve right; the ceiling falls only once the spares are gone.</p>
+      <p class="caption">Some tissues have <dfn data-part="spare-mark" data-def="Receptors beyond the number a tissue needs filled to reach its top effect.">spare receptors</dfn>: more than their top effect needs, because each receptor's signal is multiplied inside the cell (<a href="/lab/gpcrs-second-messengers/">Lesson 31</a>). Here there are ten times more. The effect reaches half with only 1 receptor in 20 filled, so the curve slides left of the dashed curve of receptors filled. A noncompetitive antagonist here first slides the curve right; the ceiling falls only once the spares are gone.</p>
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 14</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Concentrations and effects are illustrative shares, never doses.</p>
   </section>

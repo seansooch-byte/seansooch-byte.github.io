@@ -10,10 +10,13 @@
 <meta property="og:description" content="How the body's accelerator and brake nerves talk to organs through receptors, and how drugs mimic or block that signal, one picture at a time.">
 <meta property="og:url" content="https://seansooch.dev/lab/autonomic-synapse/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css?v=2">
-<script type="module" src="app.js?v=2"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/kit/art/blood.js":"/lab/kit/art/blood.js?v=96d7a7720d","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/heart.js":"/lab/kit/art/heart.js?v=9e759d8f55","/lab/kit/art/kidney.js":"/lab/kit/art/kidney.js?v=b21d39d402","/lab/kit/art/lung.js":"/lab/kit/art/lung.js?v=8492c6a621","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/art/molecules.js":"/lab/kit/art/molecules.js?v=ee157e85a5","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=d21c7fd8c2">
+<script type="module" src="app.js?v=ff5497b0c3"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -32,7 +35,7 @@
 <main id="main" data-slug="autonomic-synapse">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#signals">Unit 2: Nerves, rhythm and muscle</a> / Lesson 6</p>
-    <h1>The autonomic<br><span>synapse.</span></h1>
+    <h1>The autonomic synapse.</h1>
     <p class="lede">Your organs are wired to an accelerator and a brake. Watch one signal leave a nerve, cross a gap and dock in a receptor, learn which receptor does what in each organ, then see how seven kinds of drugs press, release or jam those pedals.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -51,25 +54,25 @@
       <p class="eyebrow">Build the signal</p>
       <h2 tabindex="-1">Nerves that run you on autopilot</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Some nerves work without you ever thinking about them. They make up the <dfn data-part="nerves">autonomic nervous system</dfn>: wiring from the brain and spinal cord to the organs that keep you alive, such as the heart, blood vessels, lungs, eyes and gut. Signals run along it all the time.</p>
+      <p class="caption">Some nerves work without you ever thinking about them. They make up the <dfn data-part="nerves" data-def="The wiring from brain and spinal cord that runs the organs without your thinking about it.">autonomic nervous system</dfn>: wiring from the brain and spinal cord to the organs that keep you alive, such as the heart, blood vessels, lungs, eyes and gut. Signals run along it all the time.</p>
     </article>
     <article data-step="2" data-step-title="Two branches, pulling opposite ways" data-kind="branches" hidden>
       <p class="eyebrow">Build the signal</p>
       <h2 tabindex="-1">Two branches, pulling opposite ways</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The <dfn data-part="symp">sympathetic</dfn> branch (red, solid) is the accelerator: it readies you for “fight or flight”. The <dfn data-part="para">parasympathetic</dfn> branch (green, dashed) is the brake: it runs “rest and digest”. Most organs get both, and both work all the time, a little more or less. Most blood vessels get only the accelerator.</p>
+      <p class="caption">The <dfn data-part="symp" data-def="The branch that readies the body for “fight or flight”: the accelerator.">sympathetic</dfn> branch (red, solid) is the accelerator: it readies you for “fight or flight”. The <dfn data-part="para" data-def="The branch that runs “rest and digest”: the brake.">parasympathetic</dfn> branch (green, dashed) is the brake: it runs “rest and digest”. Most organs get both, and both work all the time, a little more or less. Most blood vessels get only the accelerator.</p>
     </article>
     <article data-step="3" data-step-title="Nerve and organ never quite touch" data-kind="synapse" hidden>
       <p class="eyebrow">Build the signal</p>
       <h2 tabindex="-1">Nerve and organ never quite touch</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Near an organ, an autonomic nerve fibre has many small swellings, its nerve endings, that stop just short of the organ’s cells. Each swelling and the tiny gap beside it form a <dfn data-part="gap">synapse</dfn>. When a signal arrives, the swelling releases a <dfn data-part="messenger">neurotransmitter</dfn>: a chemical messenger that crosses the gap in a split second, docks on the organ cell and passes the signal on. Then the gap is cleared.</p>
+      <p class="caption">Near an organ, an autonomic nerve fibre has many small swellings, its nerve endings, that stop just short of the organ’s cells. Each swelling and the tiny gap beside it form a <dfn data-part="gap" data-def="A nerve ending together with the tiny gap its messenger crosses to reach the next cell.">synapse</dfn>. When a signal arrives, the swelling releases a <dfn data-part="messenger" data-def="A chemical messenger that crosses the gap at a synapse and passes the signal on.">neurotransmitter</dfn>: a chemical messenger that crosses the gap in a split second, docks on the organ cell and passes the signal on. Then the gap is cleared.</p>
     </article>
     <article data-step="4" data-step-title="The brake’s messenger: acetylcholine" data-kind="ach" hidden>
       <p class="eyebrow">Build the signal</p>
       <h2 tabindex="-1">The brake’s messenger: acetylcholine</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Parasympathetic nerves release <dfn data-part="ach">acetylcholine</dfn> (green dots). It works only where it can dock on a <dfn data-part="receptor">receptor</dfn>: a site on the cell shaped to fit one messenger, like a lock for a key. On organs, its receptors are <dfn data-part="receptor">muscarinic receptors</dfn>, M for short.</p>
+      <p class="caption">Parasympathetic nerves release <dfn data-part="ach" data-def="The messenger that parasympathetic nerves release onto the organs they slow or settle.">acetylcholine</dfn> (green dots). It works only where it can dock on a <dfn data-part="receptor" data-def="A site on a cell shaped to fit one messenger, like a lock for a key.">receptor</dfn>: a site on the cell shaped to fit one messenger, like a lock for a key. On organs, its receptors are <dfn data-part="receptor" data-def="The docking sites for acetylcholine on organs, M for short.">muscarinic receptors</dfn>, M for short.</p>
     </article>
     <article data-step="5" data-step-title="An enzyme keeps the signal short" data-kind="enzyme" hidden>
       <p class="eyebrow">Build the signal</p>
@@ -81,55 +84,55 @@
       <p class="eyebrow">Build the signal</p>
       <h2 tabindex="-1">The accelerator’s messenger: noradrenaline</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Most sympathetic nerves release <dfn data-part="ne">noradrenaline</dfn> (red dots), also called norepinephrine; those to sweat glands release acetylcholine instead. Noradrenaline docks on <dfn data-part="alpha beta">adrenergic receptors</dfn>, which come in two families, alpha and beta, each with numbered types such as alpha-1 and beta-1. The types an organ carries decide how it answers.</p>
+      <p class="caption">Most sympathetic nerves release <dfn data-part="ne" data-def="The messenger most sympathetic nerves release; also called norepinephrine.">noradrenaline</dfn> (red dots), also called norepinephrine; those to sweat glands release acetylcholine instead. Noradrenaline docks on <dfn data-part="alpha beta" data-def="The docking sites for noradrenaline and adrenaline, in two families, alpha and beta.">adrenergic receptors</dfn>, which come in two families, alpha and beta, each with numbered types such as alpha-1 and beta-1. The types an organ carries decide how it answers.</p>
     </article>
     <article data-step="7" data-step-title="Noradrenaline is pumped back in" data-kind="reuptake" hidden>
       <p class="eyebrow">Build the signal</p>
       <h2 tabindex="-1">Noradrenaline is pumped back in</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">No enzyme in this gap chops noradrenaline up. Instead the nerve ending pumps most of it back inside to use again: <dfn data-part="reuptake">reuptake</dfn>. Some docks on <dfn data-part="alpha2">alpha-2 receptors</dfn> on the ending itself, which turn further release down, a brake built into the accelerator. <a href="/lab/blood-pressure-regulation/">Lesson 4</a>’s central alpha-2 agonists switch on this receptor type in the brainstem.</p>
+      <p class="caption">No enzyme in this gap chops noradrenaline up. Instead the nerve ending pumps most of it back inside to use again: <dfn data-part="reuptake">reuptake</dfn>. Some docks on <dfn data-part="alpha2" data-def="Docking sites on the sympathetic ending itself that turn its own release down.">alpha-2 receptors</dfn> on the ending itself, which turn further release down, a brake built into the accelerator. <a href="/lab/blood-pressure-regulation/">Lesson 4</a>’s central alpha-2 agonists switch on this receptor type in the brainstem.</p>
     </article>
     <article data-step="8" data-step-title="Acetylcholine slows the heart" data-kind="para-heart" hidden>
       <p class="eyebrow">The organs answer</p>
       <h2 tabindex="-1">Acetylcholine slows the heart</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The heart has its own pacemaker, which left alone would beat faster than it does at rest. Acetylcholine on its <dfn data-part="muscarinic">M receptors</dfn> holds the <dfn data-part="rate">heart rate</dfn>, the beats each minute, down, like a foot resting on the brake. Each dot on the strip is one beat, so closer dots mean a faster rate.</p>
+      <p class="caption">The heart has its own pacemaker, which left alone would beat faster than it does at rest. Acetylcholine on its <dfn data-part="muscarinic" data-def="The muscarinic docking sites through which acetylcholine acts on organs such as the heart.">M receptors</dfn> holds the <dfn data-part="rate" data-def="How many times the heart beats each minute.">heart rate</dfn>, the beats each minute, down, like a foot resting on the brake. Each dot on the strip is one beat, so closer dots mean a faster rate.</p>
     </article>
     <article data-step="9" data-step-title="Beta-1 receptors speed and strengthen the heart" data-kind="beta" hidden>
       <p class="eyebrow">The organs answer</p>
       <h2 tabindex="-1">Beta-1 receptors speed and strengthen the heart</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Through <dfn data-part="beta1">beta-1 receptors</dfn> on the heart, noradrenaline does the opposite of acetylcholine: the heart beats faster, and each beat squeezes harder, drawn as bigger dots. More blood is pumped every minute.</p>
+      <p class="caption">Through <dfn data-part="beta1" data-def="Docking sites on the heart that make it beat faster and squeeze harder.">beta-1 receptors</dfn> on the heart, noradrenaline does the opposite of acetylcholine: the heart beats faster, and each beat squeezes harder, drawn as bigger dots. More blood is pumped every minute.</p>
     </article>
     <article data-step="10" data-step-title="Alpha-1 receptors squeeze the smallest arteries" data-kind="alpha" hidden>
       <p class="eyebrow">The organs answer</p>
       <h2 tabindex="-1">Alpha-1 receptors squeeze the smallest arteries</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="arteriole">Arterioles</dfn> are the smallest arteries, ringed with muscle. Through <dfn data-part="alpha1">alpha-1 receptors</dfn> on that muscle, noradrenaline tightens it, so they narrow. Blood is harder to push through, and <dfn data-part="bp">blood pressure</dfn>, the push of blood on artery walls, rises.</p>
+      <p class="caption"><dfn data-part="arteriole">Arterioles</dfn> are the smallest arteries, ringed with muscle. Through <dfn data-part="alpha1" data-def="Docking sites on vessel muscle that make it tighten, so the vessel narrows.">alpha-1 receptors</dfn> on that muscle, noradrenaline tightens it, so they narrow. Blood is harder to push through, and <dfn data-part="bp" data-def="The push of blood on the walls of the arteries.">blood pressure</dfn>, the push of blood on artery walls, rises.</p>
     </article>
     <article data-step="11" data-step-title="The adrenal glands add adrenaline to the blood" data-kind="adrenal" hidden>
       <p class="eyebrow">The organs answer</p>
       <h2 tabindex="-1">The adrenal glands add adrenaline to the blood</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Sympathetic nerves also reach the <dfn data-part="adrenal">adrenal glands</dfn>, small glands on top of the kidneys. They answer by releasing <dfn data-part="adrenaline">adrenaline</dfn> (epinephrine), a close cousin of noradrenaline, into the blood. It reaches receptors far from any sympathetic nerve, such as the <dfn>beta-2 receptors</dfn> on airway muscle.</p>
+      <p class="caption">Sympathetic nerves also reach the <dfn data-part="adrenal" data-def="Small glands on top of the kidneys that release adrenaline when sympathetic nerves call.">adrenal glands</dfn>, small glands on top of the kidneys. They answer by releasing <dfn data-part="adrenaline" data-def="A close cousin of noradrenaline that the adrenal glands release into the blood; also called epinephrine.">adrenaline</dfn> (epinephrine), a close cousin of noradrenaline, into the blood. It reaches receptors far from any sympathetic nerve, such as the <dfn data-def="Docking sites, on airway muscle for one, that adrenaline reaches through the blood.">beta-2 receptors</dfn> on airway muscle.</p>
     </article>
     <article data-step="12" data-step-title="The pupil: a tug of war" data-kind="pupil" hidden>
       <p class="eyebrow">The organs answer</p>
       <h2 tabindex="-1">The pupil: a tug of war</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The <dfn data-part="pupil">pupil</dfn> is the dark opening of the eye. A <dfn data-part="ring">ring muscle</dfn> with M receptors makes it smaller when acetylcholine arrives; a <dfn data-part="spoke">spoke-like muscle</dfn> with alpha-1 receptors makes it larger when noradrenaline arrives. Its size shows which branch is winning.</p>
+      <p class="caption">The <dfn data-part="pupil">pupil</dfn> is the dark opening of the eye. A <dfn data-part="ring" data-def="The muscle around the pupil that makes it smaller when acetylcholine arrives.">ring muscle</dfn> with M receptors makes it smaller when acetylcholine arrives; a <dfn data-part="spoke" data-def="The muscle that pulls the pupil wider when noradrenaline arrives.">spoke-like muscle</dfn> with alpha-1 receptors makes it larger when noradrenaline arrives. Its size shows which branch is winning.</p>
     </article>
     <article data-step="13" data-step-title="The airways: acetylcholine narrows, adrenaline widens" data-kind="airway" hidden>
       <p class="eyebrow">The organs answer</p>
       <h2 tabindex="-1">The airways: acetylcholine narrows, adrenaline widens</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The <dfn data-part="airway">airways</dfn> carry air into the lungs, wrapped in muscle. Acetylcholine from parasympathetic nerves, on <dfn data-part="muscarinic">M receptors</dfn>, tightens it and narrows them. Sympathetic nerves barely reach this muscle; adrenaline in the blood relaxes it through <dfn data-part="beta2">beta-2 receptors</dfn>, widening them. Asthma inhalers either switch on beta-2 receptors or block M receptors.</p>
+      <p class="caption">The <dfn data-part="airway" data-def="The muscle-wrapped tubes that carry air into the lungs.">airways</dfn> carry air into the lungs, wrapped in muscle. Acetylcholine from parasympathetic nerves, on <dfn data-part="muscarinic">M receptors</dfn>, tightens it and narrows them. Sympathetic nerves barely reach this muscle; adrenaline in the blood relaxes it through <dfn data-part="beta2">beta-2 receptors</dfn>, widening them. Asthma inhalers either switch on beta-2 receptors or block M receptors.</p>
     </article>
     <article data-step="14" data-step-title="Pressure sensors close the loop" data-kind="reflex" hidden>
       <p class="eyebrow">The organs answer</p>
       <h2 tabindex="-1">Pressure sensors close the loop</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Sensors in the artery walls feel blood pressure and report to the brainstem. If pressure rises, it eases the accelerator and presses the brake, so the heart slows and pressure falls back; if pressure falls, the reverse. This automatic answer is the <dfn data-part="reflex">baroreflex</dfn>. <a href="/lab/blood-pressure-regulation/">Lesson 4</a> covers it.</p>
+      <p class="caption">Sensors in the artery walls feel blood pressure and report to the brainstem. If pressure rises, it eases the accelerator and presses the brake, so the heart slows and pressure falls back; if pressure falls, the reverse. This automatic answer is the <dfn data-part="reflex" data-def="The automatic answer to a pressure change: the heart and vessels are adjusted to undo it.">baroreflex</dfn>. <a href="/lab/blood-pressure-regulation/">Lesson 4</a> covers it.</p>
     </article>
     <article data-step="15" data-step-title="The whole picture" data-kind="whole" hidden>
       <p class="eyebrow">The organs answer</p>
@@ -181,9 +184,9 @@
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 22</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Sizes, spacing and counts are illustrative, not measurements.</p>
   </section>

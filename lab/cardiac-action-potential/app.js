@@ -2,6 +2,8 @@
 // the pictures, and the Clinical values and Explore freely tabs.
 import { lesson } from '/lab/kit/kit.js';
 import { C, svg, text, f, clamp, lerp, span, ease, arrow, readout } from '/lab/kit/draw.js';
+import { leader, textWidth } from '/lab/kit/art/core.js';
+import { heartExterior, heartSection } from '/lab/kit/art/heart.js';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -64,7 +66,7 @@ const mix = (a, b, t) => { const out = { ...a }; for (const k in b) out[k] = a[k
    Each stretch of a trace is coloured by the ion that carries it: amber sodium, red calcium, green potassium
    (shapes too: circle, square, triangle). Purple is a drug, blue what a change moved. */
 const INK = C.ink, NA = C.amber, CA = C.red, KK = C.green, BLUE = C.blue, MUTED = C.muted, DRUG = C.purple, RULE = C.rule;
-const CELL = '#f4e2dd', WALL = '#a8584c', DOOR = '#d6d9cc', FAINT = '#c4c8bd';
+const CELL = '#f4e2dd', WALL = '#a8584c', DOOR = '#dbd7cf', FAINT = '#cac5be';
 const T = text;
 const op = a => { const v = clamp(a, 0, 1); return v < .005 ? 'opacity="0"' : `opacity="${v.toFixed(2)}"`; };
 const fadeIn = (a, body) => a < .005 ? '' : `<g ${op(a)}>${body}</g>`;
@@ -184,16 +186,13 @@ function strip(y, open, t, { focus = null, words = WORD, state = {}, speed = { n
 }
 
 /* ---------- Steps 1 to 4: the cell and its doors ---------- */
-const HEART = 'M0 -6 C-6 -20 -30 -18 -28 2 C-26 16 -8 26 0 34 C8 26 26 16 28 2 C30 -18 6 -20 0 -6 Z';
-let clipN = 0;
 function heartArt(t) {
-  const wave = span(t, .05, .7), r = 30 + 200 * wave, cid = `heart-clip-${++clipN}`;
-  let b = `<clipPath id="${cid}"><path d="${HEART}" transform="translate(128 132) scale(3.4)"/></clipPath>`;
-  b += `<path d="${HEART}" transform="translate(128 132) scale(3.4)" fill="${CELL}" stroke="${WALL}" stroke-width="${f(3 / 3.4)}"/>`;
-  b += `<g clip-path="url(#${cid})">${fadeIn(1 - span(t, .75, .95), `<circle cx="80" cy="78" r="${f(r)}" fill="${BLUE}" opacity=".16"/><circle cx="80" cy="78" r="${f(r)}" fill="none" stroke="${BLUE}" stroke-width="4"/>`)}</g>`;
-  b += dot(80, 78, 8, CA, `stroke="#fff" stroke-width="2"`) + T(128, 274, 'heart', 'sm b');
+  // The library's heart from the front: the pacemaker fires, then the wave crosses the atria and the ventricles.
+  const over = 1 - span(t, .75, .95), h = heartExterior({ x: 12, y: 18, s: 1.02, coronaries: false, saGlow: span(t, 0, .05) * (1 - span(t, .2, .35)), activation: { atria: span(t, .04, .28), ventricles: span(t, .3, .7) }, key: 'beat' });
+  const quiet = heartExterior({ x: 12, y: 18, s: 1.02, coronaries: false, key: 'rest' });
+  let b = quiet.svg + (over > 0 ? `<g opacity="${f(over)}">${h.svg}</g>` : '') + T(128, 284, 'heart', 'sm b');
   // A row of cells joined end to end: each squeezes as the signal reaches it.
-  b += `<path d="M196 150 L268 112 M196 178 L268 270" stroke="${INK}" stroke-width="1.5"/><rect x="176" y="150" width="28" height="28" fill="none" stroke="${INK}" stroke-width="2"/>`;
+  b += `<path d="M200 152 L268 112 M200 180 L268 270" stroke="${INK}" stroke-width="1.5"/><rect x="172" y="152" width="28" height="28" fill="none" stroke="${INK}" stroke-width="2"/>`;
   b += `<rect x="268" y="112" width="198" height="158" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
   const cellsAt = [0, 1, 2];
   for (let r2 = 0; r2 < 2; r2++) cellsAt.forEach(c => {
@@ -288,7 +287,7 @@ function refractoryArt(t) {
   const sh = muscleShape(BASE), m = frame(-.3, 1.95, 56, 468, 0, 206, 1, 56), tau = beatClock(sh, t, m.t1);
   let b = axis(m, 30, 210) + `<g data-part="trace">${trace(sh, m, PH_M, { upTo: tau })}</g>${tip(sh, m, tau)}`;
   const y = 240, x0 = m.x(0), xa = m.x(Math.min(tau, sh.refr)), xr = m.x(Math.min(tau, sh.a4));
-  if (tau > 0) b += `<g data-part="refractory"><rect x="${f(x0)}" y="${y}" width="${f(xa - x0)}" height="16" fill="${INK}"/>${tau > sh.refr ? `<rect x="${f(m.x(sh.refr))}" y="${y}" width="${f(xr - m.x(sh.refr))}" height="16" fill="#8d9286"/>` : ''}</g>`;
+  if (tau > 0) b += `<g data-part="refractory"><rect x="${f(x0)}" y="${y}" width="${f(xa - x0)}" height="16" fill="${INK}"/>${tau > sh.refr ? `<rect x="${f(m.x(sh.refr))}" y="${y}" width="${f(xr - m.x(sh.refr))}" height="16" fill="#948f88"/>` : ''}</g>`;
   if (tau > .35) b += `<g data-part="refractory">${T(x0, 282, 'refractory period:', 'xs b', 'start')}${T(x0, 304, 'no new upswing can start', 'xs', 'start')}</g>`;
   if (tau > sh.refr) b += `${arrow(`M${f(m.x(sh.refr) + 30)} 330 V${y + 22}`, INK, 2)}${T(468, 350, 'late in phase 3:', 'xs b', 'end')}${T(468, 372, 'only a strong signal', 'xs', 'end')}`;
   // A stray signal arriving during the plateau finds the sodium doors locked.
@@ -332,24 +331,14 @@ function nervesArt(t) {
 
 /* ---------- Step 13: the signal's path through the heart ---------- */
 function spreadArt(t) {
-  const atria = span(t, .04, .26) * (1 - span(t, .84, .96)), pause = span(t, .26, .3) * (1 - span(t, .5, .54)), down = span(t, .5, .6), vent = span(t, .58, .78) * (1 - span(t, .9, 1));
-  let b = '';
-  b += `<g data-part="atria"><path d="M96 120 C80 60 140 34 204 52 L240 64 L276 52 C340 34 400 60 384 120 Z" fill="${CELL}" stroke="${WALL}" stroke-width="3"/>${fadeIn(atria * .9, `<path d="M96 120 C80 60 140 34 204 52 L240 64 L276 52 C340 34 400 60 384 120 Z" fill="${BLUE}" opacity=".2"/>`)}</g>`;
-  b += `<g data-part="ventricles"><path d="M96 130 H384 C392 220 320 320 240 352 C160 320 88 220 96 130 Z" fill="${CELL}" stroke="${WALL}" stroke-width="3"/>${fadeIn(vent * .9, `<path d="M96 130 H384 C392 220 320 320 240 352 C160 320 88 220 96 130 Z" fill="${BLUE}" opacity=".2"/>`)}<path d="M240 130 V330" stroke="${WALL}" stroke-width="3"/></g>`;
-  // The wiring: sinoatrial node, AV node, then the fast bundle and its branches.
-  const wire = 'M240 132 V196 M240 196 C220 240 170 260 150 200 M240 196 C260 240 310 260 330 200';
-  b += `<path d="${wire}" fill="none" stroke="${FAINT}" stroke-width="6" stroke-linecap="round"/>`;
-  b += `<path d="${wire}" fill="none" stroke="${BLUE}" stroke-width="6" stroke-linecap="round" stroke-dasharray="400" stroke-dashoffset="${f(400 * (1 - down))}" ${op(1 - span(t, .9, 1))}/>`;
-  b += `<g data-part="sa">${dot(120, 72, 11, CA, 'stroke="#fff" stroke-width="2"')}</g>${T(12, 28, 'sinoatrial node', 'xs b', 'start')}<path d="M70 34 L112 62" stroke="${INK}" stroke-width="1.5"/>`;
-  b += `<g data-part="av">${dot(240, 124, 10 + 4 * pause, pause > .05 ? BLUE : INK, 'stroke="#fff" stroke-width="2"')}</g>`;
-  b += T(268, 158, 'AV node: a pause', 'xs b', 'start') + `<path d="M266 152 L250 132" stroke="${INK}" stroke-width="1.5"/>`;
-  b += T(240, 98, 'atria', 'sm b on-cell') + T(240, 300, 'ventricles', 'sm b on-cell');
-  b += T(344, 240, 'fast wiring', 'xs b blue', 'start') + `<path d="M342 236 L318 222" stroke="${BLUE}" stroke-width="1.5"/>`;
-  // The signal as a dot on its way.
-  const pts = t < .26 ? [lerp(120, 240, span(t, .04, .26)), lerp(72, 124, span(t, .04, .26))] : t < .5 ? [240, 124] : t < .6 ? [240, lerp(124, 196, span(t, .5, .6))] : null;
-  if (pts && t < .6) b += dot(pts[0], pts[1], 7, BLUE);
-  b += T(240, 392, 'the pause lets the atria finish filling the ventricles', 'xs muted');
-  return b;
+  const off = 1 - span(t, .88, .98), pause = span(t, .24, .3) * (1 - span(t, .5, .56));
+  const stage = { sa: span(t, 0, .04), atria: span(t, .04, .26), av: span(t, .24, .3), his: span(t, .5, .54), bundles: span(t, .53, .6), purkinje: span(t, .58, .66), ventricles: span(t, .6, .8) };
+  const h = heartSection({ x: 104, y: 26, s: 1.2, conduction: Object.fromEntries(Object.entries(stage).map(([k, v]) => [k, v * off])), parts: { ra: 'atria', la: 'atria', lv: 'ventricles', rv: 'ventricles', septum: 'ventricles' }, key: 'path' });
+  const name = (words, x, y, side, at, part = '', cls = 'xs b') => `<g${part ? ` data-part="${part}"` : ''}>${T(x, y, words, cls, side)}${leader([x + (side === 'start' ? 1 : -1) * (textWidth(words, cls) + 6), y - 5], at, { elbow: false })}</g>`;
+  return h.svg + name('sinoatrial node', 8, 60, 'start', h.at.sa, 'sa') + name('right atrium', 8, 156, 'start', h.at.ra, 'atria') + name('left atrium', 472, 128, 'end', h.at.la, 'atria')
+    + `<g data-part="av">${T(472, 60, 'AV node:', 'xs b', 'end')}${T(472, 80, 'a pause', `xs b${pause > .3 ? ' blue' : ''}`, 'end')}${leader([402, 58], h.at.av, { elbow: false })}</g>`
+    + name('fast wiring', 472, 214, 'end', h.at.lbb) + name('right ventricle', 8, 300, 'start', h.at.rv, 'ventricles') + name('left ventricle', 472, 306, 'end', h.at.lv, 'ventricles')
+    + T(240, 392, 'the pause lets the atria finish filling the ventricles', 'xs muted');
 }
 
 /* ---------- Step 14: the electrocardiogram, drawn with the muscle cell's beat ---------- */
@@ -494,7 +483,7 @@ function change(kind) {
 }
 const beatScene = (kind, label) => ({ duration: kind === 'outline' ? 4600 : 5200, loop: true, rest: .7, render: t => svg(label, beatArt(kind, t), { h: kind === 'outline' ? 370 : 404 }) });
 const scenes = {
-  heart: { duration: 3800, loop: true, rest: .5, render: t => svg('A heart with a blue ring spreading across it from a red dot at its upper left, the signal sweeping through. A zoomed box shows heart muscle cells joined end to end; a blue line runs across them and each cell squeezes shorter as it passes.', heartArt(t), { h: 372 }) },
+  heart: { duration: 3800, loop: true, rest: .5, render: t => svg('The heart from the front. A small pacemaker at its upper left fires, and a blue wave sweeps across the upper chambers and then the lower ones. A zoomed box shows heart muscle cells joined end to end; a blue line runs across them and each cell squeezes shorter as it passes.', heartArt(t), { h: 372 }) },
   battery: () => svg('A large cell wrapped in a thick membrane. Minus signs line the inside of the membrane and plus signs the outside: the inside is negative compared with the outside. A voltage scale below marks this cell on the negative side.', batteryArt(), { h: 420 }),
   ions: () => svg('A strip of membrane separates outside the cell, above, from inside, below. Outside are many sodium circles and calcium squares and few potassium triangles; inside are many potassium triangles. Arrows show sodium and calcium tending to move in and potassium tending to move out.', ionsArt(), { h: 404 }),
   channels: { duration: 3000, loop: true, render: t => svg('The membrane seen edge-on with three doors. The sodium door and the calcium door are shut by a bar; the potassium door is open, and green potassium triangles pass out through it, carrying positive charge. Plus signs line the outside and minus signs the inside. A scale marks the resting potential on the negative side.', channelsArt(t), { h: 390 }) },
@@ -506,7 +495,7 @@ const scenes = {
   pm: { duration: 6000, loop: true, render: t => svg('A pacemaker cell’s voltage against time, drawing itself. It never stays flat: in phase 4, drawn in amber, it drifts slowly upward as sodium leaks in. Each time it reaches the dashed threshold line it fires, then falls back, and the drift starts again. Two beats are shown.', pmArt('pm', t), { h: 362 }) },
   'pm-ca': { duration: 6000, loop: true, render: t => svg('The pacemaker cell’s voltage again, drawing itself in colour: an amber phase 4 drift as sodium leaks in, a red phase 0 that rises gently on calcium, and a green phase 3 fall as potassium flows out. A key below names the three phases.', pmArt('pm-ca', t), { h: 382 }) },
   nerves: { duration: 6000, loop: true, render: t => svg('Two pacemaker graphs drawing themselves over a dashed normal trace. With noradrenaline, the drift starts a little higher and is steeper, so beats come sooner. With acetylcholine, the drift starts lower and is flatter, so beats come later.', nervesArt(t), { h: 408 }) },
-  spread: { duration: 5200, loop: true, rest: .7, render: t => svg('A heart drawn as two upper chambers, the atria, over two lower chambers, the ventricles. A red dot at the upper left, the sinoatrial node, fires; the signal spreads across the atria, pauses at the AV node in the middle, then runs fast down blue wiring between the ventricles and out along their walls, and the ventricles light up.', spreadArt(t), { h: 404 }) },
+  spread: { duration: 5200, loop: true, rest: .7, render: t => svg('The heart cut open from the front: two upper chambers, the atria, over two lower chambers, the ventricles. The sinoatrial node at the upper left fires; the signal spreads across the atria, pauses at the AV node in the middle, then runs fast down the wiring in the wall between the ventricles and out along their sides, and the ventricles light up blue.', spreadArt(t), { h: 404 }) },
   ecg: { duration: 5600, loop: true, rest: .99, render: t => svg('A heart muscle cell’s beat above an electrocardiogram on the same time line, both drawing themselves. Dotted guides show the electrocardiogram’s spike, the QRS complex, starting with the cell’s phase 0, and the end of its T wave matching the end of phase 3. Brackets mark the PR interval, the QRS complex and the QT interval.', ecgStepArt(t), { h: 408 }) },
   whole: () => { const { body, h } = wholeArt(BASE); return svg('The whole picture: a pacemaker cell drifting to threshold and firing twice, a heart muscle cell’s beat coloured by phase, and the electrocardiogram of one beat with the PR interval, the QRS complex and the QT interval bracketed.', body, { h }); },
   class1a: change('class1a'), class1b: change('class1b'), class1c: change('class1c'), class2: change('class2'), class3: change('class3'), class4: change('class4')

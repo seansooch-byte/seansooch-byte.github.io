@@ -11,7 +11,7 @@
   },
   "values": [
     {
-      "id": "pao2", "label": "Oxygen partial pressure in the blood reaching the tissues", "unit": "mm Hg",
+      "id": "pao2", "label": "Oxygen partial pressure in the blood reaching the tissues", "unit": "mmHg",
       "low": null, "high": null, "typical": 100, "display": "about 100", "decimals": 0,
       "source": "openstax", "where": "Section 22.4 Gas Exchange, Internal Respiration",
       "file": "ventilation-perfusion/openstax-ap2e-22.4-gas-exchange.txt",
@@ -20,7 +20,7 @@
       "note": "Oxygenated blood arriving at the tissues (arterial blood). The source gives one typical value, not a range."
     },
     {
-      "id": "tissueO2", "label": "Oxygen partial pressure in the tissues", "unit": "mm Hg",
+      "id": "tissueO2", "label": "Oxygen partial pressure in the tissues", "unit": "mmHg",
       "low": null, "high": null, "typical": 40, "display": "about 40", "decimals": 0,
       "source": "openstax", "where": "Section 22.4 Gas Exchange, Internal Respiration",
       "file": "ventilation-perfusion/openstax-ap2e-22.4-gas-exchange.txt",

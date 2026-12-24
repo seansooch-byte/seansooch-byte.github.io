@@ -1,21 +1,95 @@
 {
   "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "about": "The numbers behind the lesson: the normal resting heart rate, from the OpenStax nursing text, and two numbers about the coronary circulation from one open-access review, the share of oxygen taken at rest and how far flow can rise. Everything in modelBaseline is an illustrative setting of the teaching model.",
   "modelBaseline": {
-    "rate": 75,
-    "modelMin": 40,
-    "modelMax": 140,
-    "squeezeSeconds": 0.3
+    "about": "beat: the resting beat the pictures draw. rate, beats a minute; systole, seconds; ps and pd, pressure in the aorta at its highest and lowest, mmHg; edv and esv, mL in the left ventricle at its fullest and emptiest. They match Lessons 40 and 41. scenarios: the settings each step applies, on top of the scenario named in from. rate, beats a minute; fill, grip, load and oxygen, multiples of normal; narrow, the share of the artery’s width that is lost; widen, 0 to 1, how far a drug relaxes the narrowed artery. Chosen to show the pattern; no patient values.",
+    "beat": {
+      "rate": 75,
+      "systole": 0.33,
+      "ps": 120,
+      "pd": 80,
+      "edv": 120,
+      "esv": 50
+    },
+    "scenarios": {
+      "narrow": {
+        "settings": {
+          "narrow": 0.7
+        }
+      },
+      "effort": {
+        "settings": {
+          "rate": 120,
+          "grip": 1.3,
+          "fill": 1.1,
+          "load": 1.1,
+          "narrow": 0.7
+        }
+      },
+      "nitrates": {
+        "from": "effort",
+        "settings": {
+          "fill": 0.7,
+          "load": 1,
+          "widen": 1
+        }
+      },
+      "beta": {
+        "from": "effort",
+        "settings": {
+          "rate": 85,
+          "grip": 1,
+          "fill": 1.15,
+          "load": 1
+        }
+      },
+      "dhp": {
+        "from": "effort",
+        "settings": {
+          "load": 0.88,
+          "widen": 1
+        }
+      },
+      "nondhp": {
+        "from": "effort",
+        "settings": {
+          "rate": 90,
+          "grip": 1.05,
+          "load": 0.97,
+          "widen": 0.8
+        }
+      },
+      "fast": {
+        "from": "narrow",
+        "settings": {
+          "rate": 130
+        }
+      },
+      "oxygen": {
+        "from": "narrow",
+        "settings": {
+          "oxygen": 0.5
+        }
+      }
+    }
   },
   "sources": {
-    "anatomy": "Betts JG, Young KA, Wise JA, Johnson E, Poe B, Kruse DH, Korol O, Johnson JE, Womble M, DeSaix P. Anatomy and Physiology 2e. Houston: OpenStax, Rice University; 2022. Section 19.4, Cardiac Physiology.",
-    "pharm": "Barbour-Taylor T, Mueller (Sabato) L, Paris D, Weaver D. Pharmacology for Nurses. Houston: OpenStax, Rice University; 2024. Section 18.5, Calcium Channel Blockers.",
-    "beta": "Barbour-Taylor T, Mueller (Sabato) L, Paris D, Weaver D. Pharmacology for Nurses. Houston: OpenStax, Rice University; 2024. Section 18.4, Beta-Adrenergic Blockers.",
-    "nursing": "Bowen C, Carey B, Palozie J, Reinholdt M. Medical-Surgical Nursing. Houston: OpenStax, Rice University; 2024. Section 11.1, Concepts of Oxygenation and Perfusion.",
-    "nitrate": "Barbour-Taylor T, Mueller (Sabato) L, Paris D, Weaver D. Pharmacology for Nurses. Houston: OpenStax, Rice University; 2024. Section 18.7, Nitrates.",
-    "venous": "Bowen C. Clinical Nursing Skills. Houston: OpenStax, Rice University; 2024. Section 18.4, Management of Impaired Cardiopulmonary Functioning.",
-    "oxygen": "Betts JG, Young KA, Wise JA, Johnson E, Poe B, Kruse DH, Korol O, Johnson JE, Womble M, DeSaix P. Anatomy and Physiology 2e. Houston: OpenStax, Rice University; 2022. Section 22.5, Transport of Gases.",
-    "pulse": "Bowen C, Draper L, Moore H. Fundamentals of Nursing. Houston: OpenStax, Rice University; 2024. Section 7.2, How to Perform Vital Signs.",
-    "emergency": "Barbour-Taylor T, Mueller (Sabato) L, Paris D, Weaver D. Pharmacology for Nurses. Houston: OpenStax, Rice University; 2024. Section 22.2, Cardiac Emergency Drugs."
+    "openstax191": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. OpenStax, Rice University; 2022. Section 19.1, Heart Anatomy. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+    "openstax193": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. OpenStax, Rice University; 2022. Section 19.3, Cardiac Cycle. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle",
+    "anatomy": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. OpenStax, Rice University; 2022. Section 19.4, Cardiac Physiology. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology",
+    "oxygen": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. OpenStax, Rice University; 2022. Section 22.5, Transport of Gases. https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases",
+    "sniderman": "Sniderman AD, Lachapelle KJ, Thanassoulis G. Myocardial compression and recoil as determinants of coronary blood flow. Eur Heart J. 2025. https://doi.org/10.1093/eurheartj/ehaf518",
+    "brandt": "Brandt MM, Cheng C, Merkus D, Duncker DJ, Sorop O. Mechanobiology of Microvascular Function and Structure in Health and Disease: Focus on the Coronary Circulation. Front Physiol. 2021;12:771960. https://doi.org/10.3389/fphys.2021.771960",
+    "pierson": "Pierson JA, Mitrev L, Hill JC, Mulligan LJ. Myocardial oxygen consumption, myocardial efficiency, and mechanical efficiency: a review across pathologic and physiologic states. Physiol Rep. 2026. https://doi.org/10.14814/phy2.70890",
+    "merck": "Merck Manual Professional Version. Stable Angina. https://www.merckmanuals.com/professional/cardiovascular-disorders/coronary-artery-disease/stable-angina",
+    "amlodipine": "Murdoch D, Heel RC. Amlodipine. A review of its pharmacodynamic and pharmacokinetic properties, and therapeutic use in cardiovascular disease. Drugs. 1991 (abstract read). https://doi.org/10.2165/00003495-199141030-00009",
+    "jost": "Jost S, Rafflenbeul W, Lichtlen PR. Coronary dilation with nitrocompounds and calcium antagonists. 1990 (abstract read, PubMed 2099034). https://pubmed.ncbi.nlm.nih.gov/2099034/",
+    "nitrate": "Barbour-Taylor T, Mueller (Sabato) L, Paris D, Weaver D. Pharmacology for Nurses. OpenStax, Rice University; 2024. Section 18.7, Nitrates. https://openstax.org/books/pharmacology/pages/18-7-nitrates",
+    "beta": "Barbour-Taylor T, Mueller (Sabato) L, Paris D, Weaver D. Pharmacology for Nurses. OpenStax, Rice University; 2024. Section 18.4, Beta-Adrenergic Blockers. https://openstax.org/books/pharmacology/pages/18-4-beta-adrenergic-blockers",
+    "pharm": "Barbour-Taylor T, Mueller (Sabato) L, Paris D, Weaver D. Pharmacology for Nurses. OpenStax, Rice University; 2024. Section 18.5, Calcium Channel Blockers. https://openstax.org/books/pharmacology/pages/18-5-calcium-channel-blockers",
+    "emergency": "Barbour-Taylor T, Mueller (Sabato) L, Paris D, Weaver D. Pharmacology for Nurses. OpenStax, Rice University; 2024. Section 22.2, Cardiac Emergency Drugs. https://openstax.org/books/pharmacology/pages/22-2-cardiac-emergency-drugs",
+    "nursing": "Bowen C, Carey B, Palozie J, Reinholdt M. Medical-Surgical Nursing. OpenStax, Rice University; 2024. Section 11.1, Concepts of Oxygenation and Perfusion. https://openstax.org/books/medical-surgical-nursing/pages/11-1-concepts-of-oxygenation-and-perfusion",
+    "pulse": "Bowen C, Draper L, Moore H. Fundamentals of Nursing. OpenStax, Rice University; 2024. Section 7.2, How to Perform Vital Signs. https://openstax.org/books/fundamentals-nursing/pages/7-2-how-to-perform-vital-signs"
   },
   "values": [
     {
@@ -24,126 +98,195 @@
       "unit": "bpm",
       "low": 60,
       "high": 100,
-      "modelMin": 40,
-      "modelMax": 140,
+      "display": "60 to 100",
+      "decimals": 0,
+      "scale": [
+        30,
+        160
+      ],
+      "modelKey": "rate",
       "source": "pulse",
       "where": "Section 7.2, Normal Pulse Ranges",
       "excerpt": "The normal adult pulse rate (heart rate) at rest is 60 to 100 bpm with different ranges according to age (Table 7.5).",
-      "modelKey": "rate"
+      "bandName": "resting range",
+      "labels": {
+        "effort": "Heart rate during effort",
+        "custom": "Heart rate"
+      }
+    },
+    {
+      "id": "extraction",
+      "label": "Oxygen the left ventricle takes at rest",
+      "unit": "of what arrives",
+      "low": null,
+      "high": null,
+      "typical": 70,
+      "display": "more than 70%",
+      "decimals": 0,
+      "scale": [
+        0,
+        100
+      ],
+      "source": "brandt",
+      "where": "Control of Vascular Tone in the Healthy Heart",
+      "excerpt": "the myocardium already has a high oxygen extraction at rest (>70%)"
+    },
+    {
+      "id": "reserve",
+      "label": "Most flow the arteries can bring",
+      "unit": "times resting flow",
+      "low": 4,
+      "high": 5,
+      "display": "4 to 5",
+      "decimals": 1,
+      "scale": [
+        0,
+        6
+      ],
+      "modelKey": "most",
+      "source": "brandt",
+      "where": "Same section, citing Duncker and Bache 2008",
+      "excerpt": "The increase in CBF can amount up to 4–5 times the resting flow in the healthy heart",
+      "note": "CBF is coronary blood flow. For a healthy heart; the model falls below this with a narrowing or a fast rate."
     }
   ],
   "states": [
     {
-      "id": "baseline",
-      "label": "Normal",
-      "kind": "physiologic",
-      "summary": "Resting rate is the model starting point.",
+      "id": "narrow",
+      "label": "Narrowed coronary artery, at rest",
+      "kind": "disease",
+      "summary": "The arterioles beyond the narrowing have opened to keep resting flow up, so the muscle has enough, with much of its reserve in use.",
       "shifts": {
-        "rate": "none"
+        "reserve": "down"
       },
-      "source": "anatomy",
-      "where": "Section 19.4, Resting Cardiac Output",
-      "excerpt": "An average resting HR would be approximately 75 bpm",
-      "model": {
-        "rate": 75
-      }
+      "source": "sniderman",
+      "where": "On obstruction of an epicardial artery",
+      "excerpt": "arteriolar vasodilation on exertion will provoke a decrease in perfusion pressure distal to the obstruction, which will cause a decrease in myocardial blood flow to the affected region"
+    },
+    {
+      "id": "effort",
+      "label": "Narrowed coronary artery, with effort",
+      "kind": "disease",
+      "summary": "Rate, tension and squeeze all climb, and the need passes what the narrowed artery can bring.",
+      "shifts": {},
+      "source": "merck",
+      "where": "Pathophysiology",
+      "excerpt": "narrowing of a coronary artery typically results in angina that occurs during exertion and is relieved by rest",
+      "during": "effort"
     },
     {
       "id": "nitrates",
-      "label": "Nitrates",
+      "label": "Effort, with a nitrate",
       "kind": "drug",
-      "summary": "Nitrates dilate veins and reduce preload and oxygen demand. Less filling reduces wall tension.",
+      "summary": "Veins hold more blood, the ventricle fills less, and wall tension falls.",
       "shifts": {},
-      "source": "nitrate",
-      "where": "Section 18.7, Introduction and Use",
-      "excerpt": "Vasodilation improves oxygen supply to the heart, decreases oxygen demand within the body, reduces cardiac workload (preload and afterload), and lowers blood pressure.",
-      "model": {
-        "rate": 75
-      },
-      "additionalExcerpts": [
+      "source": "merck",
+      "where": "Treatment, nitrates",
+      "excerpt": "Nitroglycerin lowers systolic BP and dilates systemic veins, thus reducing myocardial wall tension, a major determinant of myocardial oxygen need.",
+      "also": [
         {
-          "source": "venous",
-          "where": "Section 18.4, Cardiac Medications, Table 18.7, Nitroglycerin",
-          "excerpt": "Arterial and venous vasodilation increases perfusion and decreases O₂ demand"
-        },
-        {
-          "source": "anatomy",
-          "where": "Section 19.4, Preload",
-          "excerpt": "With increasing ventricular filling, both EDV or preload increase, and the cardiac muscle itself is stretched to a greater degree."
+          "source": "nitrate",
+          "where": "Section 18.7, Introduction and Use",
+          "excerpt": "Vasodilation improves oxygen supply to the heart, decreases oxygen demand within the body, reduces cardiac workload (preload and afterload), and lowers blood pressure."
         }
-      ]
+      ],
+      "during": "effort"
     },
     {
       "id": "beta",
-      "label": "Beta-blockers",
+      "label": "Effort, with a beta-blocker",
       "kind": "drug",
-      "summary": "Slower rate and less contractility reduce demand.",
+      "summary": "Fewer and gentler beats need less oxygen and leave more time for blood to enter.",
       "shifts": {
         "rate": "down"
       },
       "source": "beta",
       "where": "Section 18.4",
       "excerpt": "Beta blockers decrease heart rate, decrease myocardial contractility",
-      "model": {
-        "rate": 60
-      }
+      "also": [
+        {
+          "source": "merck",
+          "where": "Treatment, beta-blockers",
+          "excerpt": "reduce systolic BP, heart rate, contractility, and cardiac output, thus decreasing myocardial oxygen demand and increasing exercise tolerance"
+        }
+      ],
+      "during": "effort"
     },
     {
       "id": "dhp",
-      "label": "Dihydropyridine calcium channel blockers",
+      "label": "Effort, with a dihydropyridine",
       "kind": "drug",
-      "summary": "Peripheral arterial dilation reduces resistance to ejection.",
+      "summary": "Small arteries of the body open, so the ventricle pushes against less pressure.",
       "shifts": {},
       "source": "pharm",
       "where": "Section 18.5",
       "excerpt": "Dihydropyridines are peripheral vasodilators",
-      "model": {
-        "rate": 75
-      }
+      "also": [
+        {
+          "source": "merck",
+          "where": "Treatment, calcium channel blockers",
+          "excerpt": "have no chronotropic effects and vary substantially in their negative inotropic effects"
+        },
+        {
+          "source": "amlodipine",
+          "where": "Abstract",
+          "excerpt": "producing marked vasodilation in peripheral and coronary vascular beds"
+        },
+        {
+          "source": "jost",
+          "where": "Abstract",
+          "excerpt": "With calcium antagonists, a similar extent of dilation of normal coronary arteries and eccentric stenoses can be obtained."
+        }
+      ],
+      "during": "effort"
     },
     {
       "id": "nondhp",
-      "label": "Non-dihydropyridine calcium channel blockers",
+      "label": "Effort, with diltiazem or verapamil",
       "kind": "drug",
-      "summary": "Slower rate and less contractility reduce demand.",
+      "summary": "The pacemaker slows and the squeeze weakens, so less oxygen is needed.",
       "shifts": {
         "rate": "down"
       },
       "source": "emergency",
       "where": "Section 22.2, Diltiazem",
       "excerpt": "Nondihydropyridine calcium channel blockers inhibit calcium flow into cardiac myocytes, which results in decreased force of contractions and decreased heart rate.",
-      "model": {
-        "rate": 60
-      }
+      "during": "effort"
     },
     {
       "id": "fast",
-      "label": "Faster heart rate",
-      "kind": "physiologic",
-      "summary": "A faster rate shortens relaxation per beat.",
+      "label": "Narrowed artery, faster heart rate at rest",
+      "kind": "disease",
+      "summary": "More beats to feed, and less time in diastole to feed them.",
       "shifts": {
         "rate": "up"
       },
-      "source": "anatomy",
-      "where": "Section 19.4, Preload",
-      "excerpt": "One of the primary factors to consider is filling time, or the duration of ventricular diastole during which filling occurs. The more rapidly the heart contracts, the shorter the filling time becomes, and the lower the EDV and preload are.",
-      "model": {
-        "rate": 120
-      }
+      "source": "sniderman",
+      "where": "On exercise",
+      "excerpt": "As heart rate increases, the diastolic flow period shortens and limits CBF/beat.",
+      "also": [
+        {
+          "source": "anatomy",
+          "where": "Section 19.4, Preload",
+          "excerpt": "The more rapidly the heart contracts, the shorter the filling time becomes, and the lower the EDV and preload are."
+        }
+      ]
     },
     {
       "id": "oxygen",
-      "label": "Less oxygen carried",
+      "label": "Narrowed artery, less oxygen in the blood",
       "kind": "disease",
-      "summary": "Less hemoglobin or low blood oxygen reduces oxygen delivery.",
+      "summary": "Less hemoglobin, or less oxygen loaded in the lungs, means less delivered by the same flow.",
       "shifts": {},
       "source": "nursing",
       "where": "Section 11.1, Factors That Affect Oxygenation and Ventilation",
       "excerpt": "a decreased volume of red blood cells reduces hemoglobin levels and limits the body’s oxygen-carrying capability.",
-      "model": {
-        "rate": 75
-      },
-      "additionalExcerpts": [
+      "also": [
+        {
+          "source": "merck",
+          "where": "Pathophysiology",
+          "excerpt": "A decreased oxygen supply, as in severe anemia or hypoxia, can also precipitate or aggravate angina."
+        },
         {
           "source": "oxygen",
           "where": "Section 22.5, Oxygen Dissociation from Hemoglobin",

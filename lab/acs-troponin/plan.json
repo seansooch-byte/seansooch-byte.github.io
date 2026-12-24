@@ -1,0 +1,194 @@
+{
+  "minutes": 25,
+  "prerequisites": [
+    "coronary-flow-oxygen-demand",
+    "atherosclerosis-plaque-rupture",
+    "cell-injury-necrosis-apoptosis"
+  ],
+  "objectives": [
+    "Explain how a coronary clot starves heart muscle, and which part of it dies first.",
+    "Tell unstable angina, NSTEMI and STEMI apart by what the muscle, the ECG and troponin show.",
+    "Explain what a troponin result can and cannot show, and why it is repeated.",
+    "Predict how clot-restraining drugs and reopening the artery change the outcome."
+  ],
+  "checks": {
+    "angina": {
+      "prompt": "A clot leaves a narrow stream through a coronary artery. The muscle beyond it runs short of blood for a while, then blood returns, and no cell has died. What does troponin do over the next day?",
+      "choices": [
+        "It stays under its limit",
+        "It climbs, because the muscle is short of oxygen",
+        "It climbs at first, then falls when the pain stops",
+        "It drops lower than in a healthy person"
+      ],
+      "answer": 0,
+      "why": "Troponin follows damage to the cells, and here no cell has died. A passing shortage of blood is not enough to send it over its limit. The clot is still there, though, and it can grow."
+    },
+    "nstemi": {
+      "prompt": "This clot lets through only a trickle. The inner layers of the wall die, and the outer layers stay alive. Which pair of findings fits?",
+      "choices": [
+        "Troponin goes over its limit; the ST segment is not raised",
+        "Troponin stays under its limit; the ST segment is raised",
+        "Both go up at once",
+        "Neither changes, because the outer layers are alive"
+      ],
+      "answer": 0,
+      "why": "Dead cells leak troponin, so it climbs. The ST segment rises when the wall is short of blood through its whole thickness, and here the outer layers still get enough."
+    },
+    "stemi": {
+      "prompt": "The artery closes completely, twenty minutes ago. The wall is short of blood right through. Which change can a doctor see first?",
+      "choices": [
+        "A raised ST segment on the ECG",
+        "Troponin over its limit",
+        "Both, at the same moment",
+        "Neither, until the muscle is dead"
+      ],
+      "answer": 0,
+      "why": "The ECG reads the shortage of blood itself, so it can change early. Troponin has to leak out of dying cells first, and that takes hours. Treatment does not wait for it."
+    },
+    "drugs": {
+      "prompt": "Two drugs are given while a clot is still growing. One makes platelets stick less, and one slows the making of fibrin. What happens to the clot?",
+      "choices": [
+        "It grows less than it would have",
+        "It dissolves within minutes",
+        "It stops growing, and dead muscle recovers",
+        "It moves on and blocks a smaller artery"
+      ],
+      "answer": 0,
+      "why": "With fewer platelets sticking and less fibrin to bind them, the clot ends up smaller and more blood gets past. Breaking up a clot that has formed is the work of a different kind of drug."
+    },
+    "reperfusion": {
+      "prompt": "An artery has been closed for three hours. The inner layers of the wall are dead, and the outer layers are alive but starved. The artery is reopened. What happens to the muscle?",
+      "choices": [
+        "The outer layers recover; the inner ones stay dead",
+        "The whole wall recovers",
+        "The whole wall dies, because it was closed too long",
+        "Nothing changes until the troponin has cleared"
+      ],
+      "answer": 0,
+      "why": "Blood saves what is still alive. It cannot bring back dead cells. That is why hours matter: the sooner the artery opens, the less has died."
+    }
+  },
+  "quiz": [
+    {
+      "id": "q1",
+      "objective": 1,
+      "step": "flow",
+      "stem": "Why does a clot in one coronary artery threaten heart muscle, when the heart is full of blood?",
+      "choices": [
+        "Most of the muscle feeds from its own arteries, and not from the blood in its chambers",
+        "The chambers empty when an artery is blocked",
+        "The clot poisons the blood that the heart pumps",
+        "The clot stops the heart’s electrical signals everywhere at once"
+      ],
+      "answer": 0,
+      "why": "The blood in the chambers is passing through. The muscle lives on what the coronary arteries bring, so the area beyond a clot goes short."
+    },
+    {
+      "id": "q2",
+      "objective": 1,
+      "step": "clot",
+      "stem": "What holds a clot in a coronary artery together?",
+      "choices": [
+        "Platelets, bound by threads of fibrin",
+        "Red blood cells glued together by cholesterol",
+        "Troponin that has leaked from the muscle",
+        "Muscle fibers from the artery’s wall"
+      ],
+      "answer": 0,
+      "why": "Platelets stick to the tear and to each other, and fibrin binds the pile. Red cells are caught in it, but they do not hold it together."
+    },
+    {
+      "id": "q3",
+      "objective": 2,
+      "step": "angina",
+      "stem": "What separates unstable angina from a heart attack?",
+      "choices": [
+        "The muscle is short of blood, but it has not died",
+        "The pain is milder",
+        "The ST segment is raised",
+        "No clot is involved"
+      ],
+      "answer": 0,
+      "why": "Both can come from a clot on a torn plaque, and they can feel the same. In unstable angina the shortage passes before muscle dies, so troponin stays under its limit."
+    },
+    {
+      "id": "q4",
+      "objective": 2,
+      "step": "nstemi",
+      "stem": "What does NSTEMI mean?",
+      "choices": [
+        "Heart muscle has died, and the ST segment is not raised",
+        "Heart muscle is short of blood but has not died",
+        "A heart attack that shows no sign on any test",
+        "A heart attack too small to need treatment"
+      ],
+      "answer": 0,
+      "why": "NSTEMI is a heart attack: troponin is over its limit. The name says what the ECG does not show. It says nothing about how serious the attack is."
+    },
+    {
+      "id": "q5",
+      "objective": 2,
+      "step": "stemi",
+      "stem": "A raised ST segment points to which kind of shortage?",
+      "choices": [
+        "The wall is short of blood through its whole thickness",
+        "Only the layer beside the chamber is short of blood",
+        "The right side of the heart is too full",
+        "The heart is beating too fast to fill"
+      ],
+      "answer": 0,
+      "why": "The ST segment lifts when the whole thickness of the wall is starved, usually because the artery has closed. With a smaller shortage it may sink or hardly move."
+    },
+    {
+      "id": "q6",
+      "objective": 3,
+      "step": "troponin",
+      "stem": "Someone has had chest pain for one hour, and their troponin is under its limit. What does this result show?",
+      "choices": [
+        "Little yet: it can take hours to rise, so the test is repeated",
+        "They are not having a heart attack",
+        "Their coronary arteries are open",
+        "The pain comes from the lungs"
+      ],
+      "answer": 0,
+      "why": "Troponin has to leak from dying cells and reach the blood. An hour in, a real heart attack can still give a normal result. A second test, hours later, tells more."
+    },
+    {
+      "id": "q7",
+      "objective": 4,
+      "step": "drugs",
+      "stem": "How do an antiplatelet drug and an anticoagulant differ?",
+      "choices": [
+        "One makes platelets stick less; the other slows the making of fibrin",
+        "One dissolves the clot; the other mends the plaque",
+        "One works in the heart; the other works only in veins",
+        "They are two names for the same action"
+      ],
+      "answer": 0,
+      "why": "They hold back different parts of a clot, so they are often used together. Neither one dissolves a clot that has formed, and both make bleeding more likely."
+    },
+    {
+      "id": "q8",
+      "objective": 4,
+      "step": "reperfusion",
+      "stem": "Why is a closed coronary artery opened as soon as possible?",
+      "choices": [
+        "To save the muscle that is starved but still alive",
+        "To bring dead muscle back to life",
+        "To stop troponin from ever rising",
+        "To make the ECG easier to read"
+      ],
+      "answer": 0,
+      "why": "Muscle dies from the inner layer outward, hour by hour. Opening the artery ends that. What has already died stays dead, and its troponin still reaches the blood."
+    }
+  ],
+  "takeaways": [
+    "A coronary clot starves the muscle beyond it. How much it closes, and for how long, decides what happens next.",
+    "Unstable angina: heart muscle runs short of blood in spells that pass, and none of it dies. Troponin stays under its limit.",
+    "NSTEMI: the shortage goes on and heart muscle dies, but the ST segment is not raised. STEMI: the ST segment is raised, usually because the artery is closed.",
+    "Muscle dies from the inner layer outward, so every hour with too little blood costs more of the wall.",
+    "Troponin leaks from injured heart muscle over hours. An early normal result does not rule out a heart attack.",
+    "Troponin over its limit shows injury to heart muscle. It does not show the cause.",
+    "Antiplatelet drugs and anticoagulants keep a clot from growing. Reopening the artery saves muscle that is still alive and revives none that is dead."
+  ]
+}

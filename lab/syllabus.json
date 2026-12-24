@@ -1,5 +1,5 @@
 {
-  "about": "The Lab's core-medicine course, in teaching order. The daily pipeline builds the first module that is neither shipped (in lab/apps.json) nor withdrawn (in lab/rejected.json). Reorder, add or remove modules by editing this list; never change the slug of a shipped lesson. drugClasses are the drug classes and disease states each lesson animates (never doses). Units group the modules; a module's unit is one of the ids in units, and modules of one unit sit together.",
+  "about": "The Lab's core-medicine course, in teaching order. The daily pipeline builds the first module that is neither shipped (in lab/apps.json) nor withdrawn (in lab/rejected.json). Reorder, add or remove modules by editing this list; never change the slug of a shipped lesson. drugClasses are the drug classes and disease states each lesson animates (never doses). Units group the modules; a module's unit is one of the ids in units, and modules of one unit sit together. place says where on the body the course page points to the lesson (one of the places in lab/kit/atlas/body.json); every module has one. plate, optional, is the data-kind of the step whose picture stands for the lesson there (its first step, when absent), and plateAt, optional, the moment of it, 0 to 1 (the end of its motion, when absent).",
   "units": [
     {
       "id": "circulation",
@@ -60,7 +60,7 @@
   "modules": [
     {
       "slug": "pressure-volume-loop",
-      "title": "The Pressure–Volume Loop",
+      "title": "The Pressure-Volume Loop",
       "description": "How one heartbeat fills and empties the left ventricle, drawn as a loop, and how fluids, blood pressure and heart drugs reshape it.",
       "drugClasses": [
         "IV fluids (more preload)",
@@ -70,7 +70,8 @@
         "Beta-blockers",
         "Heart failure with reduced ejection fraction"
       ],
-      "unit": "circulation"
+      "unit": "circulation",
+      "place": "pump"
     },
     {
       "slug": "nephron-diuretics",
@@ -84,11 +85,12 @@
         "Osmotic diuretics (mannitol)"
       ],
       "notes": "Loop diuretic step: show Na+ leaving the nephron in the urine and blood volume dropping.",
-      "unit": "circulation"
+      "unit": "circulation",
+      "place": "kidneys"
     },
     {
       "slug": "frank-starling-cardiac-output",
-      "title": "Frank–Starling and Cardiac Output",
+      "title": "Frank-Starling and Cardiac Output",
       "description": "Why a fuller heart pumps harder, and how filling, heart rate and contraction strength add up to cardiac output.",
       "drugClasses": [
         "IV fluids",
@@ -98,7 +100,9 @@
         "Venodilators (nitrates)",
         "Heart failure"
       ],
-      "unit": "circulation"
+      "unit": "circulation",
+      "place": "pump",
+      "plate": "stretch"
     },
     {
       "slug": "blood-pressure-regulation",
@@ -112,11 +116,12 @@
         "Direct vasodilators",
         "Hemorrhage (volume loss)"
       ],
-      "unit": "circulation"
+      "unit": "circulation",
+      "place": "arteries"
     },
     {
       "slug": "renin-angiotensin-aldosterone",
-      "title": "The Renin–Angiotensin–Aldosterone System",
+      "title": "The Renin-Angiotensin-Aldosterone System",
       "description": "The hormone chain the kidney uses to raise blood pressure and hold on to salt, and the drugs that cut it at each link.",
       "drugClasses": [
         "ACE inhibitors",
@@ -124,7 +129,8 @@
         "Aldosterone antagonists (spironolactone)",
         "Direct renin inhibitors"
       ],
-      "unit": "circulation"
+      "unit": "circulation",
+      "place": "kidneys"
     },
     {
       "slug": "autonomic-synapse",
@@ -136,7 +142,8 @@
         "Alpha agonists and blockers",
         "Beta agonists and blockers"
       ],
-      "unit": "signals"
+      "unit": "signals",
+      "place": "nerves"
     },
     {
       "slug": "cardiac-action-potential",
@@ -148,7 +155,8 @@
         "Potassium channel blockers (class III)",
         "Calcium channel blockers (class IV)"
       ],
-      "unit": "signals"
+      "unit": "signals",
+      "place": "rhythm"
     },
     {
       "slug": "neuromuscular-junction",
@@ -160,7 +168,8 @@
         "Cholinesterase inhibitors (reversal)",
         "Myasthenia gravis"
       ],
-      "unit": "signals"
+      "unit": "signals",
+      "place": "muscle"
     },
     {
       "slug": "oxygen-hemoglobin-dissociation",
@@ -172,7 +181,8 @@
         "Carbon monoxide poisoning",
         "Anemia"
       ],
-      "unit": "breath-and-blood"
+      "unit": "breath-and-blood",
+      "place": "blood"
     },
     {
       "slug": "ventilation-perfusion",
@@ -184,11 +194,12 @@
         "Pulmonary embolism (dead space)",
         "Pneumonia (shunt)"
       ],
-      "unit": "breath-and-blood"
+      "unit": "breath-and-blood",
+      "place": "lungs"
     },
     {
       "slug": "acid-base",
-      "title": "Acid–Base Balance",
+      "title": "Acid-Base Balance",
       "description": "The bicarbonate buffer, the lungs and the kidneys working together to hold blood pH steady, and the four ways it goes wrong.",
       "drugClasses": [
         "Carbonic anhydrase inhibitors",
@@ -196,7 +207,9 @@
         "Sodium bicarbonate",
         "Salicylate toxicity"
       ],
-      "unit": "breath-and-blood"
+      "unit": "breath-and-blood",
+      "place": "blood",
+      "plate": "kidneys"
     },
     {
       "slug": "coagulation-cascade",
@@ -210,7 +223,8 @@
         "Antiplatelet drugs",
         "Thrombolytics"
       ],
-      "unit": "breath-and-blood"
+      "unit": "breath-and-blood",
+      "place": "blood"
     },
     {
       "slug": "insulin-glucose",
@@ -224,7 +238,8 @@
         "GLP-1 receptor agonists",
         "DPP-4 inhibitors"
       ],
-      "unit": "hormones"
+      "unit": "hormones",
+      "place": "pancreas"
     },
     {
       "slug": "thyroid-axis",
@@ -236,7 +251,8 @@
         "Radioactive iodine",
         "Beta-blockers for symptoms"
       ],
-      "unit": "hormones"
+      "unit": "hormones",
+      "place": "thyroid"
     },
     {
       "slug": "hpa-axis-steroids",
@@ -248,7 +264,8 @@
         "Steroid synthesis inhibitors",
         "Cushing syndrome and adrenal insufficiency"
       ],
-      "unit": "hormones"
+      "unit": "hormones",
+      "place": "adrenal"
     },
     {
       "slug": "gastric-acid-secretion",
@@ -260,7 +277,8 @@
         "Antacids",
         "Prostaglandin analogues"
       ],
-      "unit": "drug-handling"
+      "unit": "drug-handling",
+      "place": "stomach"
     },
     {
       "slug": "pharmacokinetics",
@@ -272,7 +290,9 @@
         "Reduced kidney clearance",
         "Oral versus intravenous routes"
       ],
-      "unit": "drug-handling"
+      "unit": "drug-handling",
+      "place": "liver",
+      "plate": "level"
     },
     {
       "slug": "arachidonic-acid-nsaids",
@@ -285,7 +305,8 @@
         "Glucocorticoids",
         "Leukotriene modifiers"
       ],
-      "unit": "defence"
+      "unit": "defence",
+      "place": "membrane"
     },
     {
       "slug": "bacterial-cell-antibiotics",
@@ -299,7 +320,9 @@
         "Fluoroquinolones",
         "Sulfonamides and trimethoprim"
       ],
-      "unit": "defence"
+      "unit": "defence",
+      "place": "bacteria",
+      "plate": "wall"
     },
     {
       "slug": "immune-response",
@@ -311,7 +334,9 @@
         "Anti-TNF biologics",
         "Glucocorticoids"
       ],
-      "unit": "defence"
+      "unit": "defence",
+      "place": "nodes",
+      "plate": "tag"
     },
     {
       "slug": "cell-cycle-chemotherapy",
@@ -324,7 +349,9 @@
         "Topoisomerase inhibitors",
         "CDK4/6 inhibitors"
       ],
-      "unit": "defence"
+      "unit": "defence",
+      "place": "nucleus",
+      "plate": "cycle"
     },
     {
       "slug": "adh-water-balance",
@@ -339,7 +366,8 @@
         "Primary polydipsia"
       ],
       "notes": "Owns the ADH loop and its breaks: water deficit, water excess, central and nephrogenic diabetes insipidus, SIADH and primary polydipsia. Hyponatremia sorting and osmotic demyelination belong to hyponatremia-osmotic-demyelination.",
-      "unit": "water-and-calcium"
+      "unit": "water-and-calcium",
+      "place": "brain"
     },
     {
       "slug": "calcium-pth-vitamin-d",
@@ -351,12 +379,13 @@
         "Vitamin D deficiency (the gut absorbs less calcium)",
         "Decreased renal function (phosphate retained, less calcitriol made)"
       ],
-      "unit": "water-and-calcium"
+      "unit": "water-and-calcium",
+      "place": "parathyroid"
     },
     {
       "slug": "spirometry-lung-volumes",
       "title": "Spirometry and Lung Volumes",
-      "description": "Blow out a model breath and watch the spirogram, flow–volume loop and lung-volume bars redraw in asthma, emphysema, fibrosis and after a bronchodilator.",
+      "description": "Blow out a model breath and watch the spirogram, flow-volume loop and lung-volume bars redraw in asthma, emphysema, fibrosis and after a bronchodilator.",
       "drugClasses": [
         "Asthma (obstruction: emptying slows)",
         "Emphysema (obstruction, the lung stretches more easily)",
@@ -365,7 +394,8 @@
         "Poor effort (the curves fall without establishing disease)"
       ],
       "notes": "The spirogram, the flow-volume loop and the volume bars. oxygen-hemoglobin-dissociation owns gas carriage and ventilation-perfusion owns matching air to blood. Do not rebuild those. Obstruction and restriction here are patterns on these curves, not a second lesson on either of those.",
-      "unit": "lung-volumes"
+      "unit": "lung-volumes",
+      "place": "lungs"
     },
     {
       "slug": "diffusion-osmosis-iv-fluids",
@@ -378,7 +408,8 @@
         "Colloid (stays in the vascular space)",
         "Free water, including a glucose solution once the sugar is taken up"
       ],
-      "unit": "cells-membranes-signals"
+      "unit": "cells-membranes-signals",
+      "place": "membrane"
     },
     {
       "slug": "na-k-pump-digoxin",
@@ -390,7 +421,8 @@
         "Hyperkalemia (digoxin binds the pump less readily)",
         "Delayed afterdepolarizations of digoxin toxicity"
       ],
-      "unit": "cells-membranes-signals"
+      "unit": "cells-membranes-signals",
+      "place": "membrane"
     },
     {
       "slug": "resting-membrane-potential-potassium",
@@ -402,7 +434,8 @@
         "Hypokalemia (resting potential more negative)",
         "Sodium-channel inactivation when the membrane stays depolarized"
       ],
-      "unit": "cells-membranes-signals"
+      "unit": "cells-membranes-signals",
+      "place": "membrane"
     },
     {
       "slug": "nerve-action-potential-local-anesthetics",
@@ -414,7 +447,8 @@
         "Acidic tissue (more of the drug stays charged outside the nerve)",
         "Amide and ester local anesthetics"
       ],
-      "unit": "cells-membranes-signals"
+      "unit": "cells-membranes-signals",
+      "place": "nerves"
     },
     {
       "slug": "myelin-conduction-velocity",
@@ -426,7 +460,8 @@
         "Guillain-Barre syndrome (peripheral myelin lost)",
         "Conduction block and slowed velocity"
       ],
-      "unit": "cells-membranes-signals"
+      "unit": "cells-membranes-signals",
+      "place": "nerves"
     },
     {
       "slug": "ion-channels-channelopathies",
@@ -439,7 +474,8 @@
         "A sodium channel that fails to inactivate"
       ],
       "notes": "The channel, with CFTR and a congenital long-QT current as the examples. long-qt-torsades owns the ECG, the pause and drug-induced torsades. Do not draw torsades here.",
-      "unit": "cells-membranes-signals"
+      "unit": "cells-membranes-signals",
+      "place": "membrane"
     },
     {
       "slug": "gpcrs-second-messengers",
@@ -452,11 +488,12 @@
         "Cholera toxin (Gs locked on)",
         "Pertussis toxin (Gi locked off)"
       ],
-      "unit": "cells-membranes-signals"
+      "unit": "cells-membranes-signals",
+      "place": "membrane"
     },
     {
       "slug": "dose-response-curve",
-      "title": "Dose–Response: Agonists, Antagonists and Partial Agonists",
+      "title": "Dose-Response: Agonists, Antagonists and Partial Agonists",
       "description": "How occupying more of a receptor gives a larger effect, up to a ceiling, and how a full agonist, a partial agonist and an antagonist each move that curve.",
       "drugClasses": [
         "Full agonists",
@@ -465,7 +502,8 @@
         "Noncompetitive antagonists (the ceiling falls)",
         "Spare receptors"
       ],
-      "unit": "cells-membranes-signals"
+      "unit": "cells-membranes-signals",
+      "place": "membrane"
     },
     {
       "slug": "enzyme-kinetics-inhibitors",
@@ -477,7 +515,8 @@
         "Irreversible inhibitors",
         "Allosteric modulators"
       ],
-      "unit": "cells-membranes-signals"
+      "unit": "cells-membranes-signals",
+      "place": "enzymes"
     },
     {
       "slug": "oxidative-phosphorylation",
@@ -491,7 +530,8 @@
         "No oxygen as the final acceptor"
       ],
       "notes": "Carbon monoxide here blocks complex IV. oxygen-hemoglobin-dissociation already owns carbon monoxide bound to hemoglobin. Do not redraw that curve.",
-      "unit": "cells-membranes-signals"
+      "unit": "cells-membranes-signals",
+      "place": "mitochondria"
     },
     {
       "slug": "glycolysis-lactate-lactic-acidosis",
@@ -504,7 +544,8 @@
         "Impaired hepatic clearance of lactate",
         "Metformin when lactate cannot be cleared"
       ],
-      "unit": "cells-membranes-signals"
+      "unit": "cells-membranes-signals",
+      "place": "enzymes"
     },
     {
       "slug": "cell-adaptation",
@@ -517,7 +558,8 @@
         "Metaplasia",
         "Dysplasia"
       ],
-      "unit": "cells-membranes-signals"
+      "unit": "cells-membranes-signals",
+      "place": "cell"
     },
     {
       "slug": "cell-injury-necrosis-apoptosis",
@@ -530,7 +572,8 @@
         "Apoptosis (caspases, membrane intact)",
         "Free-radical injury"
       ],
-      "unit": "cells-membranes-signals"
+      "unit": "cells-membranes-signals",
+      "place": "cell"
     },
     {
       "slug": "hypoxia-ischemic-cascade",
@@ -543,7 +586,8 @@
         "Calcium overload",
         "Reperfusion injury"
       ],
-      "unit": "cells-membranes-signals"
+      "unit": "cells-membranes-signals",
+      "place": "mitochondria"
     },
     {
       "slug": "starling-forces-edema",
@@ -556,7 +600,8 @@
         "Increased capillary permeability",
         "Raised interstitial oncotic pressure"
       ],
-      "unit": "cells-membranes-signals"
+      "unit": "cells-membranes-signals",
+      "place": "capillaries"
     },
     {
       "slug": "cardiac-cycle-wiggers",
@@ -569,7 +614,9 @@
         "Atrial contraction lost"
       ],
       "notes": "The time plot of one beat. pressure-volume-loop already owns the loop and how drugs reshape it. Keep this lesson to timing, the valve events and the pressure curves.",
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "pump",
+      "plate": "volume"
     },
     {
       "slug": "heart-sounds-murmurs",
@@ -583,7 +630,8 @@
         "Inspiration (right-sided murmurs louder)"
       ],
       "notes": "How a sound is made and how a murmur is described. The four valve lessons own aortic stenosis, mitral regurgitation, mitral stenosis and aortic regurgitation. Do not reteach each lesion here.",
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "valves"
     },
     {
       "slug": "aortic-stenosis",
@@ -596,7 +644,9 @@
         "Arterial vasodilation (output cannot rise, coronary perfusion falls)",
         "Atrial fibrillation (the atrial kick lost)"
       ],
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "valves",
+      "plate": "hypertrophy"
     },
     {
       "slug": "mitral-regurgitation",
@@ -609,7 +659,9 @@
         "A higher afterload (more backward flow)",
         "Acute regurgitation into an atrium that has not enlarged"
       ],
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "valves",
+      "plate": "leak"
     },
     {
       "slug": "mitral-stenosis",
@@ -622,7 +674,10 @@
         "Atrial fibrillation (the atrial kick lost)",
         "Right-heart strain"
       ],
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "valves",
+      "plate": "face",
+      "plateAt": 0.5
     },
     {
       "slug": "aortic-regurgitation",
@@ -635,7 +690,9 @@
         "A slower rate (a longer diastole, more leak)",
         "A wide pulse pressure"
       ],
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "valves",
+      "plate": "leak"
     },
     {
       "slug": "coronary-flow-oxygen-demand",
@@ -649,7 +706,8 @@
         "A faster rate (less time for coronary flow in diastole)",
         "Less oxygen carried (anemia, hypoxia)"
       ],
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "coronary"
     },
     {
       "slug": "atherosclerosis-plaque-rupture",
@@ -662,7 +720,9 @@
         "Statins (less lipid in the core)",
         "Antiplatelet drugs (the clot grows less)"
       ],
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "arteries",
+      "plate": "rupture"
     },
     {
       "slug": "acs-troponin",
@@ -675,7 +735,9 @@
         "Antiplatelet and anticoagulant drugs",
         "Reperfusion"
       ],
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "coronary",
+      "plate": "injury"
     },
     {
       "slug": "heart-failure-neurohormonal",
@@ -690,7 +752,8 @@
         "SGLT2 inhibitors"
       ],
       "notes": "The spiral, and the drugs that interrupt it. renin-angiotensin-aldosterone already owns the axis itself. Loop diuretics lower the congestion and do not stop the spiral.",
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "pump"
     },
     {
       "slug": "diastolic-dysfunction-hfpef",
@@ -703,7 +766,8 @@
         "SGLT2 inhibitors",
         "Mineralocorticoid receptor antagonists"
       ],
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "pump"
     },
     {
       "slug": "cardiomyopathies",
@@ -716,7 +780,8 @@
         "More preload (hypertrophic obstruction lessens)",
         "Less preload (hypertrophic obstruction worsens)"
       ],
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "pump"
     },
     {
       "slug": "tamponade-pulsus-paradoxus",
@@ -729,7 +794,8 @@
         "Inspiration (the septum shifts left)",
         "The constraint removed by drainage"
       ],
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "pump"
     },
     {
       "slug": "ecg-vectors-to-waves",
@@ -743,7 +809,8 @@
         "The mean QRS axis"
       ],
       "notes": "Mechanism only: how a vector becomes a wave. Not a strip trainer, and distinct from the site's EKG trainer (Read This, at /ekg/). Do not drill rhythm names or ask the reader to call a tracing.",
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "rhythm"
     },
     {
       "slug": "conduction-system-heart-block",
@@ -758,7 +825,8 @@
         "Raised vagal tone"
       ],
       "notes": "The wiring and the blocks. ecg-vectors-to-waves owns how a vector becomes a wave. Do not reteach the leads here.",
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "rhythm"
     },
     {
       "slug": "atrial-fibrillation",
@@ -771,7 +839,8 @@
         "Stasis and thrombus in the appendage",
         "Anticoagulation"
       ],
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "rhythm"
     },
     {
       "slug": "reentry-ventricular-tachycardia",
@@ -784,7 +853,8 @@
         "Sodium channel blockers (conduction in the circuit slows)",
         "Electrical cardioversion"
       ],
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "rhythm"
     },
     {
       "slug": "long-qt-torsades",
@@ -799,7 +869,8 @@
         "Magnesium (early afterdepolarizations suppressed)"
       ],
       "notes": "The rhythm: a long QT, a pause and torsades. ion-channels-channelopathies owns the channel itself, including congenital long QT as a broken repolarizing current. Do not reteach channel structure here.",
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "rhythm"
     },
     {
       "slug": "shock-four-kinds",
@@ -813,7 +884,8 @@
         "Lactate rising as perfusion falls"
       ],
       "notes": "Four patterns on one picture. tamponade-pulsus-paradoxus owns the pericardial constraint and the paradox. Obstructive shock here is one of the four, not a second tamponade lesson.",
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "arteries"
     },
     {
       "slug": "vasopressors-inotropes-receptors",
@@ -828,7 +900,8 @@
         "Milrinone (phosphodiesterase-3, an inodilator)"
       ],
       "notes": "One step per receptor effect. Do not draw an infusion-rate ladder, and do not sort dopamine by how fast it is run.",
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "arteries"
     },
     {
       "slug": "pulmonary-hypertension-right-heart",
@@ -842,7 +915,8 @@
         "Endothelin receptor antagonists",
         "Phosphodiesterase-5 inhibitors and nitric oxide"
       ],
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "lungs"
     },
     {
       "slug": "fetal-circulation-congenital-shunts",
@@ -856,7 +930,8 @@
         "Prostaglandin E (the ductus held open)",
         "Indomethacin and ibuprofen (the ductus closed)"
       ],
-      "unit": "heart-and-vessels"
+      "unit": "heart-and-vessels",
+      "place": "pump"
     },
     {
       "slug": "glomerular-filtration",
@@ -869,7 +944,8 @@
         "ACE inhibitors and angiotensin receptor blockers (efferent dilation, filtration falls)",
         "Low renal plasma flow"
       ],
-      "unit": "kidney-fluids-electrolytes"
+      "unit": "kidney-fluids-electrolytes",
+      "place": "kidneys"
     },
     {
       "slug": "clearance-creatinine",
@@ -882,7 +958,8 @@
         "A late rise in blood creatinine as GFR falls",
         "Drugs that block creatinine secretion (the blood level rises, filtration unchanged)"
       ],
-      "unit": "kidney-fluids-electrolytes"
+      "unit": "kidney-fluids-electrolytes",
+      "place": "kidneys"
     },
     {
       "slug": "autoregulation-tubuloglomerular-feedback",
@@ -895,7 +972,8 @@
         "NSAIDs (afferent prostaglandin dilation lost)",
         "ACE inhibitors and angiotensin receptor blockers when renal flow is already low"
       ],
-      "unit": "kidney-fluids-electrolytes"
+      "unit": "kidney-fluids-electrolytes",
+      "place": "kidneys"
     },
     {
       "slug": "proximal-tubule-sglt2",
@@ -909,7 +987,8 @@
         "Volume contraction from proximal sodium loss"
       ],
       "notes": "This segment, and the glucose that stays in the tubule. nephron-diuretics already maps every diuretic class along the whole nephron. Do not redraw that map.",
-      "unit": "kidney-fluids-electrolytes"
+      "unit": "kidney-fluids-electrolytes",
+      "place": "kidneys"
     },
     {
       "slug": "countercurrent-multiplier",
@@ -923,7 +1002,8 @@
         "Osmotic diuresis"
       ],
       "notes": "Build the medullary gradient. adh-water-balance owns ADH, the water channels and the clinical water states: here ADH only spends a gradient this lesson has built. nephron-diuretics owns the diuretic map; the loop diuretic appears only as the pump that makes the gradient.",
-      "unit": "kidney-fluids-electrolytes"
+      "unit": "kidney-fluids-electrolytes",
+      "place": "kidneys"
     },
     {
       "slug": "renal-potassium-handling",
@@ -936,7 +1016,8 @@
         "A low distal sodium delivery (less secretion)",
         "Insulin and beta-2 agonists (potassium shifted into cells, not lost in the urine)"
       ],
-      "unit": "kidney-fluids-electrolytes"
+      "unit": "kidney-fluids-electrolytes",
+      "place": "kidneys"
     },
     {
       "slug": "hyponatremia-osmotic-demyelination",
@@ -951,7 +1032,8 @@
         "Vaptans (the collecting duct ignores antidiuretic hormone)"
       ],
       "notes": "Complement adh-water-balance. Do not repeat it. That lesson owns the ADH loop, diabetes insipidus, SIADH as a broken loop, and primary polydipsia. This lesson owns how a low sodium is sorted, and the myelin injury when it is corrected too fast. SIADH is one box in that sorting, not a second ADH lesson.",
-      "unit": "kidney-fluids-electrolytes"
+      "unit": "kidney-fluids-electrolytes",
+      "place": "brain"
     },
     {
       "slug": "renal-tubular-acidosis",
@@ -964,7 +1046,8 @@
         "Amphotericin and toluene (distal)",
         "Carbonic anhydrase inhibitors (proximal)"
       ],
-      "unit": "kidney-fluids-electrolytes"
+      "unit": "kidney-fluids-electrolytes",
+      "place": "kidneys"
     },
     {
       "slug": "aki-prerenal-intrinsic-postrenal",
@@ -977,7 +1060,8 @@
         "Postrenal obstruction",
         "The urine sodium and the sediment that separate them"
       ],
-      "unit": "kidney-fluids-electrolytes"
+      "unit": "kidney-fluids-electrolytes",
+      "place": "kidneys"
     },
     {
       "slug": "nephrotoxic-drugs",
@@ -991,7 +1075,8 @@
         "Amphotericin (tubular injury)",
         "Beta-lactams and other drugs that cause interstitial nephritis"
       ],
-      "unit": "kidney-fluids-electrolytes"
+      "unit": "kidney-fluids-electrolytes",
+      "place": "kidneys"
     },
     {
       "slug": "chronic-kidney-disease",
@@ -1006,7 +1091,8 @@
         "Erythropoiesis-stimulating agents and phosphate binders"
       ],
       "notes": "The consequences of filtration that is gone. calcium-pth-vitamin-d already owns PTH, vitamin D and decreased renal function as one of its four states. Name the bone disease here as one consequence among the others, and do not rebuild that lesson.",
-      "unit": "kidney-fluids-electrolytes"
+      "unit": "kidney-fluids-electrolytes",
+      "place": "kidneys"
     },
     {
       "slug": "nephrotic-nephritic",
@@ -1019,7 +1105,8 @@
         "Rapidly progressive glomerulonephritis",
         "ACE inhibitors and angiotensin receptor blockers (less pressure across a leaking filter)"
       ],
-      "unit": "kidney-fluids-electrolytes"
+      "unit": "kidney-fluids-electrolytes",
+      "place": "kidneys"
     },
     {
       "slug": "dialysis",
@@ -1032,7 +1119,8 @@
         "Ultrafiltration (water pulled by a pressure difference)",
         "Disequilibrium when solute leaves the blood faster than it leaves the brain"
       ],
-      "unit": "kidney-fluids-electrolytes"
+      "unit": "kidney-fluids-electrolytes",
+      "place": "kidneys"
     },
     {
       "slug": "kidney-stones",
@@ -1046,7 +1134,8 @@
         "Thiazides (less calcium in the urine)",
         "A low urine volume"
       ],
-      "unit": "kidney-fluids-electrolytes"
+      "unit": "kidney-fluids-electrolytes",
+      "place": "kidneys"
     },
     {
       "slug": "bladder-micturition",
@@ -1059,7 +1148,8 @@
         "Beta-3 agonists (the detrusor stays relaxed)",
         "Overflow from a bladder that cannot empty"
       ],
-      "unit": "kidney-fluids-electrolytes"
+      "unit": "kidney-fluids-electrolytes",
+      "place": "bladder"
     },
     {
       "slug": "benign-prostatic-hyperplasia",
@@ -1072,7 +1162,8 @@
         "Detrusor thickening against the obstruction",
         "Alpha-1 block together with 5-alpha reductase inhibition"
       ],
-      "unit": "kidney-fluids-electrolytes"
+      "unit": "kidney-fluids-electrolytes",
+      "place": "bladder"
     }
   ]
 }

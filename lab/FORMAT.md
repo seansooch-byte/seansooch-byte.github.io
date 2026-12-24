@@ -1,7 +1,8 @@
 # The Lab lesson format
 
 Every lesson in `lab/<slug>/` follows this contract. `node tools/lab-check.mjs` checks the parts a
-script can check; `node tools/lab-walk.mjs <served base>` drives every lesson in a browser. A lesson
+script can check; `node tools/lab-walk.mjs <served base>` drives every lesson in a browser. How a lesson
+should look and sound is one page, `lab/kit/ATLAS.md`: read it before drawing or writing anything. A lesson
 is not done until both pass and its pictures have been looked at, step by step, on a phone and on a
 wide screen.
 
@@ -34,19 +35,32 @@ lab pipeline, it ships in one pull request that holds all of it:
 
 1. **Its module.** The next module that is neither shipped (`lab/apps.json`) nor withdrawn
    (`lab/rejected.json`). When none is left, the pull request adds one: slug, title, a one-line
-   description, the drug classes and disease states it animates, and the `unit` it proposes, placed
-   with that unit's modules. Sean places a lesson by merging (or moving it in review); a lesson
+   description, the drug classes and disease states it animates, the `place` on the body the course
+   page points to, and the `unit` it proposes, placed with that unit's modules. Sean places a lesson by merging (or moving it in review); a lesson
    never ships unplaced, to be placed later.
 2. **The lesson on the kit**, as this file describes, with its `plan.json`, built from a lesson
    already on the kit (copy one, never an older template or a bootstrap's own copy).
-3. **Its ledger entry** in `lab/apps.json`, and the course page and sitemap rebuilt by
-   `node tools/lab-index.mjs`.
+3. **Its pictures for the course page**, `plate.webp` and `plate-s.webp`, taken by
+   `node tools/lab-plates.mjs <served base> <slug>`.
+4. **Its ledger entry** in `lab/apps.json`, with who built it and who read it, and everything the
+   site writes for a lesson (its head, the course page, the sitemap) by `node tools/lab-index.mjs`.
 
 `node tools/lab-check.mjs` is the gate. It runs on every pull request that touches the Lab
 (`.github/workflows/lab-check.yml`) and `tools/stage.sh` refuses to stage a deploy it fails, so a
 red check means the lesson is not done, whatever else passed. It fails a shipped lesson missing
 from the syllabus, off the kit or without a `plan.json`, a lesson folder with no ledger entry, and
-a ledger entry with no folder. Lessons that went live before the gate existed and still owe the
+a ledger entry with no folder. Since Atlas it also fails a lesson whose captions average under 35
+words, that defines fewer than 15 terms, that imports art it never draws, that has no place or picture on the course page, or that carries the old look's colours or
+faces; and the walk fails a label cut off by the picture's edge and a lesson in which fewer than two
+steps in five move.
+
+A second reader is part of the lesson. A new one must have been read by a tool other than its builder
+before it ships, or the gate fails it. A later revision in `lab/apps.json` names who read it, or says
+`"reviewer": null` if nobody has; the gate then passes and prints the lesson as `owed:` a reading on
+every run, until a second tool (`{ "tool": ..., "model": ... }`) or Sean (`{ "person": "Sean Sooch" }`)
+has read it as it stands. Write a name there only for a reading that happened.
+
+Lessons that went live before the gate existed and still owe the
 format are listed, with what each owes, in `tools/lab-owed.json`. That list only shrinks: a pull
 request that adds to it fails, and a lesson rebuilt on the kit leaves it in the same pull request.
 
@@ -58,21 +72,26 @@ request that adds to it fails, and a lesson rebuilt on the kit leaves it in the 
 | `app.js` | An ES module: the lesson's pictures (one scene per step kind), its model if it has one, and its Clinical values and Explore freely code. It ends by calling `lesson({...})`. |
 | `plan.json` | Minutes, prerequisites, goals, predictions, quiz, takeaways. |
 | `clinical-values.json` | Every reference number the lesson shows, each with its source (unchanged by this format). |
-| `style.css` | Only the classes the lesson's own pictures use. Everything else is `/lab/kit/kit.css`. |
+| `style.css` | Only the classes the lesson's own pictures use, often none. Everything else is `/lab/kit/kit.css`. |
+| `plate.webp`, `plate-s.webp` | The lesson's own picture for the course page, without its words, large and small. Taken, never drawn by hand. |
+| `pictures.js` and the like | Optional: drawings `app.js` imports, built from `/lab/kit/art/`, when a lesson has too many to sit in `app.js`. |
+| `/lab/kit/valves.js`, `/lab/kit/leftbeat.js` | Shared by the valve lessons (43 to 45): one modelled beat of the left heart, and the pictures, tracings, sounds and tabs drawn from it. A new valve lesson starts here. |
+| `/lab/kit/plaque.js` | Shared by Lessons 47 and 48: one plaque in an artery wall, seen along the artery and across it, with its cap, its tear and the clot on it. A new lesson about a diseased artery imports it. |
 | `model.js` | Optional: a model shared by the pictures and the tabs (a classic script loaded with `defer` before `app.js`, or imported by it). |
 
 ## index.html
 
 ```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<!-- shell -->
 <link rel="stylesheet" href="/lab/kit/kit.css">
+<!-- /shell -->
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 ...
 <main id="main" data-slug="<slug>">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#<unit id>">Unit N: <unit title></a> / Lesson M</p>
-    <h1>Title <span>in two tones</span>.</h1>
+    <h1>Title in plain words.</h1>
     <p class="lede">One or two sentences: what the reader will see.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -89,13 +108,13 @@ request that adds to it fails, and a lesson rebuilt on the kit leaves it in the 
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Step title</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">One idea. Every new term is a <dfn data-part="part">dfn</dfn>, defined in the same sentence.</p>
+      <p class="caption">One idea. Every new term is a <dfn data-part="part" data-def="What it means, in at least six plain words.">dfn</dfn>, explained where it stands.</p>
     </article>
     <!-- every later step carries hidden -->
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of N</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">...</p>
   </section>
@@ -110,9 +129,11 @@ request that adds to it fails, and a lesson rebuilt on the kit leaves it in the 
 - The unit and lesson number in the eyebrow match `lab/syllabus.json`.
 - Caching: `_headers` asks for every file under `/lab/` to be revalidated on each load, but on
   seansooch.dev Cloudflare's zone setting still gives scripts and styles four hours (see
-  ARCHITECTURE.md, "Caching"). So when you change an existing lesson's `app.js`, `style.css` or
-  `model.js`, bump its `?v=` in `index.html` (the rebuilt lessons start at `?v=2`). A new lesson
-  needs none.
+  ARCHITECTURE.md, "Caching"). So every script and style is asked for by a stamp of its bytes, and
+  nobody types one: `node tools/lab-index.mjs` writes the block between `<!-- shell -->` and
+  `<!-- /shell -->` (the Night script, an import map that stamps the kit's modules, the kit's sheet)
+  and the `?v=` on the lesson's own files. Run it after any change to a lesson or the kit; the gate
+  fails a head that is behind.
 - The site top bar is copied exactly from any other lesson (`aria-current="true"` on The Lab).
 - Steps are numbered 1 to N in order; `data-step-title` equals the `<h2>` text; every `data-kind`
   is unique and has a scene in `app.js`. No Replay buttons: the kit's player replaces them.
@@ -128,10 +149,12 @@ request that adds to it fails, and a lesson rebuilt on the kit leaves it in the 
   optional). Only `t` moves a picture, so pausing, scrubbing, half speed and reduced motion all work
   without the scene knowing. Optional: `loopFrom` (where a loop restarts, so a change can play once
   and then keep cycling on the changed state), `rest` (the moment shown under reduced motion,
-  default 1) and `stages: [[0, 'the drug'], [0.55, 'the reflex']]` (names the player shows).
-- **Size and type.** Every picture is 480 units wide and at most 420 tall. Text uses the kit's
-  classes: default 20, `.sm` 18, `.xs` 17, `.lg` 24 (never smaller than 17), so the smallest label
-  reads at 12 px on a 375 px phone. Labels never overlap one another, a dot, an arrow or a line
+  default 1) and `stages: [[0, 'the drug'], [0.55, 'the reflex']]` (names the player shows). When the name depends on what is
+  drawn (systole, diastole), `render` returns it as `stage` beside `svg`, so the player and the picture cannot disagree.
+- **Size and type.** Every picture is 480 units wide and at most 420 tall, on the kit's white plate
+  (paint no panel of its own). Text uses the kit's classes: default 20, `.sm` 18, `.xs` 17, `.lg` 24
+  (never smaller than 17), so the smallest label reads at 12 px on a 375 px phone; on a wide plate the
+  kit steps them down a little. Labels never overlap one another, a dot, an arrow or a line
   they do not belong to. Check every step at 1280 wide and at 375 x 553.
 - **One idea per picture.** A picture shows what its caption says and little else. A process moves
   (a heartbeat, a signal, a cell's trip round a curve): give it a `duration` and, if it repeats,
@@ -144,10 +167,14 @@ request that adds to it fails, and a lesson rebuilt on the kit leaves it in the 
 - **Parts.** Give the picture's key structures `data-part="name"` and the caption's matching term
   `<dfn data-part="name">`. Hovering, focusing or tapping the term lights that part (at least three
   per lesson).
+- **Terms.** The summary lists every `<dfn>` with a definition: its `data-def` if it has one, else the sentence it stands in.
+  Write a `data-def` whenever that sentence defines two terms, leans on the one before it ("This...") or does not say what the
+  term is. A definition has at least six words, and no two terms in a lesson share one. `data-part` comes first in the tag.
 - Every SVG has `role="img"` and an `aria-label` that says what the finished picture shows.
-- Colours: ink `#171916`, blue `#254dff` (the thing being taught, and change arrows), red `#b3261e`
-  (blood, blocks, harm), amber `#a34700`, green `#2c6a2c`, purple `#6b3fa0`, muted `#53584d`, the
-  ghost is dashed ink or `#8a8f84`. `/lab/kit/draw.js` has these and small drawing helpers
+- Colours: ink `#111d29`, blue `#0a6ebd` (what changed, and its arrow), red `#b3261e` (blocks, harm),
+  amber `#a34700`, green `#2c6a2c`, purple `#6b3fa0` (a drug), muted `#5b554c`, the ghost is dashed
+  ink or `#8c887e`. Tissue takes its colours from `P` in `/lab/kit/art/core.js`. Oxblood is for
+  controls and never appears in a picture. `/lab/kit/draw.js` has these and small drawing helpers
   (`arrowFixed` for a thick arrow whose head should not grow with its line).
 
 ## plan.json
@@ -202,12 +229,18 @@ request that adds to it fails, and a lesson rebuilt on the kit leaves it in the 
   commit message; never carry an error across.
 - Reference numbers live only in `clinical-values.json`, each with its source. A textbook carries no
   link; a guideline links to its DOI only. Do not change a value without its source.
+- Write mmHg, one word, everywhere except inside a quotation, which keeps its source's spelling.
+- A source has an id in `clinical-values.json`. The page never shows the id: `/lab/kit/sources.js` prints the source's name
+  and links it to its line in the list ("StatPearls NBK430912; full citation").
 - Lessons agree with each other: a state two lessons share (beta-blockers, fluids, a loop diuretic)
   moves the same way in both.
-- No em dashes (U+2014) in any file. No third-party requests except Google Fonts. No data sent
+- No em dashes (U+2014) in any file. No third-party requests from a lesson; the kit's faces are the
+  kit's business (`tools/lab-fonts.mjs`). No data sent
   anywhere.
 - The Clinical values and Explore freely tabs keep the shared class names that `kit.css` styles
-  (`.visual`, `.value-row`, `.gauge`, `.cv-top`, `.explore-grid`, ...). Long notes on how to read a
+  (`.visual`, `.value-row`, `.gauge`, `.cv-top`, `.explore-grid`, ...). In Explore the picture and its controls share one
+  `.explore-grid`; on a phone the picture stays at the top of the screen while the controls pass under it. If there are two
+  pictures, wrap them in `.explore-pics` and mark the one to keep in view `.is-watched`. Long notes on how to read a
   tab go in `<details class="lx-fine">`.
 
 ## The board
@@ -215,5 +248,5 @@ request that adds to it fails, and a lesson rebuilt on the kit leaves it in the 
 Every Lab pipeline run starts and ends on the board, channel `lab`: read
 `node tools/board.mjs rules lab` once. Begin each run with
 `node tools/board.mjs inbox --as grokbot --channel lab`; end it with the run's report there. A file
-this repository owns (the course page, `v5/lab.css`, `tools/lab-index.mjs`, the Lab section of
+this repository owns (the course page, `v5/lab.css`, `lab/kit/`, `tools/lab-*.mjs`, the Lab section of
 `ARCHITECTURE.md`) is never overwritten from the pipeline's copies: if yours differs, ask on the board.

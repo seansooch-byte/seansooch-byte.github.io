@@ -10,11 +10,14 @@
 <meta property="og:description" content="How a cell copies itself, phase by phase, and which chemotherapy drugs strike at which phase.">
 <meta property="og:url" content="https://seansooch.dev/lab/cell-cycle-chemotherapy/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="model.js?v=2" defer></script>
-<script type="module" src="app.js?v=2"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=d879f4bfbb">
+<script src="model.js?v=7ed0cf6513" defer></script>
+<script type="module" src="app.js?v=777b6aa646"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -33,7 +36,7 @@
 <main id="main" data-slug="cell-cycle-chemotherapy">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#defence">Unit 6: Inflammation, infection, immunity and cancer</a> / Lesson 21</p>
-    <h1>The cell cycle <span>and chemotherapy</span>.</h1>
+    <h1>The cell cycle and chemotherapy.</h1>
     <p class="lede">Every new cell in your body comes from an old one splitting in two. Follow one cell round the loop it takes to copy itself, see how cancer breaks that loop, then watch five kinds of chemotherapy strike, each at its own point.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -52,37 +55,37 @@
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">A cell makes two</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Your body is built from <dfn data-part="cell">cells</dfn>, tiny living units. To grow, heal and replace worn-out parts, a cell <dfn data-part="cell">divides</dfn>: it splits into two new cells, each a full copy of the first. Skin, blood and gut lining are renewed this way every day.</p>
+      <p class="caption">Your body is built from <dfn data-part="cell" data-def="The tiny living units the body is built from.">cells</dfn>, tiny living units. To grow, heal and replace worn-out parts, a cell <dfn data-part="cell" data-def="Splits into two new cells, each a full copy of the first.">divides</dfn>: it splits into two new cells, each a full copy of the first. Skin, blood and gut lining are renewed this way every day.</p>
     </article>
     <article data-step="2" data-step-title="The instructions inside" data-kind="dna" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">The instructions inside</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Inside a cell sits the <dfn data-part="nucleus">nucleus</dfn>, its control room. It holds <dfn data-part="dna">DNA</dfn>, the long coded instructions for building and running the cell, wound into bundles called <dfn data-part="chromosome">chromosomes</dfn>. Before a cell divides, it must copy every chromosome, so each new cell gets a full set.</p>
+      <p class="caption">Inside a cell sits the <dfn data-part="nucleus" data-def="The cell’s control room, which holds its DNA.">nucleus</dfn>, its control room. It holds <dfn data-part="dna" data-def="The long coded instructions for building and running the cell.">DNA</dfn>, the long coded instructions for building and running the cell, wound into bundles called <dfn data-part="chromosome" data-def="The bundles that DNA is wound into.">chromosomes</dfn>. Before a cell divides, it must copy every chromosome, so each new cell gets a full set.</p>
     </article>
     <article data-step="3" data-step-title="A loop of stages" data-kind="cycle" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">A loop of stages</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The <dfn data-part="traveller">cell cycle</dfn> is the loop a cell goes round to divide. It has four <dfn>phases</dfn>, or stages, always in the same order: grow, copy the DNA, check, then split. One trip round makes two cells, and each can start again.</p>
+      <p class="caption">The <dfn data-part="traveller">cell cycle</dfn> is the loop a cell goes round to divide. It has four <dfn data-def="The four stages of the cell cycle, always in the same order.">phases</dfn>, or stages, always in the same order: grow, copy the DNA, check, then split. One trip round makes two cells, and each can start again.</p>
     </article>
     <article data-step="4" data-step-title="G1: grow and get ready" data-kind="g1" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">G1: grow and get ready</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The first phase is <dfn data-part="phase-G1">G1</dfn> (first gap): the new cell grows, makes what it needs and checks its surroundings. At the end of G1 sits a <dfn data-part="gate">checkpoint</dfn>, a gate where the cell decides whether to go on and divide.</p>
+      <p class="caption">The first phase is <dfn data-part="phase-G1" data-def="The first phase, first gap: the new cell grows and checks its surroundings.">G1</dfn> (first gap): the new cell grows, makes what it needs and checks its surroundings. At the end of G1 sits a <dfn data-part="gate" data-def="A gate where the cell decides whether to go on and divide.">checkpoint</dfn>, a gate where the cell decides whether to go on and divide.</p>
     </article>
     <article data-step="5" data-step-title="The engines that open the gate" data-kind="cdk" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">The engines that open the gate</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The gate is opened by <dfn data-part="engine">CDKs</dfn> (cyclin-dependent kinases), <dfn>enzymes</dfn> switched on by partner proteins called <dfn data-part="engine">cyclins</dfn>. With cyclin D, <dfn data-part="engine">CDK4 and CDK6</dfn> switch off a brake protein, <dfn data-part="brake">Rb</dfn>, that holds the cell in G1, so it can go on to S phase.</p>
+      <p class="caption">The gate is opened by <dfn data-part="engine" data-def="Cyclin-dependent kinases, the enzymes that open the gates of the cell cycle.">CDKs</dfn> (cyclin-dependent kinases), <dfn data-def="Proteins that speed up chemical changes in the cell.">enzymes</dfn> switched on by partner proteins called <dfn data-part="engine" data-def="Partner proteins that switch CDKs on.">cyclins</dfn>. With cyclin D, <dfn data-part="engine" data-def="The two CDKs that, with cyclin D, let the cell leave G1.">CDK4 and CDK6</dfn> switch off a brake protein, <dfn data-part="brake" data-def="A brake protein that holds the cell in G1 until CDK4 and CDK6 switch it off.">Rb</dfn>, that holds the cell in G1, so it can go on to S phase.</p>
     </article>
     <article data-step="6" data-step-title="S phase: copying the DNA" data-kind="s" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">S phase: copying the DNA</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">In <dfn data-part="fork">S phase</dfn> (synthesis, meaning making), the cell copies all of its DNA. The two strands unzip, and the cell adds matching DNA <dfn data-part="blocks">building blocks</dfn>, one by one, along each strand, so every chromosome ends up as two joined copies: twice the DNA, the same number of chromosomes.</p>
+      <p class="caption">In <dfn data-part="fork">S phase</dfn> (synthesis, meaning making), the cell copies all of its DNA. The two strands unzip, and the cell adds matching DNA <dfn data-part="blocks" data-def="The small pieces that are added one by one to copy a strand of DNA.">building blocks</dfn>, one by one, along each strand, so every chromosome ends up as two joined copies: twice the DNA, the same number of chromosomes.</p>
     </article>
     <article data-step="7" data-step-title="Untwisting as it copies" data-kind="untwist" hidden>
       <p class="eyebrow">Build the idea</p>
@@ -94,31 +97,31 @@
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">G2: a final check</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">In <dfn data-part="phase-G2">G2</dfn> (second gap), the cell grows a little more and <dfn data-part="check">checks</dfn> the copied DNA for damage. If it finds breaks it cannot fix, a healthy cell stops here, or destroys itself rather than pass on faulty instructions.</p>
+      <p class="caption">In <dfn data-part="phase-G2" data-def="The second gap: the cell grows a little more before it splits.">G2</dfn> (second gap), the cell grows a little more and <dfn data-part="check" data-def="The looks for damage in the copied DNA before the cell is allowed to split.">checks</dfn> the copied DNA for damage. If it finds breaks it cannot fix, a healthy cell stops here, or destroys itself rather than pass on faulty instructions.</p>
     </article>
     <article data-step="9" data-step-title="M phase: pulling the copies apart" data-kind="m" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">M phase: pulling the copies apart</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn>M phase</dfn> is the split, in two parts. First <dfn data-part="chromosome">mitosis</dfn>: the doubled chromosomes line up, and a <dfn data-part="spindle">spindle</dfn> of thin protein ropes, <dfn data-part="spindle">microtubules</dfn>, grabs them, and its ropes shorten to pull one copy to each end while the two ends move apart. Then <dfn>cytokinesis</dfn>: the cell pinches in two.</p>
+      <p class="caption"><dfn>M phase</dfn> is the split, in two parts. First <dfn data-part="chromosome" data-def="The step in which the doubled chromosomes are pulled apart, one copy to each end.">mitosis</dfn>: the doubled chromosomes line up, and a <dfn data-part="spindle" data-def="The set of thin ropes that grabs the chromosomes and pulls the copies apart.">spindle</dfn> of thin protein ropes, <dfn data-part="spindle" data-def="The thin protein ropes the spindle is made of.">microtubules</dfn>, grabs them, and its ropes shorten to pull one copy to each end while the two ends move apart. Then <dfn data-def="The pinching in two of the cell, after its chromosomes have parted.">cytokinesis</dfn>: the cell pinches in two.</p>
     </article>
     <article data-step="10" data-step-title="Most cells are resting" data-kind="g0" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Most cells are resting</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Most cells in your body are not dividing. They have stepped out of the loop into <dfn data-part="g0">G0</dfn>, a resting state, and simply do their jobs. Some can step back in when needed, for example to heal a wound.</p>
+      <p class="caption">Most cells in your body are not dividing. They have stepped out of the loop into <dfn data-part="g0" data-def="A resting state outside the cycle, where a cell does its job and does not divide.">G0</dfn>, a resting state, and simply do their jobs. Some can step back in when needed, for example to heal a wound.</p>
     </article>
     <article data-step="11" data-step-title="The whole loop: the key measures" data-kind="whole" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">The whole loop: the key measures</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Put together: cells grow, copy, check and split, or rest. Some healthy tissues divide all the time, like the <dfn data-part="marrow">bone marrow</dfn>, the soft centre of bones that makes blood cells, including the white blood cells of <a href="/lab/immune-response/">Lesson 20</a>. Key measures: how big a tumour grows, and how many new blood cells are made.</p>
+      <p class="caption">Put together: cells grow, copy, check and split, or rest. Some healthy tissues divide all the time, like the <dfn data-part="marrow" data-def="The soft centre of bones, where blood cells are made by constant division.">bone marrow</dfn>, the soft centre of bones that makes blood cells, including the white blood cells of <a href="/lab/immune-response/">Lesson 20</a>. Key measures: how big a tumour grows, and how many new blood cells are made.</p>
     </article>
     <article data-step="12" data-step-title="Cancer: the brakes fail" data-kind="cancer" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Cancer: the brakes fail</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="cells">Cancer</dfn> is cells dividing out of control. Changes in the DNA jam the engines on or break the brakes at the checkpoint, so fewer cells rest and a <dfn>tumour</dfn>, a growing lump of extra cells, builds up. <dfn>Chemotherapy</dfn> means drugs that kill dividing cells or stop them dividing.</p>
+      <p class="caption"><dfn data-part="cells" data-def="A disease in which cells divide out of control.">Cancer</dfn> is cells dividing out of control. Changes in the DNA jam the engines on or break the brakes at the checkpoint, so fewer cells rest and a <dfn data-def="A growing lump of extra cells.">tumour</dfn>, a growing lump of extra cells, builds up. <dfn>Chemotherapy</dfn> means drugs that kill dividing cells or stop them dividing.</p>
     </article>
     <article data-step="13" data-step-title="Antimetabolites: fake building blocks in S phase" data-kind="antimetabolite" hidden>
       <p class="eyebrow">What changes it</p>
@@ -130,7 +133,7 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Vinca alkaloids and taxanes: the spindle jammed in M phase</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Both jam the spindle. <dfn data-part="drug">Vinca alkaloids</dfn>, such as vincristine, stop its microtubule ropes from growing; <dfn data-part="drug">taxanes</dfn>, such as paclitaxel, freeze them so they cannot shrink and pull. Either way the chromosomes are not pulled apart: cells get stuck in mitosis and die.</p>
+      <p class="caption">Both jam the spindle. <dfn data-part="drug" data-def="Drugs, such as vincristine, that stop the spindle’s ropes from growing.">Vinca alkaloids</dfn>, such as vincristine, stop its microtubule ropes from growing; <dfn data-part="drug" data-def="Drugs, such as paclitaxel, that freeze the spindle’s ropes so they cannot shrink and pull.">taxanes</dfn>, such as paclitaxel, freeze them so they cannot shrink and pull. Either way the chromosomes are not pulled apart: cells get stuck in mitosis and die.</p>
     </article>
     <article data-step="15" data-step-title="Alkylating agents: DNA damaged, in any phase" data-kind="alkylating" hidden>
       <p class="eyebrow">What changes it</p>
@@ -148,13 +151,13 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">CDK4/6 inhibitors: the G1 gate held shut</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="drug">CDK4/6 inhibitors</dfn>, such as palbociclib, are <dfn>targeted drugs</dfn>, aimed at two engines rather than all dividing cells. They block CDK4 and CDK6, so the brake stays on and the G1 gate stays shut: cancer cells that rely on them mostly wait in G1, so the tumour grows more slowly; some may stop for good or die.</p>
+      <p class="caption"><dfn data-part="drug" data-def="Drugs, such as palbociclib, that block the two engines which let a cell leave G1.">CDK4/6 inhibitors</dfn>, such as palbociclib, are <dfn data-def="Drugs aimed at one part of the machinery, so they do not hit all dividing cells alike.">targeted drugs</dfn>, aimed at two engines rather than all dividing cells. They block CDK4 and CDK6, so the brake stays on and the G1 gate stays shut: cancer cells that rely on them mostly wait in G1, so the tumour grows more slowly; some may stop for good or die.</p>
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 17</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Pictures are illustrative, not measurements. Blood cells and the immune system are in <a href="/lab/immune-response/">Lesson 20</a>; how drug levels rise and fall is in <a href="/lab/pharmacokinetics/">Lesson 17</a>.</p>
   </section>

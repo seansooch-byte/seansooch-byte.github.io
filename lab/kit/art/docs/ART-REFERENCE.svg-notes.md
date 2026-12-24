@@ -2,7 +2,7 @@
 
 Companion to ART-DIRECTION.md. This is the starting drawing for `lab/kit/art/heart.js` `heartSection()`.
 Revision 2 applies the three critiques (decisions are in ART-DIRECTION.md, section 9). It was redrawn by
-hand in a 240 x 280 box and rendered with headless Chrome on the kit panel `#ecefe5`:
+hand in a 240 x 280 box and rendered with headless Chrome on the kit panel `#ffffff`:
 
 - full size: `/private/tmp/claude-501/-Users-seansooch--claude-spares-spare-RN8oe0/de937ab4-8b1b-4c49-b0b0-ae0335b77bbd/scratchpad/heart2/heart.png` (source `/private/tmp/claude-501/-Users-seansooch--claude-spares-spare-RN8oe0/de937ab4-8b1b-4c49-b0b0-ae0335b77bbd/scratchpad/heart2/heart.svg`)
 - phone frame (s 1.25 in a 480 x 420 picture, shown at 375 px, in-cavity labels, right label column,
@@ -91,7 +91,7 @@ name. The chamber parts use the short names `ra rv la lv`; the port emits them a
 `data-part` values (ART-DIRECTION.md section 4.0b), for example `data-part="lv ventricle"`.
 
 ```svg
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="411" height="480" style="background:#ecefe5">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" width="411" height="480" style="background:#ffffff">
 <defs>
   <linearGradient id="ax-epi" gradientUnits="userSpaceOnUse" x1="40" y1="70" x2="210" y2="270"><stop offset="0" stop-color="#efc6b4"/><stop offset=".5" stop-color="#d39684"/><stop offset="1" stop-color="#9c5a4a"/></linearGradient>
   <radialGradient id="ax-cut" gradientUnits="userSpaceOnUse" cx="130" cy="170" r="120"><stop offset=".5" stop-color="#dca796"/><stop offset="1" stop-color="#c98b79"/></radialGradient>

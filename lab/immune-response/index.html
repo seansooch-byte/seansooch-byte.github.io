@@ -10,11 +10,14 @@
 <meta property="og:description" content="How the body recognises an invader, from the first innate response to antibodies and memory, and how immune drugs steer it.">
 <meta property="og:url" content="https://seansooch.dev/lab/immune-response/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="model.js?v=2" defer></script>
-<script type="module" src="app.js?v=2"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=776a5d95ac">
+<script src="model.js?v=f6c0af7b80" defer></script>
+<script type="module" src="app.js?v=18fb5cc988"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -33,7 +36,7 @@
 <main id="main" data-slug="immune-response">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#defence">Unit 6: Inflammation, infection, immunity and cancer</a> / Lesson 20</p>
-    <h1>The immune <span>response</span>.</h1>
+    <h1>The immune response.</h1>
     <p class="lede">A germ slips in through a cut. Watch the body find it, raise the alarm, recognise it by its name tags, build an army made for that one invader and remember it for next time. Then watch four kinds of medicine steer the response up or down.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -52,79 +55,79 @@
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">An invader gets in</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Your <dfn>immune system</dfn> is the body’s defence force. It wakes when a <dfn data-part="germ">germ</dfn> (or <dfn data-part="germ">pathogen</dfn>: a bacterium, virus or other tiny invader that causes disease) slips past the skin, say through a cut, and multiplies. That is an <dfn>infection</dfn>.</p>
+      <p class="caption">Your <dfn>immune system</dfn> is the body’s defence force. It wakes when a <dfn data-part="germ" data-def="A tiny invader that can cause disease; also called a pathogen.">germ</dfn> (or <dfn data-part="germ" data-def="A bacterium, virus or other tiny invader that causes disease.">pathogen</dfn>: a bacterium, virus or other tiny invader that causes disease) slips past the skin, say through a cut, and multiplies. That is an <dfn data-def="Germs that have got past the skin and are multiplying in the body.">infection</dfn>.</p>
     </article>
     <article data-step="2" data-step-title="First responders eat the germs" data-kind="eat" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">First responders eat the germs</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="macrophage neutrophil">White blood cells</dfn> are the body’s roaming defence cells, made in the bone marrow. <dfn data-part="macrophage">Macrophages</dfn>, already in the tissue, and <dfn data-part="neutrophil">neutrophils</dfn>, rushing in from the blood within hours, are eating cells: they swallow germs and break them down. This fast first defence, ready-made and aimed at features many germs share, is the <dfn>innate response</dfn>.</p>
+      <p class="caption"><dfn data-part="macrophage neutrophil">White blood cells</dfn> are the body’s roaming defence cells, made in the bone marrow. <dfn data-part="macrophage" data-def="Eating cells that live in the tissue and swallow germs there.">Macrophages</dfn>, already in the tissue, and <dfn data-part="neutrophil" data-def="Eating cells that rush in from the blood within hours.">neutrophils</dfn>, rushing in from the blood within hours, are eating cells: they swallow germs and break them down. This fast first defence, ready-made and aimed at features many germs share, is the <dfn data-def="The fast, ready-made first defence, aimed at features many germs share.">innate response</dfn>.</p>
     </article>
     <article data-step="3" data-step-title="Alarm signals bring inflammation" data-kind="alarm" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Alarm signals bring inflammation</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Macrophages that meet germs send out <dfn data-part="signal">alarm signals</dfn>, small chemical messengers called cytokines. A loud one is <dfn data-part="signal">TNF</dfn> (tumour necrosis factor). Nearby blood vessels widen and leak, letting fluid and more eating cells out. The redness, heat and swelling are <dfn data-part="vessel">inflammation</dfn> (<a href="/lab/arachidonic-acid-nsaids/">Lesson 18</a>).</p>
+      <p class="caption">Macrophages that meet germs send out <dfn data-part="signal" data-def="Small chemical messengers, called cytokines, that call help to an infection.">alarm signals</dfn>, small chemical messengers called cytokines. A loud one is <dfn data-part="signal" data-def="Tumour necrosis factor, one of the loudest alarm signals.">TNF</dfn> (tumour necrosis factor). Nearby blood vessels widen and leak, letting fluid and more eating cells out. The redness, heat and swelling are <dfn data-part="vessel" data-def="The redness, heat and swelling that alarm signals bring.">inflammation</dfn> (<a href="/lab/arachidonic-acid-nsaids/">Lesson 18</a>).</p>
     </article>
     <article data-step="4" data-step-title="Name tags: how a germ is recognised" data-kind="tag" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Name tags: how a germ is recognised</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Every germ carries shapes of its own, called <dfn data-part="tag">antigens</dfn>: name tags that mark it as foreign. <dfn data-part="dendritic">Dendritic cells</dfn>, star-shaped eating cells, swallow germs and carry pieces of their tags to a <dfn data-part="node">lymph node</dfn>, a bean-shaped meeting place where the body’s specialist defenders wait.</p>
+      <p class="caption">Every germ carries shapes of its own, called <dfn data-part="tag">antigens</dfn>: name tags that mark it as foreign. <dfn data-part="dendritic" data-def="Star-shaped eating cells that carry pieces of a germ to a lymph node.">Dendritic cells</dfn>, star-shaped eating cells, swallow germs and carry pieces of their tags to a <dfn data-part="node" data-def="A bean-shaped meeting place where the body’s specialist defenders wait.">lymph node</dfn>, a bean-shaped meeting place where the body’s specialist defenders wait.</p>
     </article>
     <article data-step="5" data-step-title="A T cell’s on switch" data-kind="switch" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">A T cell’s on switch</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">In the node wait <dfn data-part="tcell">T cells</dfn>, white blood cells that each fit just one tag. When a <dfn data-part="tcell">helper T cell</dfn> finds its tag on a dendritic cell, a switch inside flips: <dfn data-part="switch">calcineurin</dfn>, an <dfn>enzyme</dfn> (a tiny machine that does one job). It turns on the gene for <dfn data-part="il2">IL-2</dfn>, the cell’s grow signal.</p>
+      <p class="caption">In the node wait <dfn data-part="tcell" data-def="White blood cells that each fit just one tag.">T cells</dfn>, white blood cells that each fit just one tag. When a <dfn data-part="tcell" data-def="The specialist that recognises one tag and then calls and directs the other defenders.">helper T cell</dfn> finds its tag on a dendritic cell, a switch inside flips: <dfn data-part="switch" data-def="The enzyme inside a T cell that flips its switch once it has found its tag.">calcineurin</dfn>, an <dfn data-def="A tiny protein machine that does one job.">enzyme</dfn> (a tiny machine that does one job). It turns on the gene for <dfn data-part="il2" data-def="The grow signal a switched-on T cell makes, which tells T cells to multiply.">IL-2</dfn>, the cell’s grow signal.</p>
     </article>
     <article data-step="6" data-step-title="One matching cell becomes an army" data-kind="clone" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">One matching cell becomes an army</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Spurred by IL-2, the switched-on T cell copies itself again and again into a <dfn data-part="clone">clone</dfn>: a crowd of identical cells that all fit the same tag. This made-to-measure, slower second defence is the <dfn>adaptive response</dfn>. It takes days to build.</p>
+      <p class="caption">Spurred by IL-2, the switched-on T cell copies itself again and again into a <dfn data-part="clone" data-def="A crowd of identical cells copied from one, all fitting the same tag.">clone</dfn>: a crowd of identical cells that all fit the same tag. This made-to-measure, slower second defence is the <dfn data-def="The slower second defence, made to measure for one germ.">adaptive response</dfn>. It takes days to build.</p>
     </article>
     <article data-step="7" data-step-title="B cells make antibodies" data-kind="bcell" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">B cells make antibodies</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="bcell">B cells</dfn> also fit just one tag. Helped by a matching helper T cell, a B cell multiplies, and its copies become <dfn data-part="plasma">plasma cells</dfn>, factories that pour out <dfn data-part="antibody">antibodies</dfn>: Y-shaped grabbers whose two tips grip that one tag.</p>
+      <p class="caption"><dfn data-part="bcell" data-def="Specialists that each fit one tag and can become antibody factories.">B cells</dfn> also fit just one tag. Helped by a matching helper T cell, a B cell multiplies, and its copies become <dfn data-part="plasma" data-def="B cells turned into factories that pour out antibodies.">plasma cells</dfn>, factories that pour out <dfn data-part="antibody" data-def="Y-shaped proteins whose two tips grip one tag.">antibodies</dfn>: Y-shaped grabbers whose two tips grip that one tag.</p>
     </article>
     <article data-step="8" data-step-title="Antibodies and killer T cells clear the germs" data-kind="attack" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Antibodies and killer T cells clear the germs</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="antibody">Antibodies</dfn> coat germs, clump them together and mark them for the eating cells. <dfn data-part="killer">Killer T cells</dfn> find body cells that a virus has taken over and kill them, so fewer new viruses are made. Together with the innate defences, they control the infection and often clear it.</p>
+      <p class="caption"><dfn data-part="antibody">Antibodies</dfn> coat germs, clump them together and mark them for the eating cells. <dfn data-part="killer" data-def="T cells that find and kill body cells a virus has taken over.">Killer T cells</dfn> find body cells that a virus has taken over and kill them, so fewer new viruses are made. Together with the innate defences, they control the infection and often clear it.</p>
     </article>
     <article data-step="9" data-step-title="The response over time" data-kind="curve" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">The response over time</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Put it on a timeline. <dfn data-part="germs">Germs</dfn> climb at first while the innate response slows them and the alarm rings. The adaptive response takes days to build; as antibodies and killer T cells build, the germs usually fall. Then the alarm quietens and most of the new cells die off.</p>
+      <p class="caption">Put it on a timeline. <dfn data-part="germs" data-def="What the chart counts: they climb first, then fall as antibodies and killer T cells arrive.">Germs</dfn> climb at first while the innate response slows them and the alarm rings. The adaptive response takes days to build; as antibodies and killer T cells build, the germs usually fall. Then the alarm quietens and most of the new cells die off.</p>
     </article>
     <article data-step="10" data-step-title="Memory: faster the second time" data-kind="memory" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Memory: faster the second time</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A few of the new T and B cells stay on for years as <dfn data-part="memory">memory cells</dfn>. If the same germ returns, they wake fast: antibodies and killer T cells build sooner and stronger, so the infection usually stays smaller and the illness milder. This is <dfn>immunity</dfn>.</p>
+      <p class="caption">A few of the new T and B cells stay on for years as <dfn data-part="memory" data-def="T and B cells that stay on for years, ready for the same germ.">memory cells</dfn>. If the same germ returns, they wake fast: antibodies and killer T cells build sooner and stronger, so the infection usually stays smaller and the illness milder. This is <dfn data-def="Protection that lasts: memory cells answer the same germ faster and harder next time.">immunity</dfn>.</p>
     </article>
     <article data-step="11" data-step-title="The whole response: the key measures" data-kind="whole" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">The whole response: the key measures</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Germ in; eating cells and alarm signals first; tags to the node; T cells switch on and multiply; B cells make antibodies; memory stays. Key measures: how far the germs climb, and how many antibodies are made. <dfn data-part="drugpoint">Immune drugs</dfn> steer the response at four points.</p>
+      <p class="caption">Germ in; eating cells and alarm signals first; tags to the node; T cells switch on and multiply; B cells make antibodies; memory stays. Key measures: how far the germs climb, and how many antibodies are made. <dfn data-part="drugpoint" data-def="Medicines that turn the response up or down, at four points in this lesson.">Immune drugs</dfn> steer the response at four points.</p>
     </article>
     <article data-step="12" data-step-title="Vaccines: memory made ahead of time" data-kind="vaccine" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Vaccines: memory made ahead of time</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A <dfn data-part="drug">vaccine</dfn> shows the body a germ’s tags, a killed or weakened copy of the germ, or the instructions to make one of its tags, without the illness. Memory cells form ahead of time, so when the real germ arrives, the response starts early, so the germ usually climbs less and illness is milder or avoided.</p>
+      <p class="caption">A <dfn data-part="drug" data-def="A germ’s tags shown to the body without the illness, so that memory forms.">vaccine</dfn> shows the body a germ’s tags, a killed or weakened copy of the germ, or the instructions to make one of its tags, without the illness. Memory cells form ahead of time, so when the real germ arrives, the response starts early, so the germ usually climbs less and illness is milder or avoided.</p>
     </article>
     <article data-step="13" data-step-title="Calcineurin inhibitors: the T cell switch blocked" data-kind="cni" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Calcineurin inhibitors: the T cell switch blocked</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="drug">Calcineurin inhibitors</dfn>, such as tacrolimus and ciclosporin, block the T cell’s on switch. Much less IL-2 is made, so far fewer T cells multiply and B cells get less help. This helps stop the body attacking, or rejecting, a <dfn>transplant</dfn>, a donated organ, but germs spread more easily.</p>
+      <p class="caption"><dfn data-part="drug">Calcineurin inhibitors</dfn>, such as tacrolimus and ciclosporin, block the T cell’s on switch. Much less IL-2 is made, so far fewer T cells multiply and B cells get less help. This helps stop the body attacking, or rejecting, a <dfn data-def="A donated organ, which the immune system tries to attack unless it is held back.">transplant</dfn>, a donated organ, but germs spread more easily.</p>
     </article>
     <article data-step="14" data-step-title="Anti-TNF biologics: the loudest alarm mopped up" data-kind="antitnf" hidden>
       <p class="eyebrow">What changes it</p>
@@ -140,9 +143,9 @@
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 15</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Pictures are illustrative, not measurements. White blood cells meet bacteria in <a href="/lab/bacterial-cell-antibiotics/">Lesson 19</a>.</p>
   </section>

@@ -172,7 +172,7 @@ function statePicture(m, { ghost = true } = {}) {
     b += text(BX, yb - 10, 'time to reach the far end', 'xs muted', 'start') + text(BX + BW, yb - 10, 'dashed: healthy', 'xs muted', 'end');
     b += ghostG(artGhost(rrect(BX, yb, healthy.arrival * k, 16, 3)));
     b += text(BX, yb + 56, 'blocked: the impulse never arrives', 'sm b red', 'start');
-    b += text(BX, yb + 84, 'far end: No peak, it stays at rest', 'sm b red', 'start');
+    b += text(BX, yb + 84, 'far end: no peak, it stays at rest', 'sm b red', 'start');
   }
   return b;
 }

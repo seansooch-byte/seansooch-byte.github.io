@@ -1,7 +1,7 @@
 [
   {
     "slug": "pressure-volume-loop",
-    "title": "Pressure\u2013Volume Loop",
+    "title": "Pressure-Volume Loop",
     "date": "2026-10-07",
     "description": "Change preload, afterload, contractility and heart rate, and watch a live left-ventricle model redraw its PV loop and Wiggers diagram beat by beat.",
     "category": "medicine",
@@ -25,6 +25,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "14 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -54,12 +63,21 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "Pictures redrawn as anatomy from the shared art library: the kidney in section with a lens on one lobe, the filter close up, a row of tubule cells with their carriers and pumps, and one nephron that lights the segment each diuretic acts on. Captions, quiz, model and clinical values unchanged.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
   {
     "slug": "frank-starling-cardiac-output",
-    "title": "Frank\u2013Starling and Cardiac Output",
+    "title": "Frank-Starling and Cardiac Output",
     "date": "2026-10-09",
     "description": "Why a fuller heart pumps harder, and how filling, heart rate and contraction strength add up to cardiac output.",
     "category": "medicine",
@@ -83,6 +101,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "Pictures redrawn as anatomy from the shared art library: one beating left heart with its preload, afterload and contractility marked where they act, the filaments inside a fibre, and the two curves drawn against it. Captions, quiz, model and clinical values unchanged but for the hyphen in Frank-Starling.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -112,12 +139,21 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "The heart in steps 1, 4, 7 and 9 is now the shared art library's, the same one as in every other lesson. Captions, quiz, model and clinical values unchanged.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
   {
     "slug": "renin-angiotensin-aldosterone",
-    "title": "The Renin\u2013Angiotensin\u2013Aldosterone System",
+    "title": "The Renin-Angiotensin-Aldosterone System",
     "date": "2026-10-15",
     "description": "The hormone chain the kidney uses to raise blood pressure and hold on to salt, and the drugs that cut it at each link.",
     "category": "medicine",
@@ -141,6 +177,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "Pictures redrawn as anatomy from the shared art library: the kidney's sensing cells, the liver, lung capillaries and their enzyme, the vessel wall and its receptor, and the tubule cell aldosterone acts on. Captions, quiz, model and clinical values unchanged.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -170,6 +215,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "The hearts, the lungs, and the kidney with its adrenal gland are now the shared art library's, the same ones as in every other lesson. Captions, quiz, model and clinical values unchanged.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -199,6 +253,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "Steps 1 and 13 redrawn on the shared art library: the signal now crosses a real heart from the front, and then the four chambers cut open with the nodes and the fast wiring in place. Captions, quiz, model and clinical values unchanged.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -228,6 +291,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "18 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -257,6 +329,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "15 terms gained a written definition for the summary, where the sentence around the term did not define it on its own. Units are written mmHg throughout.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -286,12 +367,21 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "11 terms gained a written definition for the summary, where the sentence around the term did not define it on its own. Units are written mmHg throughout.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
   {
     "slug": "acid-base",
-    "title": "Acid\u2013Base Balance",
+    "title": "Acid-Base Balance",
     "date": "2026-10-22",
     "description": "The bicarbonate buffer, the lungs and the kidneys working together to hold blood pH steady, and the four ways it goes wrong.",
     "category": "medicine",
@@ -315,6 +405,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "21 terms gained a written definition for the summary, where the sentence around the term did not define it on its own. Its pictures use the edition's colors, and two words that crossed in step 4 no longer do.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -344,6 +443,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "26 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -373,6 +481,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "Pictures redrawn as anatomy from the shared art library: villi, the pancreas and an islet of mixed cells, liver cells round a blood channel, the insulin receptor and GLUT4 in a membrane, the tubule cells SGLT2 inhibitors act on, and the organs in place in the body. Quiz and reference numbers unchanged. A DPP-4 inhibitor now lowers fasting blood sugar a little, where the lesson had said about the same; its caption, its model and a new source say why.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -402,6 +519,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "The heart in step 9 and beside the heartbeat is now the shared art library's, the same one as in every other lesson. Captions, quiz, model and clinical values unchanged.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -431,6 +557,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "Pictures redrawn as anatomy from the shared art library: the adrenals on their kidneys, one gland and one cortex cell cut open, inflamed skin in section, and the hypothalamus and pituitary in the middle of the head at the top of the feedback loop. Captions, quiz, model and clinical values unchanged.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -460,6 +595,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "26 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -489,6 +633,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "18 terms gained a written definition for the summary, where the sentence around the term did not define it on its own. Its pictures use the edition's colors, and labels that were cut have room.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -518,6 +671,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "23 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -547,6 +709,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "25 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -576,6 +747,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "28 terms gained a written definition for the summary, where the sentence around the term did not define it on its own. Its pictures use the edition's colors.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -605,6 +785,15 @@
           "tool": "OpenAI Codex",
           "model": "gpt-5.6-sol"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "28 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -621,7 +810,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-sol"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "Rebuilt on the kit: the same 16 steps at the same addresses, redrawn on the head, the pituitary, the kidney's last tubes and one duct wall; shorter captions; a prediction before each of the six changes; every quiz answer explained; Explore and the Clinical values tab on the kit's own parts. The reference numbers are the ones the lesson already cited.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "calcium-pth-vitamin-d",
@@ -636,13 +836,24 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-sol"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "Rebuilt on the kit: 15 steps, up from 12, on the glands, bone, kidney and gut joined by one stretch of blood; new steps on free calcium, on PTH at the kidney and on reading three results together; every quiz answer explained; answers saved on the older page carried over. New cited values: the vitamin D bands and low phosphate. A note says where another source puts the line for vitamin D deficiency.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "spirometry-lung-volumes",
     "title": "Spirometry and Lung Volumes",
     "date": "2026-11-14",
-    "description": "Blow out a model breath and watch the spirogram, flow\u2013volume loop and lung-volume bars redraw in asthma, emphysema, fibrosis and after a bronchodilator.",
+    "description": "Blow out a model breath and watch the spirogram, flow-volume loop and lung-volume bars redraw in asthma, emphysema, fibrosis and after a bronchodilator.",
     "category": "medicine",
     "builder": {
       "tool": "OpenAI Codex",
@@ -664,6 +875,15 @@
           "tool": "Claude Code",
           "model": "claude-opus-5-5"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "14 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
@@ -693,12 +913,21 @@
           "tool": "Claude Code",
           "model": "claude-opus-5-5"
         }
+      },
+      {
+        "date": "2026-12-22",
+        "what": "22 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
       }
     ]
   },
   {
     "slug": "na-k-pump-digoxin",
-    "title": "The Na\u207a/K\u207a Pump (digoxin)",
+    "title": "The Na⁺/K⁺ Pump (digoxin)",
     "date": "2026-11-16",
     "description": "The pump that keeps sodium outside the cell and potassium inside, and how digoxin slows that pump so the heart cell holds more calcium and squeezes harder.",
     "category": "medicine",
@@ -709,7 +938,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-sol"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "15 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "resting-membrane-potential-potassium",
@@ -724,7 +964,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-sol"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "24 terms gained a written definition for the summary, where the sentence around the term did not define it on its own. Labels that were cut at the edge of a picture are whole.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "nerve-action-potential-local-anesthetics",
@@ -739,7 +990,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "The liver in step 16 is now the shared art library's, the same one as in every other lesson. Captions, quiz, model and clinical values unchanged.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "myelin-conduction-velocity",
@@ -754,7 +1016,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "18 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "ion-channels-channelopathies",
@@ -769,7 +1042,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "22 terms gained a written definition for the summary, where the sentence around the term did not define it on its own. In Explore freely each picture stands with the controls that change it.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "gpcrs-second-messengers",
@@ -784,11 +1068,22 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "16 terms gained a written definition for the summary, where the sentence around the term did not define it on its own. A label that was cut at the edge of a picture is whole.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "dose-response-curve",
-    "title": "Dose\u2013Response: Agonists, Antagonists and Partial Agonists",
+    "title": "Dose-Response: Agonists, Antagonists and Partial Agonists",
     "date": "2026-11-24",
     "description": "How occupying more of a receptor gives a larger effect, up to a ceiling, and how a full agonist, a partial agonist and an antagonist each move that curve.",
     "category": "medicine",
@@ -799,7 +1094,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "9 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "enzyme-kinetics-inhibitors",
@@ -814,7 +1120,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "10 terms gained a written definition for the summary, where the sentence around the term did not define it on its own. Labels that were cut at the edge of a picture are whole.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "oxidative-phosphorylation",
@@ -829,7 +1146,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "19 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "glycolysis-lactate-lactic-acidosis",
@@ -844,7 +1172,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "The liver in steps 8, 9 and 13 to 17 and on the reference tabs is now the shared art library's, the same one as in every other lesson. Captions, quiz, model and clinical values unchanged.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "cell-adaptation",
@@ -859,7 +1198,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "20 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "cell-injury-necrosis-apoptosis",
@@ -874,7 +1224,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "17 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "hypoxia-ischemic-cascade",
@@ -889,7 +1250,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "13 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "starling-forces-edema",
@@ -904,7 +1276,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "Rebuilt: 17 steps on one capillary, its tissue and the lymph vessel that drains it, with the four forces drawn to scale, the textbook balance and then the slight steady leak that measurement shows, lymph's limit, pitting, and five ways a tissue swells; every quiz answer explained; every medical statement checked against a source opened for this pass.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "cardiac-cycle-wiggers",
@@ -919,7 +1302,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "19 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "heart-sounds-murmurs",
@@ -934,7 +1328,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "17 terms gained a written definition for the summary, where the sentence around the term did not define it on its own.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "aortic-stenosis",
@@ -949,7 +1354,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "The heart pictures are now the left heart Lessons 43 to 46 share, with a narrowed, calcified aortic valve added to it, so all five lessons show one heart. Captions, quiz, model and clinical values unchanged.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "mitral-regurgitation",
@@ -964,7 +1380,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "Rebuilt: 15 steps on one shared, modelled left heart (lab/kit/leftbeat.js, lab/kit/valves.js), so the jet, the pressures, the volumes and the murmur are read off the same beat; new steps on the pressure gradient, the v wave, the regurgitant fraction and ejection fraction; every quiz answer explained; medical statements checked against sources opened for this pass, except the ejection fraction ranges, which are carried over from the earlier version. The murmur lasts as long as the drawn jet and ends just past the second sound; the counted leak is the model's own (110 mL out, 40 back); a sudden leak lifts the lungs' pressure past the point where Lesson 44 floods them; Explore freely gained the strength of the squeeze and the tightness of the veins; and between early filling and the atrium's squeeze the valve drifts half closed, where it used to be drawn shut.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "mitral-stenosis",
@@ -979,7 +1406,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "Rebuilt: 16 steps on the left heart shared with Lessons 43 and 45, so the opening of the valve, the gradient, the snap and the rumble are read off the same beat; new steps on filling in two waves, the fused leaflets seen face on, valve area, clots, atrial fibrillation and the right heart; every quiz answer explained; every medical statement checked against a source opened for this pass. The tab also gives the severe grade of the mean gradient, from the British Society of Echocardiography. The rumble now starts after the snap. Fluid in the lungs is drawn only past the pressures a source gives for it: from about 20 mmHg in the lung's walls and above 25 in the air sacs.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "aortic-regurgitation",
@@ -994,7 +1432,18 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "Rebuilt: 15 steps on the left heart shared with Lessons 43 and 44, so the jet, the pulse pressure, the filling and the murmur are read off the same beat; new steps on the three cusps, the pulse pressure, the blood supply of the heart's own muscle, and how a sudden leak differs from a slow one; every quiz answer explained; every medical statement checked against a source opened for this pass. The murmur now starts at the second sound, at its loudest, and fades. The counted leak is the model's own (120 mL out, 50 back), and a sudden leak lifts the lungs' pressure past the point where Lesson 44 floods them.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   },
   {
     "slug": "coronary-flow-oxygen-demand",
@@ -1009,6 +1458,69 @@
     "reviewer": {
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
-    }
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "Rebuilt: 18 steps on the heart's own arteries, a block of the ventricle's wall that pinches its branches shut as it squeezes, pressure and flow through one beat, what sets the need for oxygen, and one balance of need against delivery that every medicine then tips; a rate during effort is no longer labelled as a resting rate; every quiz answer explained; medical statements checked against sources opened for this pass, except three supporting lines not yet traced to one.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
+  },
+  {
+    "slug": "atherosclerosis-plaque-rupture",
+    "title": "Atherosclerosis and Plaque Rupture",
+    "date": "2026-12-22",
+    "description": "How a plaque grows inside an artery wall, what tears its cap, and how that tear becomes a clot that narrows or blocks the lumen.",
+    "category": "medicine",
+    "builder": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    },
+    "revisions": [
+      {
+        "date": "2026-12-22",
+        "what": "Rebuilt on this edition's kit: the same 13 steps, saved answers and address, now with drawings of the artery cut across, along and close to its wall; one plaque model behind every picture; captions, checks and quiz answers rewritten and checked against sources opened for this pass; a Clinical values tab for each state; and a cited cap thickness.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
+  },
+  {
+    "slug": "acs-troponin",
+    "title": "Acute Coronary Syndromes and Troponin",
+    "date": "2026-12-23",
+    "description": "How a coronary clot shows up as unstable angina or as an infarction with or without ST elevation, and why troponin rises only after muscle has died.",
+    "category": "medicine",
+    "builder": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    },
+    "revisions": [
+      {
+        "date": "2026-12-23",
+        "what": "Rebuilt on this edition's kit: the same 13 steps, question ids and address, now with one clot followed from the torn plaque into the heart's wall, drawn cell by cell, and read on the ECG and in the blood; one model behind every picture and Explore, in which the wall runs short of blood from the inside out and the ST segment rises only when the outermost layer does; unstable angina as a shortage that comes and passes; four causes that injure one heart, the only place troponin leaves from; captions, checks and quiz answers rewritten; every published value and quotation kept, and new ones checked against sources opened for this pass.",
+        "builder": {
+          "tool": "Claude Code",
+          "model": "claude-opus-5-6"
+        },
+        "reviewer": null
+      }
+    ]
   }
 ]

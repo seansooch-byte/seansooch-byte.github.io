@@ -7,6 +7,7 @@
 //   hemoglobin(opts): the tetramer: two alpha and two beta globin subunits, each holding a heme with its
 //     iron; a seat per heme, empty or holding O2 or CO; T (tense) to R (relaxed) by r. An Art anchored at
 //     its centre, 80 x 80 native.
+//   rbcMark(x, y, opts): the lumen-scale cell (two ellipses) for vessels, capillaries and tubules.
 //   rbcColours(ox), rbcGeometry, hbGeometry(r), hbLod(s): the colours and geometry behind them, for
 //     lessons (keys, captions) and tests.
 //
@@ -98,6 +99,18 @@ export function rbcColours(ox = 1) {
   const k = clamp(ox, 0, 1);
   const rim = mix(P.rbc.deoxyRim, P.rbc.rim, k), centre = mix(P.rbc.deoxyCentre, P.rbc.base, k), line = mix(P.rbc.deoxyLine, P.rbc.line, k);
   return { rim, centre, line, torus: mix(rim, centre, 0.32), hi: mix(centre, WHITE, 0.5), lo: mix(rim, line, 0.5), cut: mix(rim, line, 0.4) };
+}
+
+/* rbcMark(x, y, { ox = 1, rx = 6, ry = 0.86 rx, angle = 0, opacity = 1, s = 1 }) -> string. The lumen-scale
+   red cell: a disc in its rim colour with a paler centre (two ellipses, lit a little toward the upper left),
+   cheap enough for dozens per frame in a vessel, capillary or tubule picture. rx along the flow, ry across
+   (ry below rx shows the disc turned toward edge on, or squeezed in a capillary); angle in degrees. No part
+   (the caller's group names it), no id; carries data-rbc. rbc() is the cell-scale primitive. */
+export function rbcMark(x, y, { ox = 1, rx = 6, ry = rx * 0.86, angle = 0, opacity = 1, s = 1 } = {}) {
+  const c = rbcColours(ox);
+  return `<g data-rbc="" transform="translate(${f(x)} ${f(y)})${angle ? ` rotate(${f(angle)})` : ''}"${opacity < 1 ? ` opacity="${f(opacity)}"` : ''}>`
+    + `<ellipse rx="${f(rx)}" ry="${f(ry)}" fill="${c.rim}" stroke="${c.line}" stroke-width="${f(SW.detail / s)}"/>`
+    + `<ellipse cx="${f(-rx * 0.06)}" cy="${f(-ry * 0.08)}" rx="${f(rx * 0.5)}" ry="${f(ry * 0.44)}" fill="${c.centre}"/></g>`;
 }
 
 // Hemoglobin packed in a cutaway's lower-right wedge (0 to 90 degrees): glyph centres, never on a radius.

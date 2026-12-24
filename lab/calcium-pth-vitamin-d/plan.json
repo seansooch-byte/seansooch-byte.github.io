@@ -1,120 +1,46 @@
 {
-  "minutes": 20,
+  "minutes": 22,
   "prerequisites": [
     "thyroid-axis",
     "nephron-diuretics"
   ],
-  "prerequisiteTitles": {
-    "thyroid-axis": "Lesson 14: The Thyroid Axis",
-    "nephron-diuretics": "Lesson 2: The Nephron and Diuretics"
-  },
   "objectives": [
-    "Tell total serum calcium apart from ionized calcium, state the cited reference ranges, and read the albumin correction exactly as quoted.",
-    "Describe how the parathyroid glands respond to blood calcium, and what PTH does at bone and at the kidney.",
-    "Explain the kidney activation step: PTH reaches the kidney, the kidney makes calcitriol, and calcitriol makes the gut absorb more calcium.",
-    "Describe calcitonin as OpenStax 17.5 describes it.",
-    "Predict the direction of calcium, PTH, calcitriol and phosphate in four parathyroid, vitamin D and kidney states, as far as the sources allow."
+    "Tell total calcium apart from ionized calcium, and say why a total is read beside the albumin.",
+    "Explain how the parathyroid glands sense calcium, and what PTH does at bone and at the kidney.",
+    "Trace the path from PTH to the gut: the kidney makes calcitriol, and calcitriol lets the gut absorb calcium.",
+    "Say what turns PTH down again, and what calcitonin adds.",
+    "Read calcium, PTH and phosphate together, and tell apart a gland that runs on, missing glands, too little vitamin D and failing kidneys."
   ],
   "checks": {
-    "blood": {
-      "prompt": "A routine blood test reports total calcium. Which part of it is the active form the body responds to?",
-      "choices": [
-        "The free, ionized calcium",
-        "The calcium bound to albumin",
-        "Both parts count equally"
-      ],
-      "answer": 0,
-      "why": "Ionized calcium is the biologically active form. The albumin-bound part is inactive, but it still counts in total calcium, so a total is read with albumin in mind."
-    },
-    "sense": {
-      "prompt": "Blood calcium has just dropped below normal. What do the parathyroid glands do?",
-      "choices": [
-        "Release more PTH",
-        "Release less PTH",
-        "Release calcium straight into the blood"
-      ],
-      "answer": 0,
-      "why": "The glands sense calcium directly. As calcium drops, they secrete more PTH, the hormone that brings calcium back up."
-    },
-    "bone": {
-      "prompt": "PTH reaches bone. Which way does calcium move?",
-      "choices": [
-        "Out of bone into the blood",
-        "Out of the blood into bone",
-        "Neither: PTH does not act on bone"
-      ],
-      "answer": 0,
-      "why": "PTH stimulates osteoclasts, which break bone down and release its calcium, and it holds back the bone-building osteoblasts."
-    },
-    "kidney": {
-      "prompt": "PTH reaches the kidney. What happens to the calcium that would leave in urine?",
-      "choices": [
-        "Less is lost: more is taken back into the blood",
-        "More is lost in urine",
-        "Nothing: PTH does not act on the kidney"
-      ],
-      "answer": 0,
-      "why": "PTH makes the kidney tubules reabsorb more calcium from the fluid that becomes urine, so the calcium returns to the blood."
-    },
-    "activate": {
-      "prompt": "PTH has reached the kidney. How does it get the gut to absorb more calcium from food?",
-      "choices": [
-        "The kidney makes calcitriol, which travels to the gut",
-        "PTH travels straight to the gut",
-        "Low blood calcium acts on the gut by itself"
-      ],
-      "answer": 0,
-      "why": "PTH starts calcitriol production in the kidneys; calcitriol then stimulates the intestines to absorb more dietary calcium. The path runs PTH, kidney, calcitriol, gut."
-    },
-    "feedback": {
-      "prompt": "Calcium is climbing back to normal. What happens to PTH release?",
-      "choices": [
-        "It slows: rising calcium inhibits it",
-        "It keeps rising",
-        "It stays the same until calcitonin arrives"
-      ],
-      "answer": 0,
-      "why": "Rising blood calcium inhibits further PTH release: a negative feedback loop. If calcium runs high, calcitonin from the thyroid lowers it."
-    },
-    "phosphate": {
-      "prompt": "PTH acts on the kidney. What happens to phosphate there?",
-      "choices": [
-        "More phosphate is lost in urine",
-        "More phosphate is kept",
-        "Phosphate is turned into calcium"
-      ],
-      "answer": 0,
-      "why": "At the kidney PTH keeps calcium but increases the loss of phosphate, so the two move opposite ways there."
-    },
     "phpt": {
-      "prompt": "A parathyroid gland keeps making PTH whatever the calcium level. What happens to blood calcium?",
+      "prompt": "One parathyroid gland keeps making PTH whatever the calcium level. What happens to blood calcium?",
       "choices": [
         "It rises",
         "It falls",
         "Feedback keeps it exactly normal"
       ],
       "answer": 0,
-      "why": "Overproduction of PTH results in high blood calcium: bone gives up more calcium, the kidneys keep more and the gut absorbs more."
+      "why": "Feedback works by turning PTH down, and this gland does not listen. Bone gives up more calcium, the kidney keeps more, and more calcitriol makes the gut absorb more."
     },
     "hypopara": {
-      "prompt": "The glands make almost no PTH. Which pattern follows?",
+      "prompt": "Now the glands make almost no PTH. Which pattern follows?",
       "choices": [
         "Calcium down, phosphate up",
         "Calcium up, phosphate down",
         "Calcium down, phosphate down"
       ],
       "answer": 0,
-      "why": "Too little PTH results in low calcium and high phosphate, and 1,25-dihydroxyvitamin D (calcitriol) is decreased."
+      "why": "PTH keeps calcium and sheds phosphate. Take it away and both go the other way: calcium falls and phosphate builds up."
     },
     "vitd": {
-      "prompt": "Vitamin D runs short. Which process does the source say decreases?",
+      "prompt": "Vitamin D runs short. Which of these goes down?",
       "choices": [
         "Calcium absorption from food in the gut",
         "PTH release from the parathyroid glands",
         "Calcium reabsorption in the kidney"
       ],
       "answer": 0,
-      "why": "Calcium is absorbed through the intestines under the influence of activated vitamin D, and the source says a deficiency leads to a decrease in absorbed calcium. It gives no direction for PTH release or kidney reabsorption in this state."
+      "why": "Calcitriol is made from vitamin D, and the gut needs it to absorb calcium. The glands and the kidney respond the other way: PTH rises, and the kidney keeps more calcium."
     },
     "ckd": {
       "prompt": "The kidneys work less well. What happens to phosphate in the blood?",
@@ -124,17 +50,18 @@
         "It cannot change"
       ],
       "answer": 0,
-      "why": "Abnormally high blood phosphate, hyperphosphatemia, occurs with decreased renal function."
+      "why": "Phosphate leaves the body in the urine. A failing kidney sheds less of it, so it builds up in the blood, even though PTH is high."
     },
     "compare": {
-      "prompt": "A picture shows calcium down, PTH down, phosphate up and calcitriol down. Which state is it?",
+      "prompt": "A blood test shows low calcium, high PTH and high phosphate. Which patient is it?",
       "choices": [
-        "Hypoparathyroidism",
-        "Primary hyperparathyroidism",
-        "Decreased renal function / CKD"
+        "A gland that runs on by itself",
+        "Glands that are missing",
+        "Too little vitamin D",
+        "Failing kidneys"
       ],
-      "answer": 0,
-      "why": "This quoted pattern identifies hypoparathyroidism: low calcium, decreased PTH, high phosphorus and decreased 1,25-dihydroxyvitamin D. Where the sources give no direction for another state, it stays unknown."
+      "answer": 3,
+      "why": "Low calcium with high PTH means healthy glands are answering a shortage. High PTH should shed phosphate, so when phosphate is high as well, the kidney is the part that cannot do its job."
     }
   },
   "quiz": [
@@ -142,40 +69,43 @@
       "id": "active",
       "objective": 1,
       "step": "blood",
-      "stem": "Which form of blood calcium is the biologically active one?",
+      "stem": "Which form of blood calcium do nerves, muscles and glands respond to?",
       "choices": [
         "Ionized (free) calcium",
         "Calcium bound to albumin",
-        "Calcium in complexes with small anions"
+        "Calcium in complexes with small anions",
+        "All three equally"
       ],
       "answer": 0,
-      "why": "Ionized calcium is the biologically active form; the protein-bound part is physiologically inactive."
+      "why": "Only free, ionized calcium is active. The part on proteins and the part paired with small ions are along for the ride."
     },
     {
       "id": "range",
       "objective": 1,
       "step": "blood",
-      "stem": "What normal range does StatPearls (NBK430912) give for total serum calcium?",
+      "stem": "Which is the healthy range for total calcium in an adult's blood?",
       "choices": [
-        "{range:total_ca}",
-        "{range:ionized_ca}",
-        "{zone:vitd25:2}"
+        "8.5 to 10.5 mg/dL",
+        "4.65 to 5.25 mg/dL",
+        "Greater than 30 ng/mL",
+        "Under 2.5 mg/dL"
       ],
       "answer": 0,
-      "why": "Total serum calcium: {range:total_ca}. The {range:ionized_ca} range is for ionized calcium, and {zone:vitd25:2} defines vitamin D sufficiency."
+      "why": "Total calcium runs from 8.5 to 10.5 mg/dL. The range from 4.65 to 5.25 mg/dL is for ionized calcium, over 30 ng/mL is enough 25-hydroxyvitamin D, and under 2.5 mg/dL is a low phosphate."
     },
     {
       "id": "albumin",
       "objective": 1,
       "step": "blood",
-      "stem": "Why is total calcium read alongside the albumin level?",
+      "stem": "Why is total calcium read beside the albumin level?",
       "choices": [
         "A large share of blood calcium is bound to albumin, so low albumin lowers total calcium",
         "Albumin makes PTH",
-        "Albumin is the active form of calcium"
+        "Albumin is the active form of calcium",
+        "Albumin carries calcium into bone"
       ],
       "answer": 0,
-      "why": "Because so much calcium rides on albumin, total calcium is corrected for albumin. The source states the size of the correction exactly."
+      "why": "With less albumin there is less bound calcium, so the total reads low even when the active, ionized part is healthy."
     },
     {
       "id": "trigger",
@@ -185,10 +115,11 @@
       "choices": [
         "Falling blood calcium",
         "Rising blood calcium",
-        "Calcitriol arriving from the gut"
+        "Calcitriol arriving from the gut",
+        "Calcitonin from the thyroid"
       ],
       "answer": 0,
-      "why": "As serum calcium drops, PTH secretion increases."
+      "why": "When calcium falls, the sensors on the gland's cells empty and the stored PTH is let go. Rising calcium does the opposite."
     },
     {
       "id": "bone",
@@ -198,83 +129,90 @@
       "choices": [
         "By stimulating osteoclasts, which break bone down",
         "By stimulating osteoblasts to lay down bone",
-        "By blocking all bone cells"
+        "By blocking all bone cells",
+        "By dissolving bone directly in the blood"
       ],
       "answer": 0,
-      "why": "PTH stimulates osteoclasts, which degrade bone and release calcium; it inhibits the bone-building osteoblasts."
+      "why": "PTH reaches the osteoblasts, which pass the message to osteoclasts. The osteoclasts break bone down and its calcium goes free."
     },
     {
       "id": "where",
       "objective": 3,
       "step": "activate",
-      "stem": "Where is calcitriol produced when PTH starts its production?",
+      "stem": "PTH calls for more calcitriol. Where is it made?",
       "choices": [
         "In the kidneys",
         "In the small intestine",
-        "In the parathyroid glands"
+        "In the parathyroid glands",
+        "In the liver"
       ],
       "answer": 0,
-      "why": "PTH initiates the production of calcitriol in the kidneys."
+      "why": "The kidney makes the last change, from 25-hydroxyvitamin D to calcitriol. The liver makes the change before it."
     },
     {
       "id": "path",
       "objective": 3,
-      "step": "activate",
+      "step": "gut",
       "stem": "Which path traces how PTH raises calcium absorption from food?",
       "choices": [
-        "PTH → kidney → calcitriol → gut",
-        "PTH → gut, directly",
-        "Blood calcium → gut → calcitriol"
+        "PTH, kidney, calcitriol, gut",
+        "PTH, then the gut directly",
+        "Blood calcium, gut, calcitriol",
+        "PTH, liver, bone, gut"
       ],
       "answer": 0,
-      "why": "PTH acts on the kidney, the kidney makes calcitriol, and calcitriol stimulates the intestines to absorb more dietary calcium. Nothing goes from PTH straight to the gut."
+      "why": "PTH acts on the kidney, the kidney makes calcitriol, and calcitriol acts on the gut's lining. PTH itself has no direct effect there."
     },
     {
       "id": "calcitonin",
       "objective": 4,
-      "step": "feedback",
-      "stem": "According to OpenStax 17.5, what does calcitonin do?",
+      "step": "calcitonin",
+      "stem": "Calcium is running high, and the thyroid's C cells release calcitonin. What does it do?",
       "choices": [
-        "Inhibits osteoclasts, reduces gut absorption and signals the kidneys to reabsorb less calcium",
+        "Quiets osteoclasts, and the gut and kidneys keep less calcium",
         "Stimulates osteoclasts and the gut to raise calcium",
-        "Starts calcitriol production in the kidneys"
+        "Starts calcitriol production in the kidneys",
+        "Switches the parathyroid glands on"
       ],
       "answer": 0,
-      "why": "Calcitonin, made by the parafollicular cells of the thyroid when calcium is high, inhibits osteoclasts, reduces dietary calcium absorption and signals the kidneys to reabsorb less calcium."
+      "why": "Calcitonin works against a high calcium: less comes out of bone, less is absorbed and more leaves in the urine. In people its part is small beside PTH and calcitriol."
     },
     {
       "id": "id-phpt",
       "objective": 5,
       "step": "phpt",
-      "stem": "{arrows:phpt}. Which state is this?",
+      "stem": "Calcium is high and PTH is high. Which state is this?",
       "choices": [
         "Primary hyperparathyroidism",
         "Hypoparathyroidism",
-        "Decreased renal function / CKD"
+        "Chronic kidney disease",
+        "Vitamin D deficiency"
       ],
       "answer": 0,
-      "why": "Primary hyperparathyroidism is confirmed by elevated or inappropriately elevated PTH in the presence of high calcium."
+      "why": "High calcium should switch PTH off. When both are high, a gland is making PTH by itself. In kidney disease and vitamin D deficiency PTH is high because calcium is low."
     },
     {
       "id": "id-hypo",
       "objective": 5,
       "step": "hypopara",
-      "stem": "{arrows:hypopara}. Which state is this?",
+      "stem": "Calcium is low, PTH is low and phosphate is high. Which state is this?",
       "choices": [
         "Hypoparathyroidism",
         "Vitamin D deficiency",
-        "Primary hyperparathyroidism"
+        "Primary hyperparathyroidism",
+        "Chronic kidney disease"
       ],
       "answer": 0,
-      "why": "Hypoparathyroidism: low corrected calcium, decreased PTH, elevated serum phosphorus and decreased 1,25-dihydroxyvitamin D."
+      "why": "Low calcium should call for PTH. When PTH is low as well, the glands cannot answer. In vitamin D deficiency and kidney disease they can, so PTH is high."
     }
   ],
   "takeaways": [
-    "Blood calcium comes in three forms: bound to proteins (mainly albumin), free (ionized) and a small share in complexes with small ions. The ionized calcium is the active form, and total calcium counts all three, so it is read with albumin in mind.",
-    "When blood calcium drops, the parathyroid glands secrete more PTH; rising calcium inhibits further release (negative feedback).",
-    "At bone, PTH stimulates osteoclasts to release calcium. At the kidney, it increases calcium reabsorption and increases phosphate loss.",
-    "PTH starts calcitriol production in the kidneys; calcitriol then makes the intestines absorb more dietary calcium. The path is PTH → kidney → calcitriol → gut.",
-    "When calcium is high, the thyroid’s parafollicular cells release calcitonin, which inhibits osteoclasts, reduces gut absorption and signals the kidneys to reabsorb less calcium.",
-    "{allstates}"
+    "Blood calcium is bound to albumin, paired with small ions, or free. Only the free, ionized part is active, and a total counts all three.",
+    "When calcium falls, the parathyroid glands release PTH. When it is back, they stop: negative feedback.",
+    "At bone, PTH sets osteoclasts to work and calcium comes out. At the kidney, it keeps calcium and sheds phosphate.",
+    "PTH also makes the kidney turn 25-hydroxyvitamin D into calcitriol, which lets the gut absorb calcium. The path is PTH, kidney, calcitriol, gut.",
+    "Calcitonin from the thyroid's C cells lowers a high calcium, but its part is small in people.",
+    "High calcium with high PTH: a gland is running on. Low calcium with low PTH: the glands are missing.",
+    "Low calcium with high PTH: the glands are answering. Low phosphate points to too little vitamin D, high phosphate to failing kidneys."
   ]
 }

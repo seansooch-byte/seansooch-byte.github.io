@@ -94,8 +94,8 @@ layout reused by every step:
    the dashed normal line (keep `GA`, `gaugeY`).
 
 Palette: blood red `#b3261e` (arterial tuft/arterioles), deoxy/venous a darker maroon for the capillary
-outflow if shown, filtrate/lumen pale blue `#e4e9ff`, salt amber `#a34700`, water blue `#254dff`,
-potassium purple `#6b3fa0`, mannitol muted grey `#53584d`, tissue tones warm creams to amber. Keep
+outflow if shown, filtrate/lumen pale blue `#e4e9ff`, salt amber `#a34700`, water blue `#0a6ebd`,
+potassium purple `#6b3fa0`, mannitol muted grey `#5b554c`, tissue tones warm creams to amber. Keep
 stroke weights to three: 3 (outer walls), 1.5 (inner detail), 1.5 dashed (ghosts).
 
 ## Per step

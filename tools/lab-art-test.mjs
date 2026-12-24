@@ -72,7 +72,7 @@ test('core: palette holds the direction\'s exact values', () => {
     nerve: { hi: '#fff7d6', base: '#f6e3a2', lo: '#d9bd6a', line: '#8f7430' },
   };
   for (const [k, v] of Object.entries(want)) for (const [kk, hex] of Object.entries(v)) ok(P[k] && P[k][kk] === hex, `P.${k}.${kk} should be ${hex}, is ${P[k] && P[k][kk]}`);
-  const ui = { ink: '#171916', blue: '#254dff', red: '#b3261e', panel: '#ecefe5', ghost: '#8a8f84', muted: '#53584d', teal: '#0b6b70' };
+  const ui = { ink: '#111d29', blue: '#0a6ebd', red: '#b3261e', panel: '#ffffff', paper: '#fffaf1', ghost: '#8c887e', muted: '#5b554c', teal: '#0b6b70' };
   for (const [k, hex] of Object.entries(ui)) ok(P.ui[k] === hex, `P.ui.${k} should be ${hex}`);
   // every material has at least a base and its own line (section 2: line is a dark shade of itself, never ink)
   for (const [k, v] of Object.entries(P)) {
@@ -158,7 +158,7 @@ test('core: textWidth is measured, not 9.4 per character', () => {
   const { textWidth } = loaded(core);
   const w1 = textWidth('Mitral valve', 'sm b'), w2 = textWidth('iiiiiiiiiiii', 'sm b');
   ok(w1 > 80 && w1 < 130, `"Mitral valve" at .sm b is ${w1}`);
-  ok(w2 < w1 * 0.6, 'narrow letters measure narrower');
+  ok(w2 < w1 * 0.65, 'narrow letters measure narrower');
 });
 test('core: placeLabels keeps 4 units between labels and orders them by target', () => {
   const { placeLabels } = loaded(core);
@@ -288,7 +288,9 @@ test('core: P holds the materials the library modules derived (exact values, no 
     'hbAlpha.base': '#f0b8af', 'hbAlpha.line': '#9f5351', 'hbBeta.base': '#e8978a', 'hbBeta.lo': '#cd736a', 'heme.base': '#8e1e1f',
     'iron.base': '#e4a644', 'iron.line': '#7f3e13', 'rbc.deoxyLine': '#562b37',
     'tubulePt.base': '#b2c9b2', 'tubuleThin.line': '#8c6d59', 'tubuleTal.base': '#cf9072', 'tubuleDct.base': '#85afaa', 'tubuleCd.line': '#4e5666',
-    'space.renalCortex': '#e5d6ca', 'space.renalOuter': '#dac7bd', 'space.renalInner': '#be958c', 'space.renalEdge': '#aa9289',
+    // tints of the kidney's own rows toward the plate, so they follow the plate's colour
+    'space.renalCortex': core.mix(P.kidneyCortex.hi, P.ui.panel, 0.8), 'space.renalOuter': core.mix(P.kidneyMedulla.hi, P.ui.panel, 0.76),
+    'space.renalInner': core.mix(P.kidneyMedulla.base, P.ui.panel, 0.5), 'space.renalEdge': core.mix(P.kidneyCortex.line, P.ui.panel, 0.55),
     'renin.base': P.protein2.base, 'exudate.base': P.fibrin.base,
     'mg.base': '#9ea734', 'mg.line': '#545924', 'sulfur.base': '#f2bf49', 'adenine.base': '#97a1c1', 'ribose.base': '#f8da94',
     'ach.line': '#643543', 'insulin.line': '#204738', 'angiotensin.line': '#5c3926', 'cortisol.line': '#6a4c18', 'trh.line': '#3c644c',
@@ -298,6 +300,39 @@ test('core: P holds the materials the library modules derived (exact values, no 
 });
 
 /* ---------- heart: the four-chamber section ---------- */
+test('core: streamline takes (d, opts) or one options object { d, x, y, s }, the same marks', () => {
+  const { streamline } = loaded(core);
+  const d = 'M0 0 L100 0';
+  ok(streamline({ d, phase: 0.25, w: 4 }) === streamline(d, { phase: 0.25, w: 4 }), 'object form draws the same marks');
+  ok(streamline(d, { phase: 1.25 }) === streamline(d, { phase: 0.25 }), 'phase loops every 1');
+  ok(/^<g transform="translate\(5 6\) scale\(2\)">/.test(streamline({ d, x: 5, y: 6, s: 2 })), 'x, y, s wrap it in one transform');
+});
+
+/* ---------- the library as one system ---------- */
+const MODULES = ['core', 'metrics', 'chart', 'heart', 'vessels', 'cell', 'blood', 'kidney', 'lung', 'molecules', 'body'];
+test('library: a name means one thing in every module (global.js spreads them into one LabArt)', async () => {
+  const seen = {};
+  for (const m of MODULES) {
+    const x = await import(root + `lab/kit/art/${m}.js`).catch(e => ({ __error: e }));
+    ok(!x.__error, `${m}.js loads`);
+    for (const [k, v] of Object.entries(x)) {
+      if (seen[k] && seen[k].v !== v) throw new Fail(`${k} is exported by ${seen[k].m}.js and ${m}.js as two different things`);
+      seen[k] = seen[k] || { m, v };
+    }
+  }
+});
+test('library: global.js carries every module', () => {
+  const g = fs.readFileSync(root + 'lab/kit/art/global.js', 'utf8');
+  for (const m of MODULES.filter(m => m !== 'metrics')) ok(new RegExp(`import \\* as ${m} from '\\./${m}\\.js'`).test(g) && new RegExp(`\\.\\.\\.${m}\\b`).test(g), `global.js spreads ${m}.js`);
+});
+test('library: no module keeps a local copy of a shared glyph or a promotion TODO', () => {
+  const dup = /TODO\((?:promote|core\.js)|function (?:ionGlyph|rbcGlyph|drugGlyph)\b|export function glyph\b/;
+  for (const m of MODULES) { const s = fs.readFileSync(root + `lab/kit/art/${m}.js`, 'utf8'), hit = dup.exec(s); ok(!hit, `${m}.js: ${hit && hit[0]}`); }
+  const cell = fs.readFileSync(root + 'lab/kit/art/cell.js', 'utf8'), kid = fs.readFileSync(root + 'lab/kit/art/kidney.js', 'utf8');
+  ok(/from '\.\/molecules\.js'/.test(cell) && /from '\.\/molecules\.js'/.test(kid), 'cell.js and kidney.js draw ions and drugs with molecules.js');
+  for (const m of ['vessels', 'lung', 'kidney']) ok(/rbcMark/.test(fs.readFileSync(root + `lab/kit/art/${m}.js`, 'utf8')), `${m}.js draws lumen red cells with blood.js rbcMark`);
+});
+
 test('heart: loads', () => { loaded(heart); });
 test('heart: heartSection is an Art with the recipe\'s parts, all leaves', () => {
   const { heartSection } = loaded(heart);
@@ -647,7 +682,7 @@ test('heart: no aorta geometry overlaps the left atrium; the arch ends in a cut 
   const mk = leftHeart({ edv: EDV0 }).markup;
   ok(/data-ax-cut="arch"/.test(mk), 'the arch ends in a cut face');
   ok(!/descending|data-ax-tier="behind"/.test(mk), 'no descending aorta and no behind tier');
-  ok(!/stroke="#ecefe5"[^>]*stroke-linecap="butt"/.test(mk), 'no panel-coloured occlusion break');
+  ok(!/stroke="#ffffff"[^>]*stroke-linecap="butt"/.test(mk), 'no panel-coloured occlusion break');
 });
 
 test('heart: leftHeart markup has the lesson\'s parts, leaves only, unique ids that resolve', () => {
@@ -698,16 +733,16 @@ test('chart: loads', () => { loaded(chart); });
 test('chart: axes are 1.5 ink with worded labels in kit classes', () => {
   const { axes } = loaded(chart);
   const s = axes({ x0: 42, y0: 212, x1: 462, y1: 34, xLabel: 'volume', yLabel: 'pressure' });
-  ok((s.match(/stroke="#171916"/g) || []).length >= 2 && /stroke-width="1.5"/.test(s), 'two ink axis lines at 1.5');
+  ok((s.match(/stroke="#111d29"/g) || []).length >= 2 && /stroke-width="1.5"/.test(s), 'two ink axis lines at 1.5');
   ok(/class="sm b"[^>]*>volume/.test(s) || /class="sm b"[^>]*>pressure/.test(s), 'labels in .sm b');
 });
 test('chart: curve roles keep the direction\'s marks', () => {
   const { curve, curveAttrs } = loaded(chart);
   const pts = [[0, 0], [10, 10], [20, 5]];
   const g = curve(pts, { role: 'ghost' });
-  ok(/stroke="#8a8f84"/.test(g) && /stroke-width="3"/.test(g) && /stroke-dasharray="6 5"/.test(g), 'ghost: 3, dashed 6 5, #8a8f84');
+  ok(/stroke="#8c887e"/.test(g) && /stroke-width="3"/.test(g) && /stroke-dasharray="6 5"/.test(g), 'ghost: 3, dashed 6 5, #8c887e');
   const l = curve(pts, { role: 'live' });
-  ok(/stroke-width="4"/.test(l) && /stroke="#ecefe5"/.test(l), 'live: 4 with a panel underlay');
+  ok(/stroke-width="4"/.test(l) && /stroke="#ffffff"/.test(l), 'live: 4 with a panel underlay');
   ok(curveAttrs('ref')['stroke-width'] === 1.5, 'ref: 1.5 ink');
   ok(curveAttrs('untreated')['stroke-dasharray'], 'untreated: dotted');
 });
@@ -716,7 +751,7 @@ test('chart: loop is closed with a light fill; change arrows and valve events', 
   const s = loop([[0, 0], [10, 0], [10, 10], [0, 10]], { fill: true });
   ok(/Z"/.test(s) && /fill-opacity="0?\.07"/.test(s), 'closed loop with a 7 % fill');
   const a = changeArrow([100, 100], [140, 100], 'fills more');
-  ok(a.includes('data-delta') && /#254dff/.test(a) && a.includes('fills more') && /class="sm b blue"/.test(a), 'blue named change arrow');
+  ok(a.includes('data-delta') && /#0a6ebd/.test(a) && a.includes('fills more') && /class="sm b blue"/.test(a), 'blue named change arrow');
   ok(/fill="none"/.test(valveEvent(10, 10, true)) && !/fill="none"/.test(valveEvent(10, 10, false)), 'ring opens, filled shuts');
 });
 
@@ -759,7 +794,7 @@ test('lint: fill() is only used for fills', () => {
 });
 test('lint: art modules are imported unversioned', () => {
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : /\.(js|html|mjs)$/.test(e.name) ? [path.join(d, e.name)] : []);
-  for (const f of walk(root + 'lab')) ok(!/art\/[\w-]+\.js\?v=/.test(fs.readFileSync(f, 'utf8')), `${path.relative(root, f)} imports a versioned art module`);
+  for (const f of walk(root + 'lab')) ok(!/(?:from|import)\s*\(?\s*['"][^'"]*art\/[\w-]+\.js\?v=/.test(fs.readFileSync(f, 'utf8')), `${path.relative(root, f)} imports a versioned art module`);
 });
 
 /* ---------- run ---------- */

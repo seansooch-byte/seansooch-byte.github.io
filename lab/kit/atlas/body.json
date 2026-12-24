@@ -1,0 +1,398 @@
+{
+ "w": 1000,
+ "h": 800,
+ "lens": {
+  "x": 748,
+  "y": 606,
+  "r": 122,
+  "from": {
+   "x": 480,
+   "y": 560,
+   "r": 7
+  }
+ },
+ "crop": [
+  192,
+  14,
+  352,
+  786
+ ],
+ "places": [
+  {
+   "id": "brain",
+   "name": "Brain and pituitary",
+   "organ": "Head",
+   "side": "right",
+   "at": [
+    396.2,
+    60.68
+   ]
+  },
+  {
+   "id": "thyroid",
+   "name": "Thyroid",
+   "organ": "Neck",
+   "side": "right",
+   "at": [
+    384,
+    210.8
+   ]
+  },
+  {
+   "id": "parathyroid",
+   "name": "Parathyroids",
+   "organ": "Neck",
+   "side": "left",
+   "at": [
+    353.6,
+    221.2
+   ]
+  },
+  {
+   "id": "nerves",
+   "name": "Nerves",
+   "organ": "Nerves, muscle",
+   "side": "left",
+   "at": [
+    272,
+    224
+   ]
+  },
+  {
+   "id": "muscle",
+   "name": "Muscle",
+   "organ": "Nerves, muscle",
+   "side": "left",
+   "at": [
+    216,
+    368
+   ]
+  },
+  {
+   "id": "nodes",
+   "name": "Lymph nodes",
+   "organ": "Lymph nodes",
+   "side": "left",
+   "at": [
+    264,
+    306
+   ]
+  },
+  {
+   "id": "lungs",
+   "name": "Lungs",
+   "organ": "Lungs",
+   "side": "left",
+   "at": [
+    310.4,
+    300
+   ]
+  },
+  {
+   "id": "rhythm",
+   "name": "Heart rhythm",
+   "organ": "Heart",
+   "side": "left",
+   "at": [
+    360.5,
+    308
+   ]
+  },
+  {
+   "id": "coronary",
+   "name": "Coronary arteries",
+   "organ": "Heart",
+   "side": "right",
+   "at": [
+    412.5,
+    359
+   ]
+  },
+  {
+   "id": "valves",
+   "name": "Heart valves",
+   "organ": "Heart",
+   "side": "right",
+   "at": [
+    395,
+    331
+   ]
+  },
+  {
+   "id": "pump",
+   "name": "Heart as a pump",
+   "organ": "Heart",
+   "side": "right",
+   "at": [
+    427,
+    361
+   ]
+  },
+  {
+   "id": "stomach",
+   "name": "Stomach",
+   "organ": "Stomach, pancreas",
+   "side": "right",
+   "at": [
+    407.6,
+    416.48
+   ]
+  },
+  {
+   "id": "pancreas",
+   "name": "Pancreas",
+   "organ": "Stomach, pancreas",
+   "side": "right",
+   "at": [
+    424.36,
+    450.3
+   ]
+  },
+  {
+   "id": "liver",
+   "name": "Liver",
+   "organ": "Liver",
+   "side": "left",
+   "at": [
+    313.24,
+    411.8
+   ]
+  },
+  {
+   "id": "adrenal",
+   "name": "Adrenals",
+   "organ": "Kidneys, adrenals",
+   "side": "left",
+   "at": [
+    304.4,
+    484
+   ]
+  },
+  {
+   "id": "kidneys",
+   "name": "Kidneys",
+   "organ": "Kidneys, adrenals",
+   "side": "left",
+   "at": [
+    286,
+    528
+   ]
+  },
+  {
+   "id": "blood",
+   "name": "Blood",
+   "organ": "Blood, vessels",
+   "side": "left",
+   "at": [
+    359,
+    604
+   ]
+  },
+  {
+   "id": "arteries",
+   "name": "Arteries",
+   "organ": "Blood, vessels",
+   "side": "left",
+   "at": [
+    319,
+    690
+   ]
+  },
+  {
+   "id": "capillaries",
+   "name": "Capillaries",
+   "organ": "Blood, vessels",
+   "side": "left",
+   "at": [
+    264,
+    744
+   ]
+  },
+  {
+   "id": "bladder",
+   "name": "Bladder and prostate",
+   "organ": "Bladder",
+   "side": "left",
+   "at": [
+    382.76,
+    680
+   ]
+  },
+  {
+   "id": "membrane",
+   "name": "Cell membrane",
+   "organ": "One cell",
+   "side": "cell",
+   "seat": [
+    712,
+    420,
+    "over"
+   ],
+   "at": [
+    770,
+    520
+   ]
+  },
+  {
+   "id": "nucleus",
+   "name": "Nucleus",
+   "organ": "One cell",
+   "side": "cell",
+   "seat": [
+    882,
+    592,
+    "over"
+   ],
+   "at": [
+    772,
+    594
+   ]
+  },
+  {
+   "id": "mitochondria",
+   "name": "Mitochondria",
+   "organ": "One cell",
+   "side": "cell",
+   "seat": [
+    882,
+    512,
+    "over"
+   ],
+   "at": [
+    806,
+    561
+   ]
+  },
+  {
+   "id": "enzymes",
+   "name": "Enzymes",
+   "organ": "One cell",
+   "side": "cell",
+   "seat": [
+    700,
+    760,
+    "beside"
+   ],
+   "at": [
+    696,
+    640
+   ]
+  },
+  {
+   "id": "cell",
+   "name": "Whole cell",
+   "organ": "One cell",
+   "side": "cell",
+   "seat": [
+    882,
+    672,
+    "over"
+   ],
+   "at": [
+    790,
+    660
+   ]
+  },
+  {
+   "id": "bacteria",
+   "name": "Bacteria",
+   "organ": "One cell",
+   "side": "cell",
+   "seat": [
+    540,
+    760,
+    "beside"
+   ],
+   "at": [
+    708,
+    707
+   ]
+  }
+ ],
+ "organs": [
+  {
+   "name": "Head",
+   "at": [
+    396.2,
+    60.68
+   ]
+  },
+  {
+   "name": "Neck",
+   "at": [
+    384,
+    210.8
+   ]
+  },
+  {
+   "name": "Nerves, muscle",
+   "at": [
+    216,
+    368
+   ]
+  },
+  {
+   "name": "Lungs",
+   "at": [
+    310.4,
+    300
+   ]
+  },
+  {
+   "name": "Heart",
+   "at": [
+    427,
+    361
+   ]
+  },
+  {
+   "name": "Lymph nodes",
+   "at": [
+    264,
+    306
+   ]
+  },
+  {
+   "name": "Liver",
+   "at": [
+    313.24,
+    411.8
+   ]
+  },
+  {
+   "name": "Stomach, pancreas",
+   "at": [
+    407.6,
+    416.48
+   ]
+  },
+  {
+   "name": "Kidneys, adrenals",
+   "at": [
+    286,
+    528
+   ]
+  },
+  {
+   "name": "Blood, vessels",
+   "at": [
+    319,
+    690
+   ]
+  },
+  {
+   "name": "Bladder",
+   "at": [
+    382.76,
+    680
+   ]
+  },
+  {
+   "name": "One cell",
+   "at": [
+    790,
+    660
+   ]
+  }
+ ]
+}

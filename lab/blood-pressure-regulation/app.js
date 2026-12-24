@@ -3,6 +3,7 @@
 // per step, and the code behind the Clinical values and Explore freely tabs.
 import { lesson } from '/lab/kit/kit.js';
 import { C, svg, text, line, circle, rect, path, arrow, arrowTo, part, readout, f, clamp, lerp, ease, span } from '/lab/kit/draw.js';
+import { heartIcon } from '/lab/kit/art/heart.js';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -23,7 +24,7 @@ const CHANGES = {
   hemorrhage: { vol: .7 },    // blood is lost
 };
 const REFLEX_GAIN = 1.6;
-// Blood per beat rises with filling and levels off (Lesson 3's Frank–Starling curve, normal filling gives 1).
+// Blood per beat rises with filling and levels off (Lesson 3's Frank-Starling curve, normal filling gives 1).
 const fillCurve = x => (1 - Math.exp(-1.35 * x)) / (1 - Math.exp(-1.35));
 // How long each beat has to fill, relative to normal: a slower heart fills a little longer, a faster one
 // less (the same rule as Lesson 3), so a beta-blocker's slower heart keeps about the same blood per beat.
@@ -59,8 +60,7 @@ const mix = (a, b, t) => { const out = { ...a }; for (const k in b) if (typeof b
    Every picture is 480 wide and at most 420 tall; type uses the kit's classes (20, .sm 18, .xs 17). */
 const BLOOD = '#c4453a', VEIN = '#4f5f86', WALL = '#f0cfc7', VEIN_WALL = '#d9deea', TISSUE = '#efe6d8';
 const fade = a => `opacity="${f(clamp(a, 0, 1))}"`;
-const HEART = 'M0 -30 C-10 -48 -44 -48 -44 -16 C-44 10 -16 26 0 44 C16 26 44 10 44 -16 C44 -48 10 -48 0 -30Z';
-const heart = (x, y, k = 1, extra = '') => `<g transform="translate(${f(x)} ${f(y)}) scale(${f(k * 100) / 100})" ${extra}><path d="${HEART}" fill="${C.redWash}" stroke="${C.red}" stroke-width="3" vector-effect="non-scaling-stroke"/></g>`;
+const heart = (x, y, s, beat = 0) => heartIcon({ x, y, s, beat }).svg;   // 48 s wide and 56 s tall about (x, y)
 // A pressure dial: a half-disc with a needle; angle runs -70 (low) to +70 (high).
 function dial(cx, cy, r, angle, { ghostAngle = null, labels = true } = {}) {
   let s = `<path d="M${f(cx - r)} ${f(cy)} A${r} ${r} 0 0 1 ${f(cx + r)} ${f(cy)} Z" fill="#fff" stroke="${C.ink}" stroke-width="2"/>`;
@@ -93,10 +93,10 @@ function loopPicture(t) {
   for (const x of [372, 396, 420, 444]) s += path(`M372 98 C${x} 120 ${x} 150 ${x} 168 S420 220 420 236`, '#9b4a5a', 3);
   s += part('arteries', path(`M118 118 V56 H372 V98`, BLOOD, 16));
   s += part('veins', path(`M420 236 V268 H60 V178 H84`, VEIN, 20));
-  s += heart(118, 168, 1.15);
+  s += heart(118, 158, 1.75);
   s += dotsAlong(LOOP_ART, t, 6, 4.5, '#fbe3df') + dotsAlong(LOOP_VEIN, t, 7, 4.5, '#cfd6ea');
   for (let j = 0; j < 4; j++) { const [x, y] = along([[372, 98], [396, 140], [420, 200], [420, 236]], t * 2 + j / 4); s += circle(x, y, 3.5, '#fbe3df'); }
-  s += text(118, 176, 'heart', 'sm b on-heart', 'middle');
+  s += text(168, 190, 'heart', 'sm b', 'start');
   s += text(140, 34, 'arteries: away from the heart', 'sm b', 'start');
   s += text(340, 132, 'small', 'xs b', 'end') + text(340, 152, 'vessels', 'xs b', 'end') + text(340, 172, 'in tissue', 'xs', 'end');
   s += text(240, 302, 'veins: back to the heart', 'sm b', 'middle');
@@ -151,8 +151,7 @@ function flowPicture(t) {
     if (x >= 200 && x < 300) marked = x;
   }
   if (marked !== null) s += path(`M${f(marked)} 112 V104 H${f(marked + 34)} V112`, C.ink, 2);
-  s += heart(86, 140, 1.05 - .12 * squeeze);
-  s += text(86, 148, 'heart', 'sm b on-heart', 'middle');
+  s += heart(86, 144, 1.8, squeeze) + text(86, 82, 'heart', 'sm b', 'middle');
   s += text(250, 88, 'blood per beat', 'xs b', 'middle');
   s += text(86, 222, 'beats:', 'xs b', 'middle') + text(86, 242, 'how often', 'xs', 'middle');
   s += text(470, 214, 'flow = cardiac output', 'sm b blue', 'end');
@@ -188,12 +187,12 @@ function hosePicture(t) {
     const cy = y0 + 104, flowW = lerp(8, 16, flowUp), out = lerp(10, 4.5, resistUp);
     let p = text(16, y0 + 22, `${n}  ${title}`, 'sm b', 'start');
     // the tap: a valve wheel on the inlet pipe, turning as it opens
-    p += rect(16, cy - 9, 46, 18, '#cfd4c8', C.ink, 2) + circle(40, cy - 26, 13, '#fff', C.ink, 2.5) + line(40, cy - 13, 40, cy - 9, C.ink, 3);
+    p += rect(16, cy - 9, 46, 18, '#d6d1c9', C.ink, 2) + circle(40, cy - 26, 13, '#fff', C.ink, 2.5) + line(40, cy - 13, 40, cy - 9, C.ink, 3);
     p += `<g transform="rotate(${f(90 * flowUp)} 40 ${f(cy - 26)})">${line(28, cy - 26, 52, cy - 26, C.ink, 3)}</g>`;
     p += rect(62, cy - flowW / 2, 24, flowW, C.blue);
     // the hose and its nozzle
-    p += rect(86, cy - 16, 250, 32, '#bcd0f5', C.ink, 2, 'rx="12"');
-    p += `<path d="M336 ${f(cy - 16)} L388 ${f(cy - out)} V${f(cy + out)} L336 ${f(cy + 16)} Z" fill="#bcd0f5" stroke="${C.ink}" stroke-width="2"/>`;
+    p += rect(86, cy - 16, 250, 32, '#bcd9f0', C.ink, 2, 'rx="12"');
+    p += `<path d="M336 ${f(cy - 16)} L388 ${f(cy - out)} V${f(cy + out)} L336 ${f(cy + 16)} Z" fill="#bcd9f0" stroke="${C.ink}" stroke-width="2"/>`;
     for (let j = 0; j < 3; j++) { const x = 396 + ((t * 4 + j / 3) % 1) * 60; p += line(x, cy + (j - 1) * out * .6, x + 10, cy + (j - 1) * out * .6 * 1.4, C.blue, 2.5); }
     // the dial on the hose
     p += line(212, cy - 16, 212, cy - 30, C.ink, 3);
@@ -220,9 +219,9 @@ function volumePicture(t) {
   // the return to the heart, the heart, and what it sends out
   const ret = lerp(8, 16, u), outW = lerp(10, 18, u);
   s += path(`M72 ${cy} H42 V92 H62`, VEIN, ret);
-  s += heart(104, 92, lerp(.9, 1.05, u));
+  s += heart(104, 92, lerp(1.6, 1.75, u));
   s += path('M148 88 H330', BLOOD, outW) + arrowTo(330, 88, 362, 88, BLOOD, 4);
-  s += text(104, 100, 'heart', 'sm b on-heart', 'middle');
+  s += text(104, 32, 'heart', 'sm b', 'middle');
   s += text(170, 56, 'each beat pumps more', 'xs b', 'start', fade(span(t, .6, .8)));
   s += text(56, 182, 'more returns to the heart', 'xs b', 'start', fade(span(t, .5, .7)));
   s += text(410, 206, u > .5 ? '↑ more blood volume' : 'blood volume', `sm b ${u > .5 ? 'blue' : ''}`, 'end');
@@ -262,7 +261,7 @@ function nervesPicture(t) {
   s += dotsAlong(VAGUS, t, 2, 6, C.purple);
   s += text(300, 108, 'sympathetic nerves', 'xs b blue', 'start') + text(50, 100, 'vagus', 'xs b purple', 'start') + text(50, 120, 'nerve', 'xs b purple', 'start');
   // the three targets: the heart, an arteriole with its muscle bands, a vein
-  s += heart(96, 244, .92) + text(96, 252, 'heart', 'sm b on-heart', 'middle');
+  s += heart(96, 234, 1.35) + text(96, 294, 'heart', 'sm b', 'middle');
   s += rect(180, 222, 120, 26, '#e88c80', C.ink, 1.5, 'rx="6"');
   for (let x = 194; x <= 284; x += 18) s += rect(x, 216, 10, 38, '#c98b6b', '#7a4a32', 1.5, 'rx="3"');
   s += rect(340, 212, 120, 40, VEIN, C.ink, 1.5, 'rx="12"');

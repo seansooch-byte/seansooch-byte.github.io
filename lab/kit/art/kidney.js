@@ -39,6 +39,8 @@
 import {
   P, SW, D2, D3, f, pt, mix, uid, artOf, smooth, samplePath, pathLength, offsetPath, distToPolygon, cutGradient, volumeGradient, rim, spec, cutFace, chevronD, tube, partName, partAttr, placer, rayHit, crCubics, cubicsD, framesOf, litEdge,
 } from './core.js';
+import { species } from './molecules.js';
+import { rbcMark } from './blood.js';
 
 /* ---------- small helpers ---------- */
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -473,21 +475,9 @@ export const SEGMENT_CELLS = Object.freeze({
   principal: { apical: ['enac', 'romk', 'aqp2'], basolateral: ['nak', 'aqp'], brush: false, mito: 2, dome: 4, mat: 'cd' },
 });
 
-// Ion glyphs at a picture point (never rotated, so their shapes keep their meaning).
-function ionGlyph(ion, [x, y], op = 1, sw = 1) {
-  const o = op < 1 ? ` opacity="${f(op)}"` : '';
-  const hi = (cx, cy, r) => `<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="${P.ui.white}" fill-opacity=".45"/>`;
-  switch (ion) {
-    case 'na': return `<g${o}><circle cx="${f(x)}" cy="${f(y)}" r="4.5" fill="${P.na.base}" stroke="${P.na.line}" stroke-width="${f(sw)}"/>${hi(x - 1.4, y - 1.5, 1.2)}</g>`;
-    case 'k': return `<g${o}><path d="M${f(x)} ${f(y - 5.6)} L${f(x + 5.2)} ${f(y + 3.4)} L${f(x - 5.2)} ${f(y + 3.4)} Z" fill="${P.k.base}" stroke="${P.k.line}" stroke-width="${f(sw)}" stroke-linejoin="round"/>${hi(x - 1, y - 0.6, 1)}</g>`;
-    case 'cl': return `<g${o}><path d="M${f(x)} ${f(y - 5)} L${f(x + 5)} ${f(y)} L${f(x)} ${f(y + 5)} L${f(x - 5)} ${f(y)} Z" fill="${P.cl.base}" stroke="${P.cl.line}" stroke-width="${f(sw)}" stroke-linejoin="round"/>${hi(x - 1.2, y - 1.2, 1)}</g>`;
-    case 'h': return `<g${o}><circle cx="${f(x)}" cy="${f(y)}" r="3.4" fill="${P.h.base}" stroke="${P.h.line}" stroke-width="${f(sw)}"/><path d="M${f(x - 1.7)} ${f(y)} H${f(x + 1.7)} M${f(x)} ${f(y - 1.7)} V${f(y + 1.7)}" stroke="${P.ui.white}" stroke-width="1.1"/></g>`;
-    case 'hco3': return `<g${o}>${[0, 120, 240].map(a => { const q = add([x, y], dir(a - 90), 2.6); return `<circle cx="${f(q[0])}" cy="${f(q[1])}" r="2.3" fill="${P.hco3.base}" stroke="${P.hco3.line}" stroke-width="${f(sw * 0.8)}"/>`; }).join('')}<circle cx="${f(x)}" cy="${f(y)}" r="1.5" fill="${P.hco3.line}"/></g>`;
-    case 'glucose': { const hex = Array.from({ length: 6 }, (_, i) => add([x, y], dir(i * 60 - 90), 5)); return `<g${o}><path d="${polyD(hex, true)}" fill="${P.glucose.base}" stroke="${P.glucose.line}" stroke-width="${f(sw)}" stroke-linejoin="round"/><circle cx="${f(hex[0][0])}" cy="${f(hex[0][1])}" r="1.5" fill="${P.oxygen.base}" stroke="${P.oxygen.line}" stroke-width=".6"/></g>`; }
-    case 'water': return `<g${o}><path d="M${f(x)} ${f(y - 5.6)} C${f(x + 1.5)} ${f(y - 3)} ${f(x + 4.2)} ${f(y - 0.4)} ${f(x + 4.2)} ${f(y + 1.8)} C${f(x + 4.2)} ${f(y + 4.3)} ${f(x + 2.3)} ${f(y + 5.6)} ${f(x)} ${f(y + 5.6)} C${f(x - 2.3)} ${f(y + 5.6)} ${f(x - 4.2)} ${f(y + 4.3)} ${f(x - 4.2)} ${f(y + 1.8)} C${f(x - 4.2)} ${f(y - 0.4)} ${f(x - 1.5)} ${f(y - 3)} ${f(x)} ${f(y - 5.6)} Z" fill="${P.water.base}" stroke="${P.water.line}" stroke-width="${f(sw)}"/>${hi(x - 1.5, y + 1, 1.1)}</g>`;
-    default: return '';
-  }
-}
+// Ion glyphs at a picture point: molecules.js species() at ION_SIZE (sodium's diameter), never rotated, so
+// their shapes keep their meaning. The transporter's group names them, so they carry no part.
+const ionGlyph = (key, [x, y], op = 1) => `<g${op < 1 ? ` opacity="${f(op)}"` : ''}>${species(key, { x, y, r: ION_SIZE / 2, part: false }).svg}</g>`;
 // A rounded rectangle as points (p, q local), corners r.
 function rrect(p0, q0, p1, q1, r) {
   const out = [], c = [[p1 - r, q0 + r, -90], [p1 - r, q1 - r, 0], [p0 + r, q1 - r, 90], [p0 + r, q0 + r, 180]];
@@ -550,7 +540,7 @@ export function tubuleCellRow(opts = {}) {
     + `<path d="${D([[0, bm + 2.6], [U, bm + 2.6]])}" stroke="${P.adventitia.lo}" stroke-width="${f(1.6)}" class="${D2}"/></g>`;
   const capSvg = capillary ? (() => {
     const C = P.capillary, wall = 2.6, top = capTop, bot = V - 0.5, mid = (top + wall + bot) / 2, sp = 26;
-    const rbc = []; for (let u = -sp + ph * sp; u < U + sp; u += sp) { const c = fr([u, mid + (Math.round(u / sp) % 2 ? 1.5 : -1.5)]); if (u > 4 && u < U - 4) rbc.push(`<circle cx="${f(c[0])}" cy="${f(c[1])}" r="5.4" fill="${P.rbc.rim}" stroke="${P.rbc.line}" stroke-width=".7"/><circle cx="${f(c[0])}" cy="${f(c[1])}" r="2.4" fill="${P.rbc.base}"/>`); }
+    const rbc = []; for (let u = -sp + ph * sp; u < U + sp; u += sp) { const c = fr([u, mid + (Math.round(u / sp) % 2 ? 1.5 : -1.5)]); if (u > 4 && u < U - 4) rbc.push(rbcMark(c[0], c[1], { rx: 5.4, ry: 5.4 })); }
     const nuc = []; for (let u = U * 0.22; u < U; u += U * 0.5) nuc.push(`<path d="${Sm([[u - 12, top + wall], [u, top + wall + 3.2], [u + 12, top + wall]])}" fill="${C.lo}" stroke="${C.line}" stroke-width=".8"/>`);
     return `<g ${P_('capillary')}><path d="${D([[0, top], [U, top], [U, V], [0, V]], true)}" fill="${P.plasma.base}"/>${rbc.join('')}`
       + `<path d="${D([[0, top], [U, top], [U, top + wall], [0, top + wall]], true)}" fill="${C.base}" stroke="${C.line}" stroke-width="${f(SW.internal)}"/><g class="${D2}">${nuc.join('')}</g></g>`;

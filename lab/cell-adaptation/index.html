@@ -10,10 +10,13 @@
 <meta property="og:description" content="Watch a heart wall thicken, a thyroid follicle gain cells, a muscle fibre shrink, a lining change its cell type and a lining lose its order, one picture at a time.">
 <meta property="og:url" content="https://seansooch.dev/lab/cell-adaptation/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/cell-adaptation/model.js":"/lab/cell-adaptation/model.js?v=b22f95d3e9","/lab/kit/art/cell.js":"/lab/kit/art/cell.js?v=992c370ba9","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/heart.js":"/lab/kit/art/heart.js?v=9e759d8f55","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/art/molecules.js":"/lab/kit/art/molecules.js?v=ee157e85a5","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=fdecd6865a">
+<script type="module" src="app.js?v=80a27674bb"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -32,7 +35,7 @@
 <main id="main" data-slug="cell-adaptation">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#cells-membranes-signals">Unit 9: Cells, membranes and signals</a> / Lesson 36</p>
-    <h1>Cell<br><span>adaptation.</span></h1>
+    <h1>Cell adaptation.</h1>
     <p class="lede">When the work asked of a tissue changes for months, its cells change too: they grow, shrink, multiply or turn into another type. See each change in an organ, and where an adaptation becomes the first step toward cancer.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -51,7 +54,7 @@
       <p class="eyebrow">A cell and its work</p>
       <h2 tabindex="-1">A cell: nucleus, cytoplasm and membrane</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Your body is built from cells. A typical cell has a <dfn data-part="nucleus">nucleus</dfn> (mature red blood cells are an exception: they have none), which holds most of its DNA, the instructions for most of the proteins it makes, and <dfn data-part="cytoplasm">cytoplasm</dfn>, the jelly around it where those proteins are built and do their work. A thin, oily skin, the <dfn data-part="membrane">cell membrane</dfn>, wraps it all.</p>
+      <p class="caption">Your body is built from cells. A typical cell has a <dfn data-part="nucleus" data-def="The part of a cell that holds most of its DNA.">nucleus</dfn> (mature red blood cells are an exception: they have none), which holds most of its DNA, the instructions for most of the proteins it makes, and <dfn data-part="cytoplasm" data-def="The jelly around the nucleus, where proteins are built and do their work.">cytoplasm</dfn>, the jelly around it where those proteins are built and do their work. A thin, oily skin, the <dfn data-part="membrane">cell membrane</dfn>, wraps it all.</p>
     </article>
     <article data-step="2" data-step-title="Cells make tissues, tissues make organs" data-kind="tissue" hidden>
       <p class="eyebrow">A cell and its work</p>
@@ -63,79 +66,79 @@
       <p class="eyebrow">A cell and its work</p>
       <h2 tabindex="-1">When demand changes, cells adapt</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Every tissue faces a <dfn data-part="demand">demand</dfn>: the work it must do, and signals such as hormones that tell it to grow. When the demand changes for weeks or months, the cells change to meet it. A lasting change in a cell's size, number or type that lets the tissue cope is an <dfn data-part="cell">adaptation</dfn>.</p>
+      <p class="caption">Every tissue faces a <dfn data-part="demand">demand</dfn>: the work it must do, and signals such as hormones that tell it to grow. When the demand changes for weeks or months, the cells change to meet it. A lasting change in a cell's size, number or type that lets the tissue cope is an <dfn data-part="cell" data-def="A lasting change in a cell's size, number or type that lets the tissue cope.">adaptation</dfn>.</p>
     </article>
     <article data-step="4" data-step-title="A cell's size is its structural proteins" data-kind="proteins" hidden>
       <p class="eyebrow">A cell and its work</p>
       <h2 tabindex="-1">A cell's size is its structural proteins</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A muscle cell is packed with <dfn data-part="myofibril">myofibrils</dfn>, bundles of protein filaments that pull when it contracts. They are <dfn data-part="myofibril">structural proteins</dfn>, which the cell builds and breaks down all the time. Build more than it breaks and the cell grows; break more than it builds and it shrinks.</p>
+      <p class="caption">A muscle cell is packed with <dfn data-part="myofibril">myofibrils</dfn>, bundles of protein filaments that pull when it contracts. They are <dfn data-part="myofibril" data-def="The proteins that give a cell its shape and strength, always being built and broken down.">structural proteins</dfn>, which the cell builds and breaks down all the time. Build more than it breaks and the cell grows; break more than it builds and it shrinks.</p>
     </article>
     <article data-step="5" data-step-title="Some cells can divide; others cannot" data-kind="divide" hidden>
       <p class="eyebrow">A cell and its work</p>
       <h2 tabindex="-1">Some cells can divide; others cannot</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Many cells can copy their DNA and split in two. Making new cells this way is <dfn data-part="divide">proliferation</dfn>; gland cells, such as those of the thyroid in the neck and the prostate below the bladder, do it. Adult <dfn data-part="nodivide">heart and skeletal muscle cells</dfn> grow without forming new cells, so when they must grow they can only get bigger.</p>
+      <p class="caption">Many cells can copy their DNA and split in two. Making new cells this way is <dfn data-part="divide" data-def="The making of new cells by dividing.">proliferation</dfn>; gland cells, such as those of the thyroid in the neck and the prostate below the bladder, do it. Adult <dfn data-part="nodivide" data-def="Cells that grow bigger when they must, because they hardly make new ones.">heart and skeletal muscle cells</dfn> grow without forming new cells, so when they must grow they can only get bigger.</p>
     </article>
     <article data-step="6" data-step-title="Organ size: cell size times cell number" data-kind="mass" hidden>
       <p class="eyebrow">A cell and its work</p>
       <h2 tabindex="-1">Organ size: cell size times cell number</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A tissue's <dfn data-part="mass">mass</dfn> is roughly its cell size times its cell number, so it can grow two ways. Bigger cells, no more of them, is <dfn data-part="bigger">hypertrophy</dfn>. More cells, each the usual size, is <dfn data-part="more">hyperplasia</dfn>. Here both make the tissue half as heavy again.</p>
+      <p class="caption">A tissue's <dfn data-part="mass" data-def="How much tissue there is: roughly cell size times cell number.">mass</dfn> is roughly its cell size times its cell number, so it can grow two ways. Bigger cells, no more of them, is <dfn data-part="bigger" data-def="Growth by bigger cells, with no more of them.">hypertrophy</dfn>. More cells, each the usual size, is <dfn data-part="more" data-def="Growth by more cells, each the usual size.">hyperplasia</dfn>. Here both make the tissue half as heavy again.</p>
     </article>
     <article data-step="7" data-step-title="Each lining has its own cell type" data-kind="type" hidden>
       <p class="eyebrow">Linings and their cells</p>
       <h2 tabindex="-1">Each lining has its own cell type</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A lining covers a surface. <dfn data-part="squamous">Stratified squamous</dfn> lining is many layers of cells that flatten toward the top, as in the esophagus, the food pipe. <dfn data-part="columnar">Columnar</dfn> lining is one layer of tall cells, as in the stomach and intestine. A cell becoming one specialised type like these is <dfn>differentiation</dfn>.</p>
+      <p class="caption">A lining covers a surface. <dfn data-part="squamous">Stratified squamous</dfn> lining is many layers of cells that flatten toward the top, as in the esophagus, the food pipe. <dfn data-part="columnar">Columnar</dfn> lining is one layer of tall cells, as in the stomach and intestine. A cell becoming one specialised type like these is <dfn data-def="A cell becoming one specialised type.">differentiation</dfn>.</p>
     </article>
     <article data-step="8" data-step-title="Stem cells keep a lining stocked" data-kind="stem" hidden>
       <p class="eyebrow">Linings and their cells</p>
       <h2 tabindex="-1">Stem cells keep a lining stocked</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">At the base of a lining sit <dfn data-part="stem">stem cells</dfn>: unspecialised cells that keep dividing. Their daughters rise, mature and specialise, and the oldest cells at the surface are shed. Which type the daughters become is set by switches on their genes, so a lasting change in their signals can change the type they make.</p>
+      <p class="caption">At the base of a lining sit <dfn data-part="stem" data-def="Unspecialised cells at the base of a lining that keep dividing.">stem cells</dfn>: unspecialised cells that keep dividing. Their daughters rise, mature and specialise, and the oldest cells at the surface are shed. Which type the daughters become is set by switches on their genes, so a lasting change in their signals can change the type they make.</p>
     </article>
     <article data-step="9" data-step-title="A healthy lining matures in order" data-kind="order" hidden>
       <p class="eyebrow">Linings and their cells</p>
       <h2 tabindex="-1">A healthy lining matures in order</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">In a healthy lining every cell matures in step: small, even nuclei at the base, <dfn data-part="layers">cells flattening layer by layer</dfn> toward the surface. All of it sits on the <dfn data-part="basement">basement membrane</dfn>, a thin sheet that separates the lining from the tissue beneath. Keep this order in mind: losing it is the sign of trouble.</p>
+      <p class="caption">In a healthy lining every cell matures in step: small, even nuclei at the base, <dfn data-part="layers" data-def="The orderly ripening of a healthy lining from its base to its surface.">cells flattening layer by layer</dfn> toward the surface. All of it sits on the <dfn data-part="basement">basement membrane</dfn>, a thin sheet that separates the lining from the tissue beneath. Keep this order in mind: losing it is the sign of trouble.</p>
     </article>
     <article data-step="10" data-step-title="Hypertrophy: bigger cells" data-kind="hypertrophy" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Hypertrophy: bigger cells</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Heart muscle cells cannot divide, so more work makes each one add protein filaments and grow: <dfn data-part="cells">hypertrophy</dfn>. In aortic stenosis, a narrowed exit valve, the left ventricle pumps against higher pressure. Its <dfn>sarcomeres</dfn>, the short repeating units that contract along each myofibril, are added side by side, so the <dfn data-part="wall">wall thickens</dfn>, the pressure-overload pattern. Exercise also enlarges heart cells, in its own pattern. Here each cell grows 40% bigger; there are still 4.</p>
+      <p class="caption">Heart muscle cells cannot divide, so more work makes each one add protein filaments and grow: <dfn data-part="cells">hypertrophy</dfn>. In aortic stenosis, a narrowed exit valve, the left ventricle pumps against higher pressure. Its <dfn data-def="The short repeating units that contract along each muscle fibril.">sarcomeres</dfn>, the short repeating units that contract along each myofibril, are added side by side, so the <dfn data-part="wall" data-def="What happens when new sarcomeres are laid side by side: the pressure-overload pattern.">wall thickens</dfn>, the pressure-overload pattern. Exercise also enlarges heart cells, in its own pattern. Here each cell grows 40% bigger; there are still 4.</p>
     </article>
     <article data-step="11" data-step-title="Hyperplasia: more cells" data-kind="hyperplasia" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Hyperplasia: more cells</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Cells that can divide meet a lasting growth signal by multiplying. The thyroid is built of <dfn data-part="follicle">follicles</dfn>, rings of cells around stored hormone, the <dfn data-part="colloid">colloid</dfn>. With too little iodine it makes less hormone, so TSH, the pituitary's signal to grow (<a href="/lab/thyroid-axis/">Lesson 14</a>), stays high. Here 8 cells become 12 of the same size, and the gland swells into a goiter. The womb lining and the prostate can grow this way too.</p>
+      <p class="caption">Cells that can divide meet a lasting growth signal by multiplying. The thyroid is built of <dfn data-part="follicle" data-def="Rings of cells around stored hormone, which the thyroid is built of.">follicles</dfn>, rings of cells around stored hormone, the <dfn data-part="colloid" data-def="The hormone store in the middle of each thyroid follicle.">colloid</dfn>. With too little iodine it makes less hormone, so TSH, the pituitary's signal to grow (<a href="/lab/thyroid-axis/">Lesson 14</a>), stays high. Here 8 cells become 12 of the same size, and the gland swells into a goiter. The womb lining and the prostate can grow this way too.</p>
     </article>
     <article data-step="12" data-step-title="Atrophy: smaller cells" data-kind="atrophy" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Atrophy: smaller cells</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">When a muscle is barely used, its <dfn data-part="fibres">fibres</dfn> lose structural proteins and shrink, and the muscle loses mass: atrophy. Here each fibre ends 25% smaller, and there are still 7. Atrophy from disuse can often be reversed with exercise. Sarcopenia, the atrophy of ageing, cannot; and in cachexia, from cancer or long illness, muscle and fat waste away.</p>
+      <p class="caption">When a muscle is barely used, its <dfn data-part="fibres" data-def="The long cells of a muscle; unused, they lose protein and shrink.">fibres</dfn> lose structural proteins and shrink, and the muscle loses mass: atrophy. Here each fibre ends 25% smaller, and there are still 7. Atrophy from disuse can often be reversed with exercise. Sarcopenia, the atrophy of ageing, cannot; and in cachexia, from cancer or long illness, muscle and fat waste away.</p>
     </article>
     <article data-step="13" data-step-title="Metaplasia: a new cell type" data-kind="metaplasia" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Metaplasia: a new cell type</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">In acid reflux, stomach acid washes up into the esophagus for years. The lining's stem cells start making <dfn data-part="columnar">columnar cells and goblet cells</dfn>, mucus-filled cells of the gut, a type that copes with acid. One adult cell type replaced by another is metaplasia; here, Barrett esophagus, it covers three quarters of the patch. Each new cell is normal for its type, but Barrett esophagus can lead on to dysplasia and cancer.</p>
+      <p class="caption">In acid reflux, stomach acid washes up into the esophagus for years. The lining's stem cells start making <dfn data-part="columnar" data-def="Tall cells and mucus-filled cells of the gut, a type that copes with acid.">columnar cells and goblet cells</dfn>, mucus-filled cells of the gut, a type that copes with acid. One adult cell type replaced by another is metaplasia; here, Barrett esophagus, it covers three quarters of the patch. Each new cell is normal for its type, but Barrett esophagus can lead on to dysplasia and cancer.</p>
     </article>
     <article data-step="14" data-step-title="Dysplasia: growth loses its order" data-kind="dysplasia" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Dysplasia: growth loses its order</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">When changes build up in a lining's cells, they lose their ability to form regular tissue: dysplasia. <dfn data-part="atypical">Atypical cells</dfn>, with abnormal cell and nucleus sizes, crowd in and the <dfn data-part="squamous">orderly layers</dfn> are lost; here they fill 60% of the thickness. In the cervix, the neck of the womb, persistent infection with a high-risk human papillomavirus (HPV) causes it. It is a precursor lesion: a change that can come before cancer.</p>
+      <p class="caption">When changes build up in a lining's cells, they lose their ability to form regular tissue: dysplasia. <dfn data-part="atypical" data-def="Cells whose size, or whose nucleus's size, is abnormal.">Atypical cells</dfn>, with abnormal cell and nucleus sizes, crowd in and the <dfn data-part="squamous" data-def="The regular stacking of healthy surface cells, lost in dysplasia.">orderly layers</dfn> are lost; here they fill 60% of the thickness. In the cervix, the neck of the womb, persistent infection with a high-risk human papillomavirus (HPV) causes it. It is a precursor lesion: a change that can come before cancer.</p>
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 14</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Cell sizes and counts are illustrative, from the lesson's teaching model.</p>
   </section>

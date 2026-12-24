@@ -10,10 +10,13 @@
 <meta property="og:description" content="See which valves make lub and dub, why swirling blood makes a murmur, and how a murmur's timing, shape and loudest spot point to a valve, one picture at a time.">
 <meta property="og:url" content="https://seansooch.dev/lab/heart-sounds-murmurs/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/heart-sounds-murmurs/model.js":"/lab/heart-sounds-murmurs/model.js?v=9ecbf5eb6d","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/heart.js":"/lab/kit/art/heart.js?v=9e759d8f55","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=2962de5824">
+<script type="module" src="app.js?v=a9b8b7d66a"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -32,7 +35,7 @@
 <main id="main" data-slug="heart-sounds-murmurs">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#heart-and-vessels">Unit 10: Heart and vessels</a> / Lesson 41</p>
-    <h1>Heart sounds<br><span>and murmurs.</span></h1>
+    <h1>Heart sounds and murmurs.</h1>
     <p class="lede">Lub and dub are valves snapping shut; a murmur is blood swirling where it should slide. See where each sound comes from, then learn to read a murmur by when it happens, its shape and where on the chest it is loudest, and watch what a narrowed valve, a leaky valve, extra flow, a change in loading and a breath in do to it.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -51,31 +54,31 @@
       <p class="eyebrow">Where the sounds come from</p>
       <h2 tabindex="-1">Four valves keep blood moving one way</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The heart has two thin-walled <dfn data-part="ra la">atria</dfn>, which collect blood, and two thick-walled <dfn data-part="rv lv">ventricles</dfn>, which pump it. Between each atrium and its ventricle is an <dfn data-part="tricuspid mitral">atrioventricular valve</dfn>: the tricuspid on the right, the mitral on the left. Where each ventricle empties into its artery is a <dfn data-part="aortic-valve pulmonary-valve">semilunar valve</dfn>: the pulmonary on the right, the aortic on the left. Seen from the front, the heart's right is on your left.</p>
+      <p class="caption">The heart has two thin-walled <dfn data-part="ra la" data-def="The heart's two thin-walled chambers, which collect blood.">atria</dfn>, which collect blood, and two thick-walled <dfn data-part="rv lv" data-def="The heart's two thick-walled chambers, which pump blood out.">ventricles</dfn>, which pump it. Between each atrium and its ventricle is an <dfn data-part="tricuspid mitral" data-def="The valve between an atrium and its ventricle: tricuspid on the right, mitral on the left.">atrioventricular valve</dfn>: the tricuspid on the right, the mitral on the left. Where each ventricle empties into its artery is a <dfn data-part="aortic-valve pulmonary-valve" data-def="The valve between a ventricle and its artery: pulmonary on the right, aortic on the left.">semilunar valve</dfn>: the pulmonary on the right, the aortic on the left. Seen from the front, the heart's right is on your left.</p>
     </article>
     <article data-step="2" data-step-title="S1: the atrioventricular valves shut" data-kind="s1" hidden>
       <p class="eyebrow">Where the sounds come from</p>
       <h2 tabindex="-1">S1: the atrioventricular valves shut</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">As the ventricles start to squeeze, their pressure rises above the atria's and pushes the mitral and tricuspid valves shut. The sudden stop sets the taut valves, the blood and the heart wall vibrating, and that vibration is the <dfn data-part="s1">first heart sound, S1</dfn>: the "lub". It marks the start of the squeeze.</p>
+      <p class="caption">As the ventricles start to squeeze, their pressure rises above the atria's and pushes the mitral and tricuspid valves shut. The sudden stop sets the taut valves, the blood and the heart wall vibrating, and that vibration is the <dfn data-part="s1" data-def="The “lub”, as the mitral and tricuspid valves shut and the squeeze begins.">first heart sound, S1</dfn>: the "lub". It marks the start of the squeeze.</p>
     </article>
     <article data-step="3" data-step-title="S2: the semilunar valves shut" data-kind="s2" hidden>
       <p class="eyebrow">Where the sounds come from</p>
       <h2 tabindex="-1">S2: the semilunar valves shut</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">As the ventricles relax, their pressure falls below the pressure in the aorta and the pulmonary trunk, the arteries they empty into. Blood starting to fall back snaps the aortic and pulmonary valves shut: the <dfn data-part="s2">second heart sound, S2</dfn>, the "dub". These valves are tauter, so S2 is shorter and sharper than S1. It marks the end of the squeeze.</p>
+      <p class="caption">As the ventricles relax, their pressure falls below the pressure in the aorta and the pulmonary trunk, the arteries they empty into. Blood starting to fall back snaps the aortic and pulmonary valves shut: the <dfn data-part="s2" data-def="The “dub”, as the aortic and pulmonary valves snap shut.">second heart sound, S2</dfn>, the "dub". These valves are tauter, so S2 is shorter and sharper than S1. It marks the end of the squeeze.</p>
     </article>
     <article data-step="4" data-step-title="Systole and diastole on a sound trace" data-kind="beat" hidden>
       <p class="eyebrow">Where the sounds come from</p>
       <h2 tabindex="-1">Systole and diastole on a sound trace</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A <dfn data-part="trace">sound trace</dfn> plots what a stethoscope, a listening tube on the chest, picks up over time. The squeeze, <dfn data-part="systole">systole</dfn>, runs from S1 to S2. Relaxing and refilling, <dfn data-part="diastole">diastole</dfn>, runs from S2 to the next S1. At a resting rate diastole is the longer gap, about three fifths of the beat, so the sounds come as lub-dub, pause.</p>
+      <p class="caption">A <dfn data-part="trace">sound trace</dfn> plots what a stethoscope, a listening tube on the chest, picks up over time. The squeeze, <dfn data-part="systole" data-def="The squeeze of the ventricles, from S1 to S2.">systole</dfn>, runs from S1 to S2. Relaxing and refilling, <dfn data-part="diastole">diastole</dfn>, runs from S2 to the next S1. At a resting rate diastole is the longer gap, about three fifths of the beat, so the sounds come as lub-dub, pause.</p>
     </article>
     <article data-step="5" data-step-title="Smooth flow is silent; swirling flow is a murmur" data-kind="turbulence" hidden>
       <p class="eyebrow">What a murmur is</p>
       <h2 tabindex="-1">Smooth flow is silent; swirling flow is a murmur</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Blood normally slides along in smooth layers, <dfn data-part="laminar">laminar flow</dfn>, which makes no sound. Forced fast through a narrow gap, or crossing in larger amounts than usual, it breaks into swirls: <dfn data-part="turbulent">turbulent flow</dfn>. Turbulence shakes the walls around it, and the stethoscope hears a whoosh that lasts as long as the swirling. That whoosh is a <dfn data-part="turbulent">murmur</dfn>.</p>
+      <p class="caption">Blood normally slides along in smooth layers, <dfn data-part="laminar">laminar flow</dfn>, which makes no sound. Forced fast through a narrow gap, or crossing in larger amounts than usual, it breaks into swirls: <dfn data-part="turbulent">turbulent flow</dfn>. Turbulence shakes the walls around it, and the stethoscope hears a whoosh that lasts as long as the swirling. That whoosh is a <dfn data-part="turbulent" data-def="The whoosh of blood swirling as it is forced through a narrow or leaking place.">murmur</dfn>.</p>
     </article>
     <article data-step="6" data-step-title="Timing: in systole or in diastole" data-kind="timing" hidden>
       <p class="eyebrow">What a murmur is</p>
@@ -87,19 +90,19 @@
       <p class="eyebrow">What a murmur is</p>
       <h2 tabindex="-1">Shape: how the loudness changes</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A murmur's loudness follows the push behind the swirling blood. Blood pushed out of a ventricle builds then fades, so a murmur from it is <dfn data-part="diamond">crescendo-decrescendo</dfn>, a diamond. A murmur lasting from S1 to S2 is <dfn data-part="plateau">holosystolic</dfn>, a timing word: its loudness may vary. Here a leak pushed by a steady high pressure keeps it about level. A push that dwindles after S2 gives a <dfn data-part="fade">decrescendo</dfn>, loudest at its start.</p>
+      <p class="caption">A murmur's loudness follows the push behind the swirling blood. Blood pushed out of a ventricle builds then fades, so a murmur from it is <dfn data-part="diamond" data-def="Building and then fading: the diamond shape of an ejection murmur.">crescendo-decrescendo</dfn>, a diamond. A murmur lasting from S1 to S2 is <dfn data-part="plateau">holosystolic</dfn>, a timing word: its loudness may vary. Here a leak pushed by a steady high pressure keeps it about level. A push that dwindles after S2 gives a <dfn data-part="fade" data-def="Loudest at the start and fading from there.">decrescendo</dfn>, loudest at its start.</p>
     </article>
     <article data-step="8" data-step-title="Where on the chest it is loudest" data-kind="areas" hidden>
       <p class="eyebrow">What a murmur is</p>
       <h2 tabindex="-1">Where on the chest it is loudest</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Each valve has a listening spot on the chest: the <dfn data-part="area-aortic">aortic area</dfn>, right of the breastbone below the second rib; the <dfn data-part="area-pulmonary">pulmonary area</dfn>, the same spot on the left; the <dfn data-part="area-tricuspid">tricuspid area</dfn>, low on the breastbone's left edge; the <dfn data-part="area-mitral">mitral area</dfn>, at the apex, the heart's lower tip. Many murmurs are loudest at their valve's area, but not all: a leaky aortic valve is usually loudest low on the breastbone's left edge.</p>
+      <p class="caption">Each valve has a listening spot on the chest: the <dfn data-part="area-aortic" data-def="The listening spot right of the breastbone, below the second rib.">aortic area</dfn>, right of the breastbone below the second rib; the <dfn data-part="area-pulmonary" data-def="The listening spot left of the breastbone, below the second rib.">pulmonary area</dfn>, the same spot on the left; the <dfn data-part="area-tricuspid" data-def="The listening spot low on the breastbone's left edge.">tricuspid area</dfn>, low on the breastbone's left edge; the <dfn data-part="area-mitral" data-def="The listening spot at the apex, the heart's lower tip.">mitral area</dfn>, at the apex, the heart's lower tip. Many murmurs are loudest at their valve's area, but not all: a leaky aortic valve is usually loudest low on the breastbone's left edge.</p>
     </article>
     <article data-step="9" data-step-title="Four things describe a murmur" data-kind="describe" hidden>
       <p class="eyebrow">What a murmur is</p>
       <h2 tabindex="-1">Four things describe a murmur</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">To describe a murmur, give its timing, its shape, where it is loudest and its <dfn data-part="grade">grade</dfn>: how loud it is, scored on a standard scale from faint to very loud. Louder means more turbulence, but a loud murmur is not always a serious one. Together, the four point to a valve and to what is wrong with it.</p>
+      <p class="caption">To describe a murmur, give its timing, its shape, where it is loudest and its <dfn data-part="grade" data-def="How loud a murmur is, scored on a standard scale from faint to very loud.">grade</dfn>: how loud it is, scored on a standard scale from faint to very loud. Louder means more turbulence, but a loud murmur is not always a serious one. Together, the four point to a valve and to what is wrong with it.</p>
     </article>
     <article data-step="10" data-step-title="Stenosis: a valve that will not open fully" data-kind="stenosis" hidden>
       <p class="eyebrow">What changes it</p>
@@ -123,7 +126,7 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">A change in preload or afterload</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="pre">Preload</dfn> is how full a ventricle is before it squeezes; <dfn data-part="aft">afterload</dfn> is the pressure it pushes against. Most murmurs follow the blood driven through them. Standing up quickly or straining lowers preload: less blood is pushed out and a stenosis murmur grows much softer (top). Clenching both fists hard raises afterload: more blood is pushed back through a leaky mitral valve and its murmur grows louder (bottom).</p>
+      <p class="caption"><dfn data-part="pre" data-def="How full a ventricle is before it squeezes.">Preload</dfn> is how full a ventricle is before it squeezes; <dfn data-part="aft" data-def="The pressure a ventricle pushes against.">afterload</dfn> is the pressure it pushes against. Most murmurs follow the blood driven through them. Standing up quickly or straining lowers preload: less blood is pushed out and a stenosis murmur grows much softer (top). Clenching both fists hard raises afterload: more blood is pushed back through a leaky mitral valve and its murmur grows louder (bottom).</p>
     </article>
     <article data-step="14" data-step-title="Breathing in: right-sided murmurs grow" data-kind="inspiration" hidden>
       <p class="eyebrow">What changes it</p>
@@ -133,9 +136,9 @@
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 14</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. The sound traces come from an illustrative teaching model: real heart sounds are vibrations, and the model draws only how loud each sound is over time. Reference values are in the Clinical values tab.</p>
   </section>

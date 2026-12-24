@@ -10,10 +10,13 @@
 <meta property="og:description" content="See how a channel's filter and gate decide which ions cross and when, then watch two broken channels: CFTR in cystic fibrosis and the potassium and sodium channels of congenital long QT.">
 <meta property="og:url" content="https://seansooch.dev/lab/ion-channels-channelopathies/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/ion-channels-channelopathies/model.js":"/lab/ion-channels-channelopathies/model.js?v=c21cf78875","/lab/kit/art/cell.js":"/lab/kit/art/cell.js?v=992c370ba9","/lab/kit/art/chart.js":"/lab/kit/art/chart.js?v=5d74baf3b7","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/art/molecules.js":"/lab/kit/art/molecules.js?v=ee157e85a5","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=41ea7325c4">
+<script type="module" src="app.js?v=0eeaa3c204"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -32,7 +35,7 @@
 <main id="main" data-slug="ion-channels-channelopathies">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#cells-membranes-signals">Unit 9: Cells, membranes and signals</a> / Lesson 30</p>
-    <h1>Ion channels<br><span>and channelopathies.</span></h1>
+    <h1>Ion channels and channelopathies.</h1>
     <p class="lede">A channel is a gated pore through the cell membrane. Build one, filter and gate, then follow two broken pores: chloride that cannot leave the airway in cystic fibrosis, and a heart muscle cell that cannot finish repolarizing in congenital long QT.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -57,13 +60,13 @@
       <p class="eyebrow">A gated pore</p>
       <h2 tabindex="-1">A channel is a tunnel through it</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">An <dfn data-part="channel">ion channel</dfn> is a protein that spans the membrane, with a narrow, water-filled tunnel down its middle, the <dfn data-part="pore">pore</dfn>. Ions slip through the pore one after another, millions every second, far faster than a pump could carry them.</p>
+      <p class="caption">An <dfn data-part="channel" data-def="A protein with a tunnel through it that lets ions cross the membrane.">ion channel</dfn> is a protein that spans the membrane, with a narrow, water-filled tunnel down its middle, the <dfn data-part="pore" data-def="The narrow, water-filled tunnel down the middle of a channel.">pore</dfn>. Ions slip through the pore one after another, millions every second, far faster than a pump could carry them.</p>
     </article>
     <article data-step="3" data-step-title="Each channel picks its ion" data-kind="filter" hidden>
       <p class="eyebrow">A gated pore</p>
       <h2 tabindex="-1">Each channel picks its ion</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Near its outer mouth the pore narrows to a <dfn data-part="filter">selectivity filter</dfn>, lined so that only one kind of ion fits comfortably. A potassium channel lets <dfn data-part="potassium">potassium</dfn> through but turns <dfn data-part="sodium">sodium</dfn> away, though sodium is smaller. A chloride channel passes chloride. Each channel is named for the ion it passes.</p>
+      <p class="caption">Near its outer mouth the pore narrows to a <dfn data-part="filter" data-def="The narrow part of the pore that only one kind of ion fits comfortably.">selectivity filter</dfn>, lined so that only one kind of ion fits comfortably. A potassium channel lets <dfn data-part="potassium" data-def="The ion a potassium channel lets through, though it is larger than sodium.">potassium</dfn> through but turns <dfn data-part="sodium" data-def="The smaller ion a potassium channel turns away.">sodium</dfn> away, though sodium is smaller. A chloride channel passes chloride. Each channel is named for the ion it passes.</p>
     </article>
     <article data-step="4" data-step-title="A gate opens and shuts the pore" data-kind="gate" hidden>
       <p class="eyebrow">A gated pore</p>
@@ -75,7 +78,7 @@
       <p class="eyebrow">A gated pore</p>
       <h2 tabindex="-1">Open, ions run downhill</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Two forces move an ion through an open pore: crowding pushes it from crowded to scarce, and charge pulls it toward the opposite charge. They can pull opposite ways; together they make its <dfn>electrochemical gradient</dfn>, and the ion flows down it, spending no energy. For potassium in a resting cell, crowding wins, so it flows out. That flow of charge is an electrical <dfn data-part="current">current</dfn>: more channels open, bigger current.</p>
+      <p class="caption">Two forces move an ion through an open pore: crowding pushes it from crowded to scarce, and charge pulls it toward the opposite charge. They can pull opposite ways; together they make its <dfn data-def="The sum of an ion's two pushes, crowding and charge; the ion flows down it.">electrochemical gradient</dfn>, and the ion flows down it, spending no energy. For potassium in a resting cell, crowding wins, so it flows out. That flow of charge is an electrical <dfn data-part="current" data-def="A flow of charge; the more channels are open, the bigger it is.">current</dfn>: more channels open, bigger current.</p>
     </article>
     <article data-step="6" data-step-title="What opens the gate" data-kind="triggers" hidden>
       <p class="eyebrow">A gated pore</p>
@@ -87,31 +90,31 @@
       <p class="eyebrow">A gated pore</p>
       <h2 tabindex="-1">A second gate: inactivation</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The fast sodium channel of nerve and heart muscle has two gates (<a href="/lab/nerve-action-potential-local-anesthetics/">Lesson 28</a>). A rise in voltage opens it and sodium pours in. Within about a thousandth of a second a second gate, the <dfn data-part="inactivation-gate">inactivation gate</dfn>, swings into the pore from inside and plugs it. This <dfn>inactivation</dfn> keeps each sodium surge brief.</p>
+      <p class="caption">The fast sodium channel of nerve and heart muscle has two gates (<a href="/lab/nerve-action-potential-local-anesthetics/">Lesson 28</a>). A rise in voltage opens it and sodium pours in. Within about a thousandth of a second a second gate, the <dfn data-part="inactivation-gate" data-def="The second gate of a sodium channel, which swings in from inside and plugs the pore.">inactivation gate</dfn>, swings into the pore from inside and plugs it. This <dfn data-def="The plugging of an open channel, soon after it opens, by its second gate.">inactivation</dfn> keeps each sodium surge brief.</p>
     </article>
     <article data-step="8" data-step-title="The airway is lined by a thin wet film" data-kind="airway" hidden>
       <p class="eyebrow">Chloride and the airway</p>
       <h2 tabindex="-1">The airway is lined by a thin wet film</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The airways are lined by cells topped with <dfn data-part="cilia">cilia</dfn>, tiny hairs that beat together. They stand in a thin, watery film, the <dfn data-part="asl">airway surface liquid</dfn>. On it floats a layer of sticky <dfn data-part="mucus">mucus</dfn> that traps dust and germs. The beating cilia sweep the mucus up and out of the lungs, to be swallowed or coughed up.</p>
+      <p class="caption">The airways are lined by cells topped with <dfn data-part="cilia">cilia</dfn>, tiny hairs that beat together. They stand in a thin, watery film, the <dfn data-part="asl" data-def="The thin, watery film the airway's hairs stand in.">airway surface liquid</dfn>. On it floats a layer of sticky <dfn data-part="mucus" data-def="The sticky layer that floats on the airway film and traps dust and germs.">mucus</dfn> that traps dust and germs. The beating cilia sweep the mucus up and out of the lungs, to be swallowed or coughed up.</p>
     </article>
     <article data-step="9" data-step-title="CFTR: the airway's chloride channel" data-kind="cftr" hidden>
       <p class="eyebrow">Chloride and the airway</p>
       <h2 tabindex="-1">CFTR: the airway's chloride channel</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="cftr">CFTR</dfn> is a chloride channel on the airway face of these cells. Its gate opens when the cell tags it with phosphate and two molecules of <dfn data-part="atp">ATP</dfn>, the cell's energy carrier, bind its two inner domains and pull them together. Carriers on the cell's far side load it with <dfn data-part="chloride">chloride</dfn>, so when CFTR opens, chloride flows out.</p>
+      <p class="caption"><dfn data-part="cftr" data-def="The chloride channel on the airway face of these cells, the one that fails in cystic fibrosis.">CFTR</dfn> is a chloride channel on the airway face of these cells. Its gate opens when the cell tags it with phosphate and two molecules of <dfn data-part="atp" data-def="The cell's energy carrier; two molecules of it pull CFTR's gate open.">ATP</dfn>, the cell's energy carrier, bind its two inner domains and pull them together. Carriers on the cell's far side load it with <dfn data-part="chloride" data-def="The ion that leaves through CFTR and takes salt and water with it.">chloride</dfn>, so when CFTR opens, chloride flows out.</p>
     </article>
     <article data-step="10" data-step-title="Chloride out, water follows" data-kind="water" hidden>
       <p class="eyebrow">Chloride and the airway</p>
       <h2 tabindex="-1">Chloride out, water follows</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Chloride leaving carries negative charge into the airway liquid, and positive <dfn data-part="sodium">sodium</dfn> follows it, slipping between the cells. That salt pulls <dfn data-part="water">water</dfn> after it by osmosis, water moving toward more dissolved particles (Lesson 25). So the liquid stays deep enough for the cilia to beat freely, and the mucus thin enough to move.</p>
+      <p class="caption">Chloride leaving carries negative charge into the airway liquid, and positive <dfn data-part="sodium">sodium</dfn> follows it, slipping between the cells. That salt pulls <dfn data-part="water" data-def="What follows the salt out by osmosis and keeps the airway film thin and runny.">water</dfn> after it by osmosis, water moving toward more dissolved particles (Lesson 25). So the liquid stays deep enough for the cilia to beat freely, and the mucus thin enough to move.</p>
     </article>
     <article data-step="11" data-step-title="A heart muscle cell's action potential" data-kind="heartap" hidden>
       <p class="eyebrow">Potassium and the heartbeat</p>
       <h2 tabindex="-1">A heart muscle cell's action potential</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">In a heart muscle cell each beat is one <dfn data-part="trace">action potential</dfn> (<a href="/lab/cardiac-action-potential/">Lesson 7</a>): sodium channels open and the voltage leaps up; calcium channels hold it high in a long <dfn data-part="plateau">plateau</dfn> while the cell squeezes; then potassium channels bring it back down to rest. That fall back is <dfn data-part="phase3">repolarization</dfn>.</p>
+      <p class="caption">In a heart muscle cell each beat is one <dfn data-part="trace" data-def="One firing of a cell; in the heart each beat is one of these.">action potential</dfn> (<a href="/lab/cardiac-action-potential/">Lesson 7</a>): sodium channels open and the voltage leaps up; calcium channels hold it high in a long <dfn data-part="plateau" data-def="The long flat stretch of a heart cell's voltage, while the cell squeezes.">plateau</dfn> while the cell squeezes; then potassium channels bring it back down to rest. That fall back is <dfn data-part="phase3" data-def="The fall of the voltage back to rest, carried by potassium leaving.">repolarization</dfn>.</p>
     </article>
     <article data-step="12" data-step-title="Potassium channels end the beat" data-kind="repolarize" hidden>
       <p class="eyebrow">Potassium and the heartbeat</p>
@@ -123,7 +126,7 @@
       <p class="eyebrow">Potassium and the heartbeat</p>
       <h2 tabindex="-1">In against out sets the length</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Through the plateau two currents pull against each other: <dfn data-part="inward">calcium flowing in</dfn> holds the voltage up; <dfn data-part="ik">potassium flowing out</dfn> pulls it down. As calcium channels close and potassium channels open, outward wins and the voltage falls. Weaken the outward current, or add inward current, and the plateau lasts longer. On an ECG the action potential's length shows as the <dfn data-part="qt">QT interval</dfn>.</p>
+      <p class="caption">Through the plateau two currents pull against each other: <dfn data-part="inward" data-def="The current that holds the plateau's voltage up.">calcium flowing in</dfn> holds the voltage up; <dfn data-part="ik" data-def="The current that pulls the plateau's voltage down and ends it.">potassium flowing out</dfn> pulls it down. As calcium channels close and potassium channels open, outward wins and the voltage falls. Weaken the outward current, or add inward current, and the plateau lasts longer. On an ECG the action potential's length shows as the <dfn data-part="qt" data-def="The stretch of the ECG that shows how long the heart cells' action potential lasts.">QT interval</dfn>.</p>
     </article>
     <article data-step="14" data-step-title="CFTR failure: cystic fibrosis" data-kind="cf" hidden>
       <p class="eyebrow">What changes it</p>
@@ -147,13 +150,13 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">A sodium channel that fails to inactivate</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">In congenital long QT type 3 the faulty gene, SCN5A, makes the heart's sodium channel. In a few channels the inactivation gate fails to stay shut, so a small <dfn data-part="late">late sodium current</dfn> keeps leaking in all through the plateau. That extra inward current holds the voltage up against the potassium: here the action potential lasts about 40 percent longer. The QT lengthens by the opposite route: more in, not less out.</p>
+      <p class="caption">In congenital long QT type 3 the faulty gene, SCN5A, makes the heart's sodium channel. In a few channels the inactivation gate fails to stay shut, so a small <dfn data-part="late" data-def="A small leak of sodium through channels whose second gate fails to stay shut.">late sodium current</dfn> keeps leaking in all through the plateau. That extra inward current holds the voltage up against the potassium: here the action potential lasts about 40 percent longer. The QT lengthens by the opposite route: more in, not less out.</p>
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 17</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Ion counts, depths and voltages are illustrative; the action potentials come from a small teaching model of one heart muscle cell.</p>
   </section>
@@ -213,6 +216,11 @@
           <label for="gating">How well each gate opens <output id="gating-out" for="gating"></output></label>
           <input id="gating" type="range" min="0" max="100" step="2" value="100">
         </fieldset>
+      </div>
+    </div>
+    <div class="explore-grid">
+      <div id="explore-heart" class="visual"></div>
+      <div class="controls">
         <fieldset>
           <legend>The heart muscle cell</legend>
           <label for="heart-preset">Start from</label>

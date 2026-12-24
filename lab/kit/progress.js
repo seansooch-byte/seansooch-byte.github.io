@@ -3,6 +3,9 @@
 // Expected behaviour:
 //   - One record per lesson slug: the last step open, the steps seen, each predict-first answer and
 //     each quiz answer (true when right, false when wrong, 'skip' for a skipped prediction), and when.
+//   - A lesson is finished when every step has been seen. The step it opens on is written down when the reader turns from
+//     it (kit.js), because opening a lesson is not reading it. Editions up to December 2026 never wrote it down, so a
+//     record that has the second step is read as having the first (tests: tools/lab-progress-test.mjs).
 //   - Storage can be missing, full or blocked (private windows, previews): every read falls back to
 //     an empty record and every write is tried and forgotten, so a page never breaks on it.
 //   - A change in another tab (the course page, another lesson) reaches listeners through 'storage'.
@@ -58,9 +61,16 @@ export function onChange(fn) {
   addEventListener('storage', e => { if (e.key === KEY) fn(readAll()); });
 }
 
+// The steps a reader has seen, counted from 0.
+export function seenSteps(record) {
+  const seen = new Set(record?.seen || []);
+  if (seen.has(1)) seen.add(0);
+  return seen;
+}
+
 // A lesson's standing, for the course page and the lesson head.
 export function standing(record, steps, quizTotal) {
-  const seen = new Set(record.seen || []).size;
+  const seen = seenSteps(record).size;
   const answers = Object.values(record.quiz || {});
   const right = answers.filter(a => a === true).length;
   return {

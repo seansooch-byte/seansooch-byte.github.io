@@ -1,2 +1,5 @@
 /* Lesson 3: only what this lesson's pictures need. Everything else is /lab/kit/kit.css. */
-.visual text.on-blue{stroke:#d1d8fd}
+.visual text.on-blue{stroke:#d6e7f6}
+/* A lit caption term dims a mounted heart's other pieces in place with a colour-matrix filter (heart.js
+   light()), not with the kit's opacity, which would double up where its parts overlap and show seams. */
+.visual.has-lit svg.fs-pic .ax-left-heart [data-part]{opacity:1}

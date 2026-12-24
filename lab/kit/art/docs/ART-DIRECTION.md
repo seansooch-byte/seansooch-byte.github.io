@@ -1,6 +1,8 @@
 # The Lab: one art direction for all 23 lessons
 
-Status: specification for the redraw phase. Audited 2026-11-13 from the 23 briefs and the captures in
+Status: specification for the redraw phase, carried into the shell called Atlas (`lab/kit/ATLAS.md`) on 2026-12-22:
+the kit colours below are Atlas's, the panel is a white plate and the type is Commissioner; the anatomy, the tissue
+colours and the rules did not change. New lessons start from `ATLAS.md`. Audited 2026-11-13 from the 23 briefs and the captures in
 `audit/shots/` (looked at directly: pressure-volume-loop 1 and 10, frank-starling-cardiac-output 1,
 cardiac-action-potential 4 and 13, nephron-diuretics 1, autonomic-synapse 3 and 8,
 oxygen-hemoglobin-dissociation 5 and 13, ventilation-perfusion 1 and 2, gastric-acid-secretion 4,
@@ -68,7 +70,7 @@ figure must recognise every structure without its label. Concretely:
    structure. Model-driven geometry (areas, widths, counts) stays model-driven; the art only changes the
    skin over it.
 
-**The frame.** 480 units wide, at most 420 tall, on the kit panel `#ecefe5`. Every picture keeps 8 units
+**The frame.** 480 units wide, at most 420 tall, on the kit panel `#ffffff`. Every picture keeps 8 units
 of clear margin at all four edges. One label column (at most), 150 units or wider when it carries `.sm b`
 names such as "Pulmonary trunk"; the art takes the rest. **Label budget first:** before any art is placed,
 the picture's labels are measured (section 3) and the art's scale is chosen so the column fits. Pictures that
@@ -109,22 +111,22 @@ them by that rule; the generated values replace these. A new material is generat
 
 | Role | Hex | Use |
 |---|---|---|
-| ink | `#171916` | text, leader lines, axes, the default ghost dash on graphs |
-| blue | `#254dff` | the thing being taught, every change arrow and change word, activation washes |
+| ink | `#111d29` | text, leader lines, axes, the default ghost dash on graphs |
+| blue | `#0a6ebd` | the thing being taught, every change arrow and change word, activation washes |
 | blueWash | `#d1d8fd` | highlight behind a taught part; activation wash at 45 % |
 | red | `#b3261e` | blocks, harm, inhibition T-bars, "danger" text. **Not blood.** |
 | redWash | `#f3d9d4` | harm zones on gauges |
 | amber | `#a34700` | text for sodium, warnings, brake words |
 | green | `#2c6a2c` | text for potassium, "healthy band" words |
 | purple | `#6b3fa0` | drugs: text and drug-glyph outline |
-| muted | `#53584d` | secondary text, descriptors |
-| ghost | `#8a8f84` | the dashed normal ghost on **graphs** only. On art the ghost uses muted `#53584d` over a panel underlay (section 2.7), because `#8a8f84` measures 1.04:1 on myocardium |
+| muted | `#5b554c` | secondary text, descriptors |
+| ghost | `#8c887e` | the dashed normal ghost on **graphs** only. On art the ghost uses muted `#5b554c` over a panel underlay (section 2.7), because `#8c887e` measures as little as 1.2:1 on myocardium |
 | rule | `#babeb3` | hairline separators |
-| panel | `#ecefe5` | picture background and text halo |
-| paper | `#f7f7f2` | inset lens backgrounds |
+| panel | `#ffffff` | picture background and text halo |
+| paper | `#fffaf1` | inset lens backgrounds |
 | **teal (new)** | `#0b6b70` | text for calcium; add `.visual text.teal{fill:#0b6b70}` to kit.css |
 
-Contrast on `#ecefe5` (computed): ink 15.2, muted 6.3, blue 5.0, red 5.6, amber 5.2, teal 5.4, green 5.6, purple 6.3.
+Contrast on `#ffffff` (computed): ink 15.2, muted 6.3, blue 5.0, red 5.6, amber 5.2, teal 5.4, green 5.6, purple 6.3.
 All pass 4.5:1 for text. Art fills need no text contrast because no text sits on art; graphical contrast
 (3:1) is carried by each material's `line`.
 
@@ -139,7 +141,7 @@ All pass 4.5:1 for text. Art fills need no text contrast because no text sits on
 | Red blood cell | rim `#c0342d`, centre `#e0705f` | | | `#7d1d1c` | deoxy RBC rim `#8a3a52`, centre `#b0697e` (darker, bluer red; an RBC is never drawn blue) |
 
 Blood against the kit accents, one rule for both colours: **blood is a fill, a kit accent is a flat mark.**
-Oxygenated `#c8352f` against kit red `#b3261e`, and venous `#3e5196` against kit blue `#254dff`: blood is
+Oxygenated `#c8352f` against kit red `#b3261e`, and venous `#3e5196` against kit blue `#0a6ebd`: blood is
 always a filled lumen or volume (shaded per section 2.6), the accents are only strokes, arrows, T-bars,
 crosses and words. Never draw a block cross in blood red, never fill a vessel with kit red or kit blue,
 never draw a change arrow in venous blue.
@@ -225,7 +227,7 @@ Fluids and spaces (flat tints, no gradient):
 | Tubular filtrate / urine | `#f4ecc4` | lumen wall carries the edge |
 | Gut and stomach lumen | `#efe3c8` | |
 | Alveolar and airway air | `#f4f9fb` | wall carries the edge |
-| Inset lens background | `#f7f7f2` (paper) | lens rim `#53584d` 1.5 |
+| Inset lens background | `#fffaf1` (paper) | lens rim `#5b554c` 1.5 |
 
 ### 2.4 Membranes
 
@@ -348,10 +350,10 @@ weight at any scale: primitives divide them by their `s` (or set `vector-effect=
 | T1 outline | 1.75 | material `line` | the silhouette of an organ, cell, vessel, protein |
 | T2 internal | 1.1 | material `line` at 70 %, or the lining tone | septa edges, organelle edges, cut faces |
 | T3 detail | 0.9 | material `lo` or `line` | chordae, striations, bilayer tails, fibres; class `ax-d2` |
-| Leader | 1.25 | ink `#171916` | label leaders, with a 2.5-radius ink dot at the target |
+| Leader | 1.25 | ink `#111d29` | label leaders, with a 2.5-radius ink dot at the target |
 | Flow / signal | 2.5 to 3.5 | kit colours | kit `arrow` / `arrowFixed` |
-| Ghost on art | underlay 3, panel `#ecefe5` at 85 %; dash 1.6, `#53584d`, dash 5 4 | | outline only, drawn **above** the art; every stateful primitive exports `outline(state)` for it |
-| Ghost on graphs | 3, dash 6 5 | ghost `#8a8f84` | dashed normal curve or bar, under the live mark |
+| Ghost on art | underlay 3, panel `#ffffff` at 85 %; dash 1.6, `#5b554c`, dash 5 4 | | outline only, drawn **above** the art; every stateful primitive exports `outline(state)` for it |
+| Ghost on graphs | 3, dash 6 5 | ghost `#8c887e` | dashed normal curve or bar, under the live mark |
 
 Ink black outlines on art are retired. Ink is for type, leaders and axes.
 
@@ -396,7 +398,7 @@ checks in sections 2.3 and 2.5.
 - **Words.** Only terms the caption uses. Do not add labels such as ENaC, ROMK, AT1, AQP3, NFAT, CYP names,
   zona names, internodal tracts or ganglia names unless the caption is extended to teach them.
 - **Measure, do not estimate.** Label placement uses measured widths: `art/metrics.js`, a per-class glyph
-  width table measured from the real Space Grotesk in Chrome by `tools/measure-type.mjs` and committed,
+  width table measured from the real Commissioner in Chrome by `tools/lab-art-measure.mjs` and committed,
   never a flat 9.4 units per character.
 - **Words follow the art everywhere.** When the art changes, every text that names a shape or colour
   changes with it: aria-labels and scene strings, and also captions in `index.html`, `plan.json` and quiz
@@ -773,7 +775,7 @@ Graphs stay model-driven; these helpers only standardise how marks look.
 | Helper | API | Rule |
 |---|---|---|
 | `axes` | `({ x0, y0, x1, y1, xLabel, yLabel, ticks: { x: [[v, label]], y: [...] }, arrows = true })` | 1.5 ink, worded labels in kit classes, no gridlines (ECG paper is the only grid) |
-| `curve` | `(pts, { role: 'live' or 'ghost' or 'ref' or 'untreated', col })` | live 4 units, ghost 3 dashed `#8a8f84`, ref 1.5 ink, untreated dotted 2.5; 2-unit panel underlay under live curves |
+| `curve` | `(pts, { role: 'live' or 'ghost' or 'ref' or 'untreated', col })` | live 4 units, ghost 3 dashed `#8c887e`, ref 1.5 ink, untreated dotted 2.5; 2-unit panel underlay under live curves |
 | `areaFill` | `(pts, baseY, col, opacity = .12)` | fills 10 to 14 % |
 | `betweenFill` | `(a, b, col = blue, opacity = .12)` | the shaded change between ghost and new |
 | `band` | `({ y0, y1, col, label, inside = true })` | healthy / working range bands; label inside the band |
@@ -1098,7 +1100,7 @@ Nothing goes wide before the owner signs off the bar on one lesson.
 
 1. **Harness first.** `tools/art-bench.mjs` (frame budget), the new lab-walk checks (label-over-art hit test
    with `elementsFromPoint` at 0.35 and 1, `url(#...)` resolves inside its own svg, no scaled `<text>`, art
-   ghost above the art), the lints of section 7 rule 13, `tools/measure-type.mjs` writing `art/metrics.js`,
+   ghost above the art), the lints of section 7 rule 13, `tools/lab-art-measure.mjs` writing `art/metrics.js`,
    `tools/palette.mjs` writing `P` and running the contrast checks, and `lab/kit/art/gallery.html` (every
    shared primitive at full size, at 300 px and at 200 px, in its key states), captured with lab-shoot.
 2. **`core.js`**: `P`, `artDefs(used)`, `artContext`, `scopeIds`, `uid`, `light`, `behind`,
@@ -1204,7 +1206,7 @@ Three critiques were received on revision 1: C1 medical accuracy (32 points), C2
 2. Descending aorta into the LA; a `behind()` tier. **Accept.** `behind()` and `occlusionBreak()` added to core.
 3. Lighting makes balloons. **Accept.** Exteriors volume-lit from one user-space light; sections flat with an
    endocardial shadow; no speculars on cut faces or blood (sections 1 and 2.6).
-4. Ghost invisible on tissue. **Accept.** Two-layer ghost above the art (panel underlay, `#53584d` dash).
+4. Ghost invisible on tissue. **Accept.** Two-layer ghost above the art (panel underlay, `#5b554c` dash).
    The proposed "3:1 against whatever it crosses" test is replaced by "every art ghost has its underlay",
    because the dash is then always measured against the underlay (6.3:1).
 5. Chamber colours merge on a phone. **Accept.** Myocardium `#d9a08f` / `#a86a5c`, septum one step darker.

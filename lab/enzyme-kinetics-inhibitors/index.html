@@ -10,10 +10,13 @@
 <meta property="og:description" content="Watch enzymes fill up with substrate until their speed levels off, then see a competitive inhibitor slide the curve right and a noncompetitive inhibitor lower its ceiling, one picture at a time.">
 <meta property="og:url" content="https://seansooch.dev/lab/enzyme-kinetics-inhibitors/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/enzyme-kinetics-inhibitors/model.js":"/lab/enzyme-kinetics-inhibitors/model.js?v=6a0b198c87","/lab/kit/art/chart.js":"/lab/kit/art/chart.js?v=5d74baf3b7","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/art/molecules.js":"/lab/kit/art/molecules.js?v=ee157e85a5","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=4a4fb5288f">
+<script type="module" src="app.js?v=f2a3b91b8c"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -32,7 +35,7 @@
 <main id="main" data-slug="enzyme-kinetics-inhibitors">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#cells-membranes-signals">Unit 9: Cells, membranes and signals</a> / Lesson 33</p>
-    <h1>Enzyme kinetics<br><span>and inhibitors.</span></h1>
+    <h1>Enzyme kinetics and inhibitors.</h1>
     <p class="lede">An enzyme works faster as its substrate rises, until every enzyme is busy and the speed levels off. See why, then watch four kinds of drug bend that curve: one slides it right, two lower its ceiling, and one turns a dial on it.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -51,7 +54,7 @@
       <p class="eyebrow">One enzyme at work</p>
       <h2 tabindex="-1">An enzyme speeds up one reaction</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">An <dfn data-part="enzyme">enzyme</dfn> is a protein that makes one chemical reaction run much faster, without being used up itself. The molecule it works on is its <dfn data-part="substrate">substrate</dfn>; what comes out is the <dfn data-part="product">product</dfn>. Acetylcholinesterase, for example, splits the nerve signal acetylcholine in two (<a href="/lab/neuromuscular-junction/">Lesson 8</a>).</p>
+      <p class="caption">An <dfn data-part="enzyme">enzyme</dfn> is a protein that makes one chemical reaction run much faster, without being used up itself. The molecule it works on is its <dfn data-part="substrate" data-def="The molecule an enzyme works on.">substrate</dfn>; what comes out is the <dfn data-part="product" data-def="What the enzyme's reaction gives out.">product</dfn>. Acetylcholinesterase, for example, splits the nerve signal acetylcholine in two (<a href="/lab/neuromuscular-junction/">Lesson 8</a>).</p>
     </article>
     <article data-step="2" data-step-title="The substrate fits the active site" data-kind="site" hidden>
       <p class="eyebrow">One enzyme at work</p>
@@ -75,7 +78,7 @@
       <p class="eyebrow">The speed curve</p>
       <h2 tabindex="-1">Speed rises, then levels off</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Plot speed against substrate. It climbs steeply at first, then bends and flattens: nearly every enzyme is busy, and the enzymes are <dfn>saturated</dfn>. The level the curve approaches is the <dfn data-part="vmax">maximum speed</dfn>, its ceiling. More substrate cannot push past it, because there are no free enzymes left to use it.</p>
+      <p class="caption">Plot speed against substrate. It climbs steeply at first, then bends and flattens: nearly every enzyme is busy, and the enzymes are <dfn data-def="Said of enzymes when nearly every one is busy, so more substrate adds little speed.">saturated</dfn>. The level the curve approaches is the <dfn data-part="vmax" data-def="The level the curve approaches when every enzyme is busy.">maximum speed</dfn>, its ceiling. More substrate cannot push past it, because there are no free enzymes left to use it.</p>
     </article>
     <article data-step="6" data-step-title="The halfway mark: the Km" data-kind="km" hidden>
       <p class="eyebrow">The speed curve</p>
@@ -87,19 +90,19 @@
       <p class="eyebrow">The speed curve</p>
       <h2 tabindex="-1">More enzyme raises the ceiling</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Twice as many enzyme molecules make twice the product once they are all busy, so the <dfn data-part="vmax">ceiling</dfn> doubles. Each one works just as before, so half speed comes at the same substrate level: the <dfn data-part="km">Km</dfn> does not move. Fewer working enzymes do the opposite: a lower ceiling, the same Km.</p>
+      <p class="caption">Twice as many enzyme molecules make twice the product once they are all busy, so the <dfn data-part="vmax" data-def="The maximum speed; twice the enzyme doubles it.">ceiling</dfn> doubles. Each one works just as before, so half speed comes at the same substrate level: the <dfn data-part="km">Km</dfn> does not move. Fewer working enzymes do the opposite: a lower ceiling, the same Km.</p>
     </article>
     <article data-step="8" data-step-title="An inhibitor slows an enzyme" data-kind="inhibitor" hidden>
       <p class="eyebrow">Slowing it down</p>
       <h2 tabindex="-1">An inhibitor slows an enzyme</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">An <dfn data-part="drug">inhibitor</dfn> is a molecule, often a drug, that slows an enzyme. Some sit in the active site; others bind a <dfn data-part="second-site">second site</dfn> elsewhere on the enzyme. Most are <dfn>reversible</dfn>: they bind and let go again. An <dfn>irreversible</dfn> inhibitor forms a lasting chemical bond, so that enzyme molecule never works again.</p>
+      <p class="caption">An <dfn data-part="drug">inhibitor</dfn> is a molecule, often a drug, that slows an enzyme. Some sit in the active site; others bind a <dfn data-part="second-site" data-def="A place on the enzyme, away from the active site, where some inhibitors bind.">second site</dfn> elsewhere on the enzyme. Most are <dfn data-def="Said of an inhibitor that binds and lets go again.">reversible</dfn>: they bind and let go again. An <dfn data-def="Said of an inhibitor that bonds for good, so that enzyme molecule never works again.">irreversible</dfn> inhibitor forms a lasting chemical bond, so that enzyme molecule never works again.</p>
     </article>
     <article data-step="9" data-step-title="Some enzymes have a control site" data-kind="allosteric" hidden>
       <p class="eyebrow">Slowing it down</p>
       <h2 tabindex="-1">Some enzymes have a control site</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">An <dfn data-part="allosteric">allosteric enzyme</dfn> has an <dfn data-part="control-site">allosteric site</dfn>, a control site away from the active site, where the cell can turn it up or down. Many, like the one drawn here, are built from linked parts, each with an active site, and substrate in one part helps the others grip theirs. That gives an S-shaped curve instead of a plain bend; not every allosteric enzyme has one.</p>
+      <p class="caption">An <dfn data-part="allosteric" data-def="An enzyme the cell can turn up or down through a control site.">allosteric enzyme</dfn> has an <dfn data-part="control-site" data-def="The control site of such an enzyme, away from its active site.">allosteric site</dfn>, a control site away from the active site, where the cell can turn it up or down. Many, like the one drawn here, are built from linked parts, each with an active site, and substrate in one part helps the others grip theirs. That gives an S-shaped curve instead of a plain bend; not every allosteric enzyme has one.</p>
     </article>
     <article data-step="10" data-step-title="Competitive inhibitor" data-kind="competitive" hidden>
       <p class="eyebrow">What changes it</p>
@@ -127,9 +130,9 @@
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 13</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. The speeds and substrate levels are illustrative: substrate is counted in multiples of the normal Km, speed as a share of the normal maximum.</p>
   </section>

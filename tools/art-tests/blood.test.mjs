@@ -275,6 +275,17 @@ test('hemoglobin: pure and cheap enough for per-frame rows', () => {
 });
 
 /* ---------- a picture made of everything ---------- */
+test('rbcMark: the lumen-scale red cell (a string, two ellipses, coloured by ox, no part)', () => {
+  const { rbcMark, rbcColours } = loaded();
+  const a = rbcMark(10, 20, { ox: 1, rx: 6, angle: 30 }), d = rbcMark(10, 20, { ox: 0, rx: 6 });
+  ok(typeof a === 'string' && (a.match(/<ellipse/g) || []).length === 2, 'two ellipses');
+  ok(/data-rbc=""/.test(a) && !/data-part|id="/.test(a), 'data-rbc hook, no part, no id');
+  ok(a.includes(rbcColours(1).rim) && a.includes(rbcColours(1).centre) && d.includes(rbcColours(0).rim), 'rim and centre from rbcColours(ox)');
+  ok(/translate\(10 20\) rotate\(30\)/.test(a), 'placed at x, y and turned by angle');
+  ok(/rx="6" ry="5.16"/.test(a), 'ry defaults to 0.86 rx (a disc turned a little from face on)');
+  ok(/opacity="0.5"/.test(rbcMark(0, 0, { opacity: 0.5 })) && !/opacity=/.test(rbcMark(0, 0, {}).replace(/fill-opacity|stroke-opacity/g, '')), 'opacity only when below 1');
+  ok(new RegExp(`stroke-width="${core.f(core.SW.detail / 2)}"`).test(rbcMark(0, 0, { s: 2 })), 'outline is the detail weight, compensated by s');
+});
 test('picture: unique ids, every url resolves, no nested parts, no text', () => {
   const { rbc, rbcStream, hemoglobin } = loaded();
   const body = [rbc({ r: 60, cutaway: true }), rbc({ view: 'oblique', r: 20, x: 200 }), rbc({ view: 'edge', x: 300 }), rbcStream({ d: PATH, n: 5, ox: [0, 1] }), hemoglobin({ x: 240, y: 200, bpg: 1 }), hemoglobin({ x: 300, y: 200, r: 1, seats: ['o2', 'o2', 'o2', 'o2'] }), hemoglobin({ missing: true })].join('');

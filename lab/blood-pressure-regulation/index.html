@@ -10,10 +10,13 @@
 <meta property="og:description" content="Blood pressure as flow times resistance, and how the baroreflex keeps it steady, one picture at a time.">
 <meta property="og:url" content="https://seansooch.dev/lab/blood-pressure-regulation/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css?v=2">
-<script type="module" src="app.js?v=2"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/heart.js":"/lab/kit/art/heart.js?v=9e759d8f55","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=53a6204da3">
+<script type="module" src="app.js?v=4f7f2d5d08"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -32,7 +35,7 @@
 <main id="main" data-slug="blood-pressure-regulation">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#circulation">Unit 1: The heart, the kidney and blood pressure</a> / Lesson 4</p>
-    <h1>Blood pressure<br><span>&amp; how it holds steady.</span></h1>
+    <h1>Blood pressure &amp; how it holds steady.</h1>
     <p class="lede">Pressure is what you get when the heart pushes blood into narrow vessels that hold it back. Follow how a fast nerve reflex keeps it steady from one moment to the next, then watch what each blood pressure drug moves, and how the reflex answers.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -51,7 +54,7 @@
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Blood travels in a loop</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The heart pumps blood into <dfn data-part="arteries">arteries</dfn>, the vessels that carry blood away from the heart. It passes through tiny vessels in the body’s tissues, then comes back through <dfn data-part="veins">veins</dfn>, the vessels that return it to the heart. Round and round, without stopping.</p>
+      <p class="caption">The heart pumps blood into <dfn data-part="arteries" data-def="The vessels that carry blood away from the heart.">arteries</dfn>, the vessels that carry blood away from the heart. It passes through tiny vessels in the body’s tissues, then comes back through <dfn data-part="veins" data-def="The vessels that return blood to the heart.">veins</dfn>, the vessels that return it to the heart. Round and round, without stopping.</p>
     </article>
     <article data-step="2" data-step-title="Pressure is the push" data-kind="pressure" hidden>
       <p class="eyebrow">Build the idea</p>
@@ -63,7 +66,7 @@
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">It rises and falls with every beat</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Each squeeze sends a surge into the arteries. The peak push is the <dfn data-part="systolic">systolic pressure</dfn>; the low point just before the next beat is the <dfn data-part="diastolic">diastolic pressure</dfn>, held up between beats as the stretched arteries recoil. The average over time is the <dfn data-part="mean">mean pressure</dfn>, nearer the low point, because the low part of each beat lasts longer.</p>
+      <p class="caption">Each squeeze sends a surge into the arteries. The peak push is the <dfn data-part="systolic" data-def="The peak push of blood on the artery walls, reached as the heart ejects.">systolic pressure</dfn>; the low point just before the next beat is the <dfn data-part="diastolic" data-def="The low point of pressure in the arteries, just before the next beat.">diastolic pressure</dfn>, held up between beats as the stretched arteries recoil. The average over time is the <dfn data-part="mean" data-def="The average pressure over a whole beat, nearer the low point than the peak.">mean pressure</dfn>, nearer the low point, because the low part of each beat lasts longer.</p>
     </article>
     <article data-step="4" data-step-title="Flow: what the heart sends out" data-kind="flow" hidden>
       <p class="eyebrow">Build the idea</p>
@@ -75,7 +78,7 @@
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Resistance: the narrow ends</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="arterioles">Arterioles</dfn> are the smallest arteries, wrapped in muscle. When that muscle tightens they narrow and raise <dfn data-part="resistance">resistance</dfn>: how hard it is for blood to get through. When it relaxes they widen and resistance falls. Arterioles set most of the body’s resistance.</p>
+      <p class="caption"><dfn data-part="arterioles">Arterioles</dfn> are the smallest arteries, wrapped in muscle. When that muscle tightens they narrow and raise <dfn data-part="resistance" data-def="How hard it is for blood to get through the vessels.">resistance</dfn>: how hard it is for blood to get through. When it relaxes they widen and resistance falls. Arterioles set most of the body’s resistance.</p>
     </article>
     <article data-step="6" data-step-title="Pressure comes from flow meeting resistance" data-kind="hose" hidden>
       <p class="eyebrow">Build the idea</p>
@@ -93,13 +96,13 @@
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Sensors in the artery wall</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="sensor">Baroreceptors</dfn> are stretch sensors in the walls of the large arteries in the neck and chest. Higher pressure stretches them more, so they send signals faster along their nerves to the <dfn data-part="brainstem">brainstem</dfn>, the base of the brain. Lower pressure, slower signals.</p>
+      <p class="caption"><dfn data-part="sensor">Baroreceptors</dfn> are stretch sensors in the walls of the large arteries in the neck and chest. Higher pressure stretches them more, so they send signals faster along their nerves to the <dfn data-part="brainstem" data-def="The base of the brain, where the signals about pressure are read and answered.">brainstem</dfn>, the base of the brain. Lower pressure, slower signals.</p>
     </article>
     <article data-step="9" data-step-title="The brain answers through nerves" data-kind="nerves" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">The brain answers through nerves</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The brainstem answers through two sets of nerves. <dfn data-part="sympathetic">Sympathetic nerves</dfn>, the body’s “speed up” nerves, make the heart beat faster and squeeze harder, tighten arterioles and firm up veins. The <dfn data-part="vagus">vagus nerve</dfn> slows the heart.</p>
+      <p class="caption">The brainstem answers through two sets of nerves. <dfn data-part="sympathetic">Sympathetic nerves</dfn>, the body’s “speed up” nerves, make the heart beat faster and squeeze harder, tighten arterioles and firm up veins. The <dfn data-part="vagus" data-def="The nerve that carries the brain’s signal to slow the heart.">vagus nerve</dfn> slows the heart.</p>
     </article>
     <article data-step="10" data-step-title="A reflex that steadies pressure" data-kind="reflex" hidden>
       <p class="eyebrow">Build the idea</p>
@@ -129,7 +132,7 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Central alpha-2 agonists: a quieter brainstem</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">An <dfn>agonist</dfn> is a drug that switches on a <dfn>receptor</dfn>, a cell’s docking site for a signal. <dfn>Central alpha-2 agonists</dfn>, such as clonidine, switch on brainstem receptors that turn sympathetic signals down. The heart slows, flow falls and arterioles relax, so pressure drops. The heart does not race: the drug works in the reflex’s own centre.</p>
+      <p class="caption">An <dfn data-def="A drug that switches on a receptor.">agonist</dfn> is a drug that switches on a <dfn data-def="A cell’s docking site for a signal.">receptor</dfn>, a cell’s docking site for a signal. <dfn>Central alpha-2 agonists</dfn>, such as clonidine, switch on brainstem receptors that turn sympathetic signals down. The heart slows, flow falls and arterioles relax, so pressure drops. The heart does not race: the drug works in the reflex’s own centre.</p>
     </article>
     <article data-step="15" data-step-title="Beta-blockers: a slower, gentler heart" data-kind="beta" hidden>
       <p class="eyebrow">What changes it</p>
@@ -147,13 +150,13 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Hemorrhage: less blood to pump</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn>Hemorrhage</dfn> means losing blood. Less blood returns to the heart, so each beat carries less and flow falls. The baroreflex speeds the heart and tightens arterioles, raising resistance, so pressure falls less than flow does.</p>
+      <p class="caption"><dfn data-def="Losing blood from the vessels, inside the body or out of it.">Hemorrhage</dfn> means losing blood. Less blood returns to the heart, so each beat carries less and flow falls. The baroreflex speeds the heart and tightens arterioles, raising resistance, so pressure falls less than flow does.</p>
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 17</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Pictures and bar heights are illustrative, not to scale.</p>
   </section>

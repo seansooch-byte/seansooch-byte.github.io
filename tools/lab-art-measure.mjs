@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Measure Space Grotesk in Chrome and write lab/kit/art/metrics.js: the advance width of every printable
+// Measure Commissioner in Chrome and write lab/kit/art/metrics.js: the advance width of every printable
 // ASCII character (plus the arrows and signs the lessons use) at weights 500 and 700, in thousandths of
 // an em. Label placement reads these instead of guessing a width per character (art direction, section 3).
 // Never shipped (tools/ is export-ignore). Usage: node tools/lab-art-measure.mjs
@@ -15,10 +15,10 @@ const EXTRA = [0x2191, 0x2193, 0x2192, 0x2190, 0x2194, 0xb0, 0xd7, 0x2212, 0xb7]
 const chars = [...Array.from({ length: 95 }, (_, i) => 32 + i), ...EXTRA].map(c => String.fromCharCode(c));
 const browser = await chromium.launch({ channel: 'chrome' });
 const page = await browser.newPage();
-await page.setContent(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=block"><svg width="10" height="10"><text id="t" font-family="Space Grotesk" font-size="1000"></text></svg>`);
-await page.evaluate(() => Promise.all([document.fonts.load('500 20px "Space Grotesk"'), document.fonts.load('700 20px "Space Grotesk"')]));
-const ok = await page.evaluate(() => document.fonts.check('700 20px "Space Grotesk"'));
-if (!ok) { console.error('Space Grotesk did not load'); process.exit(1); }
+await page.setContent(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400..700&display=block"><svg width="10" height="10"><text id="t" font-family="Commissioner" font-size="1000"></text></svg>`);
+await page.evaluate(() => Promise.all([document.fonts.load('500 20px "Commissioner"'), document.fonts.load('700 20px "Commissioner"')]));
+const ok = await page.evaluate(() => document.fonts.check('700 20px "Commissioner"'));
+if (!ok) { console.error('Commissioner did not load'); process.exit(1); }
 const out = {};
 for (const w of [500, 700]) {
   out[w] = await page.evaluate(([chars, w]) => {
@@ -28,7 +28,7 @@ for (const w of [500, 700]) {
   }, [chars, w]);
 }
 await browser.close();
-const body = `// Space Grotesk advance widths in thousandths of an em, measured in Chrome by tools/lab-art-measure.mjs
+const body = `// Commissioner advance widths in thousandths of an em, measured in Chrome by tools/lab-art-measure.mjs
 // (do not edit by hand). CHARS lists the characters; W500 and W700 hold one width per character.
 export const CHARS = ${JSON.stringify(chars.join(''))};
 export const W500 = ${JSON.stringify(out[500])};

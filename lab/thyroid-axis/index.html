@@ -10,11 +10,14 @@
 <meta property="og:description" content="The brain-to-thyroid feedback loop that sets the body's metabolic pace, and the drugs that replace or suppress thyroid hormone, one picture at a time.">
 <meta property="og:url" content="https://seansooch.dev/lab/thyroid-axis/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="model.js?v=2" defer></script>
-<script type="module" src="app.js?v=2"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/heart.js":"/lab/kit/art/heart.js?v=9e759d8f55","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=c6e0b94a98">
+<script src="model.js?v=84efbf5ecb" defer></script>
+<script type="module" src="app.js?v=6b6ac810ea"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -33,7 +36,7 @@
 <main id="main" data-slug="thyroid-axis">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#hormones">Unit 4: Hormones</a> / Lesson 14</p>
-    <h1>The <span>thyroid</span> <span class="axis">axis</span>.</h1>
+    <h1>The thyroid axis.</h1>
     <p class="lede">A small gland in your neck sets how fast your whole body runs, and your brain keeps it in check with a brake. Build the loop one piece at a time, watch the brake work, see the two ways the loop tips over, then watch four kinds of treatment each act on a different part.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -52,43 +55,43 @@
       <p class="eyebrow">Build the loop</p>
       <h2 tabindex="-1">A small gland in the neck</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The <dfn data-part="thyroid">thyroid</dfn> is a butterfly-shaped <dfn data-part="thyroid">gland</dfn>, an organ that makes and releases chemicals. It wraps around the front of the <dfn data-part="windpipe">windpipe</dfn>, just below the voice box. Its job is to set how fast the whole body runs.</p>
+      <p class="caption">The <dfn data-part="thyroid" data-def="The butterfly-shaped gland at the front of the neck that sets how fast the body burns fuel.">thyroid</dfn> is a butterfly-shaped <dfn data-part="thyroid" data-def="An organ that makes chemicals and releases them.">gland</dfn>, an organ that makes and releases chemicals. It wraps around the front of the <dfn data-part="windpipe" data-def="The tube that carries air down to the lungs; the thyroid wraps round its front.">windpipe</dfn>, just below the voice box. Its job is to set how fast the whole body runs.</p>
     </article>
     <article data-step="2" data-step-title="Its hormone sets the body’s pace" data-kind="pace" hidden>
       <p class="eyebrow">Build the loop</p>
       <h2 tabindex="-1">Its hormone sets the body’s pace</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The gland releases <dfn data-part="hormone">thyroid hormone</dfn> into the blood. A <dfn>hormone</dfn> is a chemical messenger carried in the blood. This one reaches almost every cell and sets the <dfn data-part="pace">metabolic rate</dfn>: how fast cells burn fuel at rest, and so how much heat they make. More hormone, a faster pace; less, a slower one.</p>
+      <p class="caption">The gland releases <dfn data-part="hormone" data-def="What the thyroid releases: T4 and T3 together.">thyroid hormone</dfn> into the blood. A <dfn data-def="A chemical messenger carried in the blood.">hormone</dfn> is a chemical messenger carried in the blood. This one reaches almost every cell and sets the <dfn data-part="pace" data-def="How fast cells burn fuel at rest, and so how much heat they make.">metabolic rate</dfn>: how fast cells burn fuel at rest, and so how much heat they make. More hormone, a faster pace; less, a slower one.</p>
     </article>
     <article data-step="3" data-step-title="Built from iodine" data-kind="iodine" hidden>
       <p class="eyebrow">Build the loop</p>
       <h2 tabindex="-1">Built from iodine</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Thyroid hormone is built from <dfn data-part="iodine">iodine</dfn>, a mineral we get from food such as iodized salt and seafood. Inside the gland, tiny hollow balls of cells called <dfn data-part="follicle">follicles</dfn> pull iodine out of the blood and fix it onto a <dfn data-part="store">stored protein</dfn> in their middle.</p>
+      <p class="caption">Thyroid hormone is built from <dfn data-part="iodine" data-def="The mineral thyroid hormone is built from, found in iodized salt and seafood.">iodine</dfn>, a mineral we get from food such as iodized salt and seafood. Inside the gland, tiny hollow balls of cells called <dfn data-part="follicle" data-def="Tiny hollow balls of cells inside the thyroid where its hormone is made and stored.">follicles</dfn> pull iodine out of the blood and fix it onto a <dfn data-part="store" data-def="The protein in the middle of a follicle that iodine is fixed onto.">stored protein</dfn> in their middle.</p>
     </article>
     <article data-step="4" data-step-title="Two forms: T4 and T3" data-kind="forms" hidden>
       <p class="eyebrow">Build the loop</p>
       <h2 tabindex="-1">Two forms: T4 and T3</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The gland mostly releases <dfn data-part="t4">T4</dfn> (thyroxine), which carries four iodine atoms, plus a little <dfn data-part="t3">T3</dfn>, with three. Cells around the body snip one iodine off T4 to make T3, the stronger form that does most of the work.</p>
+      <p class="caption">The gland mostly releases <dfn data-part="t4" data-def="Thyroxine, the main hormone the thyroid releases, with four iodine atoms.">T4</dfn> (thyroxine), which carries four iodine atoms, plus a little <dfn data-part="t3" data-def="The more active thyroid hormone, with three iodine atoms, mostly made from T4 in body cells.">T3</dfn>, with three. Cells around the body snip one iodine off T4 to make T3, the stronger form that does most of the work.</p>
     </article>
     <article data-step="5" data-step-title="The pituitary gives the order" data-kind="pituitary" hidden>
       <p class="eyebrow">Build the loop</p>
       <h2 tabindex="-1">The pituitary gives the order</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The <dfn data-part="pituitary">pituitary</dfn>, a pea-sized gland at the base of the brain, sends <dfn data-part="tsh">TSH</dfn> (thyroid-stimulating hormone) through the blood to the thyroid. TSH docks on the follicles and tells them to take up iodine and release T4 and T3. More TSH, more hormone.</p>
+      <p class="caption">The <dfn data-part="pituitary" data-def="The pea-sized gland at the base of the brain that sends TSH to the thyroid.">pituitary</dfn>, a pea-sized gland at the base of the brain, sends <dfn data-part="tsh" data-def="Thyroid-stimulating hormone, the pituitary’s order to the thyroid to make and release more.">TSH</dfn> (thyroid-stimulating hormone) through the blood to the thyroid. TSH docks on the follicles and tells them to take up iodine and release T4 and T3. More TSH, more hormone.</p>
     </article>
     <article data-step="6" data-step-title="The hypothalamus starts the chain" data-kind="hypothalamus" hidden>
       <p class="eyebrow">Build the loop</p>
       <h2 tabindex="-1">The hypothalamus starts the chain</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Just above sits the <dfn data-part="hypothalamus">hypothalamus</dfn>, a small brain region that links nerves to hormones. It sends <dfn data-part="trh">TRH</dfn> (thyrotropin-releasing hormone) down to the pituitary, telling it to release TSH. The chain runs hypothalamus, pituitary, thyroid.</p>
+      <p class="caption">Just above sits the <dfn data-part="hypothalamus" data-def="The small brain region above the pituitary that links nerves to hormones.">hypothalamus</dfn>, a small brain region that links nerves to hormones. It sends <dfn data-part="trh" data-def="Thyrotropin-releasing hormone, the hypothalamus’s order to the pituitary to release TSH.">TRH</dfn> (thyrotropin-releasing hormone) down to the pituitary, telling it to release TSH. The chain runs hypothalamus, pituitary, thyroid.</p>
     </article>
     <article data-step="7" data-step-title="Enough hormone puts on the brake" data-kind="brake" hidden>
       <p class="eyebrow">Build the loop</p>
       <h2 tabindex="-1">Enough hormone puts on the brake</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">T4 and T3 in the blood report back to the brain. When they run high, the hypothalamus and pituitary release less TRH and TSH, so the thyroid slows and the level falls back. The result switches off its own cause: <dfn data-part="brake">negative feedback</dfn>, the loop’s brake.</p>
+      <p class="caption">T4 and T3 in the blood report back to the brain. When they run high, the hypothalamus and pituitary release less TRH and TSH, so the thyroid slows and the level falls back. The result switches off its own cause: <dfn data-part="brake" data-def="The loop’s brake: T4 and T3 turn down the TRH and TSH that called for them.">negative feedback</dfn>, the loop’s brake.</p>
     </article>
     <article data-step="8" data-step-title="Too little hormone turns the order up" data-kind="lowbrake" hidden>
       <p class="eyebrow">Build the loop</p>
@@ -100,25 +103,25 @@
       <p class="eyebrow">Build the loop</p>
       <h2 tabindex="-1">It also speeds the heart</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Thyroid hormone adds <dfn data-part="receptor">docking sites</dfn> for <dfn>catecholamines</dfn>, the body’s adrenaline-like alarm signals (<a href="/lab/autonomic-synapse/">Lesson 6</a>), so the heart answers them more strongly, and it speeds the heart directly too. More hormone: a faster, harder heartbeat. Less: a slower one.</p>
+      <p class="caption">Thyroid hormone adds <dfn data-part="receptor" data-def="Places on a cell shaped to fit one signal; thyroid hormone adds more of them to the heart.">docking sites</dfn> for <dfn data-def="The body’s adrenaline-like alarm signals, which make the heart beat faster.">catecholamines</dfn>, the body’s adrenaline-like alarm signals (<a href="/lab/autonomic-synapse/">Lesson 6</a>), so the heart answers them more strongly, and it speeds the heart directly too. More hormone: a faster, harder heartbeat. Less: a slower one.</p>
     </article>
     <article data-step="10" data-step-title="The whole loop: the key measures" data-kind="whole" hidden>
       <p class="eyebrow">Build the loop</p>
       <h2 tabindex="-1">The whole loop: the key measures</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Hypothalamus, pituitary and thyroid form one loop, held steady by the brake. It is read with <dfn data-part="tests">thyroid function tests</dfn>: blood tests of TSH and T4, often T3 too. When the gland is the problem, TSH moves opposite to T4.</p>
+      <p class="caption">Hypothalamus, pituitary and thyroid form one loop, held steady by the brake. It is read with <dfn data-part="tests" data-def="Blood tests of TSH and T4, and often T3, that show where the loop is at fault.">thyroid function tests</dfn>: blood tests of TSH and T4, often T3 too. When the gland is the problem, TSH moves opposite to T4.</p>
     </article>
     <article data-step="11" data-step-title="Hypothyroidism: an underactive gland" data-kind="hypo" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Hypothyroidism: an underactive gland</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">In <dfn data-part="thyroid">hypothyroidism</dfn> the gland makes too little hormone. Where diets have enough iodine, the usual cause is <dfn>Hashimoto thyroiditis</dfn>: the <dfn data-part="attack">immune system</dfn>, the body’s defence against germs, attacks the gland. T4 falls, the brake eases and TSH climbs; T3 often holds up for a while, as body cells make more of it. The body slows down and feels cold.</p>
+      <p class="caption">In <dfn data-part="thyroid" data-def="A thyroid that makes too little hormone, so the body runs slow.">hypothyroidism</dfn> the gland makes too little hormone. Where diets have enough iodine, the usual cause is <dfn data-def="An immune attack on the thyroid, the usual cause of too little hormone where diets have enough iodine.">Hashimoto thyroiditis</dfn>: the <dfn data-part="attack" data-def="The body’s defence against germs, which here attacks the gland.">immune system</dfn>, the body’s defence against germs, attacks the gland. T4 falls, the brake eases and TSH climbs; T3 often holds up for a while, as body cells make more of it. The body slows down and feels cold.</p>
     </article>
     <article data-step="12" data-step-title="Hyperthyroidism: an overactive gland" data-kind="graves" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Hyperthyroidism: an overactive gland</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">In <dfn data-part="thyroid">hyperthyroidism</dfn> the gland makes too much. In <dfn>Graves’ disease</dfn>, the usual cause, <dfn data-part="antibody">antibodies</dfn>, immune proteins, latch onto the gland’s TSH docking sites and push it to grow and pour out hormone, raising T4, T3 or both. The brake tightens and drives TSH down, but the antibodies ignore it; the heart races.</p>
+      <p class="caption">In <dfn data-part="thyroid" data-def="A gland that makes too much thyroid hormone, so the body runs fast.">hyperthyroidism</dfn> the gland makes too much. In <dfn data-def="The usual cause of too much thyroid hormone: antibodies push the gland through its TSH docking sites.">Graves’ disease</dfn>, the usual cause, <dfn data-part="antibody" data-def="Immune proteins that latch onto one target; here they act like TSH.">antibodies</dfn>, immune proteins, latch onto the gland’s TSH docking sites and push it to grow and pour out hormone, raising T4, T3 or both. The brake tightens and drives TSH down, but the antibodies ignore it; the heart races.</p>
     </article>
     <article data-step="13" data-step-title="Levothyroxine: the missing hormone as a tablet" data-kind="levothyroxine" hidden>
       <p class="eyebrow">What changes it</p>
@@ -130,13 +133,13 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Thionamides: the gland builds less</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="block">Thionamides</dfn>, <dfn>methimazole</dfn> and <dfn data-part="ptu">propylthiouracil</dfn> (PTU), are tablets that stop the gland fixing iodine onto its stored protein and joining the pieces into hormone. Less T4 and T3 is made and the brake eases; TSH rises back, often months later. PTU also slows the T4-to-T3 step in body cells, so T3 falls further.</p>
+      <p class="caption"><dfn data-part="block" data-def="Tablets that stop the thyroid building new hormone.">Thionamides</dfn>, <dfn data-def="A thionamide: it stops the gland fixing iodine onto its stored protein.">methimazole</dfn> and <dfn data-part="ptu" data-def="A thionamide, PTU for short, that also slows the change of T4 into T3 in body cells.">propylthiouracil</dfn> (PTU), are tablets that stop the gland fixing iodine onto its stored protein and joining the pieces into hormone. Less T4 and T3 is made and the brake eases; TSH rises back, often months later. PTU also slows the T4-to-T3 step in body cells, so T3 falls further.</p>
     </article>
     <article data-step="15" data-step-title="Radioactive iodine: shrinking the gland" data-kind="rai" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Radioactive iodine: shrinking the gland</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The thyroid pulls iodine from the blood, so <dfn data-part="rai">radioactive iodine</dfn>, a form that gives off damaging radiation, collects there and destroys overactive tissue. The gland shrinks, hormone falls, the brake eases and TSH rises back, often months later. Destroy too much and the gland becomes underactive.</p>
+      <p class="caption">The thyroid pulls iodine from the blood, so <dfn data-part="rai" data-def="A form of iodine that collects in the thyroid and destroys overactive tissue.">radioactive iodine</dfn>, a form that gives off damaging radiation, collects there and destroys overactive tissue. The gland shrinks, hormone falls, the brake eases and TSH rises back, often months later. Destroy too much and the gland becomes underactive.</p>
     </article>
     <article data-step="16" data-step-title="Beta-blockers: calming the symptoms, not the gland" data-kind="betablocker" hidden>
       <p class="eyebrow">What changes it</p>
@@ -146,9 +149,9 @@
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 16</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Levels and arrow widths are illustrative, not measurements.</p>
   </section>

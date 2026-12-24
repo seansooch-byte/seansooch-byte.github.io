@@ -2,12 +2,17 @@
 // tools/build.py wrote into /lab/, and the mixed review.
 //
 // Expected behaviour:
-//   - Each lesson row ([data-slug] with data-steps and data-quiz) gets a bar for the steps seen and
-//     a line of words: "Not started", "Step 7 of 16", "All 16 steps seen", plus the quiz score once
-//     any question is answered. Its dot on the course map is empty, half filled or filled.
-//   - The resume card offers the lesson read most recently that is not finished, at the step the
-//     reader left; if every started lesson is finished, the next lesson in the course; if nothing is
-//     started, Lesson 1. A change in another tab redraws everything.
+//   - Each lesson row ([data-slug] with data-steps and data-quiz) gets a line of words and a bar once the lesson is
+//     started: "Step 7 of 16", "All 16 steps seen", plus the quiz score once any question is answered. Its number on
+//     the body ([data-lab-dot], and again in the lists a narrow screen uses) is empty, half filled or filled, and says
+//     so in words to a screen reader.
+//   - The resume card offers the lesson read most recently that is not finished, at the step the reader left; if every
+//     started lesson is finished, the next lesson in the course; if nothing is started, Lesson 1. A change in another
+//     tab redraws everything.
+//   - Pointing at a number on the body, or reaching it with the keyboard, shows that lesson in the card's place: its
+//     own picture, title and time. Moving away brings the card back. Pressing the number opens the lesson.
+//   - On a narrow screen the body's parts are named; pressing a name shows its lessons under the body. The page's own
+//     style does that by the address, so it works without a script and the back button closes it.
 //   - Mixed review: ten questions drawn at random from the lessons the reader has started (from the
 //     whole course if fewer than two are started), each with its lesson named, one try each, its
 //     answer explained and a link to the step that teaches it. Review answers are practice: they do
@@ -38,46 +43,68 @@ function draw() {
     }
     row.classList.toggle('is-started', st.started);
     row.classList.toggle('is-done', st.finished);
-    const dot = $(`[data-lab-dot="${slug}"]`);
-    if (dot) {
+    for (const dot of $$(`[data-lab-dot="${slug}"]`)) {
       dot.classList.toggle('is-started', st.started && !st.finished);
       dot.classList.toggle('is-done', st.finished);
-      dot.title = `${dot.title.split(' (')[0]}${st.started ? ` (${st.finished ? 'done' : `step ${(all[slug]?.step ?? 0) + 1} of ${steps}`})` : ''}`;
+      const said = dot.hasAttribute('title') ? 'title' : 'aria-label', name = dot.dataset.name || (dot.dataset.name = dot.getAttribute(said) || '');
+      dot.setAttribute(said, name + (st.started ? ` (${st.finished ? 'done' : `step ${(all[slug]?.step ?? 0) + 1} of ${steps}`})` : ''));
     }
   }
   drawResume(all);
 }
 
-function drawResume(all) {
-  const box = $('[data-lab-resume]');
+// One card for both uses: the lesson to go on with, and the lesson being pointed at, which has no button because its
+// number is one.
+function card(row, { label, what, sub, href, go }) {
+  const box = $('[data-lab-resume]'), small = row?.querySelector('.pic img')?.getAttribute('src'), picture = row?.dataset.plate || small;
   if (!box) return;
+  box.innerHTML = `<div class="card">${picture ? `<picture class="shot-of">${small ? `<source media="(max-width: 1180px)" srcset="${esc(small)}">` : ''}<img src="${esc(picture)}" alt=""></picture>` : ''}<p class="label">${esc(label)}</p><p class="what">${esc(what)}</p><p class="sub">${esc(sub)}</p>${href ? `<a class="go" href="${esc(href)}">${esc(go)}</a>` : ''}</div>`;
+}
+let resume = null;
+function drawResume(all) {
   const list = rows();
+  if (!list.length) return;
   const info = list.map(row => ({ row, rec: all[row.dataset.slug], st: standing(all[row.dataset.slug] || {}, +row.dataset.steps || 0, +row.dataset.quiz || 0) }));
   const open = info.filter(i => i.st.started && !i.st.finished).sort((a, b) => (b.rec.at || 0) - (a.rec.at || 0))[0];
   const startedAny = info.some(i => i.st.started);
-  const done = info.filter(i => i.st.finished).length;
-  let label, what, sub, href, go;
+  const done = info.filter(i => i.st.finished).length, named = row => `Lesson ${numberOf(row)}: ${titleOf(row)}`;
   if (open) {
     const step = (open.rec.step ?? 0) + 1;
-    label = 'Pick up where you left off';
-    what = `Lesson ${numberOf(open.row)}: ${titleOf(open.row)}`;
-    sub = `Step ${step} of ${open.row.dataset.steps}${done ? ` · ${done} of ${list.length} lessons finished` : ''}`;
-    href = `/lab/${open.row.dataset.slug}/#step-${step}`;
-    go = 'Continue →';
+    resume = [open.row, { label: 'Pick up where you left off', what: named(open.row), sub: `Step ${step} of ${open.row.dataset.steps}${done ? ` · ${done} of ${list.length} lessons finished` : ''}`, href: `/lab/${open.row.dataset.slug}/#step-${step}`, go: 'Continue' }];
   } else if (startedAny) {
     const next = info.find(i => !i.st.finished);
-    if (!next) { label = 'Course finished'; what = `All ${list.length} lessons seen`; sub = 'Keep it fresh with a mixed review below.'; href = '#review'; go = 'Mixed review →'; }
-    else { label = 'Next in the course'; what = `Lesson ${numberOf(next.row)}: ${titleOf(next.row)}`; sub = `${done} of ${list.length} lessons finished`; href = `/lab/${next.row.dataset.slug}/`; go = 'Start →'; }
+    resume = next ? [next.row, { label: 'Next in the course', what: named(next.row), sub: `${done} of ${list.length} lessons finished`, href: `/lab/${next.row.dataset.slug}/`, go: 'Start' }]
+      : [null, { label: 'Course finished', what: `All ${list.length} lessons seen`, sub: 'Keep it fresh with a mixed review below.', href: '#review', go: 'Mixed review' }];
   } else {
-    const first = list[0];
-    if (!first) { box.replaceChildren(); return; }
-    label = 'New here?';
-    what = `Start with Lesson ${numberOf(first)}: ${titleOf(first)}`;
-    sub = 'Every lesson stands alone, so you can also start at any unit below.';
-    href = `/lab/${first.dataset.slug}/`;
-    go = 'Start →';
+    resume = [list[0], { label: 'New here? Start with', what: named(list[0]), sub: metaOf(list[0]), href: `/lab/${list[0].dataset.slug}/`, go: 'Start' }];
   }
-  box.innerHTML = `<div class="card"><p class="label">${esc(label)}</p><p class="what">${esc(what)}</p><p class="sub">${esc(sub)}</p><a class="go" href="${esc(href)}">${esc(go)}</a></div>`;
+  card(...resume);
+}
+
+/* ---------- The body ---------- */
+const metaOf = row => (row.querySelector('.meta')?.textContent || '').split(' · ').slice(0, 2).join(' · ');
+function body() {
+  const atlas = $('[data-lab-atlas]');
+  if (!atlas) return;
+  let shown = null;
+  const show = chip => {
+    if (chip === shown) return;
+    shown?.classList.remove('is-shown');
+    shown = chip;
+    if (!chip) { if (resume) card(...resume); return; }
+    chip.classList.add('is-shown');
+    const row = $(`.lesson[data-slug="${CSS.escape(chip.dataset.labDot)}"]`), place = chip.parentNode.querySelector('.name')?.textContent || '';
+    if (row) card(row, { label: `Lesson ${numberOf(row)}${place ? ` · ${place}` : ''}`, what: titleOf(row), sub: row.classList.contains('is-started') ? row.querySelector('.state').textContent : metaOf(row) });
+  };
+  const chipAt = e => e.target.closest?.('.chip');
+  atlas.addEventListener('pointerover', e => { if (e.pointerType !== 'touch' && chipAt(e)) show(chipAt(e)); });
+  atlas.addEventListener('pointerleave', () => show(null));
+  atlas.addEventListener('focusin', e => { if (chipAt(e)?.matches(':focus-visible')) show(chipAt(e)); });
+  atlas.addEventListener('focusout', e => { if (!e.relatedTarget || !atlas.contains(e.relatedTarget)) show(null); });
+  // On a narrow screen the address says which part of the body is open: mark its name.
+  const pick = () => { for (const p of $$('.part-of-body', atlas)) p.classList.toggle('is-on', p.getAttribute('href') === location.hash); };
+  addEventListener('hashchange', pick);
+  pick();
 }
 
 /* ---------- Mixed review ---------- */
@@ -129,6 +156,7 @@ async function startReview() {
 
 function start() {
   draw();
+  body();
   onChange(draw);
   addEventListener('pageshow', draw);   // coming back from a lesson with the back button
   $('[data-lab-review-start]')?.addEventListener('click', startReview);
