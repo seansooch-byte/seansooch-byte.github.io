@@ -1107,7 +1107,7 @@ class Tree(Base):
         self.assertEqual((run.returncode, run.stdout, run.stderr), (0, '', ''))
         stage = [line for line in (ROOT / 'tools' / 'stage.sh').read_text(encoding='utf-8').splitlines() if 'python3' in line and not line.lstrip().startswith('#')]
         self.assertTrue(stage and all('python3 -I ' in line for line in stage), f'tools/stage.sh runs python3 without -I: {stage}')
-        wrapper = [line for line in (ROOT / 'tools' / 'lab-index.mjs').read_text(encoding='utf-8').splitlines() if "spawnSync('python3'" in line]
+        wrapper = [line for line in (ROOT / 'tools' / 'lab-index.mjs').read_text(encoding='utf-8').splitlines() if "'python3'," in line and not line.lstrip().startswith('//')]
         self.assertTrue(wrapper and all("['-I'," in line for line in wrapper), f'tools/lab-index.mjs runs python3 without -I: {wrapper}')
 
     def test_the_sitemap_lists_the_edition_and_nothing_retired(self):
