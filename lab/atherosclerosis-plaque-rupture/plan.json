@@ -6,184 +6,204 @@
     "coronary-flow-oxygen-demand"
   ],
   "objectives": [
-    "Explain how a plaque forms in an artery wall.",
-    "Distinguish stable from vulnerable plaques.",
-    "Trace how a tear can produce a clot and obstruct flow.",
-    "Predict how statins (drugs that lower cholesterol) and antiplatelet drugs (drugs that reduce the sticking of clot-forming blood fragments) change the process."
+    "Explain how LDL, immune cells and muscle cells build a plaque inside an artery wall.",
+    "Tell a stable plaque from a vulnerable one by its core and its cap.",
+    "Trace how a torn cap becomes a clot that starves the tissue beyond it.",
+    "Predict what a statin and an antiplatelet drug each change, and what neither one does."
   ],
   "checks": {
     "stable": {
-      "prompt": "A thick covering separates the fatty center of a plaque from the blood. What does it do?",
+      "prompt": "A plaque has a small core, and a thick layer of tough fibers lies between that core and the blood. Which problem is this plaque most likely to cause?",
       "choices": [
-        "Keeps the center covered",
-        "Exposes the center",
-        "Makes a clot immediately"
+        "Too little blood getting through during effort, if it grows large",
+        "A clot that closes the artery without warning",
+        "No problem at all, because its cap is thick",
+        "Fat leaking steadily into the blood"
       ],
       "answer": 0,
-      "why": "The thick cap covers the center; a clot does not follow from an intact cap alone."
+      "why": "A thick cap keeps blood away from the core, so a sudden clot is less likely. The plaque still takes up room. When the muscle needs more blood than can pass, it runs short."
     },
     "vulnerable": {
-      "prompt": "A plaque develops a larger fatty center and a thinner covering. What happens to its vulnerability to tearing?",
+      "prompt": "Inflammation makes the muscle cells in a cap die, and its enzymes cut the fibers they left. The core grows while the outside of the plaque stays the same size. What changes most?",
       "choices": [
-        "It increases",
-        "It disappears",
-        "The covering gets thicker"
+        "The cap becomes easier to tear",
+        "The lumen gets much narrower",
+        "The plaque becomes harder to tear",
+        "Blood flow stops at once"
       ],
       "answer": 0,
-      "why": "A thin cap over a large lipid core (fatty center) is more prone to tearing."
+      "why": "Fewer cells and cut fibers leave a thin, weak cap over a large core. The outline is the same, so the lumen is no narrower. The danger has grown where a picture of the lumen would not show it."
     },
     "rupture": {
-      "prompt": "The thin covering tears and exposes the material beneath to blood. What can happen next?",
+      "prompt": "The thin cap splits. Blood now touches collagen and a core that holds tissue factor. What happens in the lumen?",
       "choices": [
-        "A clot grows at the tear",
-        "The wall immediately becomes normal",
-        "Platelets (small blood fragments that help form clots) move away from the tear"
+        "Platelets and fibrin build a clot on the tear",
+        "The core washes away and the lumen opens up",
+        "The lining grows back before anything can stick",
+        "White blood cells seal the tear with a new cap"
       ],
       "answer": 0,
-      "why": "Platelets stick to exposed material and help a clot form."
+      "why": "Platelets stick to the collagen, and tissue factor starts the chain that makes fibrin. The clot stands on the tear and grows into the lumen. It can close the artery."
     },
     "statin": {
-      "prompt": "A statin lowers cholesterol carried by low-density lipoprotein (LDL), a particle that carries cholesterol in blood, over time. What happens to the fatty plaque center in this teaching model?",
+      "prompt": "A statin slows cholesterol making in the liver, so the liver takes more LDL out of the blood. Months pass, and less LDL reaches a vulnerable plaque. What happens to the plaque?",
       "choices": [
-        "It becomes smaller",
-        "It becomes larger",
-        "It becomes a clot"
+        "Its core shrinks and its cap thickens",
+        "It melts away and the artery opens fully",
+        "Its cap tears more easily as the core drains",
+        "Nothing, because the plaque has already formed"
       ],
       "answer": 0,
-      "why": "Lower cholesterol supply can reduce plaque lipid over time; this is not an immediate effect."
+      "why": "With less LDL arriving, inflammation eases, the core shrinks and the cap thickens. The plaque is still there and the lumen is hardly wider, but the plaque is harder to tear."
     },
     "antiplatelet": {
-      "prompt": "An antiplatelet drug reduces the sticking of platelets (small blood fragments that help form clots) after a tear. Compared with the same tear without it, how does the clot grow?",
+      "prompt": "An antiplatelet drug makes platelets less able to stick to one another. The same cap tears in the same place. What happens to the clot?",
       "choices": [
-        "It grows less",
-        "It grows more",
-        "An existing clot instantly shrinks"
+        "It starts, but grows less",
+        "It never starts",
+        "It grows just as large, because fibrin does all the work",
+        "It forms, and then the drug dissolves it"
       ],
       "answer": 0,
-      "why": "Antiplatelet drugs limit platelet-driven growth; they do not directly dissolve an existing clot."
+      "why": "Blood still meets collagen and the core, so a clot starts. Fewer platelets join it, so it stays smaller. Dissolving a clot that is already there takes a different kind of drug, one that breaks down fibrin."
     }
   },
   "quiz": [
     {
       "id": "wall",
       "objective": 1,
-      "step": "artery",
-      "stem": "Where does an artery plaque develop?",
+      "step": "ldl",
+      "stem": "Where does the fat of a plaque collect?",
       "choices": [
-        "Inside the artery wall",
-        "Only in the heart chambers",
-        "Inside a red blood cell",
-        "Outside the body"
+        "On the surface of the lining, like scale in a pipe",
+        "In the intima, beneath the lining",
+        "In the outer coat of the artery",
+        "Inside red blood cells passing by"
       ],
-      "answer": 0,
-      "why": "A plaque develops in the artery wall and may project into the blood passage."
+      "answer": 1,
+      "why": "LDL crosses the lining and gets stuck in the intima. The plaque grows inside the wall and pushes the lining ahead of it, so it is covered, unlike scale in a pipe."
     },
     {
       "id": "foam",
       "objective": 1,
       "step": "foam",
-      "stem": "What is a foam cell, a cell found in fatty plaque?",
+      "stem": "What turns a macrophage in the artery wall into a foam cell?",
       "choices": [
-        "An immune cell filled with fat",
-        "A cell carrying oxygen",
-        "A platelet (a small blood fragment that helps form clots) joined to a clot",
-        "A muscle cell full of air"
+        "Swallowing altered LDL until fat droplets fill it",
+        "Dividing again and again beside the muscle layer",
+        "Sticking to platelets in the lumen",
+        "Making collagen for the cap"
       ],
       "answer": 0,
-      "why": "Immune cells take up altered fat and become foam cells."
+      "why": "Macrophages keep taking in altered LDL. The droplets of fat inside give them their foamy look. Collagen is the work of the muscle cells."
+    },
+    {
+      "id": "build",
+      "objective": 1,
+      "step": "cap",
+      "stem": "Which cells build the fibrous cap?",
+      "choices": [
+        "Macrophages that have finished eating",
+        "Platelets from the blood",
+        "Red blood cells caught in the wall",
+        "Muscle cells that moved up from the media"
+      ],
+      "answer": 3,
+      "why": "Muscle cells leave the media, settle over the core and lay down collagen. When inflammation kills them, the cap gets thinner."
     },
     {
       "id": "cap",
       "objective": 2,
       "step": "stable",
-      "stem": "Which covering tends to make a plaque more stable?",
+      "stem": "Two plaques leave the same room for blood. What makes one of them the more stable?",
       "choices": [
-        "A thick fibrous cap (a tough tissue covering)",
-        "A thin torn cap",
-        "An exposed lipid core (fatty center)",
-        "A growing clot"
+        "A larger core",
+        "More immune cells in the cap",
+        "A thicker cap over a smaller core",
+        "A higher blood LDL"
       ],
-      "answer": 0,
-      "why": "A thicker cap separates the core from blood."
+      "answer": 2,
+      "why": "Stability comes from the cap and the core. A thick cap keeps blood from the core. Immune cells in the cap thin it."
     },
     {
       "id": "risk",
       "objective": 2,
       "step": "vulnerable",
-      "stem": "Which plaque is more vulnerable to rupture?",
+      "stem": "A scan shows that a plaque narrows an artery only a little. What can you say about its risk of tearing?",
       "choices": [
-        "A thin cap over a large lipid core",
-        "A thick cap over a small core",
-        "An intact normal artery",
-        "A vessel without a plaque"
+        "It is low, because the lumen is still wide",
+        "The narrowing alone cannot tell you",
+        "It is high, because small plaques always tear",
+        "It is zero until the lumen is half closed"
       ],
-      "answer": 0,
-      "why": "A thin cap and large core are features of a vulnerable plaque."
+      "answer": 1,
+      "why": "A scan of the lumen shows the room that is left. It does not show the cap or the core. A modest plaque with a large core and a thin cap can be the one that tears."
     },
     {
       "id": "tear",
       "objective": 3,
-      "step": "rupture",
-      "stem": "What can happen when a plaque cap tears?",
+      "step": "clot",
+      "stem": "Why does blood clot when the cap tears?",
       "choices": [
-        "A clot forms on the exposed material",
-        "The artery wall becomes normal immediately",
-        "The lipid core becomes blood",
-        "Platelets stop circulating"
+        "The blood slows down and sets",
+        "LDL in the blood turns solid",
+        "It meets collagen and tissue factor",
+        "The core pumps platelets into the lumen"
+      ],
+      "answer": 2,
+      "why": "The lining and the cap normally keep these away from blood. Collagen catches platelets, and tissue factor starts the chain that makes fibrin."
+    },
+    {
+      "id": "flow",
+      "objective": 3,
+      "step": "rupture",
+      "stem": "A clot closes a coronary artery. What happens to the muscle beyond it?",
+      "choices": [
+        "It gets no oxygen and begins to die",
+        "It takes oxygen from the blood in the chamber instead",
+        "It rests safely until the clot clears",
+        "It fills with fat from the core"
       ],
       "answer": 0,
-      "why": "Exposed plaque material triggers platelets sticking to exposed material and clot formation."
+      "why": "The heart’s muscle depends on its own arteries. With one of them closed, the part it feeds loses its oxygen. That is a heart attack."
     },
     {
       "id": "drug",
       "objective": 4,
       "step": "statin",
-      "stem": "What does a statin change over time?",
+      "stem": "Someone has taken a statin for months. Which change does most to protect them from a tear?",
       "choices": [
-        "It lowers blood LDL (cholesterol carried by low-density lipoprotein particles) and can reduce plaque fat",
-        "It directly dissolves an existing clot",
-        "It makes platelets stick faster",
-        "It immediately seals every tear"
+        "Platelets that no longer stick",
+        "A lumen as wide as it was in youth",
+        "A clot dissolved as soon as it forms",
+        "A thicker cap over a smaller core"
       ],
-      "answer": 0,
-      "why": "Statins lower LDL; they do not directly dissolve clots."
+      "answer": 3,
+      "why": "Statins lower LDL. Over weeks to months the core shrinks and the cap thickens. The lumen changes little, and platelets are the business of other drugs."
     },
     {
       "id": "platelet",
       "objective": 4,
       "step": "antiplatelet",
-      "stem": "After the same plaque tear, what is the modeled effect of an antiplatelet drug?",
+      "stem": "What does an antiplatelet drug leave unchanged?",
       "choices": [
-        "Less clot growth",
-        "Instant removal of the original clot",
-        "More platelet sticking",
-        "A larger lipid core immediately"
+        "The size the clot grows to",
+        "The torn cap",
+        "How well platelets stick together",
+        "The room left for blood after a tear"
       ],
-      "answer": 0,
-      "why": "Antiplatelet drugs reduce platelets sticking together rather than directly dissolving a clot."
-    },
-    {
-      "id": "flow",
-      "objective": 3,
-      "step": "clot",
-      "stem": "Why can a clot in an artery damage tissue downstream?",
-      "choices": [
-        "It can obstruct blood flow",
-        "It makes blood carry more oxygen",
-        "It widens the blood passage",
-        "It creates a new artery"
-      ],
-      "answer": 0,
-      "why": "A clot may narrow or block the passage and reduce downstream oxygen delivery."
+      "answer": 1,
+      "why": "The drug acts on platelets, so the clot grows less and more room is left. The cap is torn all the same."
     }
   ],
   "takeaways": [
-    "An artery carries blood through an open passage called its lumen.",
-    "Atherosclerosis is the buildup of fatty plaques in an artery wall.",
-    "Immune cells take up altered cholesterol and become fat-filled foam cells.",
-    "A fibrous cap (tough tissue covering) covers a lipid core (fatty center); a thin cap over a large core is more vulnerable to tearing.",
-    "A tear exposes plaque material to blood, allowing platelets (small blood fragments) and clotting proteins to form a clot.",
-    "A clot can narrow or block the artery and reduce oxygen delivery downstream.",
-    "Statins lower LDL (cholesterol carried by low-density lipoprotein particles) and can reduce plaque fat over time; antiplatelet drugs limit clot growth."
+    "A plaque grows inside the artery wall, beneath the lining. It begins when LDL gets stuck in the intima and is altered there.",
+    "Monocytes follow, become macrophages, fill with fat and turn into foam cells. When foam cells die, their fat pools into a lipid core.",
+    "Muscle cells from the media build a fibrous cap over the core. It keeps the blood away from the material that would make it clot.",
+    "A stable plaque has a small core and a thick cap. A vulnerable one has a large core and a thin cap, and it may narrow the artery no more than the other.",
+    "When the cap tears, platelets stick to collagen, tissue factor starts the clotting chain, and a thrombus grows into the lumen.",
+    "A clot that closes a coronary artery causes a heart attack. One that closes an artery to the brain causes a stroke.",
+    "Statins lower LDL. Over weeks to months the core shrinks and the cap thickens, while the lumen hardly changes.",
+    "Antiplatelet drugs keep the clot smaller. They do not mend the tear or dissolve a clot that is already there."
   ]
 }

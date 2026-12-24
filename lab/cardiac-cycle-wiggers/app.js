@@ -194,7 +194,7 @@ function heartStill() {
   const h = LH.still({ volume: VOL_K * 0.92, mitral: 1, aortic: 0 });
   const labels = placeLabels([
     { text: 'left atrium', at: h.at.atrium }, { text: 'mitral valve', at: h.at.mitral },
-    { text: 'left ventricle', at: h.at.ventricle }, { text: 'aortic valve', at: h.at.aortic }, { text: 'aorta', at: h.at.aorta },
+    { text: 'left ventricle', at: LH.bloodAt({ volume: VOL_K * 0.92, mitral: 1, aortic: 0 }) }, { text: 'aortic valve', at: h.at.aortic }, { text: 'aorta', at: h.at.aorta },
   ], { column: 284, top: 56, bottom: 330 });
   return text(240, 32, 'the left side of the heart', 'sm b') + h.svg + labels.map(l => l.leader + l.svg).join('');
 }

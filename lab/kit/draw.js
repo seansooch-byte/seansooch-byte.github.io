@@ -1,10 +1,12 @@
 // The Lab kit: small helpers for drawing lesson pictures as SVG strings.
 // Every picture is 480 units wide (lab/FORMAT.md, "Pictures"), so type set with the kit's classes
 // (default 20, .sm 18, .xs 17) reads at 12 px or more on a 375 px phone.
+// C is the shell's palette (lab/kit/ATLAS.md): blue means "this changed", red "blocked or harmful", purple "a drug".
+// panel is the plate a picture sits on; the same values are kit.css's day tokens and P.ui in art/core.js.
 export const C = {
-  ink: '#171916', blue: '#254dff', red: '#b3261e', amber: '#a34700', green: '#2c6a2c',
-  purple: '#6b3fa0', muted: '#53584d', rule: '#babeb3', panel: '#ecefe5', paper: '#f7f7f2',
-  white: '#fff', blueWash: '#d1d8fd', redWash: '#f3d9d4', ghost: '#8a8f84',
+  ink: '#111d29', blue: '#0a6ebd', red: '#b3261e', amber: '#a34700', green: '#2c6a2c',
+  purple: '#6b3fa0', teal: '#0b6b70', muted: '#5b554c', rule: '#cfc6b8', panel: '#ffffff', paper: '#fffaf1',
+  white: '#ffffff', blueWash: '#d6e7f6', redWash: '#f3d9d4', ghost: '#8c887e',
 };
 export const W = 480;
 export const f = n => Number((+n).toFixed(1));
@@ -23,7 +25,7 @@ export const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<':
 
 // Arrowheads, one per colour. Each picture gets its own ids, because a marker referenced from a
 // hidden step does not draw.
-const HEADS = { k: C.ink, b: C.blue, r: C.red, a: C.amber, g: C.green, p: C.purple, m: C.muted };
+const HEADS = { k: C.ink, b: C.blue, r: C.red, a: C.amber, g: C.green, p: C.purple, m: C.muted, t: C.teal };
 const KEY = Object.fromEntries(Object.entries(HEADS).map(([k, c]) => [c, k]));
 let uid = 0;
 const ART_ID = /(?:id="|url\(#|href="#)ax-/, ART_IDS = /(id="|url\(#|href="#)ax-/g;
@@ -73,7 +75,7 @@ export const part = (name, body, extra = '') => `<g data-part="${name}" ${extra}
 export function delta(x1, y1, x2, y2, words, { col = C.blue, at = 'end', dx = 8, dy = 6, cls = 'sm b' } = {}) {
   const tx = at === 'end' ? x2 : (x1 + x2) / 2, ty = at === 'end' ? y2 : (y1 + y2) / 2;
   const anchor = x2 >= x1 ? 'start' : 'end';
-  const tone = col === C.red ? 'red' : col === C.blue ? 'blue' : col === C.amber ? 'amber' : col === C.green ? 'green' : '';
+  const tone = col === C.red ? 'red' : col === C.blue ? 'blue' : col === C.amber ? 'amber' : col === C.green ? 'green' : col === C.purple ? 'purple' : col === C.teal ? 'teal' : '';
   return `<g data-delta>${arrowTo(x1, y1, x2, y2, col, 3.5)}${text(tx + (anchor === 'start' ? dx : -dx), ty + dy, words, `${cls} ${tone}`, anchor)}</g>`;
 }
 // A key: [{ mark: 'dash' | 'line' | 'dot' | 'box', col, words }], laid left to right from x, wrapping at the right edge.

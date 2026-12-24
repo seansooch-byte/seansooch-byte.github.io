@@ -10,10 +10,13 @@
 <meta property="og:description" content="Blow out a model breath and watch the spirogram, the flow-volume loop and the lung-volume bars redraw in asthma, emphysema, fibrosis, after a bronchodilator and with poor effort.">
 <meta property="og:url" content="https://seansooch.dev/lab/spirometry-lung-volumes/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css?v=3">
-<script type="module" src="app.js?v=3"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/kit/art/blood.js":"/lab/kit/art/blood.js?v=96d7a7720d","/lab/kit/art/chart.js":"/lab/kit/art/chart.js?v=5d74baf3b7","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/lung.js":"/lab/kit/art/lung.js?v=8492c6a621","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/art/molecules.js":"/lab/kit/art/molecules.js?v=ee157e85a5","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524","/lab/spirometry-lung-volumes/model.js":"/lab/spirometry-lung-volumes/model.js?v=682318197c"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=4378002c20">
+<script type="module" src="app.js?v=722d81ab9d"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -32,7 +35,7 @@
 <main id="main" data-slug="spirometry-lung-volumes">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#lung-volumes">Unit 8: Lung volumes</a> / Lesson 24</p>
-    <h1>Spirometry and<br><span>lung volumes.</span></h1>
+    <h1>Spirometry and lung volumes.</h1>
     <p class="lede">Breathe into a model spirometer, name every volume it can and cannot see, then blow one breath out as hard as you can. Watch its curves redraw in asthma, emphysema and fibrosis, after a bronchodilator, and with a weak blow.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -51,7 +54,7 @@
       <p class="eyebrow">The volumes</p>
       <h2 tabindex="-1">A spirometer measures the air you breathe</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A <dfn data-part="spirometer">spirometer</dfn> measures the air moving in and out through a mouthpiece, with the nose clipped shut. As the <dfn data-part="lungs">lungs</dfn> fill and empty, it draws a <dfn data-part="trace">spirogram</dfn>: the volume of air plotted against time.</p>
+      <p class="caption">A <dfn data-part="spirometer">spirometer</dfn> measures the air moving in and out through a mouthpiece, with the nose clipped shut. As the <dfn data-part="lungs" data-def="The two organs that fill with air and empty again with each breath.">lungs</dfn> fill and empty, it draws a <dfn data-part="trace" data-def="A line that shows the volume of air breathed, plotted against time.">spirogram</dfn>: the volume of air plotted against time.</p>
     </article>
     <article data-step="2" data-step-title="A quiet breath moves only a little air" data-kind="tidal" hidden>
       <p class="eyebrow">The volumes</p>
@@ -63,7 +66,7 @@
       <p class="eyebrow">The volumes</p>
       <h2 tabindex="-1">Breathe all the way in, then all the way out</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">After a quiet breath in, you can still breathe in more: the <dfn data-part="irv">inspiratory reserve volume</dfn> (IRV). After a quiet breath out, you can still push out more: the <dfn data-part="erv">expiratory reserve volume</dfn> (ERV).</p>
+      <p class="caption">After a quiet breath in, you can still breathe in more: the <dfn data-part="irv" data-def="The extra air you can still breathe in after a quiet breath in; IRV for short.">inspiratory reserve volume</dfn> (IRV). After a quiet breath out, you can still push out more: the <dfn data-part="erv" data-def="The extra air you can still push out after a quiet breath out; ERV for short.">expiratory reserve volume</dfn> (ERV).</p>
     </article>
     <article data-step="4" data-step-title="Some air never leaves" data-kind="residual" hidden>
       <p class="eyebrow">The volumes</p>
@@ -75,31 +78,31 @@
       <p class="eyebrow">The volumes</p>
       <h2 tabindex="-1">Capacities add volumes together</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A capacity is two or more volumes added. <dfn data-part="ic">Inspiratory capacity</dfn> (IC) is TV plus IRV. <dfn data-part="frc">Functional residual capacity</dfn> (FRC) is ERV plus RV: the air left after a quiet breath out. <dfn data-part="vc">Vital capacity</dfn> (VC) is all the air you can move. <dfn data-part="tlc">Total lung capacity</dfn> (TLC) is VC plus RV.</p>
+      <p class="caption">A capacity is two or more volumes added. <dfn data-part="ic" data-def="The most you can breathe in from a normal resting breath out: TV plus IRV.">Inspiratory capacity</dfn> (IC) is TV plus IRV. <dfn data-part="frc">Functional residual capacity</dfn> (FRC) is ERV plus RV: the air left after a quiet breath out. <dfn data-part="vc">Vital capacity</dfn> (VC) is all the air you can move. <dfn data-part="tlc">Total lung capacity</dfn> (TLC) is VC plus RV.</p>
     </article>
     <article data-step="6" data-step-title="At FRC, the lung's pull and the chest's spring balance" data-kind="balance" hidden>
       <p class="eyebrow">The volumes</p>
       <h2 tabindex="-1">At FRC, the lung's pull and the chest's spring balance</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The lung is elastic: stretched, it pulls inward. That pull is its <dfn data-part="recoil">elastic recoil</dfn>. The <dfn data-part="chestwall">chest wall</dfn> springs outward. The <dfn data-part="pleura">pleura</dfn>, two thin layers sealed by a film of fluid, holds the lung against the wall, so the two move as one. At the end of a quiet breath out the two balance, and that point is FRC. A lung that pulls harder, or more weakly, moves the balance point.</p>
+      <p class="caption">The lung is elastic: stretched, it pulls inward. That pull is its <dfn data-part="recoil" data-def="The lungs' own pull inward, like a stretched balloon.">elastic recoil</dfn>. The <dfn data-part="chestwall" data-def="The ribs and muscles round the lungs, which spring outward.">chest wall</dfn> springs outward. The <dfn data-part="pleura">pleura</dfn>, two thin layers sealed by a film of fluid, holds the lung against the wall, so the two move as one. At the end of a quiet breath out the two balance, and that point is FRC. A lung that pulls harder, or more weakly, moves the balance point.</p>
     </article>
     <article data-step="7" data-step-title="A forced breath out: FVC and FEV1" data-kind="forced" hidden>
       <p class="eyebrow">Blow it out fast</p>
       <h2 tabindex="-1">A forced breath out: FVC and FEV1</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Now breathe all the way in, then blow out as hard and as fast as you can until nothing is left. The total blown out is the <dfn data-part="fvc">forced vital capacity</dfn> (FVC). The part blown out in the first second is the <dfn data-part="fev1">forced expiratory volume in one second</dfn> (FEV1).</p>
+      <p class="caption">Now breathe all the way in, then blow out as hard and as fast as you can until nothing is left. The total blown out is the <dfn data-part="fvc" data-def="All the air blown out in one hard, full breath; FVC for short.">forced vital capacity</dfn> (FVC). The part blown out in the first second is the <dfn data-part="fev1" data-def="The air blown out in the first second of that breath; FEV1 for short.">forced expiratory volume in one second</dfn> (FEV1).</p>
     </article>
     <article data-step="8" data-step-title="The ratio: how much leaves in the first second" data-kind="ratio" hidden>
       <p class="eyebrow">Blow it out fast</p>
       <h2 tabindex="-1">The ratio: how much leaves in the first second</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Divide FEV1 by FVC to get the <dfn data-part="ratio">FEV1/FVC ratio</dfn>: the share of the breath that leaves in the first second. Healthy lungs blow most of it out in that second. Whether a ratio is low is judged against the <dfn>lower limit of normal</dfn>, which depends on the person's age, sex and height.</p>
+      <p class="caption">Divide FEV1 by FVC to get the <dfn data-part="ratio">FEV1/FVC ratio</dfn>: the share of the breath that leaves in the first second. Healthy lungs blow most of it out in that second. Whether a ratio is low is judged against the <dfn data-def="The line below which a result counts as low for a person's age, sex and height.">lower limit of normal</dfn>, which depends on the person's age, sex and height.</p>
     </article>
     <article data-step="9" data-step-title="The same breath, drawn as a loop" data-kind="loop" hidden>
       <p class="eyebrow">Blow it out fast</p>
       <h2 tabindex="-1">The same breath, drawn as a loop</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Plot <dfn>flow</dfn>, how fast air moves, against the volume blown out, and you get a <dfn data-part="loop">flow-volume loop</dfn>. Flow shoots up early to the <dfn data-part="peak">peak expiratory flow</dfn>, then falls in a nearly straight line as the lung empties. Breathing back in draws the lower half.</p>
+      <p class="caption">Plot <dfn data-def="How fast air moves, in litres each second.">flow</dfn>, how fast air moves, against the volume blown out, and you get a <dfn data-part="loop" data-def="A plot of flow against the volume blown out and breathed back in.">flow-volume loop</dfn>. Flow shoots up early to the <dfn data-part="peak" data-def="The fastest flow of a forced breath out, reached early.">peak expiratory flow</dfn>, then falls in a nearly straight line as the lung empties. Breathing back in draws the lower half.</p>
     </article>
     <article data-step="10" data-step-title="Past the peak, pushing harder does not help" data-kind="downslope" hidden>
       <p class="eyebrow">Blow it out fast</p>
@@ -129,7 +132,7 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Fibrosis: a stiff, small lung</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">In pulmonary <dfn>fibrosis</dfn>, scar tissue stiffens the lung. It pulls inward harder and cannot fill as far, so every volume shrinks: TLC, VC, FRC and RV all fall. FEV1 and FVC fall together, and the strong recoil empties the lung quickly, so the ratio is normal or high. The loop is narrow.</p>
+      <p class="caption">In pulmonary <dfn data-def="Scar tissue, which stiffens the lung so it holds less.">fibrosis</dfn>, scar tissue stiffens the lung. It pulls inward harder and cannot fill as far, so every volume shrinks: TLC, VC, FRC and RV all fall. FEV1 and FVC fall together, and the strong recoil empties the lung quickly, so the ratio is normal or high. The loop is narrow.</p>
     </article>
     <article data-step="15" data-step-title="A bronchodilator reopens narrowed airways" data-kind="bronchodilator" hidden>
       <p class="eyebrow">What changes it</p>
@@ -145,9 +148,9 @@
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 16</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Curves and bar lengths come from an illustrative teaching model, not from a patient.</p>
   </section>

@@ -1,6 +1,3 @@
 /* Lesson 11: only what this lesson's pictures and reference tabs need. Everything else is /lab/kit/kit.css. */
-h1 span.acid{color:var(--red)}
 .visual text.acid{fill:var(--red)}
 .visual text.on-badge{fill:#fff;stroke:none}
-.chart-title{font-size:18px;margin:26px 0 10px}
-.chart{max-width:760px}

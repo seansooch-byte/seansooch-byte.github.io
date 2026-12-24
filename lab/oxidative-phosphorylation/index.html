@@ -10,10 +10,13 @@
 <meta property="og:description" content="Watch electrons step down the chain to oxygen, protons pile up behind the inner membrane and flow back through ATP synthase to make ATP, then see what fails when the chain, the gradient or the oxygen is blocked.">
 <meta property="og:url" content="https://seansooch.dev/lab/oxidative-phosphorylation/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/kit/art/cell.js":"/lab/kit/art/cell.js?v=992c370ba9","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/art/molecules.js":"/lab/kit/art/molecules.js?v=ee157e85a5","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524","/lab/oxidative-phosphorylation/model.js":"/lab/oxidative-phosphorylation/model.js?v=097c61f7a5"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=898f8952c6">
+<script type="module" src="app.js?v=76564d8f69"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -32,7 +35,7 @@
 <main id="main" data-slug="oxidative-phosphorylation">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#cells-membranes-signals">Unit 9: Cells, membranes and signals</a> / Lesson 34</p>
-    <h1>Oxidative<br><span>phosphorylation.</span></h1>
+    <h1>Oxidative phosphorylation.</h1>
     <p class="lede">Your cells turn food and the oxygen you breathe into the energy they run on. Follow, one picture at a time, how tiny compartments inside each cell pass energy from food along a row of proteins to oxygen, store it like water behind a dam, and spend that store, then see what fails when the row, the store or the oxygen at the end is blocked.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -57,13 +60,13 @@
       <p class="eyebrow">Where the energy is made</p>
       <h2 tabindex="-1">Inside a mitochondrion</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A mitochondrion has two membranes. A smooth <dfn data-part="outer">outer membrane</dfn> wraps it; the <dfn data-part="inner">inner membrane</dfn> is folded many times, which gives it room for a lot of machinery. Inside the inner membrane is the <dfn data-part="matrix">matrix</dfn>, a thick fluid. The narrow gap between the two membranes is the <dfn data-part="ims">intermembrane space</dfn>. Everything in this lesson happens across the inner membrane.</p>
+      <p class="caption">A mitochondrion has two membranes. A smooth <dfn data-part="outer" data-def="The smooth outer wrapping of a mitochondrion.">outer membrane</dfn> wraps it; the <dfn data-part="inner" data-def="The folded inner wrapping, which holds the electron carriers and the ATP makers.">inner membrane</dfn> is folded many times, which gives it room for a lot of machinery. Inside the inner membrane is the <dfn data-part="matrix" data-def="The thick fluid inside the inner membrane.">matrix</dfn>, a thick fluid. The narrow gap between the two membranes is the <dfn data-part="ims" data-def="The narrow gap between the two membranes, where protons are pumped.">intermembrane space</dfn>. Everything in this lesson happens across the inner membrane.</p>
     </article>
     <article data-step="3" data-step-title="Food hands over electrons" data-kind="carriers" hidden>
       <p class="eyebrow">Where the energy is made</p>
       <h2 tabindex="-1">Food hands over electrons</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Atoms hold <dfn data-part="electron">electrons</dfn>, tiny particles with a negative charge. Breaking down food, such as sugar and fat, strips electrons off it and loads them onto carrier molecules, chiefly <dfn data-part="nadh">NADH</dfn>. NADH brings them to the first protein in the inner membrane and hands them over. From here on, the picture shows a short stretch of the inner membrane, seen edge-on.</p>
+      <p class="caption">Atoms hold <dfn data-part="electron" data-def="Tiny particles with a negative charge that atoms hold.">electrons</dfn>, tiny particles with a negative charge. Breaking down food, such as sugar and fat, strips electrons off it and loads them onto carrier molecules, chiefly <dfn data-part="nadh" data-def="The main carrier that brings electrons from food to the chain.">NADH</dfn>. NADH brings them to the first protein in the inner membrane and hands them over. From here on, the picture shows a short stretch of the inner membrane, seen edge-on.</p>
     </article>
     <article data-step="4" data-step-title="A chain of proteins in the inner membrane" data-kind="chain" hidden>
       <p class="eyebrow">The electron transport chain</p>
@@ -75,13 +78,13 @@
       <p class="eyebrow">The electron transport chain</p>
       <h2 tabindex="-1">Electrons step downhill</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Each complex holds electrons a little more tightly than the one before, so passing them on is like walking down a staircase: every step down <dfn data-part="steps">releases some energy</dfn>. Releasing it in small steps, rather than all at once, lets the cell catch it instead of losing it all as heat. The big steps come at complexes I, III and IV.</p>
+      <p class="caption">Each complex holds electrons a little more tightly than the one before, so passing them on is like walking down a staircase: every step down <dfn data-part="steps" data-def="What each step down the chain does; the complexes use it to pump protons.">releases some energy</dfn>. Releasing it in small steps, rather than all at once, lets the cell catch it instead of losing it all as heat. The big steps come at complexes I, III and IV.</p>
     </article>
     <article data-step="6" data-step-title="Oxygen takes the electrons at the end" data-kind="oxygen" hidden>
       <p class="eyebrow">The electron transport chain</p>
       <h2 tabindex="-1">Oxygen takes the electrons at the end</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">At the bottom of the staircase, complex IV hands the electrons to <dfn data-part="oxygen">oxygen</dfn>. Oxygen also picks up <dfn data-part="proton">protons</dfn>, the positively charged centres of hydrogen atoms, from the matrix and becomes <dfn data-part="water">water</dfn>. Oxygen is the <dfn data-part="oxygen">final electron acceptor</dfn>: without it, electrons have nowhere to go, which is why we breathe. ATP is what their energy pays for, not where the electrons end up.</p>
+      <p class="caption">At the bottom of the staircase, complex IV hands the electrons to <dfn data-part="oxygen" data-def="What the chain hands its spent electrons to, at complex IV.">oxygen</dfn>. Oxygen also picks up <dfn data-part="proton" data-def="The positively charged centres of hydrogen atoms.">protons</dfn>, the positively charged centres of hydrogen atoms, from the matrix and becomes <dfn data-part="water" data-def="What oxygen becomes once it has taken the spent electrons and some protons.">water</dfn>. Oxygen is the <dfn data-part="oxygen">final electron acceptor</dfn>: without it, electrons have nowhere to go, which is why we breathe. ATP is what their energy pays for, not where the electrons end up.</p>
     </article>
     <article data-step="7" data-step-title="The energy pumps protons out" data-kind="pumping" hidden>
       <p class="eyebrow">The electron transport chain</p>
@@ -93,25 +96,25 @@
       <p class="eyebrow">Spending the gradient</p>
       <h2 tabindex="-1">A gradient stores the energy</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Now there are far more protons outside the matrix than inside it, and more positive charge too. That difference across the inner membrane is a <dfn data-part="gradient">proton gradient</dfn>. It stores energy like water held behind a dam: the protons would rush back into the matrix if given a way. The shaded band shows how big the store is.</p>
+      <p class="caption">Now there are far more protons outside the matrix than inside it, and more positive charge too. That difference across the inner membrane is a <dfn data-part="gradient" data-def="More protons on one side of the inner membrane than on the other: stored energy.">proton gradient</dfn>. It stores energy like water held behind a dam: the protons would rush back into the matrix if given a way. The shaded band shows how big the store is.</p>
     </article>
     <article data-step="9" data-step-title="ATP synthase: protons turn a rotor" data-kind="synthase" hidden>
       <p class="eyebrow">Spending the gradient</p>
       <h2 tabindex="-1">ATP synthase: protons turn a rotor</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The way back is <dfn data-part="synthase">ATP synthase</dfn>, a protein machine in the inner membrane. Protons flowing down their gradient through its channel turn its <dfn data-part="rotor">rotor</dfn>, like water turning a mill wheel. The turning stalk works the head in the matrix, which joins a <dfn>phosphate</dfn>, a small group of phosphorus and oxygen atoms, onto ADP, which is ATP missing its last phosphate, to make <dfn data-part="atp">ATP</dfn>.</p>
+      <p class="caption">The way back is <dfn data-part="synthase">ATP synthase</dfn>, a protein machine in the inner membrane. Protons flowing down their gradient through its channel turn its <dfn data-part="rotor" data-def="The part of ATP synthase that protons turn, like water turning a mill wheel.">rotor</dfn>, like water turning a mill wheel. The turning stalk works the head in the matrix, which joins a <dfn data-def="The small group of phosphorus and oxygen atoms joined to ADP to make ATP.">phosphate</dfn>, a small group of phosphorus and oxygen atoms, onto ADP, which is ATP missing its last phosphate, to make <dfn data-part="atp">ATP</dfn>.</p>
     </article>
     <article data-step="10" data-step-title="Chain and synthase run together" data-kind="coupling" hidden>
       <p class="eyebrow">Spending the gradient</p>
       <h2 tabindex="-1">Chain and synthase run together</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Pumping out and flowing back are linked, or <dfn>coupled</dfn>: the chain can only pump as fast as protons return, because a steeper gradient pushes back against the pumps. When a cell uses more ATP, ATP synthase runs faster, the gradient eases and the chain speeds up. Making ATP this way, powered by electrons passed to oxygen, is <dfn>oxidative phosphorylation</dfn>.</p>
+      <p class="caption">Pumping out and flowing back are linked, or <dfn data-def="Linked: the chain can only pump as fast as protons flow back.">coupled</dfn>: the chain can only pump as fast as protons return, because a steeper gradient pushes back against the pumps. When a cell uses more ATP, ATP synthase runs faster, the gradient eases and the chain speeds up. Making ATP this way, powered by electrons passed to oxygen, is <dfn>oxidative phosphorylation</dfn>.</p>
     </article>
     <article data-step="11" data-step-title="A small leak gives off heat" data-kind="leak" hidden>
       <p class="eyebrow">Spending the gradient</p>
       <h2 tabindex="-1">A small leak gives off heat</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The inner membrane is not perfectly sealed. A few protons <dfn data-part="leak">leak</dfn> back across it without passing through ATP synthase. Their share of the gradient's energy makes no ATP; it is released as <dfn data-part="heat">heat</dfn>. Normally this leak is small, so most of the energy ends up in ATP.</p>
+      <p class="caption">The inner membrane is not perfectly sealed. A few protons <dfn data-part="leak" data-def="Protons slipping back across the inner membrane without making ATP.">leak</dfn> back across it without passing through ATP synthase. Their share of the gradient's energy makes no ATP; it is released as <dfn data-part="heat" data-def="What the gradient's energy becomes when protons leak back without making ATP.">heat</dfn>. Normally this leak is small, so most of the energy ends up in ATP.</p>
     </article>
     <article data-step="12" data-step-title="Four things to watch" data-kind="dials" hidden>
       <p class="eyebrow">Spending the gradient</p>
@@ -129,7 +132,7 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Carbon monoxide: a partial complex IV block in the model</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Carbon monoxide, a gas from burning fuel, takes oxygen's seats on <dfn>hemoglobin</dfn>, the oxygen carrier in red blood cells (<a href="/lab/oxygen-hemoglobin-dissociation/">Lesson 9</a>). This lesson also assumes it partly blocks <dfn data-part="chain">complex IV</dfn>; the sources it quotes do not state that, so treat it as illustrative. With that block, the chain slows: oxygen use and ATP fall to about 70 percent of normal and the gradient sags a little.</p>
+      <p class="caption">Carbon monoxide, a gas from burning fuel, takes oxygen's seats on <dfn data-def="The oxygen carrier in red blood cells, whose seats carbon monoxide takes.">hemoglobin</dfn>, the oxygen carrier in red blood cells (<a href="/lab/oxygen-hemoglobin-dissociation/">Lesson 9</a>). This lesson also assumes it partly blocks <dfn data-part="chain" data-def="The last complex of the chain, which hands electrons to oxygen.">complex IV</dfn>; the sources it quotes do not state that, so treat it as illustrative. With that block, the chain slows: oxygen use and ATP fall to about 70 percent of normal and the gradient sags a little.</p>
     </article>
     <article data-step="15" data-step-title="Uncouplers: the gradient spent as heat" data-kind="uncoupler" hidden>
       <p class="eyebrow">What changes it</p>
@@ -147,13 +150,13 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">No oxygen as the final acceptor</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">When blood flow to a tissue stops, as in a heart attack or a stroke, no oxygen reaches its mitochondria. The chain is undamaged, but with no final electron acceptor the electrons back up and stop, just as with cyanide: no pumping, the gradient drains, no ATP from the chain. Cells fall back on a slower route that makes a little ATP without oxygen, breaking sugar only partway down, to <dfn>lactic acid</dfn>.</p>
+      <p class="caption">When blood flow to a tissue stops, as in a heart attack or a stroke, no oxygen reaches its mitochondria. The chain is undamaged, but with no final electron acceptor the electrons back up and stop, just as with cyanide: no pumping, the gradient drains, no ATP from the chain. Cells fall back on a slower route that makes a little ATP without oxygen, breaking sugar only partway down, to <dfn data-def="What sugar becomes when cells make a little ATP without oxygen.">lactic acid</dfn>.</p>
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 17</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Sizes, counts and speeds are illustrative, and the bars come from a simple teaching model.</p>
   </section>

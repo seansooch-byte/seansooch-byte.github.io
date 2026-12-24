@@ -6,10 +6,10 @@ import { Simulator, DEFAULTS, DT, espvr, edpvr } from './model.js';
 const STORE_KEY = 'lab.pressure-volume-loop.v2'; // v2: baseline retuned to typical adult values
 const TRAIL = 6;
 const COL = {
-  ink: '#171916', soft: '#4b4f47', grid: '#e4e6df', axis: '#babeb3', white: '#ffffff',
-  loop: '#b3261e', es: '#8a5300', ed: '#00707f', ea: '#5d6158', ghost: '#9a9e94', ao: '#254dff',
+  ink: '#111d29', soft: '#514d46', grid: '#e9e4dc', axis: '#cfc6b8', white: '#ffffff',
+  loop: '#b3261e', es: '#8a5300', ed: '#00707f', ea: '#635f58', ghost: '#a09c94', ao: '#0a6ebd',
 };
-const FONT = '"Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif';
+const FONT = 'Commissioner, "Atlas Sans Fallback", system-ui, -apple-system, "Segoe UI", sans-serif';
 
 const SLIDERS = [
   { key: 'Pla', label: 'Preload', what: 'Left atrial pressure, Pla', unit: 'mmHg', min: 2, max: 25, step: 1, big: 5, d: 0 },
@@ -406,7 +406,7 @@ function drawPV() {
 
   // grid + axes
   ctx.lineWidth = 1;
-  ctx.font = `500 ${small ? 11 : 12}px ${FONT}`;
+  ctx.font = `500 12px ${FONT}`;
   for (const v of ticks(scale.V, small ? 4 : 8)) {
     ctx.strokeStyle = COL.grid; ctx.beginPath(); ctx.moveTo(X(v) + 0.5, m.t); ctx.lineTo(X(v) + 0.5, m.t + ph); ctx.stroke();
     ctx.fillStyle = COL.soft; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(String(v), X(v), m.t + ph + 6);
@@ -545,7 +545,7 @@ function drawWiggers() {
   const X = t => m.l + t / T * pw, Y = p => m.t + ph - p / scale.P * ph, YV = v => m.t + ph - v / scale.V * ph;
 
   ctx.lineWidth = 1;
-  ctx.font = `500 11px ${FONT}`;
+  ctx.font = `500 12px ${FONT}`;
   for (const t of ticks(T, small ? 4 : 8)) {
     if (t > T) continue;
     ctx.strokeStyle = COL.grid; ctx.beginPath(); ctx.moveTo(X(t) + 0.5, m.t); ctx.lineTo(X(t) + 0.5, m.t + ph); ctx.stroke();

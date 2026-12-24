@@ -1,189 +1,213 @@
 {
-  "minutes": 22,
+  "minutes": 24,
   "prerequisites": [
     "cardiac-cycle-wiggers",
     "heart-sounds-murmurs",
     "pressure-volume-loop"
   ],
   "objectives": [
-    "Trace blood through the aortic valve during the heartbeat.",
-    "Explain the two sources of ventricular filling and the difference between total and forward flow.",
-    "Distinguish acute from chronic volume loading.",
-    "Predict how rate and arterial pressure change the leak."
+    "Describe how the three cusps seal the aortic valve and how large a pressure they hold back in diastole.",
+    "Name the two ways the valve can come to leak: damaged cusps and a widened root.",
+    "Explain why a leak raises systolic pressure, lowers diastolic pressure and makes a murmur that fades.",
+    "Split one squeeze into forward and regurgitant volume, and say why the heart's own blood supply can fall short.",
+    "Contrast a sudden leak with a slow one, and predict what wider arteries or a slower rate change."
   ],
   "checks": {
     "chronic": {
-      "prompt": "An ongoing leak adds blood to each filling cycle. What happens to the ventricle over time?",
+      "prompt": "A ventricle has filled from both sides on every beat for ten years. How has it most likely changed?",
       "choices": [
-        "It enlarges to accommodate the extra volume.",
-        "It stays unchanged in this model.",
-        "It moves in the opposite direction."
+        "It has shrunk, because blood keeps leaving it",
+        "It has grown wider and added muscle, so it takes in the extra blood at a lower pressure",
+        "It has stayed the same size and simply beats faster",
+        "Its walls have thickened inward, leaving a smaller space"
       ],
-      "answer": 0,
-      "why": "The ventricle adapts to repeated volume loading by enlarging."
+      "answer": 1,
+      "why": "Extra volume, beat after beat, stretches the chamber, and new muscle is added as it widens. A larger, more yielding ventricle can hold more without its pressure climbing. Thickening inward is the answer to high pressure, as in a tight valve or high blood pressure."
     },
     "acute": {
-      "prompt": "A sudden leak fills a ventricle that has not enlarged. What happens to its filling pressure?",
+      "prompt": "The same leak opens in one night in a ventricle that has never been stretched. What happens to the pressure inside it at the end of filling?",
       "choices": [
-        "It rises sharply.",
-        "It stays unchanged in this model.",
-        "It moves in the opposite direction."
+        "It falls, because blood is lost to the leak",
+        "It stays normal, because the leak is outside the ventricle",
+        "It climbs a little, as it does in a slow leak",
+        "It climbs steeply, because the chamber cannot make room"
       ],
-      "answer": 0,
-      "why": "The unadapted ventricle has little time to accommodate the extra blood, so filling pressure rises."
+      "answer": 3,
+      "why": "An unstretched ventricle gets stiff quickly as it fills. The leaked blood arrives on top of the normal supply, so pressure climbs steeply and backs up through the atrium to the lungs. In a slow leak the chamber has had years to enlarge."
     },
     "dilate": {
-      "prompt": "If arterial pressure falls with vasodilation, what happens to the backward driving pressure?",
+      "prompt": "The hole in the valve is unchanged, but the small arteries of the body relax. What happens to the blood that comes back into the ventricle?",
       "choices": [
-        "It falls, reducing the leak.",
-        "It stays unchanged in this model.",
-        "It moves in the opposite direction."
+        "Less comes back, because the aorta's pressure is lower",
+        "More comes back, because the arteries hold less blood",
+        "The same amount comes back, because the hole is the same",
+        "None comes back while the arteries are wide"
       ],
       "answer": 0,
-      "why": "A lower arterial pressure reduces the pressure driving blood backward, all else equal."
+      "why": "The leak is pushed by the pressure in the aorta. With an easier way out to the body, that pressure falls sooner in each diastole, so less is driven back through the same hole and more of each squeeze stays out."
     },
     "slow": {
-      "prompt": "A slower heart rate leaves more time for filling. What happens to the leak per beat?",
+      "prompt": "The heart slows from 72 to 50 beats a minute with the same leaking valve. What happens to the blood that leaks back in each beat?",
       "choices": [
-        "More blood can leak back.",
-        "It stays unchanged in this model.",
-        "It moves in the opposite direction."
+        "Less leaks back, because the heart is resting",
+        "The same leaks back, because the hole has not changed",
+        "More leaks back, because diastole lasts longer",
+        "None leaks back, because the pressure is too low"
       ],
-      "answer": 0,
-      "why": "Longer diastole gives blood more time to return through the faulty valve."
-    },
-    "pulse": {
-      "prompt": "In chronic regurgitation a larger stroke enters the aorta and blood runs back during relaxation. What happens to pulse pressure?",
-      "choices": [
-        "It widens.",
-        "It stays unchanged in this model.",
-        "It moves in the opposite direction."
-      ],
-      "answer": 0,
-      "why": "The higher systolic and lower diastolic pressures widen their difference."
+      "answer": 2,
+      "why": "The valve leaks only between squeezes, and slowing the heart stretches that part of the beat most. Each beat leaks for longer. There are fewer beats too, so the total for a minute hardly changes."
     }
   },
   "quiz": [
     {
-      "id": "q1",
+      "id": "seal",
       "objective": 1,
-      "step": "route",
-      "stem": "Where does the aortic valve sit?",
+      "step": "cusps",
+      "stem": "What shuts the aortic valve?",
       "choices": [
-        "Between the left ventricle and aorta",
-        "Between the atrium and ventricle",
-        "Between the lungs and atrium",
-        "Inside a vein"
+        "Cords pulled tight by papillary muscles",
+        "The aorta squeezing around the valve",
+        "Blood starting to fall back, which fills the cusps and brings their edges together",
+        "The left atrium contracting"
       ],
-      "answer": 0,
-      "why": "It guards the outlet from the left ventricle, not the inlet from the atrium."
+      "answer": 2,
+      "why": "The cusps are pockets: a little backward flow fills them and presses their edges into a seal. Cords and papillary muscles belong to the mitral and tricuspid valves. The aorta's wall is elastic, but it does not clamp the valve shut."
     },
     {
-      "id": "q2",
+      "id": "hold",
       "objective": 1,
-      "step": "leak",
-      "stem": "When does blood leak backward in aortic regurgitation?",
+      "step": "hold",
+      "stem": "When is the pressure difference across a healthy aortic valve greatest?",
       "choices": [
-        "During diastole",
-        "During ventricular systole only",
-        "Only during atrial contraction",
-        "Only between heartbeats when the heart is stopped"
+        "In diastole, while the valve is shut and the ventricle is relaxed",
+        "In systole, while blood is rushing out",
+        "At the moment the valve opens",
+        "It is the same all through the beat"
       ],
       "answer": 0,
-      "why": "The valve fails to seal during relaxation, allowing aortic blood to return."
+      "why": "In diastole the aorta stays near 90 mmHg while the ventricle falls almost to zero. When the valve is open the two pressures run close together, because a healthy valve hardly resists flow. That is why a faulty seal shows itself between squeezes."
     },
     {
-      "id": "q3",
+      "id": "root",
       "objective": 2,
-      "step": "two",
-      "stem": "What two sources fill the ventricle during the leak?",
+      "step": "causes",
+      "stem": "A person has three normal, thin cusps and still has aortic regurgitation. What is the most likely reason?",
       "choices": [
-        "The atrium and aorta",
-        "The lungs and the right ventricle",
-        "The aorta and a vein directly",
-        "The atrium alone"
+        "The cords to the cusps have torn",
+        "The aortic root has widened, so the cusps cannot reach each other",
+        "The mitral valve is pulling the cusps open",
+        "The cusps have fused at their edges"
       ],
-      "answer": 0,
-      "why": "Blood arrives normally from the atrium and returns abnormally from the aorta."
+      "answer": 1,
+      "why": "The cusps hang from the root, so if it stretches, their edges are drawn apart. The aortic valve has no cords to tear. Cusps fused at their edges would open poorly, which is mainly narrowing."
     },
     {
-      "id": "q4",
-      "objective": 2,
-      "step": "forward",
-      "stem": "Why can total ejected blood exceed useful forward flow?",
-      "choices": [
-        "Some ejected blood had leaked back earlier",
-        "All ejected blood stays in the ventricle",
-        "The aorta has no blood",
-        "The atrium ejects directly into the body"
-      ],
-      "answer": 0,
-      "why": "The ventricle pumps recirculated blood as well as blood newly entering the circulation."
-    },
-    {
-      "id": "q5",
+      "id": "murmur",
       "objective": 3,
+      "step": "murmur",
+      "stem": "Why does the murmur of aortic regurgitation start loud and then fade?",
+      "choices": [
+        "The hole in the valve closes slowly during diastole",
+        "The ventricle squeezes hardest at the start of diastole",
+        "The heart moves away from the chest wall",
+        "The pressure gap that drives the jet is widest early in diastole and shrinks as the aorta empties"
+      ],
+      "answer": 3,
+      "why": "The jet is fastest when the gap between aorta and ventricle is greatest, just after the valve should have shut. As the aorta drains and the ventricle fills, the gap shrinks and the jet slows. The hole itself stays open all through diastole."
+    },
+    {
+      "id": "pressures",
+      "objective": 3,
+      "step": "wide",
+      "stem": "Someone's blood pressure is 150 over 50. How could a leaking aortic valve produce both numbers?",
+      "choices": [
+        "A stiff valve lifts both numbers together",
+        "A bigger squeeze lifts the top, and blood escaping both ways drops the bottom",
+        "A weak squeeze drops the top, and tight arteries lift the bottom",
+        "The leak pumps blood into the arteries during diastole"
+      ],
+      "answer": 1,
+      "why": "The ventricle starts fuller and pushes out more, which raises the systolic number. Then the aorta empties into the body and back into the heart, so the diastolic number falls. Other things widen the pulse pressure too, such as stiff arteries in older people."
+    },
+    {
+      "id": "fraction",
+      "objective": 4,
+      "step": "stroke",
+      "stem": "A ventricle pushes out 140 mL and 70 mL falls back through the aortic valve. What are the regurgitant fraction and the forward stroke volume?",
+      "choices": [
+        "50 percent and 70 mL",
+        "50 percent and 140 mL",
+        "70 percent and 70 mL",
+        "100 percent and 70 mL"
+      ],
+      "answer": 0,
+      "why": "70 of 140 is half, so the fraction is 50 percent, and the other 70 mL go forward. The 100 percent answer compares the leak with the forward volume; the fraction is always a share of everything that left the ventricle."
+    },
+    {
+      "id": "angina",
+      "objective": 4,
+      "step": "coronary",
+      "stem": "Why can severe aortic regurgitation cause chest pain even when the coronary arteries are clear?",
+      "choices": [
+        "The jet blocks the openings of the coronary arteries for the whole beat",
+        "The coronary arteries fill only in systole, when the aorta's pressure is low",
+        "The leaked blood carries no oxygen",
+        "The low diastolic pressure gives the coronary arteries less push, while the ventricle needs more blood"
+      ],
+      "answer": 3,
+      "why": "Coronary flow comes mostly in diastole and is driven by the aorta's pressure, which a leak lowers. At the same time the enlarged ventricle does more work. The leaked blood is freshly oxygenated: it has only just left the ventricle."
+    },
+    {
+      "id": "sudden",
+      "objective": 5,
       "step": "acute",
-      "stem": "A sudden severe leak enters an unadapted ventricle. What is expected?",
+      "stem": "Two people have the same size of leak. One has had it for fifteen years; the other's valve failed this morning. Which finding fits the second person?",
       "choices": [
-        "Filling pressure rises rapidly",
-        "The ventricle has already enlarged over years",
-        "A wide pulse pressure must appear",
-        "Filling pressure falls to zero"
+        "A very large ventricle and a collapsing pulse",
+        "No symptoms at rest or on exercise",
+        "Fluid in the lungs, with a pulse pressure that may be close to normal",
+        "A thick, stiff aortic valve that will not open"
       ],
-      "answer": 0,
-      "why": "The unadapted chamber cannot accommodate the extra volume easily; a wide pulse pressure is not obligatory."
+      "answer": 2,
+      "why": "A ventricle that has had no time to grow cannot send out as much as one that has, so the pulse pressure widens less, and its pressure soars and floods the lungs. The large ventricle, strong collapsing pulse and long quiet spell belong to the slow leak."
     },
     {
-      "id": "q6",
-      "objective": 3,
-      "step": "chronic",
-      "stem": "What adaptation can follow a longstanding volume load?",
-      "choices": [
-        "Ventricular enlargement",
-        "Immediate valve repair",
-        "No extra filling",
-        "A completely blocked aorta"
-      ],
-      "answer": 0,
-      "why": "The ventricle enlarges over time; this does not repair the valve."
-    },
-    {
-      "id": "q7",
-      "objective": 4,
+      "id": "minute",
+      "objective": 5,
       "step": "slow",
-      "stem": "With other factors fixed, what does slower rate do to leak per beat?",
+      "stem": "A leaking aortic valve is watched as the heart is paced from 70 up to 120 beats a minute. What would you expect?",
       "choices": [
-        "Increases it by lengthening diastole",
-        "Eliminates the leak",
-        "Shortens diastole",
-        "Closes the defective valve"
+        "Less leaks back in each beat, and about the same in each minute",
+        "More leaks back in each beat, and far more in each minute",
+        "The leak stops, because the valve has no time to open",
+        "Less leaks back in each beat, and none in each minute"
       ],
       "answer": 0,
-      "why": "A longer relaxation period gives the leak more time, not less."
+      "why": "A fast heart spends less time in diastole, so each beat leaks less, but there are more beats. In a study that paced people from 72 to 120 beats a minute, the leak per beat fell and the leak per minute did not change."
     },
     {
-      "id": "q8",
-      "objective": 4,
+      "id": "relax",
+      "objective": 5,
       "step": "dilate",
-      "stem": "What can arterial vasodilation do to backward flow?",
+      "stem": "Which change would make less blood fall back through a leaking aortic valve?",
       "choices": [
-        "Reduce it by lowering the driving pressure",
-        "Increase it by raising the driving pressure",
-        "Make diastole disappear",
-        "Repair the valve leaflets"
+        "Clenching both fists hard",
+        "Relaxing the small arteries of the body",
+        "Squatting down",
+        "Slowing the heart"
       ],
-      "answer": 0,
-      "why": "Lower arterial pressure reduces the backward pressure difference in this simplified comparison."
+      "answer": 1,
+      "why": "Wider arteries let blood leave the aorta forward, so its pressure, which drives the leak, falls. Clenching and squatting both raise that pressure and make the murmur louder. A slower heart gives each beat longer to leak."
     }
   ],
   "takeaways": [
-    "The aortic valve normally closes during diastole.",
-    "A leaking aortic valve allows blood to return from the aorta to the left ventricle during diastole.",
-    "The ventricle fills from the atrium and the aorta, then ejects some blood that had leaked back.",
-    "Chronic volume loading can enlarge the ventricle; sudden severe leakage can rapidly raise filling pressure.",
-    "A slower rate allows more time for backward flow per beat, holding other factors fixed.",
-    "Arterial vasodilation can reduce the pressure driving the leak.",
-    "Chronic regurgitation can produce a wide pulse pressure, but acute severe regurgitation may not."
+    "The aortic valve's three cusps fill with blood and seal, holding back about 90 mmHg while the heart rests.",
+    "A leak comes from damaged cusps or from a root that has widened and pulled them apart.",
+    "Blood falls back all through diastole, so the ventricle fills from two sides and carries a volume overload.",
+    "A bigger squeeze raises the top number and the leak lowers the bottom one: a wide pulse pressure.",
+    "The murmur is high and blowing, starts at the second heart sound and fades.",
+    "Low diastolic pressure gives the coronary arteries less push, just when the larger heart needs more.",
+    "Over years the ventricle grows and copes; in a sudden leak it cannot, and the lungs flood.",
+    "Wider arteries send more blood forward; a slower heart leaks longer in each beat."
   ]
 }

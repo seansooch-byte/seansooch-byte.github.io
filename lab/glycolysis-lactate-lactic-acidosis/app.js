@@ -17,10 +17,11 @@
 //     stand-in and the gauges draw no thresholds.
 import { lesson } from '/lab/kit/kit.js';
 import { svg, text, f, clamp, lerp, ease, span, readout, esc } from '/lab/kit/draw.js';
-import { P, mix, smooth, artGhost, arrowFixed, leader, magnifier } from '/lab/kit/art/core.js';
+import { P, mix, artGhost, arrowFixed, leader, magnifier } from '/lab/kit/art/core.js';
 import { cellBody, enzyme } from '/lab/kit/art/cell.js';
 import { ion, glucose, atp, o2, co2, drug } from '/lab/kit/art/molecules.js';
 import { rbc } from '/lab/kit/art/blood.js';
+import { liver } from '/lab/kit/art/body.js';
 import { NORMAL, PRESETS, solve, acid, lerpSettings } from './model.js';
 
 const $ = s => document.querySelector(s);
@@ -115,14 +116,10 @@ function mitoArt({ cx, cy, rx, ry }) {
     + `<path class="ax-d2" d="${folds}" fill="none" stroke="${P.mito.lo}" stroke-width="3" stroke-linecap="round"/>`
     + `<path d="${arc}" fill="none" stroke="${P.mito.line}" stroke-width="2"/><path d="${head}" fill="${P.mito.line}"/></g>`;
 }
-const LIVER_PTS = [[-44, 6], [-34, -10], [-12, -24], [16, -32], [38, -28], [46, -10], [42, 10], [26, 26], [2, 30], [-22, 22]];
+// The course's liver (art/body.js), placed by its middle. One that clears less is drawn paler.
 function liverArt(cx, cy, s, health = 1) {
-  const map = k => ([x, y]) => [cx + x * s * k, cy + y * s * k];
-  const d = smooth(LIVER_PTS.map(map(1)), { closed: true });
-  const hi = smooth(LIVER_PTS.map(([x, y]) => [cx + (x * 0.6 - 9) * s, cy + (y * 0.5 - 7) * s]), { closed: true });
-  // a liver that clears less is drawn paler, its own tissue showing through less
-  const op = 0.4 + 0.6 * clamp(health, 0, 1);
-  return `<g data-part="liver"><path d="${d}" fill="${P.ui.paper}"/><path d="${d}" fill="${P.liver.base}" fill-opacity="${f(op)}"/><path d="${hi}" fill="${P.liver.hi}" fill-opacity="${f(0.5 * op)}"/><path d="${d}" fill="none" stroke="${P.liver.line}" stroke-width="1.75"/></g>`;
+  const L = liver({ x: cx + 19 * s, y: cy - 36 * s, s, key: 'lactate' }), d = L.outline(), pale = 0.6 * (1 - clamp(health, 0, 1));
+  return L.svg + (pale > 0.01 ? `<g data-part="liver"><path d="${d}" fill="${P.ui.paper}" fill-opacity="${f(pale)}" stroke="${P.liver.line}" stroke-width="1.75"/></g>` : '');
 }
 function capillaryArt({ x, y, w, h }) {
   return `<g data-part="plasma"><path d="${rrect(x, y, w, h, h / 2)}" fill="${P.plasma.base}" stroke="${P.capillary.line}" stroke-width="4.5"/><path d="${rrect(x, y, w, h, h / 2)}" fill="none" stroke="${P.capillary.base}" stroke-width="2.2"/></g>`;
@@ -175,8 +172,8 @@ function mapPicture(fr, { stage = 'change', ghost = null, words = [], wordsOp = 
   }
   if (S >= 2) M.o2.forEach(([x, y], i) => { const op = clamp(fr.oxygen * 3 - i, 0, 1); if (op > 0.02) b += at(O2G, x, y, ` data-part="oxygen" ${fade(op)}`); });
   b += capillaryArt(M.cap);
-  if (S >= 4) b += liverArt(M.liver[0], M.liver[1], 0.85, fr.k);
-  if (S >= 4 && (+fr.metformin || 0) > 0.01) b += `<g ${fade(+fr.metformin)}>${drug({ family: 'bulky', x: M.liver[0] + 4, y: M.liver[1] - 2, s: 1.1 }).svg}</g>`;
+  if (S >= 4) b += liverArt(M.liver[0], M.liver[1], 0.5, fr.k);
+  if (S >= 4 && (+fr.metformin || 0) > 0.01) b += `<g ${fade(+fr.metformin)}>${drug({ family: 'bulky', x: M.liver[0] - 12, y: M.liver[1] - 2, s: 1.1 }).svg}</g>`;
   // glucose: in the blood, crossing into the cell, and inside it
   b += `<g data-part="glucose">${flow(...M.entry, 3, P.glucose.line)}</g>`;
   if (S === 1) {
@@ -298,8 +295,8 @@ function muscleArt(x, y, w, h) {
 }
 function coriPicture(t) {
   let b = '';
-  // two vessels run from the muscle's side into the liver's left lobe: lactate out along the top, glucose back below
-  const top = { x: 132, y: 163, w: 244, h: 26 }, bot = { x: 132, y: 219, w: 244, h: 26 };
+  // two vessels run from the muscle's side into the liver's large right lobe: lactate out along the top, glucose back below
+  const top = { x: 132, y: 163, w: 244, h: 26 }, bot = { x: 132, y: 219, w: 206, h: 26 };
   b += `<g data-part="cori">${capillaryArt(top).replace('data-part="plasma"', '')}${capillaryArt(bot).replace('data-part="plasma"', '')}</g>`;
   for (let i = 0; i < 4; i++) {
     const k = (t + i / 4) % 1, op = ` ${fade(Math.min(1, k * 8, (1 - k) * 8))}`;
@@ -307,10 +304,10 @@ function coriPicture(t) {
     b += at(GLU, lerp(318, 196, k), 232, op);
   }
   b += muscleArt(24, 104, 116, 196);
-  b += liverArt(394, 204, 1.6);
-  b += `<g data-part="cori">${flow([306, 176], [356, 176], 4, LAC.line)}${flow([188, 232], [146, 232], 4, P.glucose.line)}</g>`;
+  b += liverArt(394, 204, 0.94);
+  b += `<g data-part="cori">${flow([304, 176], [350, 176], 4, LAC.line)}${flow([188, 232], [146, 232], 4, P.glucose.line)}</g>`;
   b += flow([82, 268], [82, 140], 5, INK);
-  b += flow([408, 172], [408, 236], 5, P.ui.white);
+  b += flow([376, 172], [376, 218], 5, P.ui.white);
   b += text(82, 86, 'working muscle', 'sm b') + text(400, 130, 'liver', 'sm b');
   b += text(247, 152, 'lactate', 'xs b') + text(247, 272, 'glucose', 'xs b');
   b += text(82, 328, 'glucose to lactate', 'xs muted') + text(396, 290, 'lactate to glucose', 'xs muted');
@@ -557,7 +554,7 @@ function buildClinical() {
     right.querySelector('.key').textContent = `${range ? `Cited range ${rangeText(v)} (shaded)` : isThreshold(v) ? `Cited threshold: ${rangeText(v)} (tick; the sources give no normal range)` : `Cited typical value ${rangeText(v)} (tick)`} · bar runs ${fmtV(v, lo)} to ${fmtV(v, hi)} · blue line: model`;
     const cite = document.createElement('div');
     cite.className = 'citation';
-    cite.textContent = `"${v.excerpt}" ${v.where} [${v.source}; ${v.file}]${v.note ? ' · ' + v.note : ''}`;
+    cite.textContent = `"${v.excerpt}" ${v.where} [${v.source}]${v.note ? ' · ' + v.note : ''}`;
     row.append(left, right, cite);
     $('#value-rows').append(row);
   }
@@ -574,7 +571,7 @@ function renderClinical() {
   $('#clinical-visual').innerHTML = svg(`The teaching model now: ${describe(m)}.`, mapPicture(m, { ghost: nf }), { h: MAP_H });
   const st = cv.states.find(s => s.id === selectedState);
   $('#state-summary').textContent = st ? `${st.label}. ${st.summary}` : 'Custom settings from Explore freely: no cited state matches, so no directions are shown.';
-  $('#state-evidence').innerHTML = st ? st.evidence.map(q => `<p>"${esc(q.excerpt)}" <span>${esc(q.where)} [${esc(q.source)}; ${esc(q.file)}]</span></p>`).join('') + (st.unstatedNote ? `<p>${esc(st.unstatedNote)}</p>` : '') : '<p>Custom settings: no cited state matches, so no directions are shown.</p>';
+  $('#state-evidence').innerHTML = st ? st.evidence.map(q => `<p>"${esc(q.excerpt)}" <span>${esc(q.where)} [${esc(q.source)}]</span></p>`).join('') + (st.unstatedNote ? `<p>${esc(st.unstatedNote)}</p>` : '') : '<p>Custom settings: no cited state matches, so no directions are shown.</p>';
   for (const v of cv.values) {
     const row = document.querySelector(`[data-cv="${v.id}"]`);
     if (!row) continue;

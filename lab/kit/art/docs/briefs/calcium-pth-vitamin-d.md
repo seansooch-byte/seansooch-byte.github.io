@@ -178,7 +178,7 @@ Redraw: one parathyroid grows to about 2x (morph by t, ochre deepening) while th
 (do not shrink them: not stated); its PTH stream thickens. Bone pit deepens, tubule reabsorption and gut
 absorption arrows thicken (the stated `boneRelease`, `kidneyCa`, `gutCa` up). Gauge rises into the high band;
 dashed grey ghost line at the normal level with a blue arrow and the words "calcium rises". Ghost: draw the
-normal flow as a 1.5-unit dashed `#8a8f84` line under each changed flow (FORMAT ghost), not a 10-unit band.
+normal flow as a 1.5-unit dashed `#8c887e` line under each changed flow (FORMAT ghost), not a 10-unit band.
 "Not stated" flows: drop them from the map and list them in the step's existing `.not-stated` note (they are
 already listed there), or keep one small dotted legend chip. data-part: `primary-hyperparathyroidism` (the
 enlarged gland).

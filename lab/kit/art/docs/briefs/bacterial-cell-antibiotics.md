@@ -13,9 +13,9 @@ Audited 2026-11-13 from `tools/lab-shoot.mjs` captures at t=0.35 and t=1 (shots 
   - outer-membrane LPS: `#8fa86a` sugar chains.
   - protein grey-violet `#b9b3d6`, purple `#6b3fa0` for the enzymes.
   - ribosome: 50S `#d9c7a3`, 30S `#efe2c6`, both with a soft top-left highlight.
-  - DNA: blue `#254dff` and wash `#7d93ff` with pale rungs.
+  - DNA: blue `#0a6ebd` and wash `#7d93ff` with pale rungs.
 - **Depth.** Use one `<defs>` per SVG: a linear "lit from top-left" gradient for protein blobs, a radial gradient for cells, and a 1.5-unit inner shadow (a darker offset copy at 25% opacity) under large bodies. Never use filters that blur text.
-- **Line weights.** Body outlines 2.4. Inner structure 1.4. Leader lines 1.2 ink `#53584d`, ending in a 2.5 r dot on the part. Change arrows use `arrowFixed` at 3.
+- **Line weights.** Body outlines 2.4. Inner structure 1.4. Leader lines 1.2 ink `#5b554c`, ending in a 2.5 r dot on the part. Change arrows use `arrowFixed` at 3.
 - **Labels.** Every label gets a leader to its part, or sits inside the part with `on-white`. No floating labels like "no new bridge" or "the cut is never sealed" without a leader or arrow. Keep the type classes (20/18/17). Keep an 8-unit clearance around labels.
 - **Drug glyphs.** Every drug is a small, schematic molecule glyph in red `#b3261e` with a white 1.5 halo, drawn once as a primitive and reused in step 11:
   - beta-lactam: a four-membered square ring fused to a five-membered ring (penam).
@@ -214,7 +214,7 @@ Audited 2026-11-13 from `tools/lab-shoot.mjs` captures at t=0.35 and t=1 (shots 
 **Redraw.**
 - On the new step-4 cross-section, a penam glyph (beta-lactam ring) drops into the PBP active-site cleft and stays there. The PBP turns desaturated with a red rim.
 - The newly arrived D-Ala-D-Ala stem stays uncrosslinked.
-- As `oldBridges` falls, the existing crosslinks fade to the ghost dashes (`#8a8f84`, 2.4 wide, so they stay visible) and the glycan strands drift apart by 6 to 10 units. That makes the mesh visibly loosen.
+- As `oldBridges` falls, the existing crosslinks fade to the ghost dashes (`#8c887e`, 2.4 wide, so they stay visible) and the glycan strands drift apart by 6 to 10 units. That makes the mesh visibly loosen.
 - The membrane then herniates through the opened gap, with the strands parting around it, not overlapping it. It ruptures at the apex with cytoplasm particles escaping upward through the gap, not over intact bricks.
 - Name the change with arrows on the picture: "↓ bridges fade: wall weakens", with an arrow pointing at the ghost crosslinks, and "↑ membrane bulges and bursts", with an arrow at the bulge.
 - Fade the drug title in fully within 0.1 of its start, so it is never half-transparent in a capture.

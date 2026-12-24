@@ -2,7 +2,13 @@
   "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
   "sources": {
     "bse": "Robinson S, Ring L, Augustine DX, Rekhraj S, Oxborough D, Harkness A, Lancellotti P, Rana B. The assessment of mitral valve disease: a guideline from the British Society of Echocardiography. Echo Research and Practice. 2021;8:G87-G136. https://doi.org/10.1530/ERP-20-0034",
-    "chamber": "Lang RM, Badano LP, Mor-Avi V, et al. Recommendations for cardiac chamber quantification by echocardiography in adults. Journal of the American Society of Echocardiography. 2015;28:1-39.e14. https://doi.org/10.1016/j.echo.2014.10.003"
+    "chamber": "Lang RM, Badano LP, Mor-Avi V, et al. Recommendations for cardiac chamber quantification by echocardiography in adults. Journal of the American Society of Echocardiography. 2015;28:1-39.e14. https://doi.org/10.1016/j.echo.2014.10.003",
+    "cvphys": "Klabunde RE. Valvular Insufficiency (Regurgitation). Cardiovascular Physiology Concepts. Revised January 23, 2024. https://cvphysiology.com/heart-disease/hd005",
+    "cvloop": "Klabunde RE. Ventricular Pressure-Volume Loop Changes in Valve Disease: Mitral Regurgitation. Cardiovascular Physiology Concepts. Revised February 3, 2024. https://cvphysiology.com/heart-disease/hd009c",
+    "msd": "Mitral Regurgitation. MSD Manual, Professional Version. https://www.msdmanuals.com/professional/cardiovascular-disorders/valvular-disorders/mitral-regurgitation",
+    "statpearls": "Douedi S, Alahmadi MH. Mitral Regurgitation. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. NCBI Bookshelf NBK553135. https://www.ncbi.nlm.nih.gov/books/NBK553135/",
+    "openstax": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. OpenStax, Rice University; 2022. Section 19.1, Heart Anatomy. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+    "reflex": "Klabunde RE. Pathophysiology of Heart Failure. Cardiovascular Physiology Concepts. Revised November 5, 2023. https://cvphysiology.com/heart-failure/hf003 (falling output: arteries and veins are tightened)"
   },
   "values": [
     {
@@ -14,27 +20,32 @@
       "typical": null,
       "source": "bse",
       "where": "Table 4, regurgitant fraction (%): mild \"<30%\" and severe \">50%\"; moderate 30 to 49%.",
-      "modelKey": "back",
+      "modelKey": "fracM",
       "note": "The low and high values describe the moderate severity category, not a normal reference range. The model fraction is illustrative; exactly 50% is not classified by these quoted boundaries.",
       "categories": [
         {
           "label": "mild",
-          "upper": 30,
-          "upperInclusive": false
+          "lower": 1,
+          "upper": 30
         },
         {
           "label": "moderate",
           "lower": 30,
-          "lowerInclusive": true,
-          "upper": 50,
-          "upperInclusive": false
+          "upper": 50
         },
         {
           "label": "severe",
-          "lower": 50,
-          "lowerInclusive": false
+          "lower": 50.5
         }
-      ]
+      ],
+      "scale": [
+        0,
+        70
+      ],
+      "decimals": 0,
+      "display": "30 to 49",
+      "bandName": "moderate category",
+      "excerpt": "30 to 49%"
     }
   ],
   "states": [
@@ -42,31 +53,104 @@
       "id": "mild",
       "label": "Mild regurgitation",
       "kind": "disease",
-      "summary": "A smaller fraction of the ejected stroke returns to the atrium.",
+      "summary": "A small share of each squeeze returns to the atrium.",
+      "context": "The guideline calls a regurgitant fraction below 30 percent mild.",
       "shifts": {
-        "regurgitant-fraction": "none"
+        "regurgitant-fraction": "up"
+      },
+      "scenario": {
+        "mitralLeak": 0.1
       },
       "source": "bse",
-      "where": "Table 4, regurgitant fraction: mild \"<30%\"; moderate 30 to 49%.",
-      "modelValue": 20
+      "where": "Table 4, Regurgitant fraction (%): mild \"<30%\"."
     },
     {
       "id": "moderate",
       "label": "Moderate regurgitation",
       "kind": "disease",
-      "summary": "A larger fraction of the ejected stroke returns to the atrium.",
+      "summary": "A larger share returns to the atrium, and both chambers have begun to stretch.",
+      "context": "The guideline calls 30 to 49 percent moderate, and says the atrium and ventricle are then normal in size or mildly dilated.",
       "shifts": {
         "regurgitant-fraction": "up"
       },
+      "scenario": {
+        "mitralLeak": 0.25,
+        "lvRemodel": 0.3,
+        "laRemodel": 0.3
+      },
       "source": "bse",
-      "where": "Table 4, regurgitant fraction: mild \"<30%\"; moderate 30 to 49%.",
-      "modelValue": 40
+      "where": "Table 4, Regurgitant fraction (%): moderate is 30 to 49; LA size and LV size: \"Normal or mildly dilated\"."
+    },
+    {
+      "id": "severe",
+      "label": "Severe, long-standing regurgitation",
+      "kind": "disease",
+      "summary": "More than half of each squeeze goes back, into chambers that have stretched.",
+      "context": "The guideline calls more than 50 percent severe, says the atrium is then always dilated, and says the ventricle eventually becomes dilated.",
+      "shifts": {
+        "regurgitant-fraction": "up"
+      },
+      "scenario": "late",
+      "source": "bse",
+      "where": "Table 4, Regurgitant fraction (%): severe \">50%\"; LA size \"Always dilated\"; LV size \"Eventually becomes dilated\"."
     }
   ],
   "modelBaseline": {
-    "back": 20
+    "about": "Illustrative settings for the shared left-heart model (lab/kit/leftbeat.js). They are not reference values.",
+    "scenarios": {
+      "leak": {
+        "label": "A long-standing leak",
+        "settings": {
+          "mitralLeak": 0.26,
+          "lvRemodel": 0.5,
+          "laRemodel": 0.5
+        }
+      },
+      "sudden": {
+        "label": "A sudden leak, before anything stretches",
+        "settings": {
+          "mitralLeak": 0.6,
+          "arteries": 1.3,
+          "veins": 1.25
+        }
+      },
+      "late": {
+        "label": "The same leak, years later",
+        "settings": {
+          "mitralLeak": 0.6,
+          "lvRemodel": 0.8,
+          "laRemodel": 0.9
+        }
+      },
+      "secondary": {
+        "label": "Secondary: a stretched, weak ventricle",
+        "settings": {
+          "mitralLeak": 0.3,
+          "lvRemodel": 0.9,
+          "laRemodel": 0.5,
+          "grip": 0.4
+        }
+      },
+      "relaxed": {
+        "label": "Leak, with relaxed arteries",
+        "settings": {
+          "mitralLeak": 0.26,
+          "lvRemodel": 0.5,
+          "laRemodel": 0.5,
+          "arteries": 0.7
+        }
+      },
+      "tight": {
+        "label": "Leak, with tight arteries",
+        "settings": {
+          "mitralLeak": 0.26,
+          "lvRemodel": 0.5,
+          "laRemodel": 0.5,
+          "arteries": 1.5
+        }
+      }
+    }
   },
-  "comparisonBaseline": "the mild illustrative state (20% backward)",
   "referenceValues": [
     {
       "label": "Left ventricular ejection fraction, biplane (men)",

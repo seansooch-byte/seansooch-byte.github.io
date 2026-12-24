@@ -8,6 +8,9 @@
 //     and the right ventricle as a fixed crescent beyond the septum. Moved by set({ volume, mitral, aortic,
 //     squeeze, inflow, outflow, phase, pressure }).
 //   lvGeometry: the left heart's model contract, for lessons and tests.
+//     A valve can also leak or stiffen: set({ mitralGap, mitralHow, mitralStiff, aorticGap, aorticStiff,
+//     aorticArea (the share of its opening a stiff aortic valve keeps, 0 to 1) }), with the
+//     backward and narrowed streams drawn through the gap itself (opts.jets; set mitralBack, aorticBack).
 //   heartSection(opts): the four-chamber frontal section with the aortic root opened, a string primitive.
 //   sectionGeometry: its cavity area tables and landmarks.
 //   heartConduction(opts): the conducting system as an overlay in the section's box (heartSection draws it
@@ -43,6 +46,13 @@
 //   - The arch ends in an end-on cut face where it turns back away from the viewer, above the atrium and
 //     clear of it: no aorta geometry overlaps the atrium, and there is no descending aorta, stub or seam.
 //   - light(test) on a mounted heart dims every other piece in place: the painted order never changes.
+//   - A diseased valve is the same valve: the shut leaflets or cusps stop short of each other (mitralGap,
+//     aorticGap), or the mitral's posterior leaflet turns over into the atrium with its primary chordae torn
+//     (mitralHow 'flail'), or both leaflets are held down toward the apex (mitralHow 'tethered'); a stiff
+//     mitral valve (mitralStiff) thickens, domes toward the ventricle and keeps its tips together; a stiff
+//     aortic valve (aorticStiff) thickens and carries calcium, and swings only as far as aorticArea lets it. A jet
+//     always passes between the two free edges as drawn. opts.atrium (0 to 1) enlarges the atrium and
+//     opts.muscle multiplies the wall's muscle; at 0 and 1 the drawing is the healthy one, unchanged.
 //   - Blood in the left heart is always oxygenated red; pressure is not coded as colour (set() accepts
 //     pressure and writes it to data-pressure for a lesson's own gauge).
 //   - Parts are leaves (never nested): atrium (with the pulmonary veins), mitral, ventricle, aortic,
@@ -238,9 +248,10 @@ const cavityAt = p => cavityLocal(p);
 function poseLeft(st, opt = {}) {
   const edv = st.edv || opt.edv || 120;
   const frac = clamp((st.volume ?? edv) / edv, 0.2, 1.36);
-  const p = sizeForVolume(frac), sq = clamp(st.squeeze || 0, 0, 1), { h } = rowAt(p);
-  const c = cavityAt(p), o = outerLocal(c, h), poly = cavityPoly(c);
-  return { c, h, o, poly, p, sq, d: c.d, frac, mitral: clamp(st.mitral || 0, 0, 1), aortic: clamp(st.aortic || 0, 0, 1) };
+  const p = sizeForVolume(frac), sq = clamp(st.squeeze || 0, 0, 1), c = cavityAt(p);
+  const h = opt.muscle && opt.muscle !== 1 ? wallForShell(c, TABLE.M * opt.muscle) : rowAt(p).h;
+  const o = outerLocal(c, h), poly = cavityPoly(c), k = n => clamp(st[n] || 0, 0, 1);
+  return { c, h, o, poly, p, sq, d: c.d, frac, mitral: k('mitral'), aortic: k('aortic'), gap: k('mitralGap'), how: st.mitralHow || 'gap', stiff: k('mitralStiff'), aGap: k('aorticGap'), aStiff: k('aorticStiff'), aArea: clamp(st.aorticArea ?? 1, 0.05, 1), big: opt.atrium || 0 };
 }
 // Clearance from the cavity's walls (the valve plane is not a wall: leaflets hang from it).
 const WALLS = poly => poly.slice(0, poly.length - 3);
@@ -444,13 +455,42 @@ function mitralShut(c) {
   const p = { P0: c.M1, P1: add(add(c.M1, sub(C, c.M1), 0.45), nV, -BILLOW * 0.6), P2: add(side(1), nV, -1.6), P3: add(side(1), nV, EDGE) };
   return { a, p, C, nV, ua };
 }
+// A mitral valve that does not seal: where its shut leaflets lie at a gap g (0 the healthy valve, 1 wide).
+// Each shift is [along the annulus, toward the ventricle] on a leaflet's three free control points.
+//   gap       the free edges stop short of each other
+//   tethered  both leaflets are pulled down toward the apex by a stretched ventricle, and meet nowhere
+//   flail     the posterior leaflet, its primary chordae torn, turns over into the atrium
+const LESION = {
+  gap: { a: [[0, 0], [-2.2, 0.6], [-3, -0.6]], p: [[0, 0], [1.8, 0.6], [2.6, -0.6]] },
+  tethered: { a: [[0, 3.4], [-3.4, 7], [-4.2, 6.6]], p: [[0.4, 3], [2.4, 6.4], [2.8, 6]] },
+  flail: { a: [[0, 0], [0, 0], [0, 0]], p: [[3.4, -5.4], [5.2, -9.4], [4.6, -20.5]] },
+};
+function mitralShutAs(c, gap = 0, how = 'gap') {
+  const sh = mitralShut(c);
+  if (!gap) return sh;
+  const mv = (L, k) => Object.fromEntries(['P0', 'P1', 'P2', 'P3'].map((n, i) => [n, i ? add(add(L[n], sh.ua, LESION[how][k][i - 1][0] * gap), sh.nV, LESION[how][k][i - 1][1] * gap) : L[n]]));
+  return { ...sh, a: mv(sh.a, 'a'), p: mv(sh.p, 'p') };
+}
+// A scarred mitral valve, open: the leaflets' bodies swing toward the ventricle but their fused edges stay
+// together, so each bends in at its tip (a dome with a small hole, STIFF_HALF units to each side of it, less the leaflets' own thickness).
+const STIFF_HALF = 4.2, DOME = 9, STIFF_W = { hinge: 1.7, tip: 5.4 };
+function mitralDome(c) {
+  const { C, nV, ua } = mitralShut(c), O = add(C, nV, DOME);
+  return {
+    O,
+    a: { P1: add(add(c.M0, nV, 10), ua, 1.5), P2: add(add(O, ua, -12), nV, 1.5), P3: add(O, ua, -STIFF_HALF) },
+    p: { P1: add(add(c.M1, nV, 8), ua, 0.5), P2: add(add(O, ua, 9), nV, 1.5), P3: add(O, ua, STIFF_HALF) },
+  };
+}
 // The shut aortic cusps: each runs from its hinge down and in to the middle of the root, bellying toward
 // the ventricle, and the two free edges meet and run up together into the aorta (a closed valve's Y).
 // The sinotubular junction: the root meets the ascending aorta's tube (30 wide, lumen 22) on the tube
 // wall's centre line, ROOT_R from the axis, and runs ROOT_IN units on inside it.
-const STJ_U = -22, RC = -21, ROOT_R = 11, ROOT_IN = 2.5, CUSP_W = [3, 1.7];
-function aorticCusps(c, ka) {
-  const um = (c.A0[0] + c.A1[0]) / 2, Cc = [um + 3, RC], g = 0.3, up = 2.4;
+const STJ_U = -22, RC = -21, ROOT_R = 11, ROOT_IN = 2.5, CUSP_W = [3, 1.7], CUSP_STIFF = [2, 2.4];
+// gap (0 to 1): how far short of each other the shut cusps' free edges stop.
+const CUSP_GAP = 3.4;
+function aorticCusps(c, ka, gap = 0) {
+  const um = (c.A0[0] + c.A1[0]) / 2, Cc = [um + 3, RC], g = 0.3 + CUSP_GAP * gap, up = 2.4 + 1.2 * gap;
   const shutL = { P0: c.A0, P1: [c.A0[0] + 3.5, c.A0[1] + 4.5], P2: [Cc[0] + 1, RC - g], P3: [Cc[0] - up, RC - g] };
   const shutR = { P0: c.A1, P1: [c.A1[0] + 3.5, c.A1[1] - 4.5], P2: [Cc[0] + 1, RC + g], P3: [Cc[0] - up, RC + g] };
   // open: swung back toward the sinus walls but not pressed flat on them, each bowing a little into the
@@ -460,6 +500,21 @@ function aorticCusps(c, ka) {
   const mixC = (s, o) => { const P3 = swing(s.P0, s.P3, o.P3, ka); return [s.P0, lerpP(s.P1, o.P1, ka), lerpP(s.P2, o.P2, ka), P3]; };
   return { L: mixC(shutL, openL), R: mixC(shutR, openR), Cc };
 }
+
+// How far a stiff valve's cusps swing at their widest: the hole between them is as wide as the square root of the
+// share of its area that is left, since the area of a round hole goes with its width squared.
+const cuspHole = (c, ka, gap) => { const { L, R } = aorticCusps(c, ka, gap); return len(sub(L[3], R[3])); };
+function cuspReach(c, area, gap) {
+  if (area >= 1) return 1;
+  const want = cuspHole(c, 1, gap) * Math.sqrt(area); let lo = 0, hi = 1;
+  for (let i = 0; i < 18; i++) { const m = (lo + hi) / 2; if (cuspHole(c, m, gap) < want) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+// Calcium on a stiff valve: knobs on the aortic side of each cusp, as one path.
+const calcD = (cusps, k) => [[cusps.L, -1], [cusps.R, 1]].flatMap(([q, side]) => [[0.34, 2.3], [0.66, 2.7], [0.95, 2]].map(([t, r0]) => {
+  const p = bez(...q, t), d = unit(bezD(...q, t)), r = r0 * k, [x, y] = toPage(add(p, [d[1] * side, -d[0] * side], 0.7 * r));
+  return `M${f(x - r)} ${f(y)} a${f(r)} ${f(r)} 0 1 0 ${f(2 * r)} 0 a${f(r)} ${f(r)} 0 1 0 ${f(-2 * r)} 0Z`;
+})).join('');
 
 // Chordae tendineae do not stretch, so the subvalvular apparatus is built around that: each chord has
 // one length, and with the valve shut every chord is pulled taut, so straight. CHORDS lists, per muscle,
@@ -610,11 +665,15 @@ function valveRow(p) {
 function valvesLeft(q) {
   const { c } = q, k = easeIO(q.mitral), ka = easeIO(q.aortic), row = valveRow(q.p);
   // mitral: the anterior leaflet hinges at M0 (aortomitral continuity), about 1.7 x the posterior
-  const shut = mitralShut(c), aOpen = add(c.M0, row.a), pOpen = add(c.M1, row.p);
+  const shut = mitralShutAs(c, q.gap, q.how), aOpen = add(c.M0, row.a), pOpen = add(c.M1, row.p);
   const openCurve = (h, tip, belly) => { const dv = sub(tip, h), nn = unit([-dv[1], dv[0]]); return { P1: add(add(h, dv, 0.34), nn, belly), P2: add(add(h, dv, 0.72), nn, belly * 0.7) }; };
   const oA = openCurve(c.M0, aOpen, -2.6), oP = openCurve(c.M1, pOpen, 2.2);
   const aTip = swing(c.M0, shut.a.P3, aOpen, k), pTip = swing(c.M1, shut.p.P3, pOpen, k);
-  const curA = [c.M0, lerpP(shut.a.P1, oA.P1, k), lerpP(shut.a.P2, oA.P2, k), aTip], curP = [c.M1, lerpP(shut.p.P1, oP.P1, k), lerpP(shut.p.P2, oP.P2, k), pTip];
+  let curA = [c.M0, lerpP(shut.a.P1, oA.P1, k), lerpP(shut.a.P2, oA.P2, k), aTip], curP = [c.M1, lerpP(shut.p.P1, oP.P1, k), lerpP(shut.p.P2, oP.P2, k), pTip];
+  if (q.stiff) {
+    const dome = mitralDome(c), to = (cur, sh, dm) => cur.map((p, i) => i ? lerpP(p, lerpP(sh[`P${i}`], dm[`P${i}`], k), q.stiff) : p);
+    curA = to(curA, shut.a, dome.a); curP = to(curP, shut.p, dome.p);
+  }
   // papillary muscles: anterolateral from the free wall, posteromedial from the inferior wall; their
   // pose follows the cavity's size (the chordae fix it), and with the valve open the same chordae hang slack
   const papL = papAt(c, 'L', row.pose.L, papW('L', row.pose.L.L), q.poly), papS = papAt(c, 'S', row.pose.S, papW('S', row.pose.S.L), q.poly);
@@ -623,15 +682,22 @@ function valvesLeft(q) {
   const cur = { a: curA, p: curP }, shutCur = shutCurves(c), chords = [];
   for (const w of ['S', 'L']) {
     const rest = chordEnds(c, w, row.pose[w], shutCur).map(e => len(sub(e.ins, e.from)));
-    chordEnds(c, w, row.pose[w], cur).forEach((e, i) => { const cp = chordPath(e.from, e.ins, rest[i]); chords.push({ ...e, m: w, c1: cp.c1, c2: cp.c2, len: cp.len, rest: rest[i] }); });
+    chordEnds(c, w, row.pose[w], cur).forEach((e, i) => {
+      // a flail leaflet's chordae near its edge are torn: a short end curls on the muscle's head
+      if (q.how === 'flail' && q.gap > 0.15 && e.leaf === 'p' && e.t > 0.7) e = { ...e, ins: add(e.from, unit(sub(shut.C, e.from)), 7), torn: true };
+      // scarred chordae have shortened, and tethered ones are pulled tight: neither hangs slack
+      const span = len(sub(e.ins, e.from)), taut = q.how === 'tethered' ? q.gap * (1 - k) : q.stiff;
+      const cp = chordPath(e.from, e.ins, e.torn ? 8.5 : lerp(rest[i], span, taut));
+      chords.push({ ...e, m: w, c1: cp.c1, c2: cp.c2, len: cp.len, rest: rest[i] });
+    });
   }
   const dOf = h => `M${pg(h.from)} C${pg(h.c1)} ${pg(h.c2)} ${pg(h.ins)}`;
   const chordMain = chords.filter(h => h.main).map(dOf).join(' ');
   const chordMore = chords.filter(h => !h.main).map(dOf).join(' ');
-  const cusps = aorticCusps(c, ka);
+  const cusps = aorticCusps(c, ka * cuspReach(c, q.aArea, q.aGap), q.aGap), cw = CUSP_W.map((w_, i) => w_ * lerp(1, CUSP_STIFF[i], q.aStiff)), wide = ([hinge, tip]) => q.stiff ? [hinge * lerp(1, STIFF_W.hinge, q.stiff), lerp(tip, STIFF_W.tip, q.stiff)] : [hinge, tip];
   return {
-    leafA: sailD(...curA, ...LEAF_W.a, 18, LEAF_TAPER, true), leafP: sailD(...curP, ...LEAF_W.p, 18, LEAF_TAPER, true), curA, curP, aTip, pTip, coapt: shut.C,
-    papL, papS, chordMain, chordMore, cusps, chords, cuspL: sailD(...cusps.L, CUSP_W[0], CUSP_W[1], 14, 1.3), cuspR: sailD(...cusps.R, CUSP_W[0], CUSP_W[1], 14, 1.3),
+    leafA: sailD(...curA, ...wide(LEAF_W.a), 18, LEAF_TAPER, true), leafP: sailD(...curP, ...wide(LEAF_W.p), 18, LEAF_TAPER, true), curA, curP, aTip: curA[3], pTip: curP[3], coapt: shut.C, nV: shut.nV, ua: shut.ua,
+    papL, papS, chordMain, chordMore, cusps, chords, cuspL: sailD(...cusps.L, ...cw, 14, 1.3), cuspR: sailD(...cusps.R, ...cw, 14, 1.3), calcium: q.aStiff ? calcD(cusps, smoothstep(q.aStiff * 1.4)) : 'M0 0',
   };
 }
 // Sinuses of Valsalva: the root lumen from the annulus (which descends) to the sinotubular junction (fixed).
@@ -649,8 +715,10 @@ function rootD(c) {
 }
 // The left atrium: a thin-walled sac whose floor is the mitral annulus (it descends) and whose roof is fixed.
 const LA_FIX = [[103, 116], [104, 101], [111, 93], [123, 82], [150, 78], [168, 81], [183, 84], [188, 95], [185, 106], [180, 114], [158, 118]];
-function laD(c, closed) {
-  const m0 = toPage(c.M0), m1 = toPage(c.M1), F = LA_FIX;
+// The same atrium after years of extra pressure or volume: it grows up to the arch and out beside the ventricle.
+const LA_BIG = [[99, 116], [99, 99], [106, 88], [118, 72], [152, 68], [178, 71], [202, 74], [212, 91], [208, 106], [203, 118], [166, 117]];
+function laD(c, closed, big = 0) {
+  const m0 = toPage(c.M0), m1 = toPage(c.M1), F = big ? LA_FIX.map((p, i) => lerpP(p, LA_BIG[i], big)) : LA_FIX;
   const body = `C${pt(F[0])} ${pt(F[1])} ${pt(F[2])} C${pt(F[3])} ${pt(F[4])} ${pt(F[5])} C${pt(F[6])} ${pt(F[7])} ${pt(F[8])} C${pt(F[9])} ${pt(F[10])} ${pt(m1)}`;
   return closed ? `M${pt(m0)} ${body} Z` : `M${pt(m0)} ${body}`;
 }
@@ -674,6 +742,55 @@ function flowsLeft(q) {
   const inPts = [[244, 91], [214, 91], [180, 94], [152, 105]].concat([toPage([c.d - 4, 12]), toPage([c.d + 0.3 * Lc, lerp(10, vm, 0.6)]), toPage([c.d + 0.6 * Lc, vm])]);
   const outPts = [toPage([c.d + 0.6 * Lc, vm - 3]), toPage([c.d + 0.32 * Lc, lerp(c.QS[1], vm, 0.45)]), toPage([c.d + 4, RC]), toPage([-11, RC]), toPage([STJ_U - 4, RC]), [77, 94], [77, 72], [94, 57], [120, 53], [143, 55], [154, 60]];
   return { inD: smooth(inPts), outD: smooth(outPts) };
+}
+// A stream forced through a gap: from its page points and the gap's place among them, three streamlines that
+// gather at the gap and spread beyond it, the spread as one soft shape, and swirls where it breaks up.
+function jetOf(pts, gapAt, { from = 9, waist = 2.4, to = 17, swirls = [], phase = 0 }) {
+  const n = 26, q = sampleAlong(smooth(pts), n), g = q.reduce((b, p, i) => Math.hypot(p[0] - gapAt[0], p[1] - gapAt[1]) < Math.hypot(q[b][0] - gapAt[0], q[b][1] - gapAt[1]) ? i : b, 0);
+  const wAt = i => i <= g ? lerp(from, waist, Math.pow(i / Math.max(1, g), 0.8)) : lerp(waist, to, Math.pow((i - g) / Math.max(1, q.length - 1 - g), 0.8));
+  const off = (i, k) => { const [x, y, a] = q[i], r = a * Math.PI / 180, w = wAt(i) / 2 * k; return [x - Math.sin(r) * w, y + Math.cos(r) * w]; };
+  const run = (k, a = 0) => q.slice(a).map((_, i) => off(i + a, k)), tail = run(1, g);
+  const [ex, ey, ea] = q[q.length - 1], er = ea * Math.PI / 180, tip = [ex + Math.cos(er) * to * 0.8, ey + Math.sin(er) * to * 0.8];
+  const fan = `M${tail.map(pt).join(' L')} Q${pt(tip)} ${pt(off(q.length - 1, -1))} L${run(-1, g).reverse().map(pt).join(' L')} Z`;
+  const lines = [-0.62, 0, 0.62].map((k, i) => `M${run(k).slice(i % 2 ? 0 : 1).map(pt).join(' L')}`).join(' ');
+  const curl = swirls.map(([x, y, r], i) => { const a = phase * 2 * Math.PI * (i % 2 ? 1 : -1) + i * 1.9, b = a + 4.9; return `M${pt([x + r * Math.cos(a), y + r * Math.sin(a)])} A${f(r)} ${f(r)} 0 1 1 ${pt([x + r * Math.cos(b), y + r * Math.sin(b)])}`; }).join(' ');
+  return { fan, lines, curl };
+}
+// A place in the ventricle that is nothing but blood: in its lower half, the furthest from its walls, its papillary
+// muscles and its leaflets together. Where a label that says "left ventricle" points, so it never lands on a muscle.
+function openBlood(q) {
+  const v = valvesLeft(q), W = WALLS(q.poly), rim = [v.papL.cone, v.papS.cone], sails = [curvePts(v.curA, 8), curvePts(v.curP, 8)], us = q.poly.map(p => p[0]), vs = q.poly.map(p => p[1]);
+  const [u0, u1, v0, v1] = [lerp(Math.min(...us), Math.max(...us), 0.5), Math.max(...us), Math.min(...vs), Math.max(...vs)];
+  let best = q.c.E, far = -Infinity;
+  for (let i = 1; i < 28; i++) for (let j = 1; j < 20; j++) {
+    const p = [lerp(u0, u1, i / 28), lerp(v0, v1, j / 20)];
+    if (!pointInPolygon(p, q.poly) || rim.some(m => pointInPolygon(p, m))) continue;
+    const d = Math.min(wallDist(p, W), ...rim.map(m => distToPolygon(p, m)), ...sails.map(l => polyDist(p, l)));
+    if (d > far) { far = d; best = p; }
+  }
+  return toPage(best);
+}
+// Where the free edges leave their gap: midway between the two leaflets' (or cusps') tips.
+const mitralGapAt = v => lerpP(v.curA[3], v.curP[3], 0.5), aorticGapAt = v => lerpP(v.cusps.L[3], v.cusps.R[3], 0.5);
+function jetsLeft(q, v, st) {
+  const { c } = q, Lc = c.E[0] - c.d, vm = (c.QS[1] + c.QL[1]) / 2, big = q.big, page = (a, b) => lerpP(a, b, big), ph = (st.phase || 0) % 1;
+  // back through a leaking mitral valve: up from the ventricle, between the leaflets, round the atrium's roof.
+  // Past a flail posterior leaflet it runs the other way, over the anterior leaflet.
+  const flail = q.how === 'flail', gm = flail ? add(add(v.coapt, v.ua, 3.4), v.nV, 1.5) : mitralGapAt(v), up = (k, side = 0) => toPage(add(add(gm, v.nV, -k), v.ua, side));
+  const mPts = [toPage([c.d + 0.55 * Lc, vm]), toPage(add(gm, v.nV, 14)), toPage(gm)].concat(flail
+    ? [up(9, -6), up(17, -14), page([113, 97], [108, 90]), page([124, 88], [122, 78]), page([146, 88], [150, 78])]
+    : [up(11, -1), page([121, 97], [118, 91]), page([128, 88], [126, 79]), page([146, 87], [152, 77]), page([163, 92], [180, 84])]);
+  const m = jetOf(mPts, toPage(gm), { to: page([15, 0], [21, 0])[0], phase: ph, swirls: [[...page([166, 99], [186, 98]), 5.5], [...page([150, 100], [164, 97]), 4.5]] });
+  // back through a leaking aortic valve: down from the arch, between the cusps, into the ventricle
+  const ga = aorticGapAt(v), a = jetOf([[75, 78], toPage([STJ_U - 6, RC]), toPage([-10, RC]), toPage(ga), toPage([c.d + 13, RC + 3]), toPage([c.d + 0.38 * Lc, lerp(RC, vm, 0.5)]), toPage([c.d + 0.68 * Lc, vm])], toPage(ga),
+    { from: 12, to: 21, phase: ph, swirls: [[...toPage([c.d + 0.66 * Lc, vm - 11]), 5], [...toPage([c.d + 0.5 * Lc, vm + 13]), 5]] });
+  // forward through a stiff mitral valve: gathered at the fused edges, then spreading in the ventricle
+  const go = mitralGapAt(v), i = jetOf([[246, 91], [214, 92], [180, 94], page([150, 101], [146, 98]), toPage(add(go, v.nV, -13)), toPage(go), toPage(add(go, v.nV, 14)), toPage([c.d + 0.72 * Lc, vm + 2])], toPage(go),
+    { from: 10, to: 22, phase: ph, swirls: [[...toPage([c.d + 0.62 * Lc, vm - 12]), 5], [...toPage([c.d + 0.6 * Lc, vm + 15]), 5]] });
+  // forward through a narrowed aortic valve: gathered at the stiff cusps, then a thin fast stream up the root
+  const hole = len(sub(v.cusps.L[3], v.cusps.R[3])), o = jetOf([toPage([c.d + 0.62 * Lc, vm - 2]), toPage([c.d + 0.34 * Lc, lerp(c.QS[1], vm, 0.5)]), toPage([c.d + 6, RC + 2]), toPage(ga), toPage([STJ_U - 5, RC]), [76, 94], [77, 78], [84, 65]], toPage(ga),
+    { from: 17, waist: clamp(0.5 * hole, 2.2, 9), to: 11, phase: ph });
+  return { m, a, i, o };
 }
 // The ascending aorta rises beside the atrium and arches over it. Where the arch turns back, away from
 // the viewer, to become the descending aorta (which runs down behind the heart and is not drawn: a stated
@@ -724,23 +841,27 @@ const LH_AT = {
 };
 /** The left heart as markup plus a pure frame function. Options: { x, y, s, edv (mL at area fraction 1),
  *  refs: [EDV, ESV] mL or [{ volume, style: 'dash' | 'dot' }], mark: 'preload' | 'afterload' |
- *  'contractility', emphasis = ['mitral', 'aortic'], parts, key, flow = true, rv = true, squeezeK = 0.32 }.
+ *  'contractility', emphasis = ['mitral', 'aortic'], parts, key, flow = true, rv = true, squeezeK = 0.32,
+ *  jets = false (true draws backward streams and the narrowed stream of a stiff valve), atrium = 0
+ *  (how enlarged, to 1), muscle = 1 (the wall's muscle, x normal), cords = 1 (how thick the
+ *  mitral valve's cords are drawn, x normal: scarred ones thicken) }.
  *  With two refs, set({ ref: 0 | 1 }) shows one at a time (the full size while filling, the emptied size
  *  while ejecting); without ref every outline shows. */
 export function leftHeart(opts = {}) {
-  const { x = 0, y = 0, s = 1, edv = 120, refs = [], mark, emphasis = ['mitral', 'aortic'], parts = {}, key, flow = true, rv = true, squeezeK = SQUEEZE_K } = opts;
+  const { x = 0, y = 0, s = 1, edv = 120, refs = [], mark, emphasis = ['mitral', 'aortic'], parts = {}, key, flow = true, rv = true, squeezeK = SQUEEZE_K, jets = false, atrium = 0, muscle = 1, cords = 1 } = opts;
+  const PO = { edv, atrium, muscle };
   const id = b => uid(b, key != null ? `${key}-${b}` : undefined);
   const ids = { epi: id('lhepi'), cut: id('lhcut'), cav: id('lhcav'), la: id('lhla'), sep: id('lhsep'), dim: id('lhdim'), pl: id('lhpapl'), ps: id('lhpaps'), pla: id('lhpapla'), psa: id('lhpapsa'), plm: id('lhpaplm'), psm: id('lhpapsm') };
   const P_ = n => partAttr(parts, n), em = n => emphasis.includes(n);
   const det = (n, cls) => em(n) ? '' : ` class="${cls}"`;
   const w = t => f(SW[t] / s);
-  const rest = poseLeft({ volume: edv, edv, mitral: 1 }, { edv });
+  const rest = poseLeft({ volume: edv, edv, mitral: 1 }, PO);
   // static pieces
   const aortaTube = tube(AORTA_D, { wall: 'artery', lumen: 'oxy', w: 30, lumenW: 22, s });
   const archCut = cutFace(ARCH_CUT.x, ARCH_CUT.y, ARCH_CUT.rx, ARCH_CUT.ry, { wall: 'artery', lumen: 'oxy', rot: ARCH_CUT.rot, lumenR: ARCH_LUMEN }).svg;
   const branches = BRANCHES.map(([d, w_, lw]) => tube(d, { wall: 'artery', lumen: 'oxy', w: w_, lumenW: lw, s, highlight: false })).join('')
     + BRANCHES.map(([d, w_, lw]) => { const q = sampleAlong(d, 6), [px, py, a] = q[q.length - 1]; return `<g class="${D2}">${cutFace(px, py, w_ / 2, w_ / 2 * 0.3, { wall: 'artery', lumen: 'oxy', rot: a + 90, lumenR: lw / 2 }).svg}</g>`; }).join('');
-  const veins = VEINS.map(d => tube(d, { wall: 'vein', lumen: 'oxy', w: 14.5, lumenW: 9.5, s, highlight: false, cut: 'start', into: laD(rest.c, true) }));
+  const veins = VEINS.map(d => tube(d, { wall: 'vein', lumen: 'oxy', w: 14.5, lumenW: 9.5, s, highlight: false, cut: 'start', into: laD(rest.c, true, atrium) }));
   const ghosts = refs.map((r, i) => {
     const R = typeof r === 'number' ? { volume: r, style: 'dash' } : { style: 'dash', ...r };
     const q = poseLeft({ volume: R.volume, edv }, { edv });
@@ -749,7 +870,6 @@ export function leftHeart(opts = {}) {
       : artGhost(cavityWallD(q.c), { dash: R.style === 'dot' ? '1.6 3.2' : '5 4', s });
     return g.replace('<g class="ax-ghost"', `<g class="ax-ghost" data-ax="ghost${i}"`);
   }).join('');
-  const LAo = laD(rest.c, false);
   const [scx, scy] = toPage(APEX);
   // dimming for a lit caption term: each unlit piece is mixed DIM_K toward the panel by a colour
   // matrix, in place, so nothing is re-ordered (depth is kept) and overlapping dimmed pieces show no
@@ -790,17 +910,18 @@ export function leftHeart(opts = {}) {
     + ['L', 'S'].map(m => `<path ${mv(`pap${m}Shade`)} fill="none" stroke="${P.oxy.lo}" stroke-opacity="${SHADE[0]}" stroke-width="4" stroke-linejoin="round"/>`).join('')
     + ['S', 'L'].map(m => { const k = m === 'L' ? 'pl' : 'ps';
       return `<path ${mv(`pap${m}Base`)} fill="url(#${ids.cut})"/><path ${mv(`pap${m}`)} fill="url(#${ids[k]})" mask="url(#${ids[k + 'm']})"/><path ${mv(`pap${m}Line`)} fill="none" stroke="${P.myo.papLine}" stroke-width="${w('detail')}" stroke-linecap="round"/>`; }).join('') + '</g>'
-    + `<g ${P_('mitral')}><path ${mv('chordMain')} fill="none" stroke="${P.valve.cord}" stroke-width="${f((s < 1 ? 1.4 : 1) / s)}" stroke-linecap="round"${det('mitral', D3)}/>`
+    + `<g ${P_('mitral')}><path ${mv('chordMain')} fill="none" stroke="${P.valve.cord}" stroke-width="${f((s < 1 ? 1.4 : 1) * cords / s)}" stroke-linecap="round"${det('mitral', D3)}/>`
     // a small (band) heart draws one cord per muscle, a little heavier, so it reads as a cord, not a scratch
-    + (s < 1 ? '' : `<path ${mv('chordMore')} fill="none" stroke="${P.valve.cord}" stroke-width="${f(1 / s)}" stroke-linecap="round" class="${D2}"/>`)
+    + (s < 1 ? '' : `<path ${mv('chordMore')} fill="none" stroke="${P.valve.cord}" stroke-width="${f(cords / s)}" stroke-linecap="round" class="${D2}"/>`)
     + `<path ${mv('leafA')} fill="${P.valve.base}" stroke="${P.valve.line}" stroke-opacity=".75" stroke-width="${w('detail')}" stroke-linejoin="round"/><path ${mv('leafP')} fill="${P.valve.base}" stroke="${P.valve.line}" stroke-opacity=".75" stroke-width="${w('detail')}" stroke-linejoin="round"/>`
     + `<circle ${mv('annM0')} r="${f(SW.internal / s)}" fill="${P.valve.line}"/><circle ${mv('annM1')} r="${f(SW.internal / s)}" fill="${P.valve.line}"/></g>`
     // the aortic root, in front of the atrium (it is anterior to it): artery wall with sinuses, lumen
     // continuous with the outflow tract; its posterior sinus wall is the edge between aorta and atrium
     + `<g ${P_('aorta')}><path ${mv('rootLine')} fill="none" stroke="${P.artery.line}" stroke-width="${f(4.5 + 2 * SW.outline / s)}" stroke-linecap="butt"/><path ${mv('rootWall')} fill="none" stroke="${P.artery.base}" stroke-width="4.5" stroke-linecap="butt"/><path ${mv('rootLumen')} fill="${P.oxy.base}"/></g>`
-    + `<g ${P_('aortic')}><path ${mv('cuspL')} fill="${P.valve.base}" stroke="${P.valve.line}" stroke-width="${w('detail')}" stroke-linejoin="round"/><path ${mv('cuspR')} fill="${P.valve.base}" stroke="${P.valve.line}" stroke-width="${w('detail')}" stroke-linejoin="round"/></g>`
+    + `<g ${P_('aortic')}><path ${mv('cuspL')} fill="${P.valve.base}" stroke="${P.valve.line}" stroke-width="${w('detail')}" stroke-linejoin="round"/><path ${mv('cuspR')} fill="${P.valve.base}" stroke="${P.valve.line}" stroke-width="${w('detail')}" stroke-linejoin="round"/>${jets ? `<path ${mv('calcium')} fill="${P.boneCortical.base}" stroke="${P.boneCortical.line}" stroke-width="${w('detail')}" opacity="0"/>` : ''}</g>`
     + (flow ? `<g ${mv('flowIn')} opacity="0"><path ${mv('flowInLine')} fill="none" stroke="${P.ui.white}" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 14"/><path ${mv('flowInHead')} fill="none" stroke="${P.ui.white}" stroke-opacity=".85" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>`
       + `<g ${mv('flowOut')} opacity="0"><path ${mv('flowOutLine')} fill="none" stroke="${P.ui.white}" stroke-opacity=".6" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 14"/><path ${mv('flowOutHead')} fill="none" stroke="${P.ui.white}" stroke-opacity=".85" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>` : '')
+    + (jets ? ['Mitral', 'Aortic', 'In', 'Out'].map(k => `<g ${mv(`jet${k}`)} opacity="0"><path ${mv(`jet${k}Fan`)} fill="${P.ui.white}" opacity=".26"/><path ${mv(`jet${k}Line`)} fill="none" stroke="${P.ui.white}" stroke-opacity=".92" stroke-width="${f(Math.max(1.6, 2 / s))}" stroke-linecap="round" stroke-dasharray="7 7"/><path ${mv(`jet${k}Curl`)} fill="none" stroke="${P.ui.white}" stroke-opacity=".9" stroke-width="${f(Math.max(1.5, 1.9 / s))}" stroke-linecap="round"/></g>`).join('') : '')
     + (mark === 'contractility' ? `<path ${mv('chevrons')} fill="none" stroke="${P.ui.panel}" stroke-width="${f(5.5 / s)}" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><path ${mv('chevrons2')} fill="none" stroke="${P.ui.blue}" stroke-width="${f(2.8 / s)}" stroke-linecap="round" stroke-linejoin="round"/>` : '')
     + (mark === 'afterload' ? (() => { const a = toPage([STJ_U - 30, RC]), b = toPage([STJ_U + 9, RC]), hd = toPage([STJ_U + 15, RC]), sd = [N[0] * 6.5, N[1] * 6.5], back = add(b, U, -1);
       const head = `M${pt(hd)} L${pt(add(back, sd))} L${pt(add(back, sd, -1))} Z`;
@@ -809,12 +930,15 @@ export function leftHeart(opts = {}) {
     + ghosts
     + '</g>';
   const toPic = q => [x + (q[0] - LH_O[0]) * s, y + (q[1] - LH_O[1]) * s];
-  const frame = st => frameLeft(poseLeft(st, { edv }), st, { mark, flow, refs: refs.length, s, squeezeK });
+  const frame = st => frameLeft(poseLeft(st, PO), st, { mark, flow, refs: refs.length, s, squeezeK, jets });
+  // halfway along the cord that holds the posterior leaflet's edge
+  const chord = (v, m = 'L', u = 0.5) => { const h = v.chords.find(c => c.main && c.m === m); return bez(h.from, h.c1, h.c2, h.ins, u); };
   const atFor = st => {
-    const q = poseLeft(st, { edv }), v = valvesLeft(q);
+    const q = poseLeft(st, PO), v = valvesLeft(q);
     return {
-      ...LH_AT, mitral: toPage(bez(...v.curP, 0.5)), 'mitral-anterior': toPage(bez(...v.curA, 0.45)), aortic: toPage(bez(...v.cusps.L, 0.45)), ventricle: toPage([q.c.d + 0.6 * (q.c.E[0] - q.c.d), lerp((q.c.QS[1] + q.c.QL[1]) / 2, q.c.QL[1], 0.4)]),
+      ...LH_AT, 'mitral-gap': toPage(mitralGapAt(v)), 'aortic-gap': toPage(aorticGapAt(v)), 'mitral-posterior': toPage(bez(...v.curP, 0.6)), mitral: toPage(bez(...v.curP, 0.5)), 'mitral-anterior': toPage(bez(...v.curA, 0.45)), aortic: toPage(bez(...v.cusps.L, 0.45)), ventricle: toPage([q.c.d + 0.6 * (q.c.E[0] - q.c.d), lerp((q.c.QS[1] + q.c.QL[1]) / 2, q.c.QL[1], 0.4)]),
       'aortic-valve': toPage(bez(...v.cusps.L, 0.45)), 'mitral-open': toPage(v.aTip), 'mitral-hinge': toPage(add(q.c.M1, [-2.5, -1.5])),
+      'cusp-left': toPage(v.cusps.L[3]), 'cusp-right': toPage(v.cusps.R[3]), chordae: toPage(chord(v)), 'chordae-front': toPage(chord(v, 'S', 0.35)), papillary: toPage(add(v.papL.at, v.papL.dir, 0.62 * v.papL.L)),
     };
   };
   const at = Object.fromEntries(Object.entries(atFor({ volume: edv, edv, mitral: 1 })).map(([k, p]) => [k, toPic(p)]));
@@ -823,6 +947,13 @@ export function leftHeart(opts = {}) {
     atFor: st => Object.fromEntries(Object.entries(atFor(st)).map(([k, p]) => [k, toPic(p)])),
     // the cavity outline at a state, in picture coordinates (the art ghost of a change step)
     outline: st => mapPath(cavityWallD(poseLeft({ edv, ...st }, { edv }).c), toPic),
+    // the wall's outer surface at a state, and the cusps as drawn there (ghosts, and what runs along the surface)
+    epicardium: st => mapPath(outerRimD(poseLeft(st, PO).o), toPic),
+    cusps: st => { const v = valvesLeft(poseLeft(st, PO)); return [v.cuspL, v.cuspR].map(d => mapPath(d, toPic)); },
+    // where a "left ventricle" label points at a state: open blood, clear of muscle, wall and leaflet
+    bloodAt: st => toPic(openBlood(poseLeft(st, PO))),
+    // the atrium's outline at a state and a size (0 to 1), for the same use
+    atriumOutline: (st, big = 0) => mapPath(laD(poseLeft({ edv, ...st }, { edv }).c, false, big), toPic),
     // A still: the markup with one frame written in (for string scenes, stills and the gallery).
     still(st) {
       const fr = frame(st);
@@ -844,8 +975,8 @@ const papFrame = (m, p) => {
     [`pap${m}Grad`]: gradAcross(p), [`pap${m}Along`]: { x1: f(a[0]), y1: f(a[1]), x2: f(b[0]), y2: f(b[1]) } };
 };
 // One frame: attribute values only (d, transform, opacity, stroke-dashoffset, stroke-opacity).
-function frameLeft(q, st, { mark, flow, refs, s, squeezeK = SQUEEZE_K }) {
-  const { c, o } = q, v = valvesLeft(q), cav = cavityD(c), outer = outerD(c, o), la = laD(c, true), laOpen = laD(c, false), root = rootD(c);
+function frameLeft(q, st, { mark, flow, refs, s, squeezeK = SQUEEZE_K, jets }) {
+  const { c, o } = q, v = valvesLeft(q), cav = cavityD(c), outer = outerD(c, o), la = laD(c, true, q.big), laOpen = laD(c, false, q.big), root = rootD(c);
   const fr = {
     rv: { d: rvD(o) }, lvRimLine: { d: outerRimD(o) }, lvRim: { d: outerRimD(o) }, lvWall: { d: outer }, septum: { d: septumD(c, o) },
     squeeze: { d: `${outer} ${cav}`, opacity: f(squeezeK * q.sq) },
@@ -863,6 +994,19 @@ function frameLeft(q, st, { mark, flow, refs, s, squeezeK = SQUEEZE_K }) {
       flowIn: { opacity: f(clamp(st.inflow || 0, 0, 1)) }, flowInLine: { d: fl.inD, 'stroke-dashoffset': off }, flowInHead: { d: hd(fl.inD) },
       flowOut: { opacity: f(clamp(st.outflow || 0, 0, 1)) }, flowOutLine: { d: fl.outD, 'stroke-dashoffset': off }, flowOutHead: { d: hd(fl.outD) },
     });
+  }
+  if (jets) {
+    const j = jetsLeft(q, v, st), op = n => f(clamp(st[n] || 0, 0, 1)), off = f(-14 * ((3 * (st.phase || 0)) % 1));
+    const put = (k, d, o_) => Object.assign(fr, { [`jet${k}`]: { opacity: o_ }, [`jet${k}Fan`]: { d: d.fan }, [`jet${k}Line`]: { d: d.lines, 'stroke-dashoffset': off }, [`jet${k}Curl`]: { d: d.curl } });
+    put('Mitral', j.m, op('mitralBack')); put('Aortic', j.a, op('aorticBack'));
+    // a stiff valve's inflow is a jet: it takes over from the plain streamline as the valve stiffens
+    const k = smoothstep(q.stiff * 2.5), inflow = clamp(st.inflow || 0, 0, 1);
+    put('In', j.i, f(inflow * k));
+    if (fr.flowIn) fr.flowIn.opacity = f(inflow * (1 - k));
+    const ko = smoothstep(q.aStiff * 2.5), out = clamp(st.outflow || 0, 0, 1);
+    put('Out', j.o, f(out * ko));
+    if (fr.flowOut) fr.flowOut.opacity = f(out * (1 - ko));
+    fr.calcium = { d: v.calcium, opacity: f(smoothstep(q.aStiff * 2)) };
   }
   if (mark === 'contractility') { const ch = chevronsLeft(q); fr.chevrons = { d: ch }; fr.chevrons2 = { d: ch }; }
   if (mark === 'preload') {
@@ -1278,10 +1422,13 @@ export function heartSection(opts = {}) {
    track of epicardial fat.
    ===================================================================================================== */
 const EX_RA = 'M48 62 C36 80 28 108 31 136 C33 156 41 170 56 176 C64 158 70 130 80 106 C86 94 94 86 102 80 C98 70 90 64 80 64 C70 62 58 60 48 62 Z';
-const EX_V = 'M56 176 C64 158 70 130 80 106 C86 94 94 86 102 80 C112 76 124 76 134 80 C148 82 164 86 178 96 C192 112 198 148 190 178 C184 198 174 212 166 218 C150 216 124 208 100 198 C82 191 66 186 56 176 Z';
+const EX_V = 'M56 176 C64 158 70 130 80 106 C86 94 94 86 102 80 C112 76 124 76 134 80 C148 82 164 86 178 96 C192 112 199 146 193 176 C190 196 184 211 175 216 C167 220 157 217 146 213 C130 208 116 204 100 198 C82 191 66 186 56 176 Z';
 const EX_LA = 'M164 88 C168 76 180 70 190 74 C198 78 198 90 192 96 C186 100 176 98 170 96 Z';
-const EX_IVG = 'M150 84 C150 120 152 170 150 212';           // the anterior interventricular groove
+const EX_IVG = 'M149 84 C147 112 149 142 156 170 C160 187 164 202 169 216';  // the anterior interventricular groove, down to the apex
 const EX_AVG = 'M100 82 C86 96 76 120 68 146 C64 160 60 170 56 178'; // the right atrioventricular groove
+// The arteries on the front: the right coronary in its groove with a branch along the lower border, the left anterior
+// descending in its own groove with two diagonal branches over the left ventricle.
+const EX_COR = { rca: 'M100 86 C86 98 76 122 68 148 C64 160 60 170 57 178', lad: 'M150 92 C148 116 150 144 157 170 C160 184 164 196 167 206', marginal: 'M67 151 C74 168 92 180 116 187', diagonals: ['M149 116 C156 128 168 137 181 144', 'M153 151 C160 164 170 173 184 178'] };
 const EX_AORTA = 'M108 92 C103 74 100 58 106 44 C114 28 138 22 156 30 C168 36 176 46 178 58';
 const EX_BRANCH = [['M112 38 L101 4', 12, 8], ['M132 28 L131 3', 9, 6], ['M151 30 L158 5', 9, 6]];
 const EX_PT = 'M126 92 C128 80 136 72 148 66';
@@ -1292,10 +1439,11 @@ const EX_B = [112, 104];                                // the ventricles squeez
 // Map a ventricle point for beat k: drawn in toward the base, more the further from it, so the
 // atrioventricular groove (the ventricles' edge against the atria) stays put.
 const exSqueeze = k => q => { const d = sub(q, EX_B), r = len(d), wgt = clamp((r - 18) / 50, 0, 1); return add(EX_B, d, 1 - 0.065 * k * wgt); };
+const midOf = d => { const p = flatten(d, 24); return p[p.length >> 1]; };
 const exGeometry = (beat = 0) => {
   const m = beat ? exSqueeze(clamp(beat, 0, 1)) : null, mp = d => m ? mapPath(d, m) : d;
   const V = mp(EX_V);
-  return { silhouette: `${EX_RA} ${V}`, ventricles: V, ivg: mp(EX_IVG), atria: { ra: EX_RA, la: EX_LA }, aorta: EX_AORTA, pulmonaryTrunk: EX_PT };
+  return { silhouette: `${EX_RA} ${V}`, ventricles: V, ivg: mp(EX_IVG), coronary: { rca: EX_COR.rca, lad: mp(EX_COR.lad), marginal: mp(EX_COR.marginal), diagonals: EX_COR.diagonals.map(mp) }, atria: { ra: EX_RA, la: EX_LA }, aorta: EX_AORTA, pulmonaryTrunk: EX_PT };
 };
 /** The heart from the front. Options: { x, y, s, beat 0..1 (systole: the ventricles draw in and darken),
  *  sa = true (the SA node), saGlow 0..1 (the node firing), coronaries = true, activation: { atria,
@@ -1309,14 +1457,14 @@ export function heartExterior(opts = {}) {
   const g = exGeometry(beat), k = clamp(beat, 0, 1);
   const ids = { epi: id('hxepi'), rv: id('hxrv'), lv: id('hxlv'), wa: id('hxwa'), wv: id('hxwv') };
   // the ventricles split at the interventricular groove so each ventricle lights its own surface
-  const gp = flatten(g.ivg, 12), rvPoly = [...gp, [0, 230], [0, 60]], lvPoly = [...gp, [200, 230], [200, 60]];
+  const gp = [...flatten(g.ivg, 12), [172, 230]], rvPoly = [...gp, [0, 230], [0, 60]], lvPoly = [...gp, [200, 230], [200, 60]];
   const poly = q => q.map(p => `${f(p[0])},${f(p[1])}`).join(' ');
   const T = (d, o) => tube(d, { s, ...o });
   const surf = (d, cls = '') => `<path d="${d}" fill="none" stroke="${P.myo.line}" stroke-width="${f(2 * SW.outline / s)}" stroke-linejoin="round"/><path d="${d}" fill="url(#${ids.epi})"${cls}/>`;
   const wash = (d, k_, from, r, cid) => k_ > 0 ? `<clipPath id="${cid}"><path d="${d}"/></clipPath><circle cx="${from[0]}" cy="${from[1]}" r="${f(r * clamp(k_, 0, 1))}" fill="${P.ui.blue}" fill-opacity=".3" clip-path="url(#${cid})"/>` : '';
   const fat = d => `<path d="${d}" fill="none" stroke="${P.lipid.base}" stroke-opacity=".75" stroke-width="9" stroke-linecap="round" class="${D2}"/>`;
-  const coronary = d => `<path d="${d}" fill="none" stroke="${P.artery.line}" stroke-width="${f(3.4 + 2 * SW.detail / s)}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${P.oxy.base}" stroke-width="3.4" stroke-linecap="round"/>`;
-  const rca = 'M100 86 C86 98 76 122 68 148 C64 160 60 170 57 178', lad = mapPath('M152 92 C151 126 153 172 151 206', k ? exSqueeze(k) : q => q);
+  const pipe = (ds, wd) => [[P.artery.line, wd + 2 * SW.detail / s], [P.oxy.base, wd]].map(([c, v]) => `<path d="${ds.join(' ')}" fill="none" stroke="${c}" stroke-width="${f(v)}" stroke-linecap="round"/>`).join('');
+  const { rca, lad, marginal, diagonals } = g.coronary;
   const [sx, sy] = EX_SA.c;
   const svg = `<g class="ax-heart-exterior" transform="translate(${f(x)} ${f(y)})${s !== 1 ? ` scale(${f(s)})` : ''}">`
     + `<defs>${volumeGradient(ids.epi, 'myo', [26, 60, 172, 160])}</defs>`
@@ -1329,7 +1477,7 @@ export function heartExterior(opts = {}) {
     + `<path d="${g.ventricles}" fill="${P.myo.lo}" fill-opacity="${f(0.16 * k + 0.1)}"/></g></g>`
     + `<g ${P_('heart atria ra')}>${surf(EX_RA)}${spec(46, 96, 7, 12, 10)}</g>`
     + (activation.atria > 0 || activation.ventricles > 0 ? `<g ${P_('heart atria ventricles')} data-ax-wave="surface">${wash(`${EX_RA} ${EX_LA}`, activation.atria || 0, EX_SA.c, 120, ids.wa)}${wash(g.ventricles, activation.ventricles || 0, [150, 190], 170, ids.wv).replace('fill-opacity=".3"', 'fill-opacity=".22"')}</g>` : '')
-    + (coronaries ? `<g ${P_('coronary')}>${fat(rca)}${fat(lad)}${coronary(rca)}${coronary(lad)}</g>` : `<g ${P_('heart ventricles')}><path d="${g.ivg}" fill="none" stroke="${P.myo.lo}" stroke-width="${w('internal')}"/></g>`)
+    + (coronaries ? `<g ${P_('coronary')}>${fat(rca)}${fat(lad)}${pipe([marginal, ...diagonals], 2)}${pipe([rca, lad], 3.4)}</g>` : `<g ${P_('heart ventricles')}><path d="${g.ivg}" fill="none" stroke="${P.myo.lo}" stroke-width="${w('internal')}"/></g>`)
     + `<g ${P_('pulmonary-trunk')}>${T(EX_LPA, { wall: 'artery', lumen: 'deoxy', w: 15, lumenW: 9, cut: 'end', highlight: false }).svg}${T(EX_PT, { wall: 'artery', lumen: 'deoxy', w: 24, lumenW: 16, cap: 'round' }).svg}</g>`
     + (sa ? `<g ${P_('sa')}><g transform="rotate(${EX_SA.rot} ${sx} ${sy})">`
       + (saGlow > 0 ? `<ellipse cx="${sx}" cy="${sy}" rx="${f(EX_SA.rx + 6 * saGlow)}" ry="${f(EX_SA.ry + 6 * saGlow)}" fill="${P.ui.blue}" fill-opacity="${f(0.3 * saGlow)}"/>` : '')
@@ -1337,7 +1485,7 @@ export function heartExterior(opts = {}) {
     + '</g>';
   const toPic = q => [x + q[0] * s, y + q[1] * s];
   const apex = flatten(g.ventricles, 16).reduce((a, p) => p[1] > a[1] ? p : a);
-  const at = { sa: EX_SA.c, aorta: [132, 26], 'pulmonary-trunk': [134, 78], svc: [66, 54], ivc: [56, 192], ra: [48, 120], rv: [110, 150], lv: [174, 150], la: [184, 84], apex, coronary: [151, 150] };
+  const at = { sa: EX_SA.c, aorta: [132, 26], 'pulmonary-trunk': [134, 78], svc: [66, 54], ivc: [56, 192], ra: [48, 120], rv: [110, 150], lv: [174, 150], la: [184, 84], apex, coronary: midOf(lad) };
   return artOf(svg, [x, y, 200 * s, 230 * s].map(f), Object.fromEntries(Object.entries(at).map(([n, p]) => [n, toPic(p)])),
     (st = {}) => mapPath(exGeometry(st.beat || 0).silhouette, toPic), { geometry: g });
 }
@@ -1349,7 +1497,7 @@ export function heartIcon(opts = {}) {
   const { x = 0, y = 0, s = 1, beat = 0, parts = {} } = opts;
   // the exterior's own outlines, fitted into the icon's box (24 / 100 of the exterior)
   const K = 0.24, O = [-27.6, -28], ic = q => [O[0] + q[0] * K, O[1] + q[1] * K], k = 1 - 0.06 * clamp(beat, 0, 1);
-  const body = mapPath(`${EX_RA} ${EX_V}`, ic), groove = mapPath('M150 90 C150 124 152 168 150 206', ic);
+  const body = mapPath(`${EX_RA} ${EX_V}`, ic), groove = mapPath('M149 90 C147 114 149 143 156 170 C160 184 163 196 166 206', ic);
   const ves = (d, mat, wd) => `<path d="${mapPath(d, ic)}" fill="none" stroke="${P[mat].line}" stroke-width="${f(wd + 2.5)}" stroke-linecap="round"/><path d="${mapPath(d, ic)}" fill="none" stroke="${P[mat].base}" stroke-width="${f(wd)}" stroke-linecap="round"/>`;
   const [bx, by] = ic(EX_B), wd = f(SW.outline);
   const svg = `<g ${partAttr(parts, 'heart')} class="ax-heart-icon" transform="translate(${f(x)} ${f(y)})${s !== 1 ? ` scale(${f(s)})` : ''}">`
@@ -1358,6 +1506,6 @@ export function heartIcon(opts = {}) {
     + `<path d="${groove}" fill="none" stroke="${P.myo.line}" stroke-width="1.25" stroke-linecap="round" stroke-opacity=".7"/></g>`
     + ves('M126 94 C128 80 136 72 150 66', 'deoxy', 3.8) + '</g>';
   const toPic = q => [x + q[0] * s, y + q[1] * s];
-  return artOf(svg, [x - 24 * s, y - 28 * s, 48 * s, 56 * s].map(f), { heart: toPic(ic([110, 150])), apex: toPic(ic([166, 218])), aorta: toPic(ic([132, 26])) },
+  return artOf(svg, [x - 24 * s, y - 28 * s, 48 * s, 56 * s].map(f), { heart: toPic(ic([110, 150])), apex: toPic(ic([170, 218])), aorta: toPic(ic([132, 26])) },
     () => mapPath(body, toPic), { geometry: { silhouette: body, aorta: mapPath(EX_AORTA, ic) } });
 }

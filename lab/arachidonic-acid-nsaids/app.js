@@ -203,7 +203,7 @@ function injuryPicture(t) {
 // Step 3, moving: phospholipase A2 snips arachidonic acid out of the membrane, one phospholipid after another.
 function scissorsPicture(t) {
   const L = [...Array(16)].map((_, i) => 15 + i * 30);
-  const travel = span(t, .18, .92), sx = lerp(440, 90, travel);
+  const travel = span(t, .18, .92), sx = lerp(440, 176, travel);
   let s = rect(0, 30, 480, 86, MEMB);
   L.forEach(x => {
     const cut = x > sx + 6 && x < 452;
@@ -213,7 +213,7 @@ function scissorsPicture(t) {
   s += part('membrane', path('M0 30 H480 M0 116 H480', C.rule, 1.5));
   s += `<g ${fade(span(t, 0, .08))}>${bolt(436, -2, .9)}${text(426, 22, 'injury switches it on', 'xs b red', 'end')}</g>`;
   s += part('scissors', scissors(sx, 140, 0.5 + 0.5 * Math.sin(t * 40), span(t, .1, .2)));
-  s += `<g ${fade(span(t, .12, .22))}>${text(clamp(sx + 26, 110, 300), 156, 'phospholipase A2', 'xs b', 'start')}</g>`;
+  s += `<g ${fade(span(t, .12, .22))}>${text(sx - 26, 156, 'phospholipase A2', 'xs b', 'end')}</g>`;
   // Freed tails fall away below as arachidonic acid.
   L.forEach((x, i) => {
     if (!(x > sx + 6 && x < 452)) return;

@@ -1,10 +1,24 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coronary Flow and Oxygen Demand · The Lab · Sean Sooch</title>
-<meta name="description" content="See why coronary flow favors relaxation and how medicines and disease change oxygen supply and demand.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coronary flow and oxygen demand · The Lab · Sean Sooch</title>
+<meta name="description" content="A guided visual lesson: how the heart feeds its own muscle, why the left ventricle gets its blood while it relaxes, what sets its need for oxygen, and how a narrowed artery leaves it short. Then see nitrates, beta-blockers and calcium channel blockers tip the balance back, and a fast heart or anemia tip it the wrong way.">
 <link rel="canonical" href="https://seansooch.dev/lab/coronary-flow-oxygen-demand/">
-<meta property="og:title" content="Coronary Flow and Oxygen Demand"><meta property="og:description" content="See how the heart balances oxygen supply and demand."><meta property="og:url" content="https://seansooch.dev/lab/coronary-flow-oxygen-demand/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="/lab/kit/kit.css"><link rel="stylesheet" href="style.css"><script type="module" src="app.js?v=2"></script></head><body>
+<meta property="og:title" content="Coronary flow and oxygen demand">
+<meta property="og:description" content="See the squeezing heart shut off its own blood supply, the surge when it lets go, and the balance between the oxygen it needs and the oxygen that can reach it, one picture at a time.">
+<meta property="og:url" content="https://seansooch.dev/lab/coronary-flow-oxygen-demand/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/coronary-flow-oxygen-demand/model.js":"/lab/coronary-flow-oxygen-demand/model.js?v=a6b0193b43","/lab/coronary-flow-oxygen-demand/pictures.js":"/lab/coronary-flow-oxygen-demand/pictures.js?v=f4aae1c8e8","/lab/kit/art/blood.js":"/lab/kit/art/blood.js?v=96d7a7720d","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/heart.js":"/lab/kit/art/heart.js?v=9e759d8f55","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/art/vessels.js":"/lab/kit/art/vessels.js?v=0bd97d71b8","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=605a85dab4">
+<script type="module" src="app.js?v=227570c698"></script>
+</head>
+<body>
 <a class="skip" href="#main">Skip to the lesson</a>
 <header class="site-top">
   <div class="site-top-in">
@@ -18,25 +32,217 @@
     </nav>
   </div>
 </header>
-<main id="main" data-slug="coronary-flow-oxygen-demand"><div class="intro"><p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#heart-and-vessels">Unit 10: Heart and vessels</a> / Lesson 46</p><h1>Coronary flow<br><span>and oxygen demand.</span></h1><p class="lede">See why heart muscle gets much of its blood during relaxation, and how medicines and illness change its oxygen supply and demand.</p><p class="note">Educational, not for clinical use</p><div class="lx-plan" data-lx-plan></div></div>
-<div class="tabs" role="tablist" aria-label="Lesson views"><button type="button" role="tab" id="tab-lesson" aria-controls="lesson" aria-selected="true">Lesson</button><button type="button" role="tab" id="tab-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1">Quiz</button><button type="button" role="tab" id="tab-summary" aria-controls="summary" aria-selected="false" tabindex="-1">Summary</button><button type="button" role="tab" id="tab-clinical" aria-controls="clinical" aria-selected="false" tabindex="-1">Clinical values</button><button type="button" role="tab" id="tab-explore" aria-controls="explore" aria-selected="false" tabindex="-1">Explore freely</button></div><section id="lesson" role="tabpanel" aria-labelledby="tab-lesson"><article data-step="1" data-step-title="The heart feeds itself" data-kind="supply"><p class="eyebrow">Build the idea</p><h2 tabindex="-1">The heart feeds itself</h2><div class="visual" data-visual></div><p class="caption"><dfn data-part="coronary">Coronary arteries</dfn> are vessels that bring blood to heart muscle. They branch from the aorta, the main artery leaving the heart.</p></article>
-<article data-step="2" data-step-title="Squeeze and relaxation" data-kind="cycle" hidden><p class="eyebrow">Build the idea</p><h2 tabindex="-1">Squeeze and relaxation</h2><div class="visual" data-visual></div><p class="caption">Systole is the squeezing phase; <dfn data-part="diastole">diastole</dfn> is the relaxing phase between squeezes. The left ventricle is the muscular chamber that pumps blood to the body.</p></article>
-<article data-step="3" data-step-title="The squeeze presses on vessels" data-kind="compression" hidden><p class="eyebrow">Build the idea</p><h2 tabindex="-1">The squeeze presses on vessels</h2><div class="visual" data-visual></div><p class="caption">During a squeeze, the thick left ventricular muscle compresses the small vessels within it and restricts their flow.</p></article>
-<article data-step="4" data-step-title="Relaxation opens the route" data-kind="diastole" hidden><p class="eyebrow">Build the idea</p><h2 tabindex="-1">Relaxation opens the route</h2><div class="visual" data-visual></div><p class="caption">During relaxation the muscle releases those vessels, allowing more blood to reach the left ventricular muscle. Some flow can occur during the squeeze too.</p></article>
-<article data-step="5" data-step-title="Blood carries oxygen" data-kind="delivery" hidden><p class="eyebrow">Build the idea</p><h2 tabindex="-1">Blood carries oxygen</h2><div class="visual" data-visual></div><p class="caption">Oxygen delivery depends on blood reaching the muscle and on how much oxygen that blood carries. Hemoglobin is the oxygen-carrying protein in red blood cells.</p></article>
-<article data-step="6" data-step-title="Working muscle needs oxygen" data-kind="demand" hidden><p class="eyebrow">Build the idea</p><h2 tabindex="-1">Working muscle needs oxygen</h2><div class="visual" data-visual></div><p class="caption">The heart uses oxygen to release energy for its continuous work. <dfn data-part="demand">Oxygen demand</dfn> is how much oxygen the muscle needs.</p></article>
-<article data-step="7" data-step-title="More beats mean more work" data-kind="rate" hidden><p class="eyebrow">Build the idea</p><h2 tabindex="-1">More beats mean more work</h2><div class="visual" data-visual></div><p class="caption">A faster heart works more often and generally needs more oxygen. It also spends less time relaxing between beats.</p></article>
-<article data-step="8" data-step-title="Filling stretches the wall" data-kind="tension" hidden><p class="eyebrow">Build the idea</p><h2 tabindex="-1">Filling stretches the wall</h2><div class="visual" data-visual></div><p class="caption"><dfn data-part="preload">Preload</dfn> is the stretch of the ventricle before it squeezes. More filling stretches the wall; greater wall tension makes the muscle use more oxygen.</p></article>
-<article data-step="9" data-step-title="A stronger squeeze costs more" data-kind="strength" hidden><p class="eyebrow">Build the idea</p><h2 tabindex="-1">A stronger squeeze costs more</h2><div class="visual" data-visual></div><p class="caption"><dfn data-part="strength">Contractility</dfn> means the strength of a squeeze at a given filling. A stronger squeeze uses more oxygen.</p></article>
-<article data-step="10" data-step-title="Supply meets demand" data-kind="balance" hidden><p class="eyebrow">Build the idea</p><h2 tabindex="-1">Supply meets demand</h2><div class="visual" data-visual></div><p class="caption">Ischemia means blood flow is inadequate for the muscle’s needs. Oxygen delivery can also fall despite unchanged flow when blood carries less oxygen, such as with low blood oxygen or hemoglobin. Chest discomfort can result from ischemia.</p></article>
-<article data-step="11" data-step-title="Nitrates" data-kind="nitrates" hidden><p class="eyebrow">What changes it</p><h2 tabindex="-1">Nitrates</h2><div class="visual" data-visual></div><p class="caption">Nitrates relax veins, reducing filling and preload. Less wall tension lowers oxygen demand.</p></article>
-<article data-step="12" data-step-title="Beta-blockers" data-kind="beta" hidden><p class="eyebrow">What changes it</p><h2 tabindex="-1">Beta-blockers</h2><div class="visual" data-visual></div><p class="caption">Beta-blockers slow the heart and reduce contractility, lowering oxygen demand. A slower rate also leaves more time for relaxation.</p></article>
-<article data-step="13" data-step-title="Dihydropyridine calcium channel blockers" data-kind="dhp" hidden><p class="eyebrow">What changes it</p><h2 tabindex="-1">Dihydropyridine calcium channel blockers</h2><div class="visual" data-visual></div><p class="caption">These medicines relax coronary arteries and peripheral arteries, the arteries supplying the rest of the body. Dilation means widening: coronary dilation can improve supply, while peripheral arterial dilation reduces the resistance against which the heart pumps.</p></article>
-<article data-step="14" data-step-title="Non-dihydropyridine calcium channel blockers" data-kind="nondhp" hidden><p class="eyebrow">What changes it</p><h2 tabindex="-1">Non-dihydropyridine calcium channel blockers</h2><div class="visual" data-visual></div><p class="caption">These medicines slow the heart and reduce contractility, lowering oxygen demand and allowing more time in relaxation.</p></article>
-<article data-step="15" data-step-title="A faster heart rate" data-kind="fast" hidden><p class="eyebrow">What changes it</p><h2 tabindex="-1">A faster heart rate</h2><div class="visual" data-visual></div><p class="caption">A faster rate shortens relaxation time, leaving less time for left coronary flow in each beat while raising demand.</p></article>
-<article data-step="16" data-step-title="Less oxygen carried" data-kind="oxygen" hidden><p class="eyebrow">What changes it</p><h2 tabindex="-1">Less oxygen carried</h2><div class="visual" data-visual></div><p class="caption">Anemia means too little hemoglobin; hypoxia means too little oxygen in tissues. Low blood oxygen or less hemoglobin can reduce oxygen carried to heart muscle even when blood flows.</p></article>
-<div class="step-nav"><button type="button" data-step-back disabled>← Back</button><span data-step-progress aria-live="polite">Step 1 of 16</span><button type="button" data-step-next>Next →</button></div><p class="hint">Use Next to advance. Underlined terms light up the picture. Pictures and model changes are illustrative.</p></section>
-<section id="quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></section><section id="summary" role="tabpanel" aria-labelledby="tab-summary" hidden></section>
-<section id="clinical" role="tabpanel" aria-labelledby="tab-clinical" hidden><h2>Reference values beside the model.</h2><p id="disclaimer" class="disclaimer">Loading reference values...</p><div class="cv-top"><div id="clinical-visual" class="visual"></div><div class="cv-controls"><label for="clinical-state">Show a state</label><select id="clinical-state"></select></div></div><p id="state-summary" class="state-summary"></p><div id="value-rows"></div><h3>Sources</h3><ul id="sources"></ul></section>
-<section id="explore" role="tabpanel" aria-labelledby="tab-explore" hidden><h2>Explore heart rate.</h2><p class="model-intro">Change the rate to see the model's relaxation time and relative demand. These are illustrations, not patient predictions.</p><div class="explore-grid"><div id="explore-visual" class="visual"></div><div class="controls"><label for="rate">Heart rate <output id="rate-out"></output></label><input id="rate" type="range" step="1"><button type="button" id="reset">Reset to normal</button></div></div><p id="model-results" class="model-results" aria-live="polite"></p><details><summary>How the model works</summary><p>The model holds squeeze duration fixed and subtracts it from each beat. Relative demand rises with rate. Real coronary flow also depends on pressure, resistance, oxygen content and changing squeeze duration, so these are teaching cues only.</p></details></section>
-<footer>Lesson 46 of The Lab · Added 2026-12-21 · <a href="/lab/">All lessons</a></footer></main></body></html>
+<main id="main" data-slug="coronary-flow-oxygen-demand">
+  <div class="intro">
+    <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#heart-and-vessels">Unit 10: Heart and vessels</a> / Lesson 46</p>
+    <h1>Coronary flow and oxygen demand.</h1>
+    <p class="lede">With every squeeze the heart pinches shut the arteries that feed it. See how it lives on the blood that arrives in between, what makes it need more, and how each medicine for angina gives it more time, more flow or less work.</p>
+    <p class="note">Educational, not for clinical use</p>
+    <div class="lx-plan" data-lx-plan></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Lesson views">
+    <button type="button" role="tab" id="tab-lesson" aria-controls="lesson" aria-selected="true">Lesson</button>
+    <button type="button" role="tab" id="tab-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1">Quiz</button>
+    <button type="button" role="tab" id="tab-summary" aria-controls="summary" aria-selected="false" tabindex="-1">Summary</button>
+    <button type="button" role="tab" id="tab-clinical" aria-controls="clinical" aria-selected="false" tabindex="-1">Clinical values</button>
+    <button type="button" role="tab" id="tab-explore" aria-controls="explore" aria-selected="false" tabindex="-1">Explore freely</button>
+  </div>
+
+  <section id="lesson" role="tabpanel" aria-labelledby="tab-lesson">
+    <article data-step="1" data-step-title="The heart has arteries of its own" data-kind="supply">
+      <p class="eyebrow">The heart’s own arteries</p>
+      <h2 tabindex="-1">The heart has arteries of its own</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The heart’s chambers are full of blood, yet the thick muscle around them needs its own supply. Two <dfn data-part="coronary" data-def="The two arteries that feed the heart muscle itself.">coronary arteries</dfn> leave the <dfn data-part="aorta" data-def="The body’s main artery; the coronary arteries leave it just above its valve.">aorta</dfn> just above its valve and run over the surface. The right one curves down a groove. The left one soon divides, and one branch, the <dfn>left anterior descending</dfn>, runs down the front.</p>
+    </article>
+    <article data-step="2" data-step-title="Each beat is a squeeze and a rest" data-kind="cycle" hidden>
+      <p class="eyebrow">The heart’s own arteries</p>
+      <h2 tabindex="-1">Each beat is a squeeze and a rest</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">In <dfn data-part="systole" data-def="The part of the beat when the muscle squeezes and blood leaves.">systole</dfn> the muscle squeezes and blood leaves. In <dfn data-part="diastole" data-def="The part of the beat when the muscle relaxes and the chambers fill.">diastole</dfn> it relaxes and the chambers fill. At 75 beats a minute, one beat lasts 0.8 seconds, and here about two fifths of it is squeeze. When the heart speeds up, diastole shortens the most. Hold on to that: it decides how well the heart is fed.</p>
+    </article>
+    <article data-step="3" data-step-title="Branches dive through the wall" data-kind="wall" hidden>
+      <p class="eyebrow">The heart’s own arteries</p>
+      <h2 tabindex="-1">Branches dive through the wall</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Here is a block cut from the wall of the left ventricle. The artery lies on the outside, in fat: an <dfn data-part="coronary" data-def="A coronary artery on the outside of the heart, lying in fat.">epicardial artery</dfn>. Its branches dive through the muscle, the <dfn data-part="muscle" data-def="The muscle of the heart’s wall.">myocardium</dfn>, to the inner layer beside the chamber, the <dfn data-def="The inner layer of the heart’s wall, beside the chamber, and the first to go short of blood.">subendocardium</dfn>. <dfn data-part="vein" data-def="The vessels that carry used blood out of the muscle toward the right atrium.">Veins</dfn> carry used blood back out, toward the right atrium.</p>
+    </article>
+    <article data-step="4" data-step-title="The squeeze shuts off its own supply" data-kind="compression" hidden>
+      <p class="eyebrow">The heart’s own arteries</p>
+      <h2 tabindex="-1">The squeeze shuts off its own supply</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">As the left ventricle squeezes, the muscle presses on the branches that run through it. Blood almost stops entering from the artery, and blood already inside is pushed on into the <dfn data-part="vein">veins</dfn>. The inner layer is pressed hardest, by almost the full pressure of the chamber; near the surface the pressing is light. The muscle does its work while almost no blood arrives.</p>
+    </article>
+    <article data-step="5" data-step-title="Letting go opens the way" data-kind="diastole" hidden>
+      <p class="eyebrow">The heart’s own arteries</p>
+      <h2 tabindex="-1">Letting go opens the way</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The muscle relaxes and springs back, its <dfn data-def="The springing back of the muscle as it relaxes.">recoil</dfn>. The branches open, and blood rushes in from the aorta, where pressure is still high. <dfn data-part="flow">Flow</dfn> is fastest early in diastole, then eases as pressure in the aorta falls. At rest the left ventricle takes in nearly all its blood this way, and its inner layer always does. It is fed between squeezes.</p>
+    </article>
+    <article data-step="6" data-step-title="The same beat as three lines" data-kind="trace" hidden>
+      <p class="eyebrow">The heart’s own arteries</p>
+      <h2 tabindex="-1">The same beat as three lines</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Above are the pressures in the <dfn data-part="aortic">aorta</dfn> and the left ventricle; below, <dfn data-part="flow">flow</dfn> into the left coronary artery. During the squeeze the two pressures match, nothing pushes blood into the wall, and flow almost stops. Then pressure in the ventricle drops away while pressure in the aorta stays up. That difference drives the surge.</p>
+    </article>
+    <article data-step="7" data-step-title="Heart muscle takes most of the oxygen" data-kind="delivery" hidden>
+      <p class="eyebrow">What the muscle takes and needs</p>
+      <h2 tabindex="-1">Heart muscle takes most of the oxygen</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Red cells pass <dfn data-part="fiber" data-def="The long cells that make the heart’s squeeze and use its oxygen.">muscle fibers</dfn> in single file through a <dfn data-part="capillary" data-def="A vessel so narrow that red cells pass in single file and give up oxygen.">capillary</dfn>, giving up <dfn data-part="oxygen" data-def="What the heart muscle burns fuel with, brought by red cells.">oxygen</dfn>. Even at rest the left ventricle takes more than 70% of what arrives. That share is its <dfn data-def="The share of blood’s oxygen that the muscle takes as it passes.">oxygen extraction</dfn>. So when the heart works harder there is little left in the blood to take, and the extra oxygen has to come with extra blood.</p>
+    </article>
+    <article data-step="8" data-step-title="More work, more flow" data-kind="demand" hidden>
+      <p class="eyebrow">What the muscle takes and needs</p>
+      <h2 tabindex="-1">More work, more flow</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">When the heart works harder, its small arteries, the <dfn data-part="arteriole">arterioles</dfn>, relax and widen. Resistance falls, and in a healthy heart <dfn data-part="flow">flow</dfn> can rise to four or five times its resting level. The spare capacity is called <dfn data-def="The spare capacity: how far flow can rise above its resting level.">coronary flow reserve</dfn>. It is what lets a healthy heart meet a hard climb without running short.</p>
+    </article>
+    <article data-step="9" data-step-title="Rate: every beat costs oxygen" data-kind="rate" hidden>
+      <p class="eyebrow">What the muscle takes and needs</p>
+      <h2 tabindex="-1">Rate: every beat costs oxygen</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn data-part="needed">Oxygen demand</dfn> is how much oxygen the muscle uses. Three things set most of it. The first is <dfn data-part="systole" data-def="Beats each minute; each one costs oxygen.">heart rate</dfn>: each squeeze costs oxygen, so demand climbs in step with the rate. A fast rate also shortens diastole, when blood gets in. It raises the need and cuts the time for meeting it.</p>
+    </article>
+    <article data-step="10" data-step-title="Tension: the pull in the wall" data-kind="tension" hidden>
+      <p class="eyebrow">What the muscle takes and needs</p>
+      <h2 tabindex="-1">Tension: the pull in the wall</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The second is <dfn data-part="tension" data-def="How hard the muscle must pull to hold the pressure inside the chamber.">wall tension</dfn>, how hard the muscle must pull to hold the pressure inside. Higher pressure raises it, so high blood pressure costs oxygen. A bigger chamber raises it too: the stretched wall pulls harder to hold the same pressure. Filling before the beat is <dfn data-part="chamber" data-def="The filling of the ventricle before the beat.">preload</dfn>; the force needed to push blood out is <dfn data-part="pressure" data-def="The force needed to push blood out of the ventricle.">afterload</dfn>.</p>
+    </article>
+    <article data-step="11" data-step-title="Strength: how hard it squeezes" data-kind="strength" hidden>
+      <p class="eyebrow">What the muscle takes and needs</p>
+      <h2 tabindex="-1">Strength: how hard it squeezes</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The third is <dfn data-part="ventricle" data-def="The force of the squeeze itself, whatever the filling.">contractility</dfn>, the force of the squeeze itself. Adrenaline raises it along with the rate. A stronger beat empties the ventricle further, past the dashed line, and uses more <dfn data-part="needed">oxygen</dfn>. Rate, tension and strength: the medicines ahead lower the heart’s need for oxygen through one or more of these three.</p>
+    </article>
+    <article data-step="12" data-step-title="A narrowed artery uses up the reserve" data-kind="balance" hidden>
+      <p class="eyebrow">What the muscle takes and needs</p>
+      <h2 tabindex="-1">A narrowed artery uses up the reserve</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn data-part="plaque">Plaque</dfn>, a fatty buildup in the artery wall, narrows the channel. At rest the arterioles beyond it open wide to make up for it, so the muscle has enough. That spends the reserve. With effort the need passes what can arrive, and the inner layer goes short first: <dfn data-part="short">ischemia</dfn>. The chest discomfort it can cause is <dfn data-def="Chest discomfort when the heart muscle needs more oxygen than it gets.">angina</dfn>.</p>
+    </article>
+    <article data-step="13" data-step-title="Nitrates: less filling, less tension" data-kind="nitrates" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Nitrates: less filling, less tension</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The dashed lines show the narrowed artery during effort, untreated. <dfn>Nitrates</dfn>, such as nitroglycerin, relax smooth muscle, most of all in <dfn data-part="vein">veins</dfn>. The veins hold more blood, so less returns and the ventricle fills less. With lower pressure too, wall tension falls, and <dfn data-part="needed">oxygen demand</dfn> with it. Nitrates also widen coronary arteries, so a little more can arrive.</p>
+    </article>
+    <article data-step="14" data-step-title="Beta-blockers: fewer, gentler beats" data-kind="beta" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Beta-blockers: fewer, gentler beats</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn data-def="Drugs that block the receptors adrenaline uses to drive the heart.">Beta-blockers</dfn> block the receptors that adrenaline uses to drive the heart. The rate falls, the squeeze is gentler and blood pressure drops, so <dfn data-part="needed">oxygen demand</dfn> falls. Slower beats also leave longer gaps between squeezes, more time in <dfn data-part="flow">diastole</dfn> for blood to enter. The narrowing is unchanged; the heart now asks less of the artery.</p>
+    </article>
+    <article data-step="15" data-step-title="Dihydropyridines: open the arteries" data-kind="dhp" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Dihydropyridines: open the arteries</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Calcium makes the muscle in artery walls tighten. <dfn>Dihydropyridines</dfn>, such as amlodipine, keep it out, mainly in the <dfn data-part="arteriole">arterioles</dfn> of the body. These open, blood pressure falls, and the ventricle has less to push against. <dfn data-part="coronary">Coronary arteries</dfn> widen too. Short-acting forms can drop the pressure so quickly that the heart speeds up in reply, which costs oxygen.</p>
+    </article>
+    <article data-step="16" data-step-title="Diltiazem and verapamil: slow the heart" data-kind="nondhp" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Diltiazem and verapamil: slow the heart</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Two other <dfn data-def="Drugs that relax the arteries’ muscle; some also slow the heart.">calcium channel blockers</dfn>, diltiazem and verapamil, act on the heart as well as its arteries. The <dfn data-part="sa">sinus node</dfn>, the heart’s pacemaker, fires less often and the squeeze is weaker, so <dfn data-part="needed">oxygen demand</dfn> falls and each gap for blood to enter is longer. A ventricle that already pumps poorly can be harmed by them.</p>
+    </article>
+    <article data-step="17" data-step-title="A fast heart loses both ways" data-kind="fast" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">A fast heart loses both ways</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Here the artery is narrowed and the person is resting, as the rate climbs from 75 to 130. A fast rate is <dfn data-def="A fast heart rate, which raises demand and shortens the time for supply.">tachycardia</dfn>. More beats need more oxygen. The time lost comes mostly out of <dfn data-part="flow">diastole</dfn>, so blood gets in for fewer seconds of every minute. The need rises while the supply shrinks, and <dfn data-part="shortfall">ischemia</dfn> can follow without any effort.</p>
+    </article>
+    <article data-step="18" data-step-title="Good flow, thin blood" data-kind="oxygen" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Good flow, thin blood</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Blood can flow well and still bring too little. In <dfn data-part="rbc" data-def="Too little hemoglobin in the blood, so each drop carries less oxygen.">anemia</dfn>, each drop holds less <dfn data-def="The protein in red cells that carries oxygen.">hemoglobin</dfn>, the protein in red cells that carries oxygen. Low oxygen in the blood, as in lung disease, has the same effect. The heart already takes most of what arrives, so it cannot make up much by taking more. Severe anemia can bring on angina.</p>
+    </article>
+
+    <div class="step-nav">
+      <button type="button" data-step-back disabled>Back</button>
+      <span data-step-progress aria-live="polite">Step 1 of 18</span>
+      <button type="button" data-step-next>Next</button>
+    </div>
+    <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Amber is oxygen needed, teal is the most that can be delivered, and small white rings are oxygen. The two bars come from an illustrative teaching model; the cited numbers are in the Clinical values tab.</p>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></section>
+
+  <section id="summary" role="tabpanel" aria-labelledby="tab-summary" hidden></section>
+
+  <section id="clinical" role="tabpanel" aria-labelledby="tab-clinical" hidden>
+    <h2>Reference values, beside the model.</h2>
+    <p id="disclaimer" class="disclaimer">Loading reference values…</p>
+    <div class="cv-top">
+      <div id="clinical-visual" class="visual"></div>
+      <div class="cv-controls">
+        <div>
+          <label for="clinical-state">Show a state</label>
+          <select id="clinical-state"><option value="normal">Normal, at rest</option></select>
+        </div>
+        <div>
+          <button type="button" id="clinical-reset">Back to normal</button>
+        </div>
+      </div>
+    </div>
+    <p id="state-summary" class="state-summary" aria-live="polite">Normal, at rest.</p>
+    <details class="lx-fine">
+      <summary>What the cited source says about this state</summary>
+      <div id="state-evidence" class="model-note"></div>
+    </details>
+    <details class="lx-fine">
+      <summary>How to read these bars</summary>
+      <p>A shaded band is a cited range, and a black tick a single cited value. The blue line is the lesson's teaching model: it moves when you pick a state here or change a setting in Explore freely. How far it moves is illustrative, never a patient value, and none of this is a decision rule. An arrow is shown only where the cited source states that direction.</p>
+    </details>
+    <div id="value-rows"></div>
+    <h3>Sources</h3>
+    <ul id="sources"></ul>
+    <p id="load-error" class="load-error" hidden></p>
+  </section>
+
+  <section id="explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
+    <h2>Tip the balance. Watch the two bars.</h2>
+    <p class="model-intro">An illustrative teaching model of the left ventricle and one coronary artery. Change how fast, how full and how hard the heart beats, narrow its artery or thin its blood, and see whether the muscle still gets the oxygen it needs. Dashed lines show normal rest. The numbers under the picture are the model's own.</p>
+    <div class="explore-grid">
+      <div id="explore-visual" class="visual"></div>
+      <div class="controls">
+        <fieldset>
+          <legend>Start from</legend>
+          <label for="preset">A step of the lesson</label>
+          <select id="preset"><option value="normal">Normal, at rest</option></select>
+        </fieldset>
+        <fieldset>
+          <legend>What the heart needs</legend>
+          <label for="rate">Heart rate <output id="rate-out" for="rate"></output></label>
+          <input id="rate" type="range" min="40" max="160" step="5" value="75">
+          <label for="fill">Filling <output id="fill-out" for="fill"></output></label>
+          <input id="fill" type="range" min="60" max="150" step="5" value="100">
+          <label for="grip">Strength of the squeeze <output id="grip-out" for="grip"></output></label>
+          <input id="grip" type="range" min="60" max="160" step="5" value="100">
+          <label for="load">Blood pressure <output id="load-out" for="load"></output></label>
+          <input id="load" type="range" min="70" max="150" step="5" value="100">
+        </fieldset>
+        <fieldset>
+          <legend>What can be delivered</legend>
+          <label for="narrow">Artery narrowed by <output id="narrow-out" for="narrow"></output></label>
+          <input id="narrow" type="range" min="0" max="85" step="5" value="0">
+          <label for="oxygen">Oxygen in the blood <output id="oxygen-out" for="oxygen"></output></label>
+          <input id="oxygen" type="range" min="30" max="100" step="5" value="100">
+        </fieldset>
+        <button type="button" id="reset">Reset to normal</button>
+      </div>
+    </div>
+    <p id="model-results" class="model-results" aria-live="polite"></p>
+    <details>
+      <summary>How this teaching model works</summary>
+      <p>Oxygen needed is set to 1 at rest. It rises in step with the heart rate, and part of it also rises with wall tension (blood pressure, and the size of the chamber) and with the strength of the squeeze. How much each counts for is chosen to show the pattern.</p>
+      <p>The most that can be delivered starts at four and a half times the resting need, the middle of the cited four to five times. It falls with less time in diastole, less oxygen in the blood, or lower pressure in the aorta, and with a narrowing. A narrowing does little until more than half the width is gone, then a great deal, because resistance rises with the fourth power of a narrower channel. The squeeze shortens as the rate rises, by the same rule as Lessons 40 and 41, so a faster heart loses mostly diastole.</p>
+      <p>The curve of flow through a beat comes from the difference between pressure in the aorta and the squeeze on three layers of the wall. The model has no reflexes: a nitrate or a dihydropyridine that lowers blood pressure can make a real heart speed up, and here it does not. It treats the whole ventricle as one, though the inner layer runs short first.</p>
+    </details>
+  </section>
+
+  <footer>Lesson 46 of The Lab · Added 2026-12-21 · <a href="/lab/">All lessons</a></footer>
+</main>
+</body>
+</html>

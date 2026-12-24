@@ -14,6 +14,7 @@
 //     at t = 0 to the changed loop at t = 1, over dashed marks for normal, and says on the picture which levels
 //     rise or fall and what the brake does.
 import { lesson } from '/lab/kit/kit.js';
+import { heartExterior, heartIcon } from '/lab/kit/art/heart.js';
 import { C, f, clamp, lerp, ease, span, esc, svg, text, readout as readoutList } from '/lab/kit/draw.js';
 
 const TM = window.ThyroidModel;
@@ -24,7 +25,7 @@ const NORMAL_P = TM.build('normal');
 const NV = view(NORMAL_P);
 
 /* ---------- Drawing pieces ---------- */
-const AMBERF = '#f2a93b', BLOOD = '#f6dcd6', BAND = '#d1d8fd', BRAIN = '#e8cfe0', GLAND = '#e2a397', SKIN = '#f3e4d6', HEART = '#d9776b';
+const AMBERF = '#f2a93b', BLOOD = '#f6dcd6', BAND = '#d6e7f6', BRAIN = '#e8cfe0', GLAND = '#e2a397', SKIN = '#f3e4d6';
 const fade = a => `opacity="${f(clamp(a, 0, 1))}"`;
 // A thick arrow whose width is the amount flowing (its own head, so widths can differ).
 function flow(x1, y1, x2, y2, w, col, extra = '') {
@@ -62,11 +63,12 @@ function moved(rel, from, band, words = ['high', 'low', 'usual']) {
   const r = Math.log(Math.max(rel, 1e-6) / Math.max(from, 1e-6));
   if (Math.abs(r) < 0.068) return { word: lvl, cls: 'xs muted' };
   const was = from > band[1] ? 'hi' : from < band[0] ? 'lo' : 'in';
-  const up = r > 0, end = where === 'in' ? (was === 'in' ? usW : `to ${usW}`) : (up && where === 'lo') || (!up && where === 'hi') ? `still ${lvl}` : lvl;
+  const up = r > 0, end = where === 'in' ? (was === 'in' ? 'a little' : `to ${usW}`) : (up && where === 'lo') || (!up && where === 'hi') ? `still ${lvl}` : lvl;
   return { word: `${up ? '↑' : '↓'} ${end}`, cls: 'xs b blue' };
 }
 
 /* ---------- The axis picture: one layout for every loop step ---------- */
+const TSH = C.purple;                       // the pituitary's signal; blue is only ever a change
 const CX = 150, BX = 30;
 const HYP = { x0: 62, x1: 238, y0: 14, y1: 54 }, PIT = { x0: 96, x1: 204, y0: 102, y1: 142 };
 const GC = [150, 232], GS = 0.8;            // the thyroid's centre and drawing scale
@@ -92,7 +94,7 @@ function meter(key, y, rel, { name, nameCls, ghost = 1, from = 1, words, box = f
   s += `<rect x="${MX0}" y="${y - 4}" width="${MX1 - MX0}" height="8" rx="4" fill="#fff" stroke="${C.rule}"/>`;
   s += `<rect x="${f(pos(lo))}" y="${y - 4}" width="${f(pos(hi) - pos(lo))}" height="8" fill="${BAND}"/>`;
   if (ghost !== null) s += `<rect class="ghost" x="${f(pos(ghost) - 6)}" y="${y - 11}" width="12" height="22" fill="none" stroke="${C.ink}" stroke-width="1.5" stroke-dasharray="3 2"/>`;
-  s += `<rect data-level="${key}" data-rel="${rel.toFixed(3)}" x="${f(pos(rel) - 5)}" y="${y - 10}" width="10" height="20" fill="${key === 'tsh' ? C.blue : C.amber}" stroke="#fff" stroke-width="1.5"/>`;
+  s += `<rect data-level="${key}" data-rel="${rel.toFixed(3)}" x="${f(pos(rel) - 5)}" y="${y - 10}" width="10" height="20" fill="${key === 'tsh' ? TSH : C.amber}" stroke="#fff" stroke-width="1.5"/>`;
   return `<g data-part="${key} tests">${s}</g>`;
 }
 // The heartbeat, one spike per beat: beats crowd together as the rate rises.
@@ -102,7 +104,6 @@ function trace(hr, y, x0, x1, attrs) {
   for (let bx = x0 + 10; bx < x1 - 6; bx += P) d += ` L${f(bx - 4)} ${y} L${f(bx - 1)} ${y - 18} L${f(bx + 2)} ${y + 7} L${f(bx + 5)} ${y}`;
   return `<path ${attrs} d="${d} L${x1} ${y}" fill="none" stroke-linejoin="round"/>`;
 }
-const HEART_D = 'M0 22 C-26 6 -24 -16 -10 -16 C-4 -16 0 -11 0 -7 C0 -11 4 -16 10 -16 C24 -16 26 6 0 22 Z';
 const antibody = (x, y) => `<path d="M${f(x)} ${f(y + 8)} V${f(y)} M${f(x)} ${f(y)} L${f(x - 6)} ${f(y - 7)} M${f(x)} ${f(y)} L${f(x + 6)} ${f(y - 7)}" stroke="${C.red}" stroke-width="2.8" stroke-linecap="round" fill="none"/>`;
 function trefoil(cx, cy, r) {
   let d = '';
@@ -140,7 +141,7 @@ function axis(v, o = {}) {
     s += `<g data-part="attack" ${fade(mk.attack)}>` + pts.map(([x, y]) => `<circle cx="${f(GC[0] + x * gs)}" cy="${f(GC[1] + y * gs)}" r="5.5" fill="#fff" stroke="${C.red}" stroke-width="2.4"/><circle cx="${f(GC[0] + x * gs)}" cy="${f(GC[1] + y * gs)}" r="2" fill="${C.red}"/>`).join('') + '</g>';
   }
   if (mk.antibody > 0) {
-    const pts = [[-66, -24], [-68, 16], [66, -24], [68, 16]];
+    const pts = [[-66, -24], [-56, 34], [66, -24], [54, 34]];   // clear of the words beside the gland
     s += `<g data-part="antibody" ${fade(mk.antibody)}>` + pts.map(([x, y]) => antibody(GC[0] + x * gs, GC[1] + y * gs)).join('') + '</g>';
   }
   if (mk.block > 0) {
@@ -153,12 +154,12 @@ function axis(v, o = {}) {
   // The chain's arrows
   const links = [];
   if (has('trh')) links.push(['trh', CX, 57, CX, 100, widthOf(v.trh), C.ink, g && widthOf(g.trh)]);
-  if (has('tsh')) links.push(['tsh', CX, 145, CX, 206, widthOf(v.tsh), C.blue, g && widthOf(g.tsh)]);
+  if (has('tsh')) links.push(['tsh', CX, 145, CX, 206, widthOf(v.tsh), TSH, g && widthOf(g.tsh)]);
   if (has('out')) links.push(['out', CX, 250, CX, 299, widthOf(v.out), C.amber, g && widthOf(g.out)]);
   for (const [k, x1, y1, x2, y2, w, col] of links) s += flow(x1, y1, x2, y2, w, col, `data-part="${k}" data-flow="${k}" data-w="${f(w)}"`);
   if (g) s += `<g class="ghost" data-ghost="normal">${links.map(([, x1, y1, x2, y2, , , gw]) => flowGhost(x1, y1, x2, y2, gw)).join('')}</g>`;
   if (has('trh')) s += text(166, 84, 'TRH', 'xs b', 'start') + (o.trhWord ? text(206, 84, o.trhWord, 'xs b blue', 'start') : '');
-  if (has('tsh')) s += text(166, 182, 'TSH', 'xs b blue', 'start') + (o.tshWord ? text(206, 182, o.tshWord, 'xs b blue', 'start') : '');
+  if (has('tsh')) s += text(166, 182, 'TSH', 'xs b purple', 'start') + (o.tshWord ? text(206, 182, o.tshWord, 'xs b blue', 'start') : '');
   if (has('out')) s += `<g data-part="hormone">${text(138, 290, 'T4, T3', 'xs b amber', 'end')}</g>`;
   // A T4 tablet from outside the body
   if (mk.tablet > 0) {
@@ -184,22 +185,22 @@ function axis(v, o = {}) {
   if (o.flowT !== undefined) {
     const ph = o.flowT;
     if (has('trh')) s += dots(CX, 60, CX, 96, clamp(Math.round(3 * v.trh), 1, 7), ph, C.ink);
-    if (has('tsh')) s += dots(CX, 148, CX, 200, clamp(Math.round(3 * v.tsh), 1, 8), ph, C.blue);
+    if (has('tsh')) s += dots(CX, 148, CX, 200, clamp(Math.round(3 * v.tsh), 1, 8), ph, TSH);
     if (has('out')) s += dots(CX, 252, CX, 294, clamp(Math.round(3 * v.out), 1, 8), ph, C.amber);
     if (has('brake')) s += dots(BX, BL.y0 - 4, BX, 40, clamp(Math.round(4 * v.t4), 1, 10), ph, AMBERF, 3);
   }
   // The blood tests
   if (has('meters')) {
     s += text(MX0, 138, 'blood tests', 'xs b muted', 'start');
-    if (has('tsh')) s += meter('tsh', ROWS.tsh, v.tsh, { name: 'TSH', nameCls: 'xs b blue', ghost: g ? g.tsh : null, from: from.tsh, box: o.tests });
+    if (has('tsh')) s += meter('tsh', ROWS.tsh, v.tsh, { name: 'TSH', nameCls: 'xs b purple', ghost: g ? g.tsh : null, from: from.tsh, box: o.tests });
     s += meter('t4', ROWS.t4, v.t4, { name: 'T4', nameCls: 'xs b amber', ghost: g ? g.t4 : null, from: from.t4, box: o.tests });
     s += meter('t3', ROWS.t3, v.t3, { name: 'T3', nameCls: 'xs b amber', ghost: g ? g.t3 : null, from: from.t3 });
-    if (o.tests) s += `<g data-part="tests"><rect x="${MX0 - 10}" y="${ROWS.tsh - 34}" width="${MX1 - MX0 + 16}" height="${ROWS.t4 - ROWS.tsh + 52}" fill="none" stroke="${C.blue}" stroke-width="2.5"/></g>`;
+    if (o.tests) s += `<g data-part="tests"><rect x="${MX0 - 10}" y="${ROWS.tsh - 34}" width="${MX1 - MX0 + 16}" height="${ROWS.t4 - ROWS.tsh + 52}" fill="none" stroke="${C.ink}" stroke-width="2.5"/></g>`;
   }
   // The body: heartbeat and pace
   if (has('body')) {
-    s += `<g data-part="heart"><path transform="translate(34 374)" d="${HEART_D}" fill="${HEART}" stroke="${C.ink}" stroke-width="2"/>`;
-    if (mk.beta > 0) s += `<g ${fade(mk.beta)}>${[-9, 9].map(dx => `<rect x="${34 + dx - 5}" y="364" width="10" height="7" fill="${C.blue}"/>`).join('')}</g>`;
+    s += `<g data-part="heart">${heartIcon({ x: 34, y: 370, s: .8 }).svg}`;
+    if (mk.beta > 0) s += `<g ${fade(mk.beta)}>${[-9, 9].map(dx => `<rect x="${34 + dx - 5}" y="364" width="10" height="7" fill="${C.red}"/>`).join('')}</g>`;
     s += '</g>';
     s += trace(v.hr, 386, 66, 296, `data-trace="${v.hr.toFixed(3)}" stroke="${C.red}" stroke-width="2.6"`);
     const hm = moved(v.hr, from.hr, BODY_BAND, ['fast', 'slow', 'usual']);
@@ -308,7 +309,7 @@ function formsPicture(t) {
   b += hormoneMark(x, y, snipped ? 3 : 4, !snipped, snipped ? 't3' : 't4');
   if (snipped) { const k = span(u, .6, .78); b += `<circle cx="${f(270 + 34 + 30 * k)}" cy="${f(214 - 4 - 14 * k)}" r="4.2" fill="#fff" stroke="${C.ink}" stroke-width="1.6" ${fade(1 - k * .8)}/>`; }
   b += `<g ${fade(span(u, .55, .65))}>${text(331, 192, 'one iodine snipped off', 'xs b')}</g>`;
-  b += `<g ${fade(span(u, .84, .94))}>${text(322, 236, 'T3 does', 'xs b blue', 'end')}${text(322, 258, 'the work', 'xs b blue', 'end')}</g>`;
+  b += `<g ${fade(span(u, .84, .94))}>${text(322, 236, 'T3 does', 'xs b', 'end')}${text(322, 258, 'the work', 'xs b', 'end')}</g>`;
   b += `<g data-part="t4">${hormoneMark(40, 190, 4, true, 't4-key')}${text(40, 224, 'T4: four', 'xs b')}${text(40, 246, 'iodines', 'xs b')}</g>`;
   b += `<g data-part="t3">${hormoneMark(40, 276, 3, false, 't3-key')}${text(40, 310, 'T3: three,', 'xs b')}${text(40, 332, 'stronger', 'xs b')}</g>`;
   return b;
@@ -317,10 +318,12 @@ function formsPicture(t) {
 function heartPicture(t) {
   const H = t < .5 ? lerp(.55, 1, ease.inOut(span(t, .08, .4))) : lerp(1, 1.8, ease.inOut(span(t, .55, .88)));
   const hr = Math.sqrt(H);
-  let b = `<g data-part="heart"><path transform="translate(130 150) scale(3.6)" d="${HEART_D}" fill="${HEART}" stroke="${C.ink}" stroke-width=".55"/></g>`;
-  const n = clamp(Math.round(4 * H), 2, 8), spots = [[-52, -34], [-24, -52], [10, -50], [40, -34], [-62, -4], [54, -4], [-38, 26], [34, 26]];
-  b += `<g data-part="receptor">${spots.slice(0, n).map(([x, y]) => `<path d="M${130 + x - 8} ${150 + y} h16 v-6 h-5 v-6 h-6 v6 h-5 Z" fill="${C.blue}"/>`).join('')}</g>`;
-  b += text(130, 252, 'docking sites', 'xs b blue') + text(130, 274, 'for alarm signals', 'xs b blue');
+  const e = heartExterior({ x: 48, y: 46, s: .82 });
+  let b = `<g data-part="heart">${e.svg}</g>`;
+  // on the muscle of both ventricles, clear of the coronary arteries
+  const n = clamp(Math.round(4 * H), 2, 8), spots = [[-16, 30], [46, 14], [-32, 0], [28, 58], [4, 2], [60, 48], [4, 56], [28, -14]];
+  b += `<g data-part="receptor">${spots.slice(0, n).map(([x, y]) => `<path d="M${130 + x - 8} ${150 + y} h16 v-6 h-5 v-6 h-6 v6 h-5 Z" fill="${C.teal}"/>`).join('')}</g>`;
+  b += text(130, 258, 'docking sites', 'xs b teal') + text(130, 280, 'for alarm signals', 'xs b teal');
   b += text(270, 70, 'thyroid hormone', 'xs b', 'start');
   b += `<rect x="270" y="82" width="196" height="10" rx="5" fill="#fff" stroke="${C.rule}"/><rect x="270" y="82" width="${f(196 * clamp(H / 2, 0, 1))}" height="10" rx="5" fill="${C.amber}"/>`;
   b += text(270, 120, H > 1.15 ? 'high: more docking sites' : H < .85 ? 'low: fewer docking sites' : 'usual', 'xs b amber', 'start');
@@ -417,11 +420,11 @@ const scenes = {
   pace: { duration: 7000, render: t => svg('The thyroid sends an amber arrow of thyroid hormone into the blood, which carries it to three body cells, each burning fuel as a small flame, with a pace bar below. The hormone is turned up, then down, then back: with more hormone the flames grow and the pace bar slides toward faster; with less they shrink and it slides toward slower.', pacePicture(t), { h: 410 }) },
   iodine: { duration: 4500, loop: true, render: t => svg('One thyroid follicle, enlarged: a ring of cells around a store of protein. White iodine dots travel from the blood below, cross the wall of cells and fix onto strands of the stored protein.', iodinePicture(t), { h: 360 }) },
   forms: { duration: 5200, render: t => svg('A hormone carrying four iodine dots, T4, leaves the thyroid, travels in the blood into a body cell, has one iodine snipped off and becomes T3, with three, which moves to the centre of the cell to do the work. A key shows T4 with four iodines and T3 with three, the stronger form.', formsPicture(t), { h: 346 }) },
-  pituitary: loopScene('The pituitary sends a blue TSH arrow down to the thyroid, and the thyroid sends an amber arrow of T4 and T3 into the blood; dots flow down both. On the right, blood tests for TSH, T4 and T3 each sit inside a shaded usual band.', { show: ['pit', 'tsh', 'gland', 'out', 'blood', 'meters'] }),
-  hypothalamus: loopScene('Above the pituitary sits the hypothalamus. A dark TRH arrow runs from it to the pituitary, which sends the blue TSH arrow on to the thyroid, which sends T4 and T3 into the blood: a chain from brain to gland, with dots flowing down it.', { show: ['hyp', 'trh', 'pit', 'tsh', 'gland', 'out', 'blood', 'meters'] }),
+  pituitary: loopScene('The pituitary sends a purple TSH arrow down to the thyroid, and the thyroid sends an amber arrow of T4 and T3 into the blood; dots flow down both. On the right, blood tests for TSH, T4 and T3 each sit inside a shaded usual band.', { show: ['pit', 'tsh', 'gland', 'out', 'blood', 'meters'] }),
+  hypothalamus: loopScene('Above the pituitary sits the hypothalamus. A dark TRH arrow runs from it to the pituitary, which sends the purple TSH arrow on to the thyroid, which sends T4 and T3 into the blood: a chain from brain to gland, with dots flowing down it.', { show: ['hyp', 'trh', 'pit', 'tsh', 'gland', 'out', 'blood', 'meters'] }),
   brake: { duration: 7500, render: t => { const r = feedback(1, t); return svg('Negative feedback, played once. The gland puts out a burst and T4 runs high, above its band; the amber brake line from the blood to the hypothalamus and pituitary thickens; the TRH and TSH arrows thin and TSH falls below its band; then the gland slows and T4 falls back, and everything returns to normal. Four numbered lines name the steps.', r.svg, { h: 420 }); } },
   lowbrake: { duration: 7500, render: t => { const r = feedback(-1, t); return svg('The feedback the other way. The gland dips and T4 runs low, below its band; the brake line thins; the TRH and TSH arrows swell and TSH rises above its band; then the gland speeds up and T4 climbs back, and everything returns to normal. Four numbered lines name the steps.', r.svg, { h: 420 }); } },
-  heart: { duration: 6500, render: t => svg('A heart with blue docking sites for alarm signals. As thyroid hormone rises from low to usual to high, more docking sites appear and the heartbeat trace below goes from slow and spread out to fast and crowded.', heartPicture(t), { h: 372 }) },
+  heart: { duration: 6500, render: t => svg('A heart with teal docking sites for alarm signals. As thyroid hormone rises from low to usual to high, more docking sites appear and the heartbeat trace below goes from slow and spread out to fast and crowded.', heartPicture(t), { h: 372 }) },
   whole: { duration: 3000, loop: true, render: t => svg('The whole loop. The hypothalamus sends TRH to the pituitary, the pituitary sends TSH to the thyroid, and the thyroid sends T4 and T3 into the blood, which sets the heartbeat and the body’s pace. An amber brake line runs from the blood back up to the pituitary and hypothalamus. A blue box marks the TSH and T4 bars: the key blood tests.', axis(NV, { flowT: t * 2, tests: true }), { h: AXIS_H }) },
   hypo: change('hypo'),
   graves: change('graves'),
@@ -461,8 +464,8 @@ const DIRECTION = { up: '↑ Expected increase', down: '↓ Expected decrease', 
 const hasRange = v => Number.isFinite(v.low) && Number.isFinite(v.high);
 // The bar is a ratio scale centred on the model's normal, the same scale as the lesson's level bars.
 const barX = (k, rel) => f(200 + clamp(gyRaw(k, rel), -1, 1) * 170);
-// Print a range as the source does: the high end keeps the low end's decimals (0.5–4.0).
-const rangeText = v => { const d = (String(v.low).split('.')[1] || '').length; return `${v.low}–${v.high.toFixed(d)}`; };
+// Print a range as the source does: the high end keeps the low end's decimals (0.5 to 4.0).
+const rangeText = v => { const d = (String(v.low).split('.')[1] || '').length; return `${v.low} to ${v.high.toFixed(d)}`; };
 // How each cited state is applied to the model, and what its directions are compared with.
 const BASE_OF = { levothyroxine: 'hypo', thionamide: 'graves', rai: 'graves', betablocker: 'graves' };
 const BASE_WORD = { hypo: 'untreated hypothyroidism', graves: 'untreated Graves’ disease' };
@@ -571,7 +574,7 @@ function brakeChart(cur, p) {
   // The brake: TSH the pituitary releases for each T4 level (fixed).
   let brakeD = '';
   for (let i = 0; i <= 60; i++) { const h = 0.05 + i / 60 * (xMax - 0.05); brakeD += (i ? ' L' : 'M') + `${f(X(h))} ${f(Y(TM.tshFor(h)))}`; }
-  b += `<path data-brake-curve d="${brakeD}" fill="none" stroke="${C.blue}" stroke-width="3"/>`;
+  b += `<path data-brake-curve d="${brakeD}" fill="none" stroke="${TSH}" stroke-width="3"/>`;
   // The gland's answer: T4 it settles at for each TSH level (depends on the settings).
   const glandD = q => {
     let d = '';
@@ -587,7 +590,7 @@ function brakeChart(cur, p) {
   b += `<circle cx="${f(X(1))}" cy="${f(Y(1))}" r="7" fill="none" stroke="${C.ink}" stroke-width="2" stroke-dasharray="3 2"/>`;
   b += `<circle data-explore-point cx="${f(X(cur.t4))}" cy="${f(Y(cur.tsh))}" r="7" fill="${C.amber}" stroke="#fff" stroke-width="2"/>`;
   b += text(L, 22, 'TSH ↑ (ratio scale)', 'xs b', 'start') + text(R, B + 46, 'T4 →', 'xs b', 'end');
-  const k = keyRow([[`<path d="M0 0 H34" stroke="${C.blue}" stroke-width="3"/>`, 'brake: TSH for each T4'], [`<path d="M0 0 H34" stroke="${C.amber}" stroke-width="3"/>`, 'gland: T4 for each TSH'], [`<path d="M0 0 H34" stroke="${C.ink}" stroke-width="2" stroke-dasharray="6 5"/>`, 'normal gland']], 344);
+  const k = keyRow([[`<path d="M0 0 H34" stroke="${TSH}" stroke-width="3"/>`, 'brake: TSH for each T4'], [`<path d="M0 0 H34" stroke="${C.amber}" stroke-width="3"/>`, 'gland: T4 for each TSH'], [`<path d="M0 0 H34" stroke="${C.ink}" stroke-width="2" stroke-dasharray="6 5"/>`, 'normal gland']], 344);
   return { body: b + k.body, h: 358 + 26 * (k.rows - 1) };
 }
 function updateExplore() {
@@ -606,7 +609,7 @@ function updateExplore() {
   res.textContent = `Illustrative model output for ${who}: ${levels} · heartbeat ${hrW === 'about the same' ? 'about normal' : hrW} · body’s pace ${paceW === 'about the same' ? 'about normal' : paceW} · gland ${gW === 'about the same' ? 'about normal size' : gW}${goiter}.`;
   Object.assign(res.dataset, { tsh: cur.tsh.toFixed(4), t4: cur.t4.toFixed(4), t3: cur.t3.toFixed(4) });
   const chart = brakeChart(cur, p);
-  $('#explore-chart').innerHTML = svg(`Illustrative chart with total T4 across and TSH up, on a ratio scale; no numbers are shown. A falling blue curve is the brake: the TSH the pituitary releases for each T4 level. A rising amber curve is the gland: the T4 it makes for each TSH level, with a dashed curve for the normal gland. The loop settles where they cross, with TSH ${levelWords('tsh', cur.tsh)} and T4 ${levelWords('t4', cur.t4)}. The shaded box is where TSH and T4 are both inside their healthy bands.`, chart.body, { h: chart.h });
+  $('#explore-chart').innerHTML = svg(`Illustrative chart with total T4 across and TSH up, on a ratio scale; no numbers are shown. A falling purple curve is the brake: the TSH the pituitary releases for each T4 level. A rising amber curve is the gland: the T4 it makes for each TSH level, with a dashed curve for the normal gland. The loop settles where they cross, with TSH ${levelWords('tsh', cur.tsh)} and T4 ${levelWords('t4', cur.t4)}. The shaded box is where TSH and T4 are both inside their healthy bands.`, chart.body, { h: chart.h });
 }
 $$('#preset input').forEach(r => r.addEventListener('change', () => {
   ex.preset = r.value; const d = TM.build(r.value); ex.cap = d.cap; ex.stim = d.stim; updateExplore();
@@ -650,7 +653,7 @@ async function load() {
       const band = range ? `<rect class="band" x="${pos(v.low)}" y="12" width="${f(pos(v.high) - pos(v.low))}" height="22"/><path class="limit" d="M${pos(v.low)} 6 V40 M${pos(v.high)} 6 V40"/>` : '';
       const typ = typical ? `<path class="typical" d="M${pos(v.typical)} 8 V38"/>` : '';
       const marker = v.modelKey ? '<line class="cmp-marker" x1="20" x2="20" y1="2" y2="44" visibility="hidden"/><line class="marker" x1="20" x2="20" y1="4" y2="42"/>' : '';
-      const [lo, hi] = range ? rangeText(v).split('–') : ['', ''];
+      const [lo, hi] = range ? rangeText(v).split(' to ') : ['', ''];
       const edges = range ? `<text x="${pos(v.low)}" y="58" text-anchor="middle">${lo}</text><text x="${pos(v.high)}" y="58" text-anchor="middle">${hi}</text>` : '';
       right.innerHTML = `<svg class="gauge" viewBox="0 0 400 62" role="img"><path class="track" d="M20 23 H380"/>${band}${typ}${marker}${edges}<text x="20" y="58" class="end">← lower</text><text x="380" y="58" text-anchor="end" class="end">higher →</text></svg><div class="key"></div>`;
       right.querySelector('svg').setAttribute('aria-label', `${v.label}: the source range ${range ? `${rangeText(v)} ${v.unit}` : ''} as a shaded band${v.modelKey ? ', a solid marker for where the illustrative model sits and, when a state is compared, a dashed marker for what it is compared with' : ''}`);

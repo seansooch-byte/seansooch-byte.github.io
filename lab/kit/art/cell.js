@@ -19,6 +19,7 @@
 //     on the III to IV linker, Kv (Shaker type) with a ball and chain; sulfonylureas bind SUR1, not the pore;
 //     transporters work by alternating access; steroids and T3 act on intracellular receptors.
 import { P, SW, D2, D3, f, pt, mix, fill, uid, artOf, place, smooth, samplePath, sampleAlong, pathLength, pointInPolygon, distToPolygon, volumeGradient, spec, partName, placer, litGradient } from './core.js';
+import { species, drug as drugMol, steroid as steroidMol } from './molecules.js';
 
 /* ---------- shared bits ---------- */
 // The bilayer's thickness, head to head. Membrane proteins are drawn for this thickness; at icon scale a
@@ -74,38 +75,26 @@ function make(opts, build) {
 const bodyPath = (c, d, mat, { tier = 'outline', extra = '' } = {}) => `<path d="${d}" fill="${c.fill(mat)}" stroke="${P[mat].line}" stroke-width="${c.w(tier)}" stroke-linejoin="round"${extra}/>`;
 const flatPath = (c, d, col, line, { tier = 'internal', extra = '' } = {}) => `<path d="${d}" fill="${col}" stroke="${line}" stroke-width="${c.w(tier)}" stroke-linejoin="round"${extra}/>`;
 
-/* TODO(promote to molecules.js): ion, messenger and drug glyphs. molecules.js (section 4.12) owns them;
-   these minimal copies follow its shapes (section 2.5) until it exists, then cell.js imports from it. */
-// One glyph about 2r across: Na circle, K triangle, Ca rounded square, Cl diamond, H small circle with a
-// plus, HCO3 trefoil, glucose hexagon with its ring oxygen, water drop; any other key (a messenger) a
-// sphere in its colour. A key may also be a colour.
-export function glyph(key, x, y, c, { r = 5, attrs = '' } = {}) {
-  const m = P[key] && P[key].base ? P[key] : { base: key || P.protein2.base };
-  const base = m.base, line = m.line || darker(base), sw = c.w('detail'), st = `fill="${base}" stroke="${line}" stroke-width="${sw}" stroke-linejoin="round"`;
-  const hl = (hx, hy, hr) => `<circle cx="${f(hx)}" cy="${f(hy)}" r="${f(hr)}" fill="${WHITE}" fill-opacity=".45"/>`;
-  let g;
-  switch (key) {
-    case 'k': g = `<path d="M${f(x)} ${f(y - r * 1.15)} L${f(x + r * 1.12)} ${f(y + r * 0.82)} L${f(x - r * 1.12)} ${f(y + r * 0.82)} Z" ${st}/>` + hl(x - r * 0.2, y - r * 0.15, r * 0.24); break;
-    case 'ca': g = `<rect x="${f(x - r * 0.92)}" y="${f(y - r * 0.92)}" width="${f(r * 1.84)}" height="${f(r * 1.84)}" rx="${f(r * 0.4)}" ${st}/>` + hl(x - r * 0.38, y - r * 0.38, r * 0.26); break;
-    case 'cl': g = `<path d="M${f(x)} ${f(y - r * 1.15)} L${f(x + r * 1.05)} ${f(y)} L${f(x)} ${f(y + r * 1.15)} L${f(x - r * 1.05)} ${f(y)} Z" ${st}/>` + hl(x - r * 0.3, y - r * 0.3, r * 0.22); break;
-    case 'h': g = `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * 0.8)}" ${st}/><path d="M${f(x - r * 0.42)} ${f(y)} H${f(x + r * 0.42)} M${f(x)} ${f(y - r * 0.42)} V${f(y + r * 0.42)}" stroke="${WHITE}" stroke-width="${c.w(1.25)}" stroke-linecap="round"/>`; break;
-    case 'hco3': g = [0, 1, 2].map(i => { const a = -Math.PI / 2 + i * 2 * Math.PI / 3; return `<circle cx="${f(x + r * 0.55 * Math.cos(a))}" cy="${f(y + r * 0.55 * Math.sin(a))}" r="${f(r * 0.5)}" ${st}/>`; }).join('') + `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * 0.3)}" fill="${line}"/>`; break;
-    case 'glucose': { const pts = Array.from({ length: 6 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 3; return [x + r * 1.1 * Math.cos(a), y + r * 1.1 * Math.sin(a)]; }); g = `<path d="${polyD(pts)}" ${st}/><circle cx="${f(pts[1][0])}" cy="${f(pts[1][1])}" r="${f(r * 0.32)}" fill="${P.oxygen.base}" stroke="${P.oxygen.line}" stroke-width="${sw}"/>` + hl(x - r * 0.35, y - r * 0.3, r * 0.24); break; }
-    case 'water': g = `<path d="M${f(x)} ${f(y - r * 1.2)} C${f(x + r * 0.5)} ${f(y - r * 0.4)} ${f(x + r)} ${f(y)} ${f(x + r)} ${f(y + r * 0.35)} C${f(x + r)} ${f(y + r * 0.95)} ${f(x - r)} ${f(y + r * 0.95)} ${f(x - r)} ${f(y + r * 0.35)} C${f(x - r)} ${f(y)} ${f(x - r * 0.5)} ${f(y - r * 0.4)} ${f(x)} ${f(y - r * 1.2)} Z" ${st}/>` + hl(x - r * 0.35, y + r * 0.1, r * 0.22); break;
-    default: g = `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * (key === 'na' ? 1 : 0.92))}" ${st}/>` + hl(x - r * 0.35, y - r * 0.35, r * 0.27);
-  }
-  return `<g${attrs}>${g}</g>`;
+/* ---------- ions, messengers and drugs: molecules.js glyphs ---------- */
+// Drawn without their own part (the protein's group names them). A molecule is built at the on-screen
+// scale (k * ws) and the group scales it back by 1 / ws, so its strokes keep molecules.js's on-screen
+// weights inside a scaled protein while its geometry stays in this protein's frame.
+const mol = (c, draw, x, y, k, attrs = '') => {
+  const ws = c.s, a = draw({ x: x * ws, y: y * ws, s: k * ws, part: false });
+  return `<g${attrs}${ws !== 1 ? ` transform="scale(${f(1 / ws)})"` : ''}>${a.svg}</g>`;
+};
+// A small species (molecules.js species(): an ion in its shape and charge, glucose, water, or any other key,
+// a P messenger row or a literal colour, as a messenger sphere). r: sodium's radius at this size.
+function glyph(key, x, y, c, { r = 5, attrs = '' } = {}) {
+  return mol(c, o => species(key || P.protein2.base, o), x, y, r / 6, attrs);
 }
-// Drug glyphs, drug purple (section 2.5): plug (reversible pore or cleft blocker), selective (a longer plug
-// with a nub for a side pocket), acetyl (a covalent flag: aspirin), cap (a receptor antagonist).
-export function drugGlyph(kind, x, y, c, { rot = 0, attrs = '' } = {}) {
-  const D = P.drug, st = `fill="${D.base}" stroke="${D.line}" stroke-width="${c.w('internal')}" stroke-linejoin="round"`;
-  let g;
-  if (kind === 'acetyl') g = `<path d="M0 6 L0 -5" stroke="${D.line}" stroke-width="${c.w(1.6)}" stroke-linecap="round"/><path d="M0 -6 L9 -3 L0 0.5 Z" ${st}/>`;
-  else if (kind === 'selective') g = `<rect x="-8.5" y="-3.6" width="15" height="7.2" rx="3.6" ${st}/><circle cx="7.6" cy="-3.2" r="3.1" ${st}/><path d="M-5.8 -1.6 H2.4" stroke="${D.hi}" stroke-width="${c.w(1.25)}" stroke-linecap="round"/>`;
-  else if (kind === 'cap') g = `<rect x="-8" y="-4.4" width="16" height="8.8" rx="2.6" ${st}/><path d="M-5 -2 H4" stroke="${D.hi}" stroke-width="${c.w(1.25)}" stroke-linecap="round"/>`;
-  else g = `<rect x="-6.5" y="-3.6" width="13" height="7.2" rx="3.6" ${st}/><path d="M-4 -1.6 H2.6" stroke="${D.hi}" stroke-width="${c.w(1.25)}" stroke-linecap="round"/>`;
-  return `<g${attrs} transform="translate(${f(x)} ${f(y)})${rot ? ` rotate(${f(rot)})` : ''}">${g}</g>`;
+// A drug (molecules.js drug(), drug purple): plug (a reversible pore or cleft blocker), selective (a plug
+// with a knob for a side pocket), acetyl (aspirin's covalent flag), cap (a receptor antagonist). tip: the
+// direction in degrees the glyph points, into its site (90 is down, toward the cytoplasm).
+const DRUG = { plug: ['plug', 0.6], selective: ['selectivePlug', 0.6], acetyl: ['acetyl', 0.72], cap: ['cap', 0.85] };
+function drugMark(kind, x, y, c, { tip = 90 } = {}) {
+  const [family, k] = DRUG[kind];
+  return mol(c, o => drugMol({ ...o, family, rot: tip - 90 }), x, y, k);
 }
 
 /* ---------- bilayer and band ---------- */
@@ -232,7 +221,7 @@ export function gpcr(opts = {}) {
       const k = ease(bound);
       lp = [lerp(0, GP.pocket[0], k), lerp(-40, GP.pocket[1], k)];
       lig = ligand === 'antagonist'
-        ? `<g ${c.part('drug')}>${drugGlyph('cap', lp[0], lp[1], c, { rot: 90 })}</g>`
+        ? `<g ${c.part('drug')}>${drugMark('cap', lp[0], lp[1], c)}</g>`
         : `<g ${c.part('ligand')}>${glyph(ligandCol, lp[0], lp[1], c, { r: 5.5 })}</g>`;
     }
     const right = Math.max(33, ax + 13);
@@ -365,7 +354,7 @@ export function channel(opts = {}) {
       const k = ease(plug);
       const [x0, y0, x1, y1] = katp ? [-32, -44, -32, -1] : kind === 'enac' ? [0, -56, 0, -20] : kind === 'lgic' ? [0, -60, 0, -9] : [0, 44, 0, -1];
       drugAt = [lerp(x0, x1, k), lerp(y0, y1, k)];
-      drug = `<g ${c.part('drug')} opacity="${f(Math.min(1, plug * 3))}">${drugGlyph('plug', drugAt[0], drugAt[1], c, { rot: katp ? 0 : 90 })}</g>`;
+      drug = `<g ${c.part('drug')} opacity="${f(Math.min(1, plug * 3))}">${drugMark('plug', drugAt[0], drugAt[1], c, { tip: y1 > y0 ? 90 : -90 })}</g>`;
     }
     const top = Math.min(K.top - 2, A.ligand && bound > 0 ? -62 : 0, plug > 0 && drugAt[1] < 0 ? drugAt[1] - 8 : 0), bot = Math.max(K.bot + 2, KIND[kind] === 'kir' ? 42 : 0, lid ? 50 : 0, plug > 0 && drugAt[1] > 0 ? drugAt[1] + 8 : 0);
     const svg = `<g ${c.part('channel')}>${collar ? collarSvg(KIND[kind] === 'enac' || KIND[kind] === 'lgic' ? 15.5 : half, c) : ''}${behind}${front}${over}</g>${ionSvg}${lid}${lig}${drug}`;
@@ -459,7 +448,7 @@ export function transporter(opts = {}) {
         + ring(17, 44) + ring(12.2, 45.5) + (phos ? ring(-2, 39.5, ' data-phospho="1"') : ring(7.4, 47)) + '</g>';
     }
     let drug = '', drugAt = null;
-    if (blocked > 0) { const k = ease(blocked); drugAt = [0, lerp(-44, -19, k)]; drug = `<g ${c.part('drug')} opacity="${f(Math.min(1, blocked * 3))}">${drugGlyph('plug', drugAt[0], drugAt[1], c, { rot: 90 })}</g>`; }
+    if (blocked > 0) { const k = ease(blocked); drugAt = [0, lerp(-44, -19, k)]; drug = `<g ${c.part('drug')} opacity="${f(Math.min(1, blocked * 3))}">${drugMark('plug', drugAt[0], drugAt[1], c)}</g>`; }
     const right = w + (pump && beta ? 18 : 2) + (arrows ? 6 : 0), left = w + 2 + (arrows ? 6 : 0);
     const bot = pump ? (atp ? 50 : 46) : 38, top = Math.min(-38, beta && pump ? -43 : -38, drugAt ? drugAt[1] - 8 : 0);
     const mouthY = lerp(-22, 22, cf);
@@ -783,7 +772,7 @@ export function enzyme(opts = {}) {
     if (plug) {
       drugAt = [lerp(mouth[0], site[0], 0.45), lerp(mouth[1], site[1], 0.45)];
       const kind = plug === 'acetyl' ? 'acetyl' : plug === 'selective' ? 'selective' : 'plug';
-      drug = `<g ${c.part('drug')} data-plug="${plug}">${drugGlyph(kind, drugAt[0], drugAt[1], c, { rot: kind === 'acetyl' ? ang - 90 + 180 : ang + 180 })}</g>`;
+      drug = `<g ${c.part('drug')} data-plug="${plug}">${drugMark(kind, drugAt[0], drugAt[1], c, { tip: Math.atan2(site[1] - mouth[1], site[0] - mouth[0]) * 180 / Math.PI })}</g>`;
     }
     const half = shape === 'dimer' ? 46 : 29, bottom = foot ? foot[1] + (anchor === 'membrane' ? MEMBRANE.thick / 2 + 2 : 1) : 25;
     const at = { site, mouth, top: [0, shape === 'bilobed' ? -23 : -24] };
@@ -797,23 +786,16 @@ export function enzyme(opts = {}) {
 }
 
 /* ---------- nuclear receptor ---------- */
-// Ligands drawn small. TODO(promote to molecules.js): steroid and thyronine, as molecules.steroid /
-// molecules.thyronine (section 4.12) once that module exists.
-const STEROIDS = { cortisol: 1, aldosterone: 1, cholesterol: 1, glucocorticoid: 1 };
+// Ligands drawn small: steroids are molecules.js steroid() (6-6-6-5; the glucocorticoid drug hollow with a
+// drug outline); T3 and T4 are drawn here, nuclearReceptor being their one user (section 4.0a).
+const STEROIDS = { cortisol: 'cortisol', aldosterone: 'aldosterone', cholesterol: 'cholesterol', glucocorticoid: 'drug' };
 function ligandGlyph(key, x, y, c) {
-  if (STEROIDS[key]) {
-    // rings A, B, C (six) and D (five), fused as in the steroid nucleus
-    const drug = key === 'glucocorticoid', col = drug ? P.cortisol.base : P[key].base, line = drug ? P.drug.line : darker(col);
-    const a = 3.1, hw = a * Math.sqrt(3) / 2, hex = (cx, cy) => polyD(Array.from({ length: 6 }, (_, i) => { const t = Math.PI / 6 + i * Math.PI / 3; return [cx + a * Math.cos(t), cy + a * Math.sin(t)]; }));
-    const pent = (cx, cy) => polyD(Array.from({ length: 5 }, (_, i) => { const t = Math.PI + i * 2 * Math.PI / 5; return [cx + 2.75 * Math.cos(t), cy + 2.75 * Math.sin(t)]; }));
-    const C0 = [x - 2 * hw - 0.6, y + 1.6], rings = [hex(...C0), hex(C0[0] + 2 * hw, C0[1]), hex(C0[0] + 3 * hw, C0[1] - 1.5 * a), pent(C0[0] + 3 * hw + hw + 2.4, C0[1] - 1.5 * a - 0.2)];
-    return rings.map((d, i) => `<path data-ring="${'ABCD'[i]}" d="${d}" fill="${col}" fill-opacity="${drug ? 0.3 : 1}" stroke="${line}" stroke-width="${c.w('internal')}" stroke-linejoin="round"/>`).join('');
-  }
+  if (STEROIDS[key]) return mol(c, o => steroidMol({ ...o, kind: STEROIDS[key] }), x, y, 0.46);
   if (key === 'thyronine' || key === 'thyroxine') {
     // T3: inner ring iodines at 3 and 5, outer ring at 3'; T4 adds 5'
     const T = P.thyronine, a = 3.2, hex = (cx, cy) => polyD(Array.from({ length: 6 }, (_, i) => { const t = i * Math.PI / 3; return [cx + a * Math.cos(t), cy + a * Math.sin(t)]; }));
     const i1 = [x - 5.5, y], i2 = [x + 5.5, y], I = (ix, iy, n) => `<circle data-iodine="${n}" cx="${f(ix)}" cy="${f(iy)}" r="1.9" fill="${T.iodine}" stroke="${darker(T.iodine)}" stroke-width="${c.w('detail')}"/>`;
-    return `<path d="${hex(...i1)}" fill="${T.base}" stroke="${darker(T.base)}" stroke-width="${c.w('internal')}"/><path d="${hex(...i2)}" fill="${T.base}" stroke="${darker(T.base)}" stroke-width="${c.w('internal')}"/>`
+    return `<path d="${hex(...i1)}" fill="${T.base}" stroke="${T.line}" stroke-width="${c.w('internal')}"/><path d="${hex(...i2)}" fill="${T.base}" stroke="${T.line}" stroke-width="${c.w('internal')}"/>`
       + `<circle cx="${x}" cy="${y}" r="1.4" fill="${P.oxygen.base}"/>` + I(i1[0] + 1.6, y - 4.4, 3) + I(i1[0] + 1.6, y + 4.4, 5) + I(i2[0] - 1.6, y - 4.4, "3'") + (key === 'thyroxine' ? I(i2[0] - 1.6, y + 4.4, "5'") : '');
   }
   return glyph(key, x, y, c, { r: 4.6 });

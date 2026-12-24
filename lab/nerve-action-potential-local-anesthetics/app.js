@@ -22,6 +22,7 @@ import { svg, text, f, clamp, lerp, ease, span, readout, esc } from '/lab/kit/dr
 import { P, mix, blob, artGhost, arrowFixed, leader } from '/lab/kit/art/core.js';
 import { bilayer, membraneBand, channel, enzyme } from '/lab/kit/art/cell.js';
 import { ion, drug } from '/lab/kit/art/molecules.js';
+import { liver } from '/lab/kit/art/body.js';
 import { FAMILIES, AP, SPREAD, anchorsFrom, solve, blocked, blockTrain, apV, bumpV } from './model.js';
 
 const $ = s => document.querySelector(s);
@@ -570,7 +571,7 @@ function familiesPicture(t) {
   b += `<path d="${rrect(150, vy - 18, 322, 36, 18)}" fill="${P.plasma.base}" stroke="${P.capillary.line}" stroke-width="2"/>`;
   b += enzyme({ shape: 'globular', x: 304, y: vy, s: 0.42, parts: { enzyme: 'ester' } }).svg + `<g data-part="ester">${text(304, 266, 'esterase', 'xs muted')}</g>`;
   b += text(464, 266, 'blood plasma', 'xs b', 'end');
-  b += `<path d="${blob(428, 340, 42, { lobes: 3, wobble: 0.1, seed: 7 })}" fill="${P.liver.base}" stroke="${P.liver.line}" stroke-width="1.75"/>`;
+  b += liver({ x: 436, y: 314, s: 0.62, key: 'cleared' }).svg;
   b += text(382, 312, 'liver', 'sm b', 'end');
   // the molecules: dashed outlines where they started, at the nerve
   const esters = [[46, 104], [112, 104], [66, 160]], amides = [[124, 158], [30, 152], [90, 98]];
@@ -582,7 +583,7 @@ function familiesPicture(t) {
     b += laMol(lerp(x, ex, wash), lerp(y, ey, wash), 'ester', cut);
   });
   amides.forEach(([x, y], i) => {
-    const mid = [200 + i * 30, vy + (i - 1) * 6], end = [412 + (i - 1) * 16, 336 + (i % 2) * 14];
+    const mid = [200 + i * 30, vy + (i - 1) * 6], end = [399 + i * 13, 325 + (i % 2) * 12];
     const go = ease.inOut(span(t, 0.45, 0.85)), cut = ease.inOut(span(t, 0.85, 1));
     const px = go > 0 ? (go < 0.6 ? lerp(mid[0], 428, go / 0.6) : lerp(428, end[0], (go - 0.6) / 0.4)) : lerp(x, mid[0], wash);
     const py = go > 0 ? (go < 0.6 ? mid[1] : lerp(vy, end[1], (go - 0.6) / 0.4)) : lerp(y, mid[1], wash);

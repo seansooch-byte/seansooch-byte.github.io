@@ -10,11 +10,14 @@
 <meta property="og:description" content="How injured cells make prostaglandins and leukotrienes, and where anti-inflammatory drugs block the pathway, one picture at a time.">
 <meta property="og:url" content="https://seansooch.dev/lab/arachidonic-acid-nsaids/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="model.js?v=2" defer></script>
-<script type="module" src="app.js?v=2"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=eeddd14fd5">
+<script src="model.js?v=ce55c068ff" defer></script>
+<script type="module" src="app.js?v=70cb0bda85"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -33,7 +36,7 @@
 <main id="main" data-slug="arachidonic-acid-nsaids">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#defence">Unit 6: Inflammation, infection, immunity and cancer</a> / Lesson 18</p>
-    <h1>Inflammation and the <span>arachidonic acid</span> pathway.</h1>
+    <h1>Inflammation and the arachidonic acid pathway.</h1>
     <p class="lede">When a cell is hurt, it snips a fatty tail out of its own skin and turns it into a burst of signals: some protect you, some bring pain, swelling and fever. Watch that pathway flow, one piece at a time, then see five kinds of anti-inflammatory drugs block it, each in a different place.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -52,61 +55,61 @@
       <p class="eyebrow">The trigger</p>
       <h2 tabindex="-1">Cells and their membrane</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Your body is built from <dfn>cells</dfn>, tiny living units. Each cell is wrapped in a thin skin, its <dfn data-part="membrane">membrane</dfn>. The membrane is made of <dfn data-part="lipid">phospholipids</dfn>: fat molecules with a water-loving head and two oily tails, packed side by side in a double layer.</p>
+      <p class="caption">Your body is built from <dfn data-def="The tiny living units the body is built from.">cells</dfn>, tiny living units. Each cell is wrapped in a thin skin, its <dfn data-part="membrane" data-def="The thin fatty skin that wraps each cell.">membrane</dfn>. The membrane is made of <dfn data-part="lipid" data-def="Fat molecules with a water-loving head and two oily tails, which make up the membrane.">phospholipids</dfn>: fat molecules with a water-loving head and two oily tails, packed side by side in a double layer.</p>
     </article>
     <article data-step="2" data-step-title="An injury sets off inflammation" data-kind="injury" hidden>
       <p class="eyebrow">The trigger</p>
       <h2 tabindex="-1">An injury sets off inflammation</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">When part of the body is hurt by a knock, a cut or germs, it answers with <dfn data-part="signs">inflammation</dfn>: the area turns red, warm, swollen and painful. Inflammation brings help to clear the damage. Among its first signals are ones made from the cell membrane itself.</p>
+      <p class="caption">When part of the body is hurt by a knock, a cut or germs, it answers with <dfn data-part="signs" data-def="The answer to injury or germs: the area turns red, warm, swollen and painful.">inflammation</dfn>: the area turns red, warm, swollen and painful. Inflammation brings help to clear the damage. Among its first signals are ones made from the cell membrane itself.</p>
     </article>
     <article data-step="3" data-step-title="Scissors free arachidonic acid" data-kind="scissors" hidden>
       <p class="eyebrow">The trigger</p>
       <h2 tabindex="-1">Scissors free arachidonic acid</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Injury switches on an <dfn>enzyme</dfn>, a protein that speeds up one chemical change. This one, <dfn data-part="scissors">phospholipase A2</dfn>, works like scissors: it snips a fatty tail called <dfn data-part="aa">arachidonic acid</dfn> free from the membrane’s phospholipids. Every signal that follows is built from it.</p>
+      <p class="caption">Injury switches on an <dfn data-def="A protein that speeds up one chemical change.">enzyme</dfn>, a protein that speeds up one chemical change. This one, <dfn data-part="scissors" data-def="The enzyme that snips arachidonic acid free from the membrane.">phospholipase A2</dfn>, works like scissors: it snips a fatty tail called <dfn data-part="aa" data-def="The fatty tail that prostaglandins, thromboxane and leukotrienes are all made from.">arachidonic acid</dfn> free from the membrane’s phospholipids. Every signal that follows is built from it.</p>
     </article>
     <article data-step="4" data-step-title="Two roads from one raw material" data-kind="roads" hidden>
       <p class="eyebrow">The signals</p>
       <h2 tabindex="-1">Two roads from one raw material</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Freed arachidonic acid can take two roads. One runs through <dfn data-part="cox">cyclooxygenase</dfn>, called COX for short; the other runs through <dfn data-part="lox">lipoxygenase</dfn>. Both are enzymes, and each turns arachidonic acid into a different family of signals.</p>
+      <p class="caption">Freed arachidonic acid can take two roads. One runs through <dfn data-part="cox" data-def="COX for short: the enzyme at the start of the road to prostaglandins and thromboxane.">cyclooxygenase</dfn>, called COX for short; the other runs through <dfn data-part="lox" data-def="The enzyme at the start of the road to leukotrienes.">lipoxygenase</dfn>. Both are enzymes, and each turns arachidonic acid into a different family of signals.</p>
     </article>
     <article data-step="5" data-step-title="COX-1 keeps the stomach shield up" data-kind="cox1" hidden>
       <p class="eyebrow">The signals</p>
       <h2 tabindex="-1">COX-1 keeps the stomach shield up</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="cox1">COX-1</dfn> is the everyday form of COX, at work in most tissues all the time. It makes <dfn data-part="pgA">prostaglandins</dfn>, short-lived local signals. In the stomach they keep up the <dfn data-part="shield">stomach shield</dfn>: they brake acid and thicken the mucus and bicarbonate over the lining (<a href="/lab/gastric-acid-secretion/">Lesson 16</a>).</p>
+      <p class="caption"><dfn data-part="cox1">COX-1</dfn> is the everyday form of COX, at work in most tissues all the time. It makes <dfn data-part="pgA" data-def="Short-lived local signals behind pain, fever, swelling and the stomach’s shield.">prostaglandins</dfn>, short-lived local signals. In the stomach they keep up the <dfn data-part="shield" data-def="The mucus and bicarbonate that protect the stomach’s lining from its own acid.">stomach shield</dfn>: they brake acid and thicken the mucus and bicarbonate over the lining (<a href="/lab/gastric-acid-secretion/">Lesson 16</a>).</p>
     </article>
     <article data-step="6" data-step-title="Platelets and thromboxane" data-kind="platelets" hidden>
       <p class="eyebrow">The signals</p>
       <h2 tabindex="-1">Platelets and thromboxane</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="clot">Platelets</dfn> are tiny cell pieces in the blood that clump together to plug a leak in a blood vessel (<a href="/lab/coagulation-cascade/">Lesson 12</a>). Their COX-1 makes <dfn data-part="tx">thromboxane</dfn>, a signal that calls more platelets to stick and clump and narrows the vessel.</p>
+      <p class="caption"><dfn data-part="clot">Platelets</dfn> are tiny cell pieces in the blood that clump together to plug a leak in a blood vessel (<a href="/lab/coagulation-cascade/">Lesson 12</a>). Their COX-1 makes <dfn data-part="tx" data-def="The platelets’ signal that calls more platelets to clump and narrows the vessel.">thromboxane</dfn>, a signal that calls more platelets to stick and clump and narrows the vessel.</p>
     </article>
     <article data-step="7" data-step-title="COX-2: the injury enzyme" data-kind="cox2" hidden>
       <p class="eyebrow">The signals</p>
       <h2 tabindex="-1">COX-2: the injury enzyme</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="cox2">COX-2</dfn> is the second form of COX. Most tissues hold little of it, though the kidneys, brain and blood vessel linings keep some. Injured tissue and the white cells it calls in quickly make much more, and at the injury COX-2 pours out the <dfn data-part="pgC">prostaglandins that drive inflammation</dfn>.</p>
+      <p class="caption"><dfn data-part="cox2" data-def="The form of COX that cells make in large amounts when tissue is hurt or inflamed.">COX-2</dfn> is the second form of COX. Most tissues hold little of it, though the kidneys, brain and blood vessel linings keep some. Injured tissue and the white cells it calls in quickly make much more, and at the injury COX-2 pours out the <dfn data-part="pgC" data-def="The ones COX-2 pours out where tissue is hurt.">prostaglandins that drive inflammation</dfn>.</p>
     </article>
     <article data-step="8" data-step-title="Pain, swelling and fever" data-kind="effects" hidden>
       <p class="eyebrow">The signals</p>
       <h2 tabindex="-1">Pain, swelling and fever</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">These prostaglandins widen nearby blood vessels and help them leak, so the area reddens and swells. They make <dfn data-part="nerve">pain nerves</dfn> more sensitive. In the brain they turn up the body’s thermostat, causing <dfn data-part="fever">fever</dfn>: a raised body temperature. From here on, one meter tracks all three: pain, swelling and fever.</p>
+      <p class="caption">These prostaglandins widen nearby blood vessels and help them leak, so the area reddens and swells. They make <dfn data-part="nerve" data-def="The nerves that report damage; prostaglandins make them more sensitive.">pain nerves</dfn> more sensitive. In the brain they turn up the body’s thermostat, causing <dfn data-part="fever" data-def="A raised body temperature, when prostaglandins turn up the brain’s thermostat.">fever</dfn>: a raised body temperature. From here on, one meter tracks all three: pain, swelling and fever.</p>
     </article>
     <article data-step="9" data-step-title="Lipoxygenase makes leukotrienes" data-kind="lox" hidden>
       <p class="eyebrow">The signals</p>
       <h2 tabindex="-1">Lipoxygenase makes leukotrienes</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Down the other road, lipoxygenase makes <dfn data-part="lt">leukotrienes</dfn>. They call in <dfn>white blood cells</dfn>, the body’s defence cells, and squeeze the <dfn data-part="airway">airways</dfn>, the breathing tubes of the lungs. Too much of them helps narrow the airways in <dfn>asthma</dfn>, a lung condition with wheezy breathing.</p>
+      <p class="caption">Down the other road, lipoxygenase makes <dfn data-part="lt" data-def="Signals that call in white blood cells and squeeze the airways.">leukotrienes</dfn>. They call in <dfn data-def="The body’s defence cells, carried in the blood.">white blood cells</dfn>, the body’s defence cells, and squeeze the <dfn data-part="airway" data-def="The breathing tubes of the lungs, which leukotrienes make narrower.">airways</dfn>, the breathing tubes of the lungs. Too much of them helps narrow the airways in <dfn data-def="A lung condition with narrowed airways and wheezy breathing.">asthma</dfn>, a lung condition with wheezy breathing.</p>
     </article>
     <article data-step="10" data-step-title="The whole pathway: the key measures" data-kind="whole" hidden>
       <p class="eyebrow">The signals</p>
       <h2 tabindex="-1">The whole pathway: the key measures</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Injury frees arachidonic acid. COX-1 keeps up the stomach shield and platelet clumping; COX-2 drives pain, swelling and fever; lipoxygenase makes leukotrienes, which squeeze the airways. Two key measures sum it up: how much <dfn data-part="inflam">pain, swelling and fever</dfn>, and how strong the stomach shield is.</p>
+      <p class="caption">Injury frees arachidonic acid. COX-1 keeps up the stomach shield and platelet clumping; COX-2 drives pain, swelling and fever; lipoxygenase makes leukotrienes, which squeeze the airways. Two key measures sum it up: how much <dfn data-part="inflam" data-def="The three things COX-2’s prostaglandins drive.">pain, swelling and fever</dfn>, and how strong the stomach shield is.</p>
     </article>
     <article data-step="11" data-step-title="Ordinary NSAIDs: both COX enzymes plugged" data-kind="nsaid" hidden>
       <p class="eyebrow">What changes it</p>
@@ -118,7 +121,7 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">COX-2 selective inhibitors: only COX-2 plugged</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="plug">COX-2 selective inhibitors</dfn>, such as celecoxib, plug COX-2 but leave COX-1 working. Pain, swelling and fever fall, while the stomach shield and platelet clumping stay near normal. But blood vessel linings use COX-2 to make <dfn>prostacyclin</dfn>, which keeps platelets from sticking; losing it raises the risk of heart attack and stroke, and the kidneys still need COX-2 too.</p>
+      <p class="caption"><dfn data-part="plug">COX-2 selective inhibitors</dfn>, such as celecoxib, plug COX-2 but leave COX-1 working. Pain, swelling and fever fall, while the stomach shield and platelet clumping stay near normal. But blood vessel linings use COX-2 to make <dfn data-def="A signal from blood vessel linings that keeps platelets from sticking.">prostacyclin</dfn>, which keeps platelets from sticking; losing it raises the risk of heart attack and stroke, and the kidneys still need COX-2 too.</p>
     </article>
     <article data-step="13" data-step-title="Aspirin: COX tagged for good" data-kind="aspirin" hidden>
       <p class="eyebrow">What changes it</p>
@@ -130,7 +133,7 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Glucocorticoids: the scissors slowed</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="scissors">Glucocorticoids</dfn>, steroid medicines modelled on the stress hormone cortisol (<a href="/lab/hpa-axis-steroids/">Lesson 15</a>), such as prednisone, work higher up. They make cells produce <dfn data-part="scissors">annexin A1</dfn> (once called lipocortin), which holds back phospholipase A2, and stop cells making extra COX-2, so prostaglandins and leukotrienes both fall.</p>
+      <p class="caption"><dfn data-part="scissors">Glucocorticoids</dfn>, steroid medicines modelled on the stress hormone cortisol (<a href="/lab/hpa-axis-steroids/">Lesson 15</a>), such as prednisone, work higher up. They make cells produce <dfn data-part="scissors" data-def="A protein that holds back phospholipase A2; steroids make cells produce more of it.">annexin A1</dfn> (once called lipocortin), which holds back phospholipase A2, and stop cells making extra COX-2, so prostaglandins and leukotrienes both fall.</p>
     </article>
     <article data-step="15" data-step-title="Leukotriene modifiers: the airway squeeze eased" data-kind="ltm" hidden>
       <p class="eyebrow">What changes it</p>
@@ -140,9 +143,9 @@
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 15</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Flows and meters are illustrative, not measurements.</p>
   </section>
@@ -186,7 +189,7 @@
     <p id="cv-live" class="visually-hidden" aria-live="polite"></p>
     <h3>Sources</h3>
     <ul id="sources"></ul>
-    <p class="model-note">Blood pH and acidosis are taught in <a href="/lab/acid-base/">Lesson 11: Acid–Base Balance</a>; glucocorticoids and blood glucose in <a href="/lab/hpa-axis-steroids/">Lesson 15: The HPA Axis and Steroids</a>.</p>
+    <p class="model-note">Blood pH and acidosis are taught in <a href="/lab/acid-base/">Lesson 11: Acid-Base Balance</a>; glucocorticoids and blood glucose in <a href="/lab/hpa-axis-steroids/">Lesson 15: The HPA Axis and Steroids</a>.</p>
     <p id="load-error" class="load-error" hidden></p>
   </section>
 

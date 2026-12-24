@@ -36,6 +36,7 @@
 //     placeLabels and the at points, using only their captions' words).
 import { P, SW, D2, D3, f, pt, mix, uid, artOf, smooth, samplePath, offsetPath, volumeGradient, spec, streamline, behind, pointInPolygon, placer, partName, arrowFixed } from './core.js';
 import { o2, co2 } from './molecules.js';
+import { rbcMark } from './blood.js';
 
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -295,8 +296,7 @@ export function alveolarCapillary(opts = {}) {
       const k = clamp(sat(clamp((dd - arc0) / (arc1 - arc0), 0, 1)), 0, 1);
       const op = clamp(Math.min(u, 1 - u) / 0.04, 0, 1), ang = deg(Math.atan2(tg[1], tg[0]));
       cellList.push({ s: u, sat: k, rx, ry, op, x: c[0], y: c[1], angle: ang });
-      const tf = `transform="rotate(${f(ang)} ${f(c[0])} ${f(c[1])})"`;
-      cellSvg += `<g opacity="${f(op)}"><ellipse cx="${f(c[0])}" cy="${f(c[1])}" rx="${f(rx)}" ry="${f(ry)}" ${tf} fill="${mix(P.rbc.deoxyRim, P.rbc.rim, k)}" stroke="${P.rbc.line}" stroke-width="${f(0.8 / s)}"/><ellipse cx="${f(c[0])}" cy="${f(c[1])}" rx="${f(rx * 0.55)}" ry="${f(ry * 0.42)}" ${tf} fill="${mix(P.rbc.deoxyCentre, P.rbc.base, k)}"/></g>`;
+      cellSvg += rbcMark(c[0], c[1], { ox: k, rx, ry, angle: ang, opacity: op, s });
     }
   }
   // gas exchange: O2 from the air across the barrier into the blood, CO2 the other way

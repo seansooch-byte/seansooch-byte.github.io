@@ -2,14 +2,4 @@
 /* Phase names on the ring: white on a lit phase, no halo on a pale one. */
 .visual text.in-cell{fill:#fff;stroke:none}
 .visual text.nohalo{stroke:none}
-#clinical-visual text{stroke:#fff}
-/* The reference bars carry their edge numbers, so they keep their own height. */
-.gauge{height:auto}
-.gauge text{font-family:var(--text);font-size:14px;font-weight:600;fill:var(--ink)}
-.gauge text.end{font-weight:500;fill:var(--muted)}
 .gauge .typical{stroke:var(--ink);stroke-width:1.5}
-.gauge .cmp-marker{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 3}
-.value-row .compare{font-size:13px}
-.value-row .evidence{font-size:13px;background:#fff;border-left:3px solid var(--rule);padding:6px 10px}
-.value-row .evidence:empty{display:none}
-.count-notes{padding-left:20px;overflow-wrap:anywhere}

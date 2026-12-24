@@ -472,14 +472,14 @@ function current() {
 }
 const airPicture = (m, where) => svg(airLabel(m.a, `${where}: the airway.`), airwayPicture(m.a, { ghost: true, flows: true, phase: 0.3, drift: 0 }), { h: AIR_H }) + readout(airCompare(m.a));
 const heartOnly = (m, where) => svg(heartLabel(m.h, `${where}: the heart muscle cell, over a dashed normal trace.`), heartPicture(m.h, { ghost: NORMAL_HEART, show: ['iin', 'ik', ...(m.h.iNaL.some(p => p[1] > 0.005) ? ['nal'] : [])].slice(-2), arrow: [crossAt(NORMAL_HEART), crossAt(m.h)] }), { h: HEART_H }) + readout(heartCompare(m.h));
-const bothPictures = (m, where) => airPicture(m, where) + heartOnly(m, where);
 
 /* ---------- Explore freely ---------- */
 const PCT = v => `${v}%`;
 function renderExplore() {
   if (!anchors) return;
   const u = ui(), m = current();
-  $('#explore-visual').innerHTML = bothPictures(m, 'The teaching model now');
+  $('#explore-visual').innerHTML = airPicture(m, 'The teaching model now');
+  $('#explore-heart').innerHTML = heartOnly(m, 'The teaching model now');
   $('#surface-out').textContent = PCT(u.surface.value);
   $('#gating-out').textContent = PCT(u.gating.value);
   $('#gK-out').textContent = PCT(u.gK.value);

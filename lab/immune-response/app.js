@@ -19,7 +19,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
 /* ---------- Drawing ---------- */
-const TISSUE = '#f8ecdf', SKIN = '#d9b38c', VESSEL = '#f1cdc6', VLINE = '#8c3a2e', NODE = '#e3e8ff', LOBE = '#7a5ea8', TWASH = '#dde3ff', SWELL = '#e39b8b', NUC = '#f1ede2';
+const TISSUE = '#f8ecdf', SKIN = '#d9b38c', VESSEL = '#f1cdc6', VLINE = '#8c3a2e', NODE = '#eef0e6', LOBE = '#7a5ea8', TWASH = '#dcecec', SWELL = '#e39b8b', NUC = '#f1ede2';
 const fade = a => `opacity="${f(clamp(a, 0, 1))}"`;
 const show = (a, body) => (a <= 0.02 ? '' : `<g ${fade(a)}>${body}</g>`);
 const tri = (x, y, s, col = C.ink, extra = '') => `<path ${extra} d="M${f(x)} ${f(y - s)} L${f(x + s)} ${f(y + s * 0.8)} L${f(x - s)} ${f(y + s * 0.8)} Z" fill="${col}"/>`;
@@ -39,14 +39,14 @@ function dendritic(x, y, s = 1, extra = '') {
   for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = (k % 2 ? 14 : 34) * s; pts.push(`${f(x + r * Math.cos(a))} ${f(y + r * Math.sin(a))}`); }
   return `<g ${extra}><path d="M${pts.join(' L')} Z" fill="#fff" stroke="${C.ink}" stroke-width="2" stroke-linejoin="round"/>${circle(x, y, 7 * s, C.muted)}</g>`;
 }
-// A T cell (filled blue, white letter), a B cell (white, blue rim) or a memory cell (black).
+// A T cell (filled teal, white letter), a B cell (white, teal rim) or a memory cell (black).
 function cell(x, y, r, kind = 'T', extra = '') {
-  const fill = kind === 'B' ? '#fff' : kind === 'M' ? C.ink : C.blue, stroke = kind === 'B' ? C.blue : fill;
+  const fill = kind === 'B' ? '#fff' : kind === 'M' ? C.ink : C.teal, stroke = kind === 'B' ? C.teal : fill;
   const letter = kind === 'K' ? 'T' : kind;
-  const cls = kind === 'B' ? 'xs b blue on-white' : 'xs b in-cell';
+  const cls = kind === 'B' ? 'xs b teal on-white' : 'xs b in-cell';
   return `<g ${extra}>${circle(x, y, r, fill, stroke, 2.4)}${r >= 12 ? text(x, y + 6, letter, cls) : ''}</g>`;
 }
-const antibody = (x, y, s = 1, col = C.blue, rot = 0, extra = '') => `<path ${extra} transform="rotate(${f(rot)} ${f(x)} ${f(y)})" d="M${f(x)} ${f(y + 9 * s)} L${f(x)} ${f(y)} L${f(x - 7 * s)} ${f(y - 8 * s)} M${f(x)} ${f(y)} L${f(x + 7 * s)} ${f(y - 8 * s)}" fill="none" stroke="${col}" stroke-width="${f(2.8 * s)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const antibody = (x, y, s = 1, col = C.teal, rot = 0, extra = '') => `<path ${extra} transform="rotate(${f(rot)} ${f(x)} ${f(y)})" d="M${f(x)} ${f(y + 9 * s)} L${f(x)} ${f(y)} L${f(x - 7 * s)} ${f(y - 8 * s)} M${f(x)} ${f(y)} L${f(x + 7 * s)} ${f(y - 8 * s)}" fill="none" stroke="${col}" stroke-width="${f(2.8 * s)}" stroke-linecap="round" stroke-linejoin="round"/>`;
 const signal = (x, y, s = 6, extra = '') => `<path ${extra} d="M${f(x)} ${f(y - s)} L${f(x + s)} ${f(y)} L${f(x)} ${f(y + s)} L${f(x - s)} ${f(y)} Z" fill="${C.purple}"/>`;
 const ghostSignal = (x, y, s = 6) => `<path d="M${f(x)} ${f(y - s)} L${f(x + s)} ${f(y)} L${f(x)} ${f(y + s)} L${f(x - s)} ${f(y)} Z" fill="none" stroke="${C.ghost}" stroke-width="1.4" stroke-dasharray="2 2"/>`;
 const hexagon = (x, y, r, extra = '') => { const p = []; for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; p.push(`${f(x + r * Math.cos(a))} ${f(y + r * Math.sin(a))}`); } return `<path ${extra} d="M${p.join(' L')} Z" fill="${C.red}" stroke="#fff" stroke-width="1.5"/>`; };
@@ -175,8 +175,8 @@ function antiTnfPic(t) {
 function tagPic(t) {
   let s = rect(16, 20, 230, 300, TISSUE);
   // The lymph vessel, from the tissue to the node.
-  s += path('M150 230 C210 236 250 250 316 214', '#c9d3f6', 16) + path('M150 230 C210 236 250 250 316 214', NODE, 10);
-  s += part('node', `<ellipse cx="384" cy="190" rx="78" ry="112" fill="${NODE}" stroke="${C.blue}" stroke-width="2.5"/>`);
+  s += path('M150 230 C210 236 250 250 316 214', '#c9dff2', 16) + path('M150 230 C210 236 250 250 316 214', NODE, 10);
+  s += part('node', `<ellipse cx="384" cy="190" rx="78" ry="112" fill="${NODE}" stroke="${C.ink}" stroke-width="2.5"/>`);
   for (const [x, y] of [[372, 130], [404, 150], [366, 176], [410, 196]]) s += cell(x, y, 13, 'T');
   for (const [x, y] of [[376, 238], [412, 252], [372, 276]]) s += cell(x, y, 13, 'B');
   s += part('tag', germ(84, 96, 20) + germ(176, 70, 9) + germ(186, 150, 9));
@@ -188,7 +188,7 @@ function tagPic(t) {
   s += part('dendritic', dendritic(dx, dy, 1));
   if (shown > 0.02) s += part('tag', tri(dx + 34, dy - 2, 8, C.ink, fade(shown)));
   s += text(16, 40, 'a germ’s name tags', 'xs b', 'start') + text(16, 62, 'are its antigens', 'xs', 'start');
-  s += text(384, 60, 'lymph node', 'sm b blue') + text(384, 330, 'T and B cells wait here', 'xs blue');
+  s += text(384, 60, 'lymph node', 'sm b') + text(384, 330, 'T and B cells wait here', 'xs');
   s += show(1 - span(t, 0.4, 0.5), text(110, 296, 'dendritic cell', 'xs b'));
   s += show(span(t, 0.88, 1), text(232, 296, 'it carries a tag in', 'xs b', 'middle'));
   return s;
@@ -203,17 +203,17 @@ function switchScene(o) {
   s += part('dendritic', dendritic(84, 176, 1.5));
   s += part('tag', tri(140, 176, 10, C.ink));
   const x = lerp(330, TC[0], o.dock);
-  let tc = circle(x, TC[1], 64, TWASH, C.blue, 3);
-  tc += `<path d="M${f(x - 64)} ${f(TC[1] - 13)} L${f(x - 50)} ${f(TC[1])} L${f(x - 64)} ${f(TC[1] + 13)}" fill="${TWASH}" stroke="${C.blue}" stroke-width="3" stroke-linejoin="round"/>`;
+  let tc = circle(x, TC[1], 64, TWASH, C.teal, 3);
+  tc += `<path d="M${f(x - 64)} ${f(TC[1] - 13)} L${f(x - 50)} ${f(TC[1])} L${f(x - 64)} ${f(TC[1] + 13)}" fill="${TWASH}" stroke="${C.teal}" stroke-width="3" stroke-linejoin="round"/>`;
   s += part('tcell', tc);
-  // The switch: a pill whose knob slides across and turns blue when it is on.
+  // The switch: a pill whose knob slides across and turns teal when it is on.
   const knob = lerp(x - 14, x + 14, o.on);
-  s += part('switch', rect(x - 30, TC[1] - 32, 60, 28, '#fff', C.ink, 2, 'rx="14"') + circle(knob, TC[1] - 18, 10, o.on > 0.5 ? C.blue : C.muted));
+  s += part('switch', rect(x - 30, TC[1] - 32, 60, 28, '#fff', C.ink, 2, 'rx="14"') + circle(knob, TC[1] - 18, 10, o.on > 0.5 ? C.teal : C.muted));
   s += text(x, TC[1] + 18, 'calcineurin', 'xs b');
   // IL-2, the grow signal, streams out of the switched-on cell.
   if (o.signal > 0.02) {
     let d = '';
-    for (let k = 0; k < 6; k++) { const u = (o.flow + k / 6) % 1; d += circle(lerp(x + 46, 470, u), TC[1] + 30 + 18 * Math.sin(6.28 * u + k), 5, C.blue, '#fff', 1, fade(o.signal * Math.min(1, (1 - u) * 4))); }
+    for (let k = 0; k < 6; k++) { const u = (o.flow + k / 6) % 1; d += circle(lerp(x + 46, 470, u), TC[1] + 30 + 18 * Math.sin(6.28 * u + k), 5, C.teal, '#fff', 1, fade(o.signal * Math.min(1, (1 - u) * 4))); }
     s += part('il2', d);
   }
   if (o.drug > 0.02) s += part('drug', block(x, TC[1] - 18 - 50 * (1 - o.drug), 34, 18, fade(Math.min(1, o.drug * 2))));
@@ -227,9 +227,9 @@ function switchPic(t) {
   const dock = ease(span(t, 0.05, 0.3)), on = ease(span(t, 0.35, 0.48)), signal = span(t, 0.5, 0.65);
   let s = switchScene({ dock, on, flow: t * 3, signal });
   s += text(84, 248, 'dendritic cell', 'xs b') + text(84, 270, 'shows the tag', 'xs');
-  s += text(206, 270, 'helper T cell', 'xs b blue');
+  s += text(206, 270, 'helper T cell', 'xs b teal');
   s += show(span(t, 0.28, 0.38), text(84, 112, 'the tag fits', 'xs b'));
-  s += show(span(t, 0.6, 0.75), text(464, 112, 'IL-2: grow!', 'xs b blue', 'end'));
+  s += show(span(t, 0.6, 0.75), text(464, 112, 'IL-2: grow!', 'xs b teal', 'end'));
   return s;
 }
 function cniPic(t) {
@@ -237,7 +237,7 @@ function cniPic(t) {
   const copies = lerp(8, 1, ease(span(t, 0.5, 0.88)));
   let s = switchScene({ dock: 1, on: 1 - off, flow: t * 3, signal: fadeSig, copies, ghost: true, drug });
   s += text(84, 248, 'dendritic cell', 'xs b') + text(84, 270, 'shows the tag', 'xs');
-  s += text(206, 270, 'helper T cell', 'xs b blue');
+  s += text(206, 270, 'helper T cell', 'xs b teal');
   s += show(span(t, 0.22, 0.36), text(464, 60, 'calcineurin inhibitor', 'xs b red', 'end') + text(464, 82, 'blocks the switch', 'xs b red', 'end'));
   s += show(span(t, 0.5, 0.64), text(464, 112, 'less IL-2', 'xs b blue', 'end'));
   s += show(span(t, 0.82, 0.96), text(16, 364, '↓ fewer T cells multiply', 'xs b blue', 'start') + text(464, 364, 'B cells get less help', 'xs b blue', 'end'));
@@ -276,12 +276,12 @@ function bcellPic(t) {
   const bx = 120, by = 176;
   if (turn < 1) {
     let b = cell(bx, by, 34, 'B', fade(1 - turn));
-    for (const a of [-2.2, -1.2, 0.2, 1.1]) b += antibody(bx + 40 * Math.cos(a), by + 40 * Math.sin(a), 0.9, C.blue, a * 57.3 + 90, fade(1 - turn));
+    for (const a of [-2.2, -1.2, 0.2, 1.1]) b += antibody(bx + 40 * Math.cos(a), by + 40 * Math.sin(a), 0.9, C.teal, a * 57.3 + 90, fade(1 - turn));
     s += part('bcell', b);
   }
   if (turn > 0) {
-    let p = `<ellipse cx="${bx}" cy="${by}" rx="${f(34 + 14 * turn)}" ry="${f(34 + 4 * turn)}" fill="#fff" stroke="${C.blue}" stroke-width="3" ${fade(turn)}/>`;
-    for (let k = 0; k < 4; k++) p += `<path d="M${bx - 28} ${by - 16 + k * 10} q28 -6 56 0" fill="none" stroke="${C.blue}" stroke-width="1.8" ${fade(turn)}/>`;
+    let p = `<ellipse cx="${bx}" cy="${by}" rx="${f(34 + 14 * turn)}" ry="${f(34 + 4 * turn)}" fill="#fff" stroke="${C.teal}" stroke-width="3" ${fade(turn)}/>`;
+    for (let k = 0; k < 4; k++) p += `<path d="M${bx - 28} ${by - 16 + k * 10} q28 -6 56 0" fill="none" stroke="${C.teal}" stroke-width="1.8" ${fade(turn)}/>`;
     s += part('plasma', p);
   }
   // A germ's tag binds the receptor.
@@ -289,18 +289,18 @@ function bcellPic(t) {
   // A helper T cell arrives and gives help.
   const [hx, hy] = at([bx, 320], [bx + 2, by + 66], help);
   s += cell(hx, hy, 16, 'T');
-  if (help > 0.95 && turn < 0.9) for (const a of [-2.4, -1.6, -0.8]) s += line(hx + 22 * Math.cos(a), hy + 22 * Math.sin(a), hx + 32 * Math.cos(a), hy + 32 * Math.sin(a), C.blue, 2.4);
+  if (help > 0.95 && turn < 0.9) for (const a of [-2.4, -1.6, -0.8]) s += line(hx + 22 * Math.cos(a), hy + 22 * Math.sin(a), hx + 32 * Math.cos(a), hy + 32 * Math.sin(a), C.teal, 2.4);
   // Antibodies pour out.
   let ab = '';
   AB_AT.forEach(([x, y], i) => {
     const u = ease(clamp(pour * 2.2 - i * 0.07, 0, 1));
-    if (u > 0.02) { const [px, py] = at([bx + 48, by], [x, y], u); ab += antibody(px, py, 1.3, C.blue, (i * 53) % 360); }
+    if (u > 0.02) { const [px, py] = at([bx + 48, by], [x, y], u); ab += antibody(px, py, 1.3, C.teal, (i * 53) % 360); }
   });
   s += part('antibody', ab);
   s += show(1 - turn, text(120, 112, 'B cell', 'xs b'));
   s += show(turn, text(120, 112, 'plasma cell', 'xs b'));
-  s += show(span(t, 0.3, 0.42), text(150, 302, 'helper T cell gives help', 'xs b blue', 'start'));
-  s += show(span(t, 0.8, 0.95), text(464, 40, 'antibodies pour out', 'xs b blue', 'end'));
+  s += show(span(t, 0.3, 0.42), text(150, 302, 'helper T cell gives help', 'xs b teal', 'start'));
+  s += show(span(t, 0.8, 0.95), text(464, 40, 'antibodies pour out', 'xs b teal', 'end'));
   return s;
 }
 
@@ -314,7 +314,7 @@ function attackPic(t) {
   G0.forEach((p, i) => {
     const [x, y] = at(p, CL[i], clump), [x2, y2] = at([x, y], [x, y + 50], eat);
     left += germ(x2, y2, 9, false);
-    left += antibody(x2 + 12, y2 - 12, 1.1, C.blue, 40 + i * 90, fade(coat));
+    left += antibody(x2 + 12, y2 - 12, 1.1, C.teal, 40 + i * 90, fade(coat));
   });
   s += part('antibody', left);
   s += part('macrophage', macrophage(lerp(150, 118, eat), lerp(236, 214, eat), 1.6));
@@ -345,7 +345,7 @@ function curveD(series, k, upTo, x0 = GR.x0, x1 = GR.x1, t0 = 0, t1 = IM.DAYS) {
   }
   return pts.join(' ');
 }
-const COL = { G: C.amber, Se: C.purple, A: C.blue, T: C.ink, M: C.ink };
+const COL = { G: C.amber, Se: C.purple, A: C.teal, T: C.ink, M: C.ink };
 function axes() {
   return line(GR.x0, 40, GR.x0, GR.y0, C.ink, 2) + line(GR.x0, GR.y0, GR.x1 + 8, GR.y0, C.ink, 2)
     + text(16, 30, 'amount ↑', 'xs b', 'start') + text(GR.x1 + 8, GR.y0 + 58, 'time →', 'xs b', 'end');
@@ -356,14 +356,14 @@ function curvePic(t) {
   let s = axes();
   // Under the axis: the innate response in the first hours, the adaptive response over the days after.
   s += rect(GR.x0, GR.y0 + 8, xOfDay(5) - GR.x0, 22, '#f1dcc4') + rect(xOfDay(5), GR.y0 + 8, xOfDay(22) - xOfDay(5), 22, TWASH);
-  s += text(GR.x0 + 4, GR.y0 + 25, 'innate', 'xs b amber', 'start') + text(xOfDay(5) + 6, GR.y0 + 25, 'adaptive: takes days', 'xs b blue', 'start');
+  s += text(GR.x0 + 4, GR.y0 + 25, 'innate', 'xs b amber', 'start') + text(xOfDay(5) + 6, GR.y0 + 25, 'adaptive: takes days', 'xs b teal', 'start');
   s += part('germs', path(curveD(S, 'G', up), C.amber, 4));
   s += part('alarm', path(curveD(S, 'Se', up), C.purple, 3));
-  s += part('antibody', path(curveD(S, 'A', up), C.blue, 4));
+  s += part('antibody', path(curveD(S, 'A', up), C.teal, 4));
   const day = up * IM.DAYS;
   s += show(clamp((day - 4.5) / 2, 0, 1), text(xOfDay(4) - 8, gyOf('G', PEAK.G) - 10, 'germs', 'xs b amber', 'end'));
   s += show(clamp((day - 5.5) / 2, 0, 1), text(xOfDay(5.6) + 8, gyOf('Se', PEAK.Se) + 4, 'alarm', 'xs b purple', 'start'));
-  s += show(clamp((day - 12) / 2, 0, 1), text(xOfDay(11.5) + 12, gyOf('A', PEAK.A) - 10, 'antibodies', 'xs b blue', 'start'));
+  s += show(clamp((day - 12) / 2, 0, 1), text(xOfDay(11.5) + 12, gyOf('A', PEAK.A) - 10, 'antibodies', 'xs b teal', 'start'));
   return s;
 }
 const REPEAT = IM.run({ reinfect: true }).series;
@@ -377,7 +377,7 @@ function memoryPic(t) {
   for (const k of ['G', 'A']) {
     s += part(k === 'G' ? 'germs' : 'antibody', path(curveD(REPEAT, k, u1, ...L), COL[k], 4) + (u2 > 0 ? path(curveD(REPEAT, k, u2, ...R), COL[k], 4) : ''));
   }
-  s += rect(250, 40, 20, GR.y0 - 30, '#ecefe5') + line(250, GR.y0 - 6, 258, GR.y0 + 6, C.ink, 2) + line(262, GR.y0 - 6, 270, GR.y0 + 6, C.ink, 2);
+  s += rect(250, 40, 20, GR.y0 - 30, '#ffffff') + line(250, GR.y0 - 6, 258, GR.y0 + 6, C.ink, 2) + line(262, GR.y0 - 6, 270, GR.y0 + 6, C.ink, 2);
   s += text(154, GR.y0 + 30, 'first meeting', 'xs b') + text(364, GR.y0 + 30, 'same germ, years later', 'xs b');
   s += show(clamp(u1 * 3 - 1, 0, 1), text(76, 70, 'germs climb high', 'xs b amber', 'start'));
   s += show(clamp(u1 * 2 - 1.2, 0, 1), text(150, 228, 'memory cells stay', 'xs b', 'start'));
@@ -393,9 +393,9 @@ function vaccinePic(t) {
   s += `<g class="ghost" data-ghost="normal">${['G', 'A', 'M'].map(k => path(curveD(IM.BASE.series, k, 1), C.ghost, 2.5, 'stroke-dasharray="6 5"')).join('')}</g>`;
   s += part('memory', path(curveD(S, 'M', 1), C.ink, 3, 'stroke-dasharray="2 5"'));
   s += part('germs', path(curveD(S, 'G', 1), C.amber, 4));
-  s += part('antibody', path(curveD(S, 'A', 1), C.blue, 4));
+  s += part('antibody', path(curveD(S, 'A', 1), C.teal, 4));
   // The vaccine, given beforehand: harmless tags at the start of the timeline.
-  s += part('drug', show(span(t, 0.05, 0.2), [0, 1, 2].map(i => tri(GR.x0 + 14 + i * 16, 34, 7, C.red)).join('') + text(GR.x0 + 62, 40, 'vaccine beforehand: memory ready', 'xs b red', 'start')));
+  s += part('drug', show(span(t, 0.05, 0.2), [0, 1, 2].map(i => tri(124 + i * 16, 24, 7, C.red)).join('') + text(172, 30, 'vaccine beforehand: memory ready', 'xs b red', 'start')));
   s += show(span(t, 0.6, 0.78), text(464, 70, '↑ antibodies sooner, higher', 'xs b blue', 'end'));
   s += show(span(t, 0.7, 0.88), text(xOfDay(3) + 14, 262, '↓ germs climb less', 'xs b blue', 'start'));
   s += text(GR.x1, GR.y0 + 30, 'dashed: no vaccine', 'xs muted', 'end');
@@ -428,7 +428,7 @@ function wholePic(t) {
     if (icon === 'a') row += macrophage(ix - 2, y + 2, 0.9) + signal(ix + 24, y - 8, 6);
     if (icon === 'd') row += dendritic(ix, y, 0.62);
     if (icon === 's') row += cell(ix, y, 15, 'T');
-    if (icon === 'b') row += cell(ix - 6, y, 13, 'B') + antibody(ix + 20, y, 1, C.blue);
+    if (icon === 'b') row += cell(ix - 6, y, 13, 'B') + antibody(ix + 20, y, 1, C.teal);
     if (icon === 'm') row += cell(ix, y, 14, 'M');
     row += text(118, y + 6, stage, 'sm b', 'start');
     if (drug) row += part('drugpoint', text(118, y + 30, `← ${drug}`, 'xs b red', 'start'));
@@ -464,7 +464,7 @@ function gcPic(t) {
   s += `<g class="ghost" data-ghost="normal">${row.map(([x, y]) => ghostCell(x, y, 14)).join('')}</g>`;
   s += part('clone', row.slice(0, copies).map(([x, y]) => cell(x, y, 14, 'T')).join(''));
   s += text(464, 40, 'alarm signals made', 'xs b purple', 'end');
-  s += text(16, 312, 'T cells multiplying', 'xs b blue', 'start');
+  s += text(16, 312, 'T cells multiplying', 'xs b teal', 'start');
   s += show(span(t, 0.2, 0.34), text(16, 30, 'glucocorticoid', 'xs b red', 'start'));
   s += show(span(t, 0.42, 0.56), text(16, 384, 'it sits on the instructions', 'xs b red', 'start'));
   s += show(span(t, 0.7, 0.85), text(464, 196, '↓ many alarms at once', 'xs b blue', 'end'));
@@ -486,8 +486,8 @@ const describe = (v, ref) => compare(v, ref).map(([k, , w]) => `${k.toLowerCase(
 const CHANGES = { vaccine: { vaccine: true }, cni: { cni: true }, antitnf: { antitnf: true }, gc: { gc: true } };
 const ENDS = Object.fromEntries(Object.entries(CHANGES).map(([k, o]) => [k, IM.settle(o)]));
 const CHANGE_WHERE = {
-  vaccine: 'Red tags at the start of the timeline mark a vaccine given beforehand, so the dotted memory line starts high; when the germ arrives, the blue antibody curve rises sooner and higher and the amber germ curve climbs much less, against dashed normal curves.',
-  cni: 'A red calcineurin inhibitor block drops onto the T cell’s switch; the knob slides back to off, the blue IL-2 dots stop and the row of eight T cell copies shrinks to one among dashed outlines.',
+  vaccine: 'Red tags at the start of the timeline mark a vaccine given beforehand, so the dotted memory line starts high; when the germ arrives, the teal antibody curve rises sooner and higher and the amber germ curve climbs much less, against dashed normal curves.',
+  cni: 'A red calcineurin inhibitor block drops onto the T cell’s switch; the knob slides back to off, the teal IL-2 dots stop and the row of eight T cell copies shrinks to one among dashed outlines.',
   antitnf: 'Red Y-shaped anti-TNF antibodies and a cup-shaped decoy catch the purple alarm signals, most of which vanish leaving dashed outlines; the pink swelling fades, the gaps in the vessel wall close and fewer neutrophils squeeze out.',
   gc: 'A red glucocorticoid hexagon enters the immune cell and sits on the instructions in its nucleus; the purple alarm signals of several kinds drop from nine to three, and the row of T cell copies shrinks, against dashed outlines.'
 };
@@ -511,13 +511,13 @@ const scenes = {
   invader: moving('Skin with a cut in it, over the tissue and a blood vessel. Germs, drawn as small spiky amber balls with black name tags, fall onto the skin; most stay outside, but one slips through the cut and, inside, multiplies to two, four and eight.', invaderPic, 330, 5200),
   eat: moving('Inside the tissue, a large white macrophage that already lives there reaches out, swallows a germ and breaks it into pieces. Two neutrophils, round cells with purple lobes, squeeze out of the blood vessel below and swallow germs further away.', eatPic, 310, 5200),
   alarm: moving('A macrophage next to germs sends out purple diamond alarm signals that spread through the tissue. The tissue turns pink and swollen, the blood vessel below widens, gaps open in its wall and neutrophils squeeze out toward the germs: inflammation.', alarmPic, 356, 5200),
-  tag: moving('On the left, germs in the tissue wear black triangle name tags, their antigens. A star-shaped dendritic cell swallows a germ, holds a piece of its tag up on one arm and travels along a lymph vessel into a lymph node, a large blue bean where T cells and B cells wait.', tagPic, 344, 5600),
-  switch: moving('Inside the lymph node, a star-shaped dendritic cell holds up a black triangle tag. A helper T cell, a large blue circle with a matching notch, slides in and fits the tag; the switch inside it, calcineurin, flips on and blue dots, the IL-2 grow signal, stream out of the cell.', switchPic, 290, 5200),
+  tag: moving('On the left, germs in the tissue wear black triangle name tags, their antigens. A star-shaped dendritic cell swallows a germ, holds a piece of its tag up on one arm and travels along a lymph vessel into a lymph node, a large pale bean where T cells and B cells wait.', tagPic, 344, 5600),
+  switch: moving('Inside the lymph node, a star-shaped dendritic cell holds up a black triangle tag. A helper T cell, a large teal circle with a matching notch, slides in and fits the tag; the switch inside it, calcineurin, flips on and teal dots, the IL-2 grow signal, stream out of the cell.', switchPic, 290, 5200),
   clone: moving('One T cell at the top divides into two, then four, then eight, drawn as a family tree down the picture as days pass: a clone in which every copy fits the same tag.', clonePic, 330, 5200),
-  bcell: moving('A B cell, a white circle with a blue rim and Y-shaped receptors, grips a germ by its tag. A helper T cell comes up from below and gives help; the B cell becomes a larger plasma cell, and Y-shaped antibodies pour out of it across the picture.', bcellPic, 322, 5600),
-  attack: moving('Two halves. Left: blue Y-shaped antibodies stick to germs and pull them into a clump, which a macrophage swallows. Right: a killer T cell presses on a body cell full of virus, sends a kill signal and the cell breaks apart.', attackPic, 334, 5600),
-  curve: moving('A timeline that draws itself from left to right. The amber germ curve rises first and falls; the purple alarm curve rises with the germs and fades after them; the blue antibody curve starts late, climbs high after the germs peak and slowly drifts down. A band under the axis marks the innate response in the first hours and the adaptive response, which takes days.', curvePic, 360, 5600),
-  memory: moving('Two timelines side by side. At the first meeting the amber germ curve climbs high and the blue antibody curve rises late; a dotted line of memory cells rises and stays. When the same germ comes back years later, the antibodies rise sooner and higher and the germs climb much less.', memoryPic, 340, 6000),
+  bcell: moving('A B cell, a white circle with a teal rim and Y-shaped receptors, grips a germ by its tag. A helper T cell comes up from below and gives help; the B cell becomes a larger plasma cell, and Y-shaped antibodies pour out of it across the picture.', bcellPic, 322, 5600),
+  attack: moving('Two halves. Left: teal Y-shaped antibodies stick to germs and pull them into a clump, which a macrophage swallows. Right: a killer T cell presses on a body cell full of virus, sends a kill signal and the cell breaks apart.', attackPic, 334, 5600),
+  curve: moving('A timeline that draws itself from left to right. The amber germ curve rises first and falls; the purple alarm curve rises with the germs and fades after them; the teal antibody curve starts late, climbs high after the germs peak and slowly drifts down. A band under the axis marks the innate response in the first hours and the adaptive response, which takes days.', curvePic, 360, 5600),
+  memory: moving('Two timelines side by side. At the first meeting the amber germ curve climbs high and the teal antibody curve rises late; a dotted line of memory cells rises and stays. When the same germ comes back years later, the antibodies rise sooner and higher and the germs climb much less.', memoryPic, 362, 6000),
   whole: moving('The whole response as a ladder, built row by row: a germ gets in; eating cells and alarm signals such as TNF, in the first hours; a tag carried to a lymph node; the helper T cell’s calcineurin switch; T cells multiplying and B cells making antibodies, over days; and memory cells that stay for years. Red notes mark where drugs steer it: anti-TNF biologics and glucocorticoids at the alarm, calcineurin inhibitors at the switch, and vaccines, which make memory ahead of time.', wholePic, 404, 6000),
   vaccine: change('vaccine'),
   cni: change('cni'),
@@ -561,7 +561,7 @@ const infectionWords = v => v < 0.05 ? 'none' : v < 0.6 ? 'mild' : v <= 1.2 ? 'a
 
 const KIND_DRAW = {
   n: (x, y) => `<g data-cell-kind="neutrophil">${neutrophil(x, y, 14)}</g>`,
-  l: (x, y) => `<g data-cell-kind="lymphocyte">${circle(x, y, 12, '#fff', C.muted, 1.5)}${circle(x, y, 9, C.blue)}</g>`,
+  l: (x, y) => `<g data-cell-kind="lymphocyte">${circle(x, y, 12, '#fff', C.muted, 1.5)}${circle(x, y, 9, C.teal)}</g>`,
   m: (x, y) => `<g data-cell-kind="monocyte">${circle(x, y, 15, '#fff', C.muted, 1.5)}<path d="M${x - 7} ${y - 4} q7 12 14 0" fill="none" stroke="${C.ink}" stroke-width="5" stroke-linecap="round"/></g>`,
   e: (x, y) => `<g data-cell-kind="eosinophil">${circle(x, y, 13, '#fff', C.muted, 1.5)}${circle(x - 4, y, 4, C.amber)}${circle(x + 4, y, 4, C.amber)}${circle(x, y - 6, 2, C.red)}${circle(x, y + 6, 2, C.red)}</g>`
 };
@@ -660,9 +660,9 @@ function explorePicture(cur, series, ghostSeries, label) {
   s += text(16, 22, 'amount ↑', 'xs b', 'start') + text(E.x1 + 8, E.y0 + 24, 'time →', 'xs b', 'end');
   for (const k of ['G', 'A']) s += path(d(ghostSeries, k), C.ghost, 2.2, 'stroke-dasharray="6 5"');
   for (const k of ['Se', 'T', 'G', 'A']) s += path(d(series, k), COL[k], k === 'G' || k === 'A' ? 4 : 2.4);
-  s += text(68, 58, 'germs', 'xs b amber', 'start') + text(180, 58, 'antibodies', 'xs b blue', 'start') + text(300, 58, 'alarm', 'xs b purple', 'start') + text(376, 58, 'T cells', 'xs b', 'start');
+  s += text(68, 58, 'germs', 'xs b amber', 'start') + text(180, 58, 'antibodies', 'xs b teal', 'start') + text(300, 58, 'alarm', 'xs b purple', 'start') + text(376, 58, 'T cells', 'xs b', 'start');
   s += text(16, 254, 'how high each climbs (dashed: normal)', 'xs b muted', 'start');
-  const rows = [['germs', 'germs at worst', C.amber], ['alarm', 'alarm signals', C.purple], ['tcells', 'T cells', C.ink], ['antibodies', 'antibodies', C.blue], ['memory', 'memory cells', C.ink]];
+  const rows = [['germs', 'germs at worst', C.amber], ['alarm', 'alarm signals', C.purple], ['tcells', 'T cells', C.ink], ['antibodies', 'antibodies', C.teal], ['memory', 'memory cells', C.ink]];
   rows.forEach(([k, w, col], i) => {
     const y = 272 + i * 27;
     s += text(16, y + 13, w, 'xs', 'start');

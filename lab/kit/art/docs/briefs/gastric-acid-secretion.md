@@ -26,7 +26,7 @@ morphs, two meters) is sound and worth keeping; the drawing layer under it needs
    on-signal arrow; steps 13 to 16 the dashed ghost meter marks cut through the words "makes" and "acidity".
 6. **Ghost noise in 13 to 16.** Dashed outlines are drawn round every pump, the signal and the brake even when they have
    not changed, doubling every edge. Draw a ghost only where the changed state differs from normal (or draw it under, in
-   `#8a8f84`, offset so it peeks out only where the solid shape shrank).
+   `#8c887e`, offset so it peeks out only where the solid shape shrank).
 7. **No depth.** Flat fills, uniform 1.5 to 2 px strokes everywhere, no gradients, no highlight; nothing separates
    foreground (the parietal cell) from context (neighbours, tissue).
 

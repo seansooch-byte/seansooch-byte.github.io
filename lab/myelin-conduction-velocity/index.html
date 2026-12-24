@@ -10,10 +10,13 @@
 <meta property="og:description" content="Watch an impulse jump from node to node along a myelinated nerve fiber, then see it slow and finally stop when myelin is lost in the brain and spinal cord or in a peripheral nerve, one picture at a time.">
 <meta property="og:url" content="https://seansooch.dev/lab/myelin-conduction-velocity/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/art/molecules.js":"/lab/kit/art/molecules.js?v=ee157e85a5","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524","/lab/myelin-conduction-velocity/model.js":"/lab/myelin-conduction-velocity/model.js?v=aa71c0d5ef"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=dfde1c5b26">
+<script type="module" src="app.js?v=1c7106a1fe"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -32,7 +35,7 @@
 <main id="main" data-slug="myelin-conduction-velocity">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#cells-membranes-signals">Unit 9: Cells, membranes and signals</a> / Lesson 29</p>
-    <h1>Myelin and<br><span>conduction velocity.</span></h1>
+    <h1>Myelin and conduction velocity.</h1>
     <p class="lede">An impulse creeps along a bare nerve fiber but jumps from gap to gap along one wrapped in myelin. See why the wrapping makes it fast, then watch it slow and finally stop when myelin is lost in the brain and spinal cord, as in multiple sclerosis, or in a peripheral nerve, as in Guillain-Barre syndrome.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -51,49 +54,49 @@
       <p class="eyebrow">How an impulse travels</p>
       <h2 tabindex="-1">A nerve fiber carries impulses</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A <dfn data-part="neuron">neuron</dfn> is a nerve cell. From its cell body runs the <dfn data-part="axon">axon</dfn>, a long, thin cable, also called a nerve fiber. A message travels along it as an <dfn data-part="impulse">impulse</dfn>, the brief electrical spike called an action potential (<a href="/lab/nerve-action-potential-local-anesthetics/">Lesson 28</a>). This lesson asks how fast the impulse travels, and what slows or stops it.</p>
+      <p class="caption">A <dfn data-part="neuron" data-def="A nerve cell, which carries impulses along its axon.">neuron</dfn> is a nerve cell. From its cell body runs the <dfn data-part="axon" data-def="The long, thin cable that carries a nerve cell's impulse; also called a nerve fiber.">axon</dfn>, a long, thin cable, also called a nerve fiber. A message travels along it as an <dfn data-part="impulse" data-def="The brief electrical spike that travels along an axon.">impulse</dfn>, the brief electrical spike called an action potential (<a href="/lab/nerve-action-potential-local-anesthetics/">Lesson 28</a>). This lesson asks how fast the impulse travels, and what slows or stops it.</p>
     </article>
     <article data-step="2" data-step-title="Charge spreads ahead, and fades" data-kind="spread" hidden>
       <p class="eyebrow">How an impulse travels</p>
       <h2 tabindex="-1">Charge spreads ahead, and fades</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Where the impulse is, sodium rushes into the axon. Its positive charge spreads along the inside, ahead of the impulse: the <dfn data-part="spread">spreading charge</dfn>. The curve shows how far it lifts the membrane above its resting voltage. On the way, some charge seeps out through the membrane, a <dfn data-part="leak">leak</dfn>, so the farther it spreads, the weaker it gets.</p>
+      <p class="caption">Where the impulse is, sodium rushes into the axon. Its positive charge spreads along the inside, ahead of the impulse: the <dfn data-part="spread" data-def="The positive charge that runs along the inside of the axon ahead of the impulse.">spreading charge</dfn>. The curve shows how far it lifts the membrane above its resting voltage. On the way, some charge seeps out through the membrane, a <dfn data-part="leak">leak</dfn>, so the farther it spreads, the weaker it gets.</p>
     </article>
     <article data-step="3" data-step-title="The next patch fires only at threshold" data-kind="threshold" hidden>
       <p class="eyebrow">How an impulse travels</p>
       <h2 tabindex="-1">The next patch fires only at threshold</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A patch of membrane fires its own action potential only if the spreading charge lifts it to <dfn data-part="threshold">threshold</dfn>, the voltage at which its sodium channels open together (<a href="/lab/nerve-action-potential-local-anesthetics/">Lesson 28</a>). Close to the impulse the charge is strong enough. A little farther on it has faded below threshold, so the patches there cannot fire yet.</p>
+      <p class="caption">A patch of membrane fires its own action potential only if the spreading charge lifts it to <dfn data-part="threshold" data-def="The voltage at which a patch's sodium channels open together and it fires.">threshold</dfn>, the voltage at which its sodium channels open together (<a href="/lab/nerve-action-potential-local-anesthetics/">Lesson 28</a>). Close to the impulse the charge is strong enough. A little farther on it has faded below threshold, so the patches there cannot fire yet.</p>
     </article>
     <article data-step="4" data-step-title="A bare axon fires patch by patch" data-kind="bare" hidden>
       <p class="eyebrow">How an impulse travels</p>
       <h2 tabindex="-1">A bare axon fires patch by patch</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">On a bare axon, with no wrapping, the charge fades within a short distance, so it can only lift the patch right next to the one firing. That patch fires, lifts the next, and so on: <dfn data-part="wave">continuous conduction</dfn>. Every patch along the whole axon has to fire in turn, and each firing takes time, so the impulse creeps along slowly.</p>
+      <p class="caption">On a bare axon, with no wrapping, the charge fades within a short distance, so it can only lift the patch right next to the one firing. That patch fires, lifts the next, and so on: <dfn data-part="wave" data-def="The slow way an impulse travels a bare axon: each patch fires, then lifts the next.">continuous conduction</dfn>. Every patch along the whole axon has to fire in turn, and each firing takes time, so the impulse creeps along slowly.</p>
     </article>
     <article data-step="5" data-step-title="Speed: length over time" data-kind="velocity" hidden>
       <p class="eyebrow">How an impulse travels</p>
       <h2 tabindex="-1">Speed: length over time</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="clock">Conduction velocity</dfn> is how fast the impulse travels: the length of the fiber divided by the time the impulse takes to cover it. Here a timing bar grows from the moment the impulse starts until it reaches the <dfn data-part="end">far end</dfn>. For the same length, a longer bar means a slower velocity. Bars like this compare fibers from here on.</p>
+      <p class="caption"><dfn data-part="clock">Conduction velocity</dfn> is how fast the impulse travels: the length of the fiber divided by the time the impulse takes to cover it. Here a timing bar grows from the moment the impulse starts until it reaches the <dfn data-part="end" data-def="The end of the axon where the impulse arrives and the timing bar stops.">far end</dfn>. For the same length, a longer bar means a slower velocity. Bars like this compare fibers from here on.</p>
     </article>
     <article data-step="6" data-step-title="Myelin wraps the axon" data-kind="myelin" hidden>
       <p class="eyebrow">Myelin</p>
       <h2 tabindex="-1">Myelin wraps the axon</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Many axons are wrapped in <dfn data-part="myelin">myelin</dfn>: cell membrane, rich in fat, wound round the axon in many tight layers, like tape round a wire. The wrapping is the <dfn data-part="sheath">myelin sheath</dfn>; the lens shows its layers in a cut end. Fat carries charge poorly, so the sheath works as insulation, keeping charge in.</p>
+      <p class="caption">Many axons are wrapped in <dfn data-part="myelin">myelin</dfn>: cell membrane, rich in fat, wound round the axon in many tight layers, like tape round a wire. The wrapping is the <dfn data-part="sheath" data-def="The whole wrapping round an axon, made of many tight layers of myelin.">myelin sheath</dfn>; the lens shows its layers in a cut end. Fat carries charge poorly, so the sheath works as insulation, keeping charge in.</p>
     </article>
     <article data-step="7" data-step-title="Two kinds of cells make myelin" data-kind="makers" hidden>
       <p class="eyebrow">Myelin</p>
       <h2 tabindex="-1">Two kinds of cells make myelin</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">In the brain and spinal cord, the <dfn data-part="cns">central nervous system</dfn>, myelin comes from the <dfn data-part="oligo">oligodendrocyte</dfn>: one cell reaches out with several arms, each wrapping a stretch of an axon. In the nerves running out to the body, the <dfn data-part="pns">peripheral nervous system</dfn>, each myelin-making <dfn data-part="schwann">Schwann cell</dfn> wraps one stretch of one axon.</p>
+      <p class="caption">In the brain and spinal cord, the <dfn data-part="cns" data-def="The brain and the spinal cord.">central nervous system</dfn>, myelin comes from the <dfn data-part="oligo" data-def="The myelin-making cell of brain and spinal cord; its arms wrap stretches of several axons.">oligodendrocyte</dfn>: one cell reaches out with several arms, each wrapping a stretch of an axon. In the nerves running out to the body, the <dfn data-part="pns" data-def="The nerves that run from the brain and spinal cord out to the body.">peripheral nervous system</dfn>, each myelin-making <dfn data-part="schwann" data-def="The myelin-making cell of the body's nerves; each wraps one stretch of one axon.">Schwann cell</dfn> wraps one stretch of one axon.</p>
     </article>
     <article data-step="8" data-step-title="Gaps in the sheath: nodes of Ranvier" data-kind="nodes" hidden>
       <p class="eyebrow">Myelin</p>
       <h2 tabindex="-1">Gaps in the sheath: nodes of Ranvier</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The sheath comes in segments, with a short bare gap between them: a <dfn data-part="node">node of Ranvier</dfn>. The covered stretch between two nodes is an <dfn data-part="internode">internode</dfn>. The axon's voltage-gated <dfn data-part="channels">sodium channels</dfn> are packed into the nodes, so on a myelinated axon the nodes are the places an action potential can fire.</p>
+      <p class="caption">The sheath comes in segments, with a short bare gap between them: a <dfn data-part="node" data-def="The short bare gap between two segments of myelin, where the impulse is renewed.">node of Ranvier</dfn>. The covered stretch between two nodes is an <dfn data-part="internode" data-def="The covered stretch of axon between two nodes.">internode</dfn>. The axon's voltage-gated <dfn data-part="channels" data-def="The doors that carry the spike, packed into the nodes of a wrapped axon.">sodium channels</dfn> are packed into the nodes, so on a myelinated axon the nodes are the places an action potential can fire.</p>
     </article>
     <article data-step="9" data-step-title="Myelin keeps the charge in" data-kind="insulate" hidden>
       <p class="eyebrow">Myelin</p>
@@ -105,7 +108,7 @@
       <p class="eyebrow">Where myelin can fail</p>
       <h2 tabindex="-1">Central and peripheral nerves</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The brain and spinal cord form the central nervous system. Inside them, myelinated axons run packed together in the <dfn data-part="white">white matter</dfn>, pale because of myelin's fat. <dfn data-part="nerves">Peripheral nerves</dfn> leave the spinal cord and run to the muscles and skin of the body; Schwann cells myelinate some of their axons, while others stay bare. A disease can strike myelin in one system and spare the other.</p>
+      <p class="caption">The brain and spinal cord form the central nervous system. Inside them, myelinated axons run packed together in the <dfn data-part="white" data-def="The parts of brain and cord where wrapped axons run together, pale with myelin's fat.">white matter</dfn>, pale because of myelin's fat. <dfn data-part="nerves">Peripheral nerves</dfn> leave the spinal cord and run to the muscles and skin of the body; Schwann cells myelinate some of their axons, while others stay bare. A disease can strike myelin in one system and spare the other.</p>
     </article>
     <article data-step="11" data-step-title="Losing myelin" data-kind="demyelination" hidden>
       <p class="eyebrow">Where myelin can fail</p>
@@ -123,7 +126,7 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Multiple sclerosis (central myelin lost)</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">In <dfn>multiple sclerosis</dfn> (MS), the immune system destroys myelin in the brain and spinal cord, leaving scarred patches, <dfn data-part="plaque">plaques</dfn> (sclerosis means hardening). Here a plaque has stripped about half the myelin from three internodes. Charge leaks there, so each node in the plaque takes longer to reach threshold. The impulse still gets through as a full action potential, but later.</p>
+      <p class="caption">In <dfn data-def="A disease in which the immune system destroys myelin in the brain and spinal cord.">multiple sclerosis</dfn> (MS), the immune system destroys myelin in the brain and spinal cord, leaving scarred patches, <dfn data-part="plaque" data-def="The scarred patches left where myelin has been destroyed.">plaques</dfn> (sclerosis means hardening). Here a plaque has stripped about half the myelin from three internodes. Charge leaks there, so each node in the plaque takes longer to reach threshold. The impulse still gets through as a full action potential, but later.</p>
     </article>
     <article data-step="14" data-step-title="Guillain-Barre syndrome (peripheral myelin lost)" data-kind="gbs" hidden>
       <p class="eyebrow">What changes it</p>
@@ -139,9 +142,9 @@
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 15</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Lengths, times and the charge reaching each node are the teaching model's own, illustrative numbers, and the fiber is drawn far shorter than a real one.</p>
   </section>

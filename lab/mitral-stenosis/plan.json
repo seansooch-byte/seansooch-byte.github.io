@@ -1,189 +1,224 @@
 {
-  "minutes": 22,
+  "minutes": 25,
   "prerequisites": [
     "cardiac-cycle-wiggers",
     "heart-sounds-murmurs",
     "mitral-regurgitation"
   ],
   "objectives": [
-    "Trace blood through the mitral valve during filling.",
-    "Explain how obstruction raises pressure in the atrium and lungs.",
-    "Predict how faster rhythm and atrial fibrillation affect filling.",
-    "Describe right-heart strain and distinguish stenosis from regurgitation."
+    "Describe how blood normally fills the left ventricle, in two waves and with almost no push.",
+    "Explain how scarring narrows the mitral valve, and why a small further loss of area raises the gradient so much.",
+    "Link the opening snap, the diastolic rumble and its last swell to what the valve and atrium are doing.",
+    "Trace high atrial pressure backward to the lungs and the right heart, and explain why clots form.",
+    "Predict what a faster heart rate, or the loss of the atrial kick, does to someone with a narrow valve."
   ],
   "checks": {
     "obstruction": {
-      "prompt": "A fixed narrow opening resists flow during filling. What happens upstream?",
+      "prompt": "The mitral valve scars until its opening is a small slot, but the same amount of blood arrives from the lungs. What happens to pressure in the left atrium during diastole?",
       "choices": [
-        "Left atrial pressure rises",
-        "Left atrial pressure falls",
-        "The valve widens"
+        "It falls, because less blood gets through",
+        "It rises together with the ventricle's, so the two stay level",
+        "It rises well above the ventricle's and stays there while the valve is open",
+        "It does not change until the ventricle weakens"
       ],
-      "answer": 0,
-      "why": "Blood needs a larger pressure difference to cross the narrow opening."
+      "answer": 2,
+      "why": "Blood gathers behind the slot until the atrium's pressure is high enough to drive it through. The ventricle beyond the slot stays at low pressure, so a gap opens between the two lines and lasts for all of filling."
     },
     "pulmonary": {
-      "prompt": "Raised left atrial pressure reaches the lung veins. What happens there?",
+      "prompt": "Pressure in the left atrium is now high all through the beat. Which part of the body feels it next?",
       "choices": [
-        "Pressure rises",
-        "Pressure falls",
-        "Pressure stays isolated"
+        "The small vessels of the lungs, which drain into that atrium",
+        "The aorta and the arteries of the body",
+        "The left ventricle, which swells with blood",
+        "The leg veins, straight away"
       ],
       "answer": 0,
-      "why": "The lung veins drain into the left atrium, so pressure is transmitted backward."
+      "why": "The pulmonary veins open straight into the left atrium, so its pressure reaches back through them to the lung capillaries. The ventricle and aorta are on the far side of the narrowing."
     },
     "fast": {
-      "prompt": "The heart beats faster, shortening filling time through the narrowed valve. What happens to filling per beat?",
+      "prompt": "Someone with a narrow mitral valve runs for a bus and their heart rate goes from 72 to 116. What happens to the pressure in their left atrium?",
       "choices": [
-        "It falls",
-        "It rises",
-        "It stays fixed"
+        "It falls, because a faster heart empties the atrium more often",
+        "It rises, because there is less time for blood to cross the valve",
+        "It stays the same, because the valve has not changed",
+        "It falls, because the ventricle squeezes harder"
       ],
-      "answer": 0,
-      "why": "Less time is available for blood to cross the narrowed valve."
+      "answer": 1,
+      "why": "Speeding up takes time away from diastole most of all. The same blood has to cross the same slot in fewer seconds, so it must go faster, and faster flow needs a bigger push from behind."
     },
     "af": {
-      "prompt": "The atrium no longer contracts in a coordinated way. What happens to its final push?",
+      "prompt": "The atrium of someone with mitral stenosis starts to fibrillate: it quivers and no longer squeezes, and the beats come faster. What happens to the blood sent out each beat?",
       "choices": [
-        "It is lost",
-        "It grows",
-        "It closes the aortic valve"
+        "It rises, because the quivering atrium pushes all the time",
+        "It is unchanged, because the ventricle does the pumping",
+        "It rises, because each beat starts sooner",
+        "It falls, because the atrial kick is lost and filling time is shorter"
       ],
-      "answer": 0,
-      "why": "Atrial fibrillation removes the coordinated atrial contribution to filling."
+      "answer": 3,
+      "why": "The ventricle can only send out what it was given. It loses the last push of filling and some of the time the narrow valve needs, so it starts its squeeze less full. The blood it did not take stays behind and raises atrial pressure."
     },
     "right": {
-      "prompt": "Longstanding high lung artery pressure makes the right ventricle work harder. What happens to its workload?",
+      "prompt": "Pressure in the lungs has been high for years because of a narrow mitral valve. Which chamber has to work hardest against it?",
       "choices": [
-        "It rises",
-        "It falls",
-        "It vanishes"
+        "The right ventricle, which pumps blood into the lungs",
+        "The left ventricle, which pumps blood to the body",
+        "The right atrium, which fills the right ventricle",
+        "None, because the lungs absorb the pressure"
       ],
       "answer": 0,
-      "why": "The right ventricle must pump against a higher pressure."
+      "why": "The right ventricle must push blood into vessels that are already at high pressure. Its thin wall is suited to low pressure, so over time it widens and can fail. The left ventricle is beyond the narrowing and has less to do."
     }
   },
   "quiz": [
     {
-      "id": "route",
+      "id": "two-waves",
       "objective": 1,
-      "step": "route",
-      "stem": "Where does blood go after the left atrium?",
+      "step": "waves",
+      "stem": "In a healthy heart, when does most of the blood enter the left ventricle?",
       "choices": [
-        "Through the mitral valve into the left ventricle",
-        "Into the right atrium",
-        "Directly into the aorta",
-        "Into the lung artery"
+        "At the end of diastole, when the atrium squeezes",
+        "Early in diastole, soon after the mitral valve opens",
+        "During systole, while the aortic valve is open",
+        "Evenly through the whole beat"
       ],
-      "answer": 0,
-      "why": "The mitral valve is the inlet to the left ventricle."
+      "answer": 1,
+      "why": "As the ventricle relaxes its pressure drops below the atrium's and blood pours in: about 70 to 80 percent of filling. The atrial squeeze adds the last part. It is a real help, and with a narrow valve it matters more, but it is the smaller share."
     },
     {
-      "id": "opening",
+      "id": "level-lines",
       "objective": 1,
-      "step": "valve",
-      "stem": "When does the mitral valve normally open?",
+      "step": "level",
+      "stem": "On a pressure chart of a normal heart, the atrium's and ventricle's lines almost touch during diastole. Why?",
       "choices": [
-        "During ventricular filling",
-        "During ventricular ejection",
-        "Only when the atrium relaxes",
-        "Never"
+        "A wide-open valve lets blood through with only a tiny push",
+        "No blood is moving between them",
+        "The valve is shut, so they cannot affect each other",
+        "The ventricle is squeezing at the same pressure as the atrium"
       ],
       "answer": 0,
-      "why": "The valve opens when atrial pressure exceeds ventricular pressure during filling."
+      "why": "Flow needs a pressure difference, but through a large opening a few mmHg, for moments, is enough. Blood is certainly moving: this is when the ventricle fills. If the lines stand apart all through diastole, something is in the way."
     },
     {
-      "id": "gradient",
+      "id": "what-narrows",
       "objective": 2,
-      "step": "obstruction",
-      "stem": "A narrowed valve makes which pressure higher during filling?",
+      "step": "face",
+      "stem": "In rheumatic mitral stenosis, what makes the opening small?",
       "choices": [
-        "Left atrial pressure relative to left ventricular pressure",
-        "Left ventricular pressure relative to aortic pressure",
-        "Right atrial pressure relative to lung artery pressure",
-        "Aortic pressure relative to left ventricular pressure"
+        "The ventricle grows into the valve",
+        "The ring around the valve shrinks to half its size",
+        "The leaflets are torn and hang in the way",
+        "The leaflets thicken and stick together at their corners"
+      ],
+      "answer": 3,
+      "why": "Scarring fuses the commissures, the two corners where the leaflets meet, so they can part only in the middle. A torn leaflet does the opposite: it fails to close and leaks."
+    },
+    {
+      "id": "area",
+      "objective": 2,
+      "step": "area",
+      "stem": "A mitral valve narrows from 4 to 2 cm², and later from 2 to 1 cm². What happens to the gradient?",
+      "choices": [
+        "It rises by the same amount each time",
+        "It rises steeply at first, then levels off",
+        "It rises a little at first, then steeply",
+        "It does not change until the valve is shut"
+      ],
+      "answer": 2,
+      "why": "Resistance grows with the inverse square of the area, so each halving multiplies it about four times. The first halving starts from almost nothing, so it adds little; the second starts higher and adds much more. That is why trouble can seem to arrive late and then move fast."
+    },
+    {
+      "id": "rumble-time",
+      "objective": 3,
+      "step": "sound",
+      "stem": "Where in the beat does the murmur of mitral stenosis fall, and why?",
+      "choices": [
+        "In diastole, when blood is forced through the narrow opening",
+        "In systole, when blood leaks back through the valve",
+        "In systole, when blood leaves through the aorta",
+        "All through the beat, because the hole never closes"
       ],
       "answer": 0,
-      "why": "The upstream atrium must maintain a pressure difference to drive blood across the opening."
+      "why": "A murmur is heard while blood crosses the bad valve. Blood crosses a mitral valve forward in diastole, so stenosis rumbles then. A leaking mitral valve is the one that sounds in systole, and mixing the two up is the common mistake."
     },
     {
-      "id": "lungs",
-      "objective": 2,
+      "id": "snap-early",
+      "objective": 3,
+      "step": "sound",
+      "stem": "Over several years, the opening snap in someone with mitral stenosis comes closer and closer to the second heart sound. What does that suggest?",
+      "choices": [
+        "The valve is healing and opens more easily",
+        "The heart has slowed down",
+        "The aortic valve has started to leak",
+        "Atrial pressure is higher and the valve is tighter"
+      ],
+      "answer": 3,
+      "why": "The valve opens when falling ventricular pressure crosses atrial pressure. If the atrium's pressure is higher, that crossing comes sooner, so an early snap points to a tighter valve. A very stiff valve may stop snapping altogether."
+    },
+    {
+      "id": "stroke",
+      "objective": 4,
+      "step": "clot",
+      "stem": "Why can mitral stenosis lead to a stroke?",
+      "choices": [
+        "High pressure in the ventricle bursts an artery in the brain",
+        "Blood lingers in the stretched atrium, clots, and a piece travels to the brain",
+        "The jet tears pieces off the aorta",
+        "Fluid in the lungs passes into the brain"
+      ],
+      "answer": 1,
+      "why": "Slow, swirling blood in a large atrium can clot, and more so in atrial fibrillation. A loose piece goes through the ventricle and the aorta to wherever the blood carries it. Ventricular pressure is, if anything, on the low side here."
+    },
+    {
+      "id": "backward",
+      "objective": 4,
       "step": "pulmonary",
-      "stem": "Why can breathlessness develop?",
+      "stem": "Which order follows the pressure backward from a narrow mitral valve?",
       "choices": [
-        "Pressure backs into lung veins and promotes fluid accumulation",
-        "The mitral valve sends blood directly to the airways",
-        "The aortic valve narrows immediately",
-        "The lungs stop receiving blood"
+        "Left ventricle, aorta, body arteries, body veins, right atrium",
+        "Left atrium, left ventricle, aorta, lungs, right ventricle",
+        "Left atrium, pulmonary veins, lung capillaries, lung arteries, right ventricle",
+        "Right ventricle, lung arteries, left ventricle, aorta, body veins"
       ],
-      "answer": 0,
-      "why": "High pressure reaches lung vessels and can promote congestion."
+      "answer": 2,
+      "why": "Pressure builds behind the block, against the direction of flow: first the atrium, then the vessels that empty into it, then the chamber that fills them. The left ventricle and aorta are in front of the block, so their pressure is not raised."
     },
     {
       "id": "rate",
-      "objective": 3,
+      "objective": 5,
       "step": "fast",
-      "stem": "Why can a fast heart rate worsen filling?",
+      "stem": "A person with mitral stenosis is breathless when their heart rate is 120 and comfortable at 65. What is the best explanation?",
       "choices": [
-        "It shortens time for blood to cross the valve",
-        "It makes the fixed opening wider",
-        "It adds an atrial contraction",
-        "It lowers the resistance of the valve"
+        "A slower rate gives diastole more time, so the same blood crosses with a smaller push",
+        "A slower rate makes the ventricle squeeze harder",
+        "A slower rate opens the scarred valve wider",
+        "A slower rate makes the lungs hold less air"
       ],
       "answer": 0,
-      "why": "Diastole shortens, leaving less time for filling through the obstruction."
+      "why": "The hole is the same size at any rate. What changes is the time available: at 120 beats a minute diastole is short, so blood must cross faster, which takes more pressure in the atrium and lungs."
     },
     {
-      "id": "afib",
-      "objective": 3,
+      "id": "kick-lost",
+      "objective": 5,
       "step": "af",
-      "stem": "What contribution is lost in atrial fibrillation?",
+      "stem": "When atrial fibrillation begins in someone with mitral stenosis, which two changes both make filling worse?",
       "choices": [
-        "Coordinated atrial contraction",
-        "Ventricular relaxation",
-        "Pulmonary venous return",
-        "The aortic opening"
+        "The valve narrows further, and the ventricle stiffens",
+        "The atrial kick doubles, and the valve shuts early",
+        "The atrial kick is lost, and the fast rate shortens diastole",
+        "The aortic valve leaks, and the ventricle overfills"
       ],
-      "answer": 0,
-      "why": "The atrium no longer supplies a coordinated final push; passive filling still occurs."
-    },
-    {
-      "id": "right",
-      "objective": 4,
-      "step": "right",
-      "stem": "What can prolonged pulmonary hypertension eventually strain?",
-      "choices": [
-        "The right ventricle",
-        "The left atrium alone",
-        "The aortic valve alone",
-        "The lung veins alone"
-      ],
-      "answer": 0,
-      "why": "The right ventricle pumps into the pulmonary arteries and faces a greater load."
-    },
-    {
-      "id": "difference",
-      "objective": 4,
-      "step": "compare",
-      "stem": "Which statement distinguishes stenosis from regurgitation?",
-      "choices": [
-        "Stenosis obstructs forward filling; regurgitation leaks backward",
-        "Both describe the same leak",
-        "Stenosis is a leak during ejection",
-        "Regurgitation always narrows the opening"
-      ],
-      "answer": 0,
-      "why": "Stenosis restricts forward flow; regurgitation is backward leakage."
+      "answer": 2,
+      "why": "A quivering atrium cannot give its last push, and a faster, uneven rhythm leaves less time for blood to cross. The scar itself has not changed overnight; what has changed is how well the heart can cope with it."
     }
   ],
   "takeaways": [
-    "The mitral valve opens during filling, allowing blood to pass from the left atrium to the left ventricle.",
-    "Mitral stenosis is a fixed narrowing that resists forward filling.",
-    "The left atrium develops higher pressure to push blood through the narrow opening.",
-    "Pressure can travel backward into lung veins and promote lung congestion.",
-    "A faster rate shortens filling time, and atrial fibrillation removes the coordinated atrial push.",
-    "Longstanding pulmonary hypertension can strain the right ventricle.",
-    "Stenosis obstructs forward flow; regurgitation allows backward leakage."
+    "A healthy mitral valve lets the ventricle fill with a push of only a few mmHg: a big early wave, then a small atrial kick.",
+    "Rheumatic scarring joins the leaflets at their corners, so they dome and open to a slot.",
+    "A narrow valve needs a pressure gradient all through diastole, and halving the area gives about four times the resistance.",
+    "The signs are an opening snap, sooner in tighter valves, and a low diastolic rumble that swells with the atrial kick.",
+    "High atrial pressure backs up into the lungs, then the lung arteries, then the right heart.",
+    "A stretched, slow-emptying atrium can form clots that travel to the brain.",
+    "A faster heart leaves less time to fill, so pressure behind the valve climbs.",
+    "Atrial fibrillation takes away the kick and the time at once."
   ]
 }

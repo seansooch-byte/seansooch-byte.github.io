@@ -23,7 +23,7 @@ Audited 2026-11-12 from captures at t=0.35 and t=1 (`tools/lab-shoot.mjs`), plus
 - **Tissue:** muscle-fibre pink-tan `#e8c9b5` with striations in `#d3ab94`.
 - **Gradients:** radial for cells (dark rim, pale centre), linear top-to-bottom for organs (a lighter top edge). Use one light direction (top-left) everywhere.
 - **Strokes:** 2 for outlines, 1.2 for internal detail, 4.5 for the curve, 3.5 for change arrows (`arrowFixed`).
-- **Charts:** add a light shaded area under the curve (`#254dff` at 0.06 opacity). Add mmHg ticks at 0, 20, 40, 60, 80 and 100 (class `xs muted`, short 6-unit ticks, no gridlines) and % ticks at 50 and 100 on y when the y axis is saturation. Leader lines are 1.2 muted.
+- **Charts:** add a light shaded area under the curve (`#0a6ebd` at 0.06 opacity). Add mmHg ticks at 0, 20, 40, 60, 80 and 100 (class `xs muted`, short 6-unit ticks, no gridlines) and % ticks at 50 and 100 on y when the y axis is saturation. Leader lines are 1.2 muted.
 
 ---
 
@@ -165,7 +165,7 @@ Audited 2026-11-12 from captures at t=0.35 and t=1 (`tools/lab-shoot.mjs`), plus
 
 **Redraw**
 - Put "P50" (`xs b`) on the x axis as a tick at P50, labelled "≈ 27 mmHg" when data is loaded. The model's fitted P50 is about 26 to 27, not the textbook 25. The baseline note already explains this, so show the model value. Put "half-saturation pressure" on a leader from the half dot, placed to the upper right.
-- Draw two faint ghost curves (dashed, `#8a8f84`) shifted to `P50 × 0.7` and `P50 × 1.4`, the same factors as `CHANGES`, with small horizontal arrows at the 50% line from the normal half dot to each ghost's half point. Label them "left shift: holds tighter" and "right shift: lets go easily". Use **the same ink or blue for both**, distinguishing them by position only.
+- Draw two faint ghost curves (dashed, `#8c887e`) shifted to `P50 × 0.7` and `P50 × 1.4`, the same factors as `CHANGES`, with small horizontal arrows at the 50% line from the normal half dot to each ghost's half point. Label them "left shift: holds tighter" and "right shift: lets go easily". Use **the same ink or blue for both**, distinguishing them by position only.
 - Keep `data-part="half"` on the dot and the drop lines.
 
 ## Step 11: content (still, 330 tall), grade 5

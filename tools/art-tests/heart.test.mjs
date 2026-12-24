@@ -223,7 +223,7 @@ test('conduction: idle in conduction yellow, active in kit blue, staged by each 
   ok(idle.includes(P.conduction.base) && !idle.includes(P.ui.blue), 'idle: conduction tissue, no blue');
   ok(all.includes(P.ui.blue), 'active: blue');
   const his = hc({ stage: { ...STAGE_NONE, his: 1 }, key: 'h' }).svg;
-  ok(/data-part="conduction his"[^>]*>(?:(?!<\/g>).)*#254dff/s.test(his) || his.split('data-part="conduction his"')[1].split('</g>')[0].includes(P.ui.blue), 'the His bundle lights on its own value');
+  ok(/data-part="conduction his"[^>]*>(?:(?!<\/g>).)*#0a6ebd/s.test(his) || his.split('data-part="conduction his"')[1].split('</g>')[0].includes(P.ui.blue), 'the His bundle lights on its own value');
   ok(!his.split('data-part="conduction bundle-branches lbb"')[1].split('</g>')[0].includes(P.ui.blue), 'the bundle branches stay idle until theirs');
 });
 test('conduction: SA, AV, His, bundle branches and Purkinje sit where the anatomy puts them', () => {
@@ -355,6 +355,59 @@ test('icon: apex down and to the right, vessels on top', () => {
   const sil = ptsOf(g.silhouette), apex = sil.reduce((m, p) => p[1] > m[1] ? p : m), xs = sil.map(p => p[0]);
   ok(apex[0] > (Math.min(...xs) + Math.max(...xs)) / 2 + 4, 'apex right of centre');
   ok(Math.min(...ptsOf(g.aorta).map(p => p[1])) < Math.min(...sil.map(p => p[1])), 'the aorta rises above the body');
+});
+
+/* ---------- the left heart with a diseased valve (Lessons 43 to 45) ---------- */
+const f1 = p => p.map(v => v.toFixed(1)).join(' ');
+const LEFT_STATES = {
+  leakM: { volume: 90, mitral: 0, aortic: 1, squeeze: 1, mitralGap: 0.6, mitralBack: 1, phase: 0.3 }, flail: { volume: 90, mitral: 0, aortic: 1, squeeze: 1, mitralGap: 0.8, mitralHow: 'flail', mitralBack: 1, phase: 0.3 },
+  tethered: { volume: 120, mitral: 0, aortic: 1, squeeze: 1, mitralGap: 0.8, mitralHow: 'tethered', mitralBack: 1, phase: 0.3 }, stiff: { volume: 90, mitral: 1, aortic: 0, inflow: 1, mitralStiff: 1, phase: 0.3 }, leakA: { volume: 100, mitral: 1, aortic: 0, inflow: 1, aorticGap: 0.8, aorticBack: 1, phase: 0.3 },
+};
+test('left heart: a healthy valve draws the same whether or not a lesson says so', () => {
+  const lh = need(heart, 'leftHeart'), st = { volume: 100, mitral: 0, aortic: 1, squeeze: 0.8, outflow: 1, phase: 0.4 };
+  const a = lh({ key: 'same' }).still(st).svg, b = lh({ key: 'same', jets: true, atrium: 0, muscle: 1 }).still({ ...st, mitralGap: 0, mitralStiff: 0, aorticGap: 0, mitralBack: 0, aorticBack: 0 }).svg;
+  const strip = s => s.replace(/<[^>]*data-ax="(?:back|jet)[^>]*>(?:<\/\w+>)?/g, '');
+  ok(strip(a).match(/data-part="mitral"[\s\S]*?<\/g>/)[0] === strip(b).match(/data-part="mitral"[\s\S]*?<\/g>/)[0], 'the shut mitral valve is unchanged');
+});
+test('left heart: every diseased state is sound markup and differs from the healthy one', () => {
+  const lh = need(heart, 'leftHeart');
+  for (const [n, st] of Object.entries(LEFT_STATES)) {
+    const a = lh({ key: n, jets: true }).still(st), h = lh({ key: n, jets: true }).still({ ...st, mitralGap: 0, mitralStiff: 0, aorticGap: 0, mitralBack: 0, aorticBack: 0 }), s = scan(a.svg);
+    ok(!/NaN|undefined|Infinity/.test(a.svg), `${n}: a number is missing`);
+    ok(a.svg !== h.svg, `${n}: looks healthy`);
+    ok(!s.nested.length && new Set(s.ids).size === s.ids.length, `${n}: nested parts or repeated ids`);
+  }
+});
+test('left heart: a flail leaflet lies in the atrium, a stiff valve domes into the ventricle', () => {
+  const lh = need(heart, 'leftHeart'), at = (st, k) => lh({ key: 'dir', jets: true }).still(st).at[k];
+  const shut = at({ volume: 90, mitral: 0, squeeze: 1 }, 'mitral-posterior'), flail = at(LEFT_STATES.flail, 'mitral-posterior');
+  ok(flail[1] < shut[1], `flail leaflet above the shut one (${f1(flail)} against ${f1(shut)})`);
+  const closed = at({ volume: 90, mitral: 0 }, 'mitral-gap'), dome = at(LEFT_STATES.stiff, 'mitral-gap');
+  ok(dome[1] > closed[1], 'the hole of a stiff valve hangs below the shut seam');
+});
+test('left heart: a stretched atrium is larger, on the side away from the aorta', () => {
+  const lh = need(heart, 'leftHeart'), h = lh({ key: 'big' }), xs = big => ptsOf(h.atriumOutline({ volume: 100 }, big)), w = p => Math.max(...p.map(q => q[0])) - Math.min(...p.map(q => q[0]));
+  ok(w(xs(1)) > w(xs(0)) + 6, `wider (${w(xs(0)).toFixed(0)} to ${w(xs(1)).toFixed(0)})`);
+});
+
+test('left heart: the point a "left ventricle" label uses is open blood in every state, clear of both muscles', () => {
+  const lh = need(heart, 'leftHeart'), { pointInPolygon, distToPolygon } = loaded(core), h = lh({ edv: 150, key: 'blood', jets: true });
+  const states = [...Object.values(LEFT_STATES), ...[45, 60, 85, 120, 150, 190].flatMap(volume => [{ volume, mitral: 0, aortic: 1, squeeze: 1 }, { volume, mitral: 1, inflow: 1 }])];
+  for (const st of states) {
+    const p = h.bloodAt(st), svg = h.still(st).svg, at = n => ptsOf(svg.match(new RegExp(`data-ax="${n}"[^>]* d="([^"]+)"`))[1]).map(([x, y]) => [x - 58, y - 17]);
+    ok(pointInPolygon(p, at('cavity')), `${JSON.stringify(st)}: ${f1(p)} is outside the cavity`);
+    for (const n of ['papL', 'papS']) { const m = at(n); ok(!pointInPolygon(p, m) && distToPolygon(p, m) > 3, `${JSON.stringify(st)}: ${f1(p)} touches ${n}`); }
+  }
+});
+test('left heart: a narrowed aortic valve opens to the square root of its area, thick and calcified, with a jet', () => {
+  const lh = need(heart, 'leftHeart'), h = lh({ key: 'as', jets: true }), st = area => ({ volume: 90, aortic: 1, squeeze: 0.8, outflow: 1, phase: 0.3, aorticArea: area, aorticStiff: 1 - area });
+  const gap = area => { const a = h.atFor(st(area)); return Math.hypot(a['cusp-left'][0] - a['cusp-right'][0], a['cusp-left'][1] - a['cusp-right'][1]); }, full = gap(1);
+  for (const area of [0.75, 0.5, 0.25, 0.18]) near(gap(area) / full, Math.sqrt(area), 0.04, `opening at ${area} of its area`);
+  const a = h.still(st(0.25)), healthy = h.still(st(1)), op = (svg, n) => +svg.match(new RegExp(`data-ax="${n}"[^>]*? opacity="([\\d.]+)"`))[1];
+  ok(!/NaN|undefined|Infinity/.test(a.svg), 'a number is missing');
+  ok(op(a.svg, 'jetOut') > 0.9 && op(healthy.svg, 'jetOut') === 0, 'the jet belongs to the narrowed valve');
+  ok(op(a.svg, 'calcium') > 0.9 && op(healthy.svg, 'calcium') === 0, 'the calcium belongs to the narrowed valve');
+  ok(typeof h.epicardium(st(1)) === 'string' && h.epicardium(st(1)).startsWith('M'), 'the outer surface can be drawn on');
 });
 
 /* ---------- lints ---------- */

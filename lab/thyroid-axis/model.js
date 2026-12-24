@@ -1,5 +1,5 @@
 'use strict';
-/* An illustrative steady-state model of the brain–pituitary–thyroid loop.
+/* An illustrative steady-state model of the brain, pituitary and thyroid loop.
    Every level is relative to the normal body (1 = normal); the app turns them into lab units only by
    anchoring 1 to the middle of the quoted reference ranges in clinical-values.json.
 

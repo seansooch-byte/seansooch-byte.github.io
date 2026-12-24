@@ -92,8 +92,8 @@ const mix = (a, b, t) => { const out = { ...a }; for (const k in b) if (typeof b
    Every picture is 480 wide and at most 420 tall, with the kit's type (20 / .sm 18 / .xs 17). The same air sac is
    drawn everywhere: its airway comes down from above, its capillary loops under it, blood enters purple on the
    outside and leaves coloured by how full of oxygen it is. */
-const INK = '#171916', BLUE = '#254dff', ART = '#b3261e', VEN = '#6b3fa0', RULE = '#babeb3', MUTED = '#53584d';
-const AIR = '#ffffff', RICHAIR = '#c3cfff', STALE = '#d6d2c3', FRESH = '#dfe6ff', RICH = '#aebcff', FLUID = '#e2cb86', MUSCLE = '#d9a194';
+const INK = '#111d29', BLUE = '#0a6ebd', ART = '#b3261e', VEN = '#6b3fa0', RULE = '#cfc6b8', MUTED = '#5b554c';
+const AIR = '#ffffff', RICHAIR = '#bcd9f0', STALE = '#d6d2c3', FRESH = '#deecf8', RICH = '#9fcaea', FLUID = '#e2cb86', MUSCLE = '#d9a194';
 let pictureId = 0;  // each picture gets its own ids: a gradient or marker referenced from a hidden step would not draw
 const svg = (label, body, h) => { const id = `p${++pictureId}-`; return `<svg viewBox="0 0 480 ${f(h)}" role="img" aria-label="${esc(label)}">${body.replace(/ah-/g, id + 'ah-')}</svg>`; };
 const text = (x, y, s, cls = '', anchor = 'middle', extra = '') => `<text x="${f(x)}" y="${f(y)}" text-anchor="${anchor}" class="${cls}" ${extra}>${s}</text>`;

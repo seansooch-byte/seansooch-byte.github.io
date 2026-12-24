@@ -10,10 +10,13 @@
 <meta property="og:description" content="Watch a hormone outside a cell switch on a G protein inside it, see Gs, Gi and Gq change cyclic AMP and calcium, then see cholera toxin lock Gs on and pertussis toxin lock Gi off, one picture at a time.">
 <meta property="og:url" content="https://seansooch.dev/lab/gpcrs-second-messengers/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/gpcrs-second-messengers/model.js":"/lab/gpcrs-second-messengers/model.js?v=ff784a22c5","/lab/kit/art/cell.js":"/lab/kit/art/cell.js?v=992c370ba9","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/art/molecules.js":"/lab/kit/art/molecules.js?v=ee157e85a5","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=b73b453e92">
+<script type="module" src="app.js?v=83c59e8708"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -32,7 +35,7 @@
 <main id="main" data-slug="gpcrs-second-messengers">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#cells-membranes-signals">Unit 9: Cells, membranes and signals</a> / Lesson 31</p>
-    <h1>GPCRs and<br><span>second messengers.</span></h1>
+    <h1>GPCRs and second messengers.</h1>
     <p class="lede">A hormone that never enters a cell can still change what happens inside it. Follow the message from a receptor in the membrane, through a G protein switch, to a crowd of messengers inside, then see cholera toxin jam the switch on and pertussis toxin jam it off.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -51,13 +54,13 @@
       <p class="eyebrow">A signal at the surface</p>
       <h2 tabindex="-1">A message that cannot get in</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Cells talk with chemical signals. A <dfn data-part="signal">hormone</dfn> is a signal carried in the blood, such as adrenaline. Many hormones cannot cross the <dfn data-part="membrane">cell membrane</dfn>, the thin, oily skin around every cell. They stay outside, so the hormone is called the <dfn data-part="signal">first messenger</dfn>: something else must carry its message inside.</p>
+      <p class="caption">Cells talk with chemical signals. A <dfn data-part="signal">hormone</dfn> is a signal carried in the blood, such as adrenaline. Many hormones cannot cross the <dfn data-part="membrane">cell membrane</dfn>, the thin, oily skin around every cell. They stay outside, so the hormone is called the <dfn data-part="signal" data-def="The hormone or other signal that stays outside the cell and docks on its receptor.">first messenger</dfn>: something else must carry its message inside.</p>
     </article>
     <article data-step="2" data-step-title="A receptor threads through the membrane" data-kind="receptor" hidden>
       <p class="eyebrow">A signal at the surface</p>
       <h2 tabindex="-1">A receptor threads through the membrane</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A <dfn data-part="receptor">receptor</dfn> is a protein that one signal fits, like a key in a lock. This kind crosses the membrane seven times, with a <dfn data-part="pocket">binding pocket</dfn> open to the outside and loops hanging inside the cell. It is called a G protein-coupled receptor, or GPCR, after the partner it works through, met two steps on.</p>
+      <p class="caption">A <dfn data-part="receptor">receptor</dfn> is a protein that one signal fits, like a key in a lock. This kind crosses the membrane seven times, with a <dfn data-part="pocket" data-def="The hollow in the receptor, open to the outside, where the first messenger fits.">binding pocket</dfn> open to the outside and loops hanging inside the cell. It is called a G protein-coupled receptor, or GPCR, after the partner it works through, met two steps on.</p>
     </article>
     <article data-step="3" data-step-title="The hormone fits, and the receptor changes shape" data-kind="binding" hidden>
       <p class="eyebrow">A signal at the surface</p>
@@ -69,37 +72,37 @@
       <p class="eyebrow">A signal at the surface</p>
       <h2 tabindex="-1">A G protein waits underneath</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Just under the receptor, tethered to the inside of the membrane, sits a <dfn data-part="gprotein">G protein</dfn>, built of three parts called alpha, beta and gamma. Alpha can hold a small molecule called <dfn data-part="gdp">GDP</dfn>, and a G protein whose alpha holds GDP is switched off. With no hormone bound, almost every G protein sits like this; only an occasional one switches on by chance.</p>
+      <p class="caption">Just under the receptor, tethered to the inside of the membrane, sits a <dfn data-part="gprotein" data-def="The three-part switch under the receptor that carries its signal on inside the cell.">G protein</dfn>, built of three parts called alpha, beta and gamma. Alpha can hold a small molecule called <dfn data-part="gdp">GDP</dfn>, and a G protein whose alpha holds GDP is switched off. With no hormone bound, almost every G protein sits like this; only an occasional one switches on by chance.</p>
     </article>
     <article data-step="5" data-step-title="Swapping GDP for GTP switches it on" data-kind="switch" hidden>
       <p class="eyebrow">A signal at the surface</p>
       <h2 tabindex="-1">Swapping GDP for GTP switches it on</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The reshaped receptor makes alpha let go of its GDP and pick up <dfn data-part="gtp">GTP</dfn>, a close cousin that carries one more phosphate group (a small cluster of phosphorus and oxygen atoms). Holding GTP, alpha is switched on: it leaves beta and gamma and slides along the inside of the membrane to its target. One bound receptor can switch on several G proteins in turn.</p>
+      <p class="caption">The reshaped receptor makes alpha let go of its GDP and pick up <dfn data-part="gtp" data-def="What the G protein's alpha part holds when it is switched on.">GTP</dfn>, a close cousin that carries one more phosphate group (a small cluster of phosphorus and oxygen atoms). Holding GTP, alpha is switched on: it leaves beta and gamma and slides along the inside of the membrane to its target. One bound receptor can switch on several G proteins in turn.</p>
     </article>
     <article data-step="6" data-step-title="The G protein switches itself off" data-kind="timer" hidden>
       <p class="eyebrow">A signal at the surface</p>
       <h2 tabindex="-1">The G protein switches itself off</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Alpha carries its own timer. It slowly splits its GTP back to GDP, cutting off the extra phosphate. Holding GDP again, it is switched off and rejoins <dfn data-part="gprotein">beta and gamma</dfn> under the receptor. So once the hormone has gone, the signal stops by itself, with nothing else needed.</p>
+      <p class="caption">Alpha carries its own timer. It slowly splits its GTP back to GDP, cutting off the extra phosphate. Holding GDP again, it is switched off and rejoins <dfn data-part="gprotein" data-def="The two parts of the G protein that alpha leaves when it switches on, and rejoins after.">beta and gamma</dfn> under the receptor. So once the hormone has gone, the signal stops by itself, with nothing else needed.</p>
     </article>
     <article data-step="7" data-step-title="Adenylyl cyclase makes cyclic AMP" data-kind="cyclase" hidden>
       <p class="eyebrow">Second messengers</p>
       <h2 tabindex="-1">Adenylyl cyclase makes cyclic AMP</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">An enzyme is a protein that speeds up one chemical reaction. Switched-on alpha of a stimulating G protein works an enzyme in the membrane, <dfn data-part="cyclase">adenylyl cyclase</dfn>. It turns ATP, the cell's energy molecule, into <dfn data-part="camp">cyclic AMP</dfn>. Made inside the cell, cyclic AMP carries the hormone's message on: it is a <dfn data-part="camp">second messenger</dfn>.</p>
+      <p class="caption">An enzyme is a protein that speeds up one chemical reaction. Switched-on alpha of a stimulating G protein works an enzyme in the membrane, <dfn data-part="cyclase">adenylyl cyclase</dfn>. It turns ATP, the cell's energy molecule, into <dfn data-part="camp" data-def="A small messenger made from ATP that carries the signal through the inside of the cell.">cyclic AMP</dfn>. Made inside the cell, cyclic AMP carries the hormone's message on: it is a <dfn data-part="camp" data-def="A small molecule made or released inside the cell that carries the hormone's message on.">second messenger</dfn>.</p>
     </article>
     <article data-step="8" data-step-title="One signal, many messengers" data-kind="amplify" hidden>
       <p class="eyebrow">Second messengers</p>
       <h2 tabindex="-1">One signal, many messengers</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Each step multiplies the one before. One bound receptor switches on several G proteins. Each switched-on alpha keeps its cyclase working, and each cyclase makes cyclic AMP over and over. So one hormone molecule outside becomes a <dfn data-part="many">crowd of messengers</dfn> inside. That is why a tiny amount of hormone in the blood is enough.</p>
+      <p class="caption">Each step multiplies the one before. One bound receptor switches on several G proteins. Each switched-on alpha keeps its cyclase working, and each cyclase makes cyclic AMP over and over. So one hormone molecule outside becomes a <dfn data-part="many" data-def="What one bound hormone molecule becomes inside the cell: the signal grows at each step.">crowd of messengers</dfn> inside. That is why a tiny amount of hormone in the blood is enough.</p>
     </article>
     <article data-step="9" data-step-title="Cyclic AMP switches on protein kinase A" data-kind="pka" hidden>
       <p class="eyebrow">Second messengers</p>
       <h2 tabindex="-1">Cyclic AMP switches on protein kinase A</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A kinase is an enzyme that sticks a phosphate group onto other proteins, which switches them on or off. Cyclic AMP's main target is <dfn data-part="pka">protein kinase A</dfn>, held idle by two braking parts. Cyclic AMP binds the brakes, the two working parts are freed, and they <dfn data-part="phospho">add phosphates</dfn> to the cell's own proteins: a channel, a pump, an enzyme.</p>
+      <p class="caption">A kinase is an enzyme that sticks a phosphate group onto other proteins, which switches them on or off. Cyclic AMP's main target is <dfn data-part="pka" data-def="The enzyme that cyclic AMP frees, which then switches other proteins on or off.">protein kinase A</dfn>, held idle by two braking parts. Cyclic AMP binds the brakes, the two working parts are freed, and they <dfn data-part="phospho" data-def="What a kinase does to other proteins, which changes how they work.">add phosphates</dfn> to the cell's own proteins: a channel, a pump, an enzyme.</p>
     </article>
     <article data-step="10" data-step-title="Phosphodiesterase clears cyclic AMP" data-kind="pde" hidden>
       <p class="eyebrow">Second messengers</p>
@@ -111,19 +114,19 @@
       <p class="eyebrow">Second messengers</p>
       <h2 tabindex="-1">Three kinds of G protein</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">G proteins come in families, named for what their alpha does. <dfn data-part="gs">Gs</dfn> (s for stimulating) switches adenylyl cyclase on, so cyclic AMP rises. <dfn data-part="gi">Gi</dfn> (i for inhibiting) brakes it, so cyclic AMP falls. <dfn data-part="gq">Gq</dfn> works phospholipase C, an enzyme that cuts a fat of the membrane, and ends in a rise of calcium. This lesson shows each receptor with its main family; some receptors can work with more than one.</p>
+      <p class="caption">G proteins come in families, named for what their alpha does. <dfn data-part="gs">Gs</dfn> (s for stimulating) switches adenylyl cyclase on, so cyclic AMP rises. <dfn data-part="gi">Gi</dfn> (i for inhibiting) brakes it, so cyclic AMP falls. <dfn data-part="gq" data-def="The kind of G protein that works phospholipase C and ends in a rise of calcium.">Gq</dfn> works phospholipase C, an enzyme that cuts a fat of the membrane, and ends in a rise of calcium. This lesson shows each receptor with its main family; some receptors can work with more than one.</p>
     </article>
     <article data-step="12" data-step-title="Phospholipase C splits a membrane lipid" data-kind="plc" hidden>
       <p class="eyebrow">Second messengers</p>
       <h2 tabindex="-1">Phospholipase C splits a membrane lipid</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Switched-on Gq alpha works <dfn data-part="plc">phospholipase C</dfn>, which cuts one particular fat of the membrane in two. One half, <dfn data-part="dag">DAG</dfn>, stays in the membrane. The other half, <dfn data-part="ip3">IP3</dfn>, is small, dissolves in the cell's fluid and drifts away: a second messenger of its own.</p>
+      <p class="caption">Switched-on Gq alpha works <dfn data-part="plc" data-def="The enzyme that cuts one fat of the membrane into IP3 and DAG.">phospholipase C</dfn>, which cuts one particular fat of the membrane in two. One half, <dfn data-part="dag" data-def="The half of the split membrane fat that stays behind in the membrane.">DAG</dfn>, stays in the membrane. The other half, <dfn data-part="ip3" data-def="The other half, which drifts to the cell's calcium store and opens it.">IP3</dfn>, is small, dissolves in the cell's fluid and drifts away: a second messenger of its own.</p>
     </article>
     <article data-step="13" data-step-title="IP3 opens the calcium store" data-kind="store" hidden>
       <p class="eyebrow">Second messengers</p>
       <h2 tabindex="-1">IP3 opens the calcium store</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A cell keeps calcium very low in its fluid and stores it in the <dfn data-part="er">endoplasmic reticulum</dfn>, a network of membrane sacs. IP3 binds channels in that membrane and opens them, so <dfn data-part="calcium">calcium</dfn> floods out into the cell's fluid. Calcium then does the work: it makes muscle cells contract and gland cells release what they hold.</p>
+      <p class="caption">A cell keeps calcium very low in its fluid and stores it in the <dfn data-part="er" data-def="A network of membrane sacs inside the cell that stores calcium.">endoplasmic reticulum</dfn>, a network of membrane sacs. IP3 binds channels in that membrane and opens them, so <dfn data-part="calcium" data-def="The ion a cell keeps very low in its fluid, so that a sudden rise acts as a signal.">calcium</dfn> floods out into the cell's fluid. Calcium then does the work: it makes muscle cells contract and gland cells release what they hold.</p>
     </article>
     <article data-step="14" data-step-title="Gs: more cyclic AMP" data-kind="gs" hidden>
       <p class="eyebrow">What changes it</p>
@@ -157,9 +160,9 @@
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 18</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Molecule counts and levels are illustrative, from the lesson's teaching model.</p>
   </section>

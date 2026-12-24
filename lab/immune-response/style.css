@@ -2,12 +2,3 @@
 /* The letter inside a T cell or memory cell: white, no halo. */
 .visual text.in-cell{fill:#fff;stroke:none}
 #clinical-visual text{stroke:#fbf1ef}
-/* The reference bars carry their edge numbers, so they keep their own height. */
-.gauge{height:auto}
-.gauge text{font-family:var(--text);font-size:14px;font-weight:600;fill:var(--ink)}
-.gauge text.end{font-weight:500;fill:var(--muted)}
-.gauge .cmp-marker{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 3}
-.value-row .compare{font-size:13px}
-.value-row .evidence{font-size:13px;background:#fff;border-left:3px solid var(--rule);padding:6px 10px}
-.value-row .evidence:empty{display:none}
-.count-notes{padding-left:20px;overflow-wrap:anywhere}

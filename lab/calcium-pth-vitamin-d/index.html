@@ -4,16 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calcium, PTH and Vitamin D · The Lab · Sean Sooch</title>
-<meta name="description" content="A guided visual lesson: follow parathyroid hormone from the parathyroid glands to bone and kidney, watch the kidney make calcitriol for the gut, and see calcium, PTH, calcitriol and phosphate shift in four parathyroid, vitamin D and kidney states. Every claim is quoted from its source.">
+<meta name="description" content="A guided visual lesson: follow parathyroid hormone from the parathyroid glands to bone and kidney, watch the kidney make calcitriol for the gut, and see calcium, PTH, calcitriol and phosphate shift in four parathyroid, vitamin D and kidney states.">
 <link rel="canonical" href="https://seansooch.dev/lab/calcium-pth-vitamin-d/">
 <meta property="og:title" content="Calcium, PTH and Vitamin D">
 <meta property="og:description" content="Follow PTH from the parathyroid to bone and kidney, then calcitriol to the gut, and see calcium shift in four parathyroid, vitamin D and kidney states.">
 <meta property="og:url" content="https://seansooch.dev/lab/calcium-pth-vitamin-d/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
-<script src="data.js" defer></script>
-<script type="module" src="app.js"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/calcium-pth-vitamin-d/map.js":"/lab/calcium-pth-vitamin-d/map.js?v=eb99be0660","/lab/calcium-pth-vitamin-d/model.js":"/lab/calcium-pth-vitamin-d/model.js?v=cf136987d2","/lab/calcium-pth-vitamin-d/pictures.js":"/lab/calcium-pth-vitamin-d/pictures.js?v=f3c6b716e0","/lab/calcium-pth-vitamin-d/records.js":"/lab/calcium-pth-vitamin-d/records.js?v=ce3d62b44d","/lab/calcium-pth-vitamin-d/scenes.js":"/lab/calcium-pth-vitamin-d/scenes.js?v=5edae5a832","/lab/kit/art/blood.js":"/lab/kit/art/blood.js?v=96d7a7720d","/lab/kit/art/body.js":"/lab/kit/art/body.js?v=b1c17c98a2","/lab/kit/art/cell.js":"/lab/kit/art/cell.js?v=992c370ba9","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/heart.js":"/lab/kit/art/heart.js?v=9e759d8f55","/lab/kit/art/kidney.js":"/lab/kit/art/kidney.js?v=b21d39d402","/lab/kit/art/lung.js":"/lab/kit/art/lung.js?v=8492c6a621","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/art/molecules.js":"/lab/kit/art/molecules.js?v=ee157e85a5","/lab/kit/clinical.js":"/lab/kit/clinical.js?v=2b681fcbee","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=f78f47dffa">
+<script type="module" src="app.js?v=04f87efc12"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -31,258 +34,160 @@
 </header>
 <main id="main" data-slug="calcium-pth-vitamin-d">
   <div class="intro">
-    <p class="eyebrow"><a href="/lab/">All lessons</a> / Hormones / Lesson 23</p>
-    <h1>Calcium, <span class="c-pth">PTH</span> and <span class="c-ctr">vitamin&nbsp;D</span></h1>
-    <p class="lede">Blood calcium is held inside a narrow band. Follow parathyroid hormone from four tiny glands to bone and kidney, watch PTH make the kidney produce calcitriol, the active form of vitamin D that acts on the gut, then see what shifts in four conditions.</p>
-    <p class="note banner"><strong>Educational, not for clinical use.</strong> Every claim here is quoted from a cached source; open any “Source” to read it.</p>
-    <details class="plan" id="plan">
-      <summary><span class="plan-facts"><b>20 min</b> · 12 steps · 10 questions</span> <span class="plan-more">Goals and what it builds on</span></summary>
-      <div class="plan-body">
-        <div>
-          <h2 class="kicker">You will be able to</h2>
-          <ol class="goals" id="goals"></ol>
-        </div>
-        <div>
-          <h2 class="kicker">Builds on</h2>
-          <ul class="builds">
-            <li><a href="/lab/thyroid-axis/">Lesson 14: The Thyroid Axis</a></li>
-            <li><a href="/lab/nephron-diuretics/">Lesson 2: The Nephron</a>, how the kidney tubule handles what is filtered</li>
-            <li>The idea of negative feedback: a result that switches off its own cause</li>
-          </ul>
-        </div>
-      </div>
-    </details>
+    <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#water-and-calcium">Unit 7: Water and calcium balance</a> / Lesson 23</p>
+    <h1>Calcium, PTH and vitamin&nbsp;D.</h1>
+    <p class="lede">Blood calcium is held inside a narrow band. Follow parathyroid hormone from four tiny glands to bone and kidney, watch the kidney turn vitamin D into calcitriol for the gut, then see what shifts when one part fails.</p>
+    <p class="note">Educational, not for clinical use</p>
+    <div class="lx-plan" data-lx-plan></div>
   </div>
 
   <div class="tabs" role="tablist" aria-label="Lesson views">
     <button type="button" role="tab" id="tab-lesson" aria-controls="lesson" aria-selected="true">Lesson</button>
-    <button type="button" role="tab" id="tab-clinical" aria-controls="clinical" aria-selected="false" tabindex="-1">Clinical values</button>
     <button type="button" role="tab" id="tab-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1">Quiz</button>
     <button type="button" role="tab" id="tab-summary" aria-controls="summary" aria-selected="false" tabindex="-1">Summary</button>
-    <button type="button" role="tab" id="tab-sources" aria-controls="sources" aria-selected="false" tabindex="-1">Sources</button>
+    <button type="button" role="tab" id="tab-clinical" aria-controls="clinical" aria-selected="false" tabindex="-1">Clinical values</button>
+    <button type="button" role="tab" id="tab-explore" aria-controls="explore" aria-selected="false" tabindex="-1">Explore freely</button>
   </div>
 
   <section id="lesson" role="tabpanel" aria-labelledby="tab-lesson">
-    <p class="hint">Each step asks for a prediction first; answer it (or skip) to play the picture. Move with Next and Back, or the ← → keys.</p>
-
-    <article data-step="1" data-step-title="Calcium in the blood" data-kind="blood">
-      <div class="step-left"><div class="fig-slot">
-        <figure class="stage" id="stage">
-          <svg id="pic" role="img" aria-labelledby="pic-title pic-desc" viewBox="0 0 780 690" xmlns="http://www.w3.org/2000/svg"><title id="pic-title">Calcium, PTH and vitamin D: the body map</title><desc id="pic-desc">The parathyroid glands on the back of the thyroid, the blood calcium pool, bone, kidney and small intestine.</desc></svg>
-          <figcaption class="legend" id="legend">
-            <span class="key"><i class="k-ca" aria-hidden="true"></i>Ca²⁺ calcium</span>
-            <span class="key"><i class="k-pth" aria-hidden="true"></i>PTH</span>
-            <span class="key"><i class="k-ctr" aria-hidden="true"></i>calcitriol</span>
-            <span class="key"><i class="k-ph" aria-hidden="true"></i>phosphate</span>
-            <span class="key"><i class="k-ct" aria-hidden="true"></i>calcitonin</span>
-            <span class="key-state" data-legend hidden></span>
-          </figcaption>
-        </figure>
-      </div></div>
-      <div class="step-right">
-        <p class="eyebrow">Build the picture</p>
-        <h2 tabindex="-1">Calcium in the blood</h2>
-        <div class="predict" data-predict></div>
-        <div class="reveal" data-reveal hidden>
-          <p class="caption">Blood carries calcium in three forms. A large part is bound to proteins, mainly one called <dfn>albumin</dfn>. Another large part is <dfn>ionized calcium</dfn>: free, electrically charged calcium (teal dots, Ca²⁺), the active form. A small share sits in complexes with small ions. <dfn>Total calcium</dfn> counts all three.</p>
-          <p class="aside">Because so much calcium rides on albumin, a total calcium result is read alongside albumin. The Clinical values tab quotes the exact correction and the reference ranges.</p>
-        </div>
-      </div>
+    <article data-step="1" data-step-title="Only free calcium is active" data-kind="blood">
+      <p class="eyebrow">Build the picture</p>
+      <h2 tabindex="-1">Only free calcium is active</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Blood carries calcium in three ways. A large share rides on proteins, mostly <dfn data-part="albumin bound-calcium" data-def="The blood protein most of the bound calcium rides on, where it does nothing.">albumin</dfn>, and does nothing while it is there. A little is <dfn data-part="complexed" data-def="Said of the small share of blood calcium that travels joined to ions such as phosphate.">paired with small ions</dfn>. The rest is <dfn data-part="ionized-calcium" data-def="Free, charged calcium, the active form that nerves, muscles and glands respond to.">ionized calcium</dfn>: free, charged and active, the form that nerves, muscles and glands respond to. A blood test for <dfn data-part="bound-calcium ionized-calcium complexed" data-def="The usual blood test, which counts free, protein-bound and paired calcium together.">total calcium</dfn> counts all three, so it is read beside the albumin.</p>
+    </article>
+    <article data-step="2" data-step-title="Four small glands watch calcium" data-kind="glands" hidden>
+      <p class="eyebrow">Build the picture</p>
+      <h2 tabindex="-1">Four small glands watch calcium</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">You are looking at the neck from behind. The <dfn data-part="thyroid" data-def="The gland either side of the windpipe; the parathyroid glands are set into its back.">thyroid</dfn> lies on either side of the windpipe, and set into the back of it are the <dfn data-part="parathyroid" data-def="Small glands, usually four, that watch blood calcium and release PTH.">parathyroid glands</dfn>, usually four, drawn here as golden ovals. The names are alike, but the work is separate. These four watch the calcium in the blood and answer it with a <dfn data-part="veins parathyroid" data-def="A chemical messenger carried in the blood.">hormone</dfn>, a chemical messenger carried in the blood.</p>
+    </article>
+    <article data-step="3" data-step-title="Falling calcium calls for PTH" data-kind="sense" hidden>
+      <p class="eyebrow">Build the picture</p>
+      <h2 tabindex="-1">Falling calcium calls for PTH</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">This is one cell from a parathyroid gland, with blood above it. <dfn data-part="calcium-sensor" data-def="Receptors in the skin of the parathyroid cell that hold PTH back while calcium fills them.">Calcium sensors</dfn> stand in its skin, and while calcium fills them the cell holds back. When calcium in the blood falls, the sensors empty, and the cell lets go of the hormone it has stored: <dfn data-part="pth">parathyroid hormone</dfn>, or PTH. Everything PTH does next has one aim, to bring calcium back up.</p>
+    </article>
+    <article data-step="4" data-step-title="PTH draws calcium out of bone" data-kind="bone" hidden>
+      <p class="eyebrow">Build the picture</p>
+      <h2 tabindex="-1">PTH draws calcium out of bone</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Bone is the body's store of calcium. PTH lands first on <dfn data-part="osteoblast" data-def="The cells that build bone; PTH reaches them first.">osteoblasts</dfn>, the cells that build bone, and they pass a <dfn data-part="message" data-def="What bone builders pass on when PTH reaches them, telling osteoclasts to get to work.">message</dfn> to <dfn data-part="osteoclast" data-def="Large cells that break bone down and free its calcium.">osteoclasts</dfn>, large cells that break it down. The osteoclast digs a pit, and the calcium set in the bone goes free and into the blood. Breaking bone down like this is called <dfn data-part="bone" data-def="The breaking down of bone, which frees its calcium.">resorption</dfn>.</p>
+    </article>
+    <article data-step="5" data-step-title="The kidney takes more calcium back" data-kind="kidney" hidden>
+      <p class="eyebrow">Build the picture</p>
+      <h2 tabindex="-1">The kidney takes more calcium back</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Fluid filtered from the blood runs along the kidney's <dfn data-part="tubule" data-def="The kidney's tiny tubes, where calcium is taken back and phosphate let go.">tubules</dfn> on its way to becoming urine, and calcium goes with it. PTH docks on the blood side of the tubule's cells. More calcium then crosses from the fluid back into the blood, which is called <dfn data-part="calcium">reabsorption</dfn>, and less is lost in the urine. <a href="/lab/nephron-diuretics/">Lesson 2</a> follows the whole tubule.</p>
+    </article>
+    <article data-step="6" data-step-title="The kidney switches vitamin D on" data-kind="activate" hidden>
+      <p class="eyebrow">Build the picture</p>
+      <h2 tabindex="-1">The kidney switches vitamin D on</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Vitamin D from skin and food does little until it has been changed twice. The liver makes the first change, giving <dfn data-part="stored-d" data-def="The form of vitamin D the liver makes, and the one a blood test measures.">25-hydroxyvitamin D</dfn>, the form a blood test measures. The kidney makes the second, and only this one is fully active: <dfn data-part="calcitriol">calcitriol</dfn>. PTH tells the kidney to make more of it. So the kidney answers PTH in two ways, by keeping calcium and by switching vitamin D on.</p>
+    </article>
+    <article data-step="7" data-step-title="Calcitriol lets the gut absorb calcium" data-kind="gut" hidden>
+      <p class="eyebrow">Build the picture</p>
+      <h2 tabindex="-1">Calcitriol lets the gut absorb calcium</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">These folds are <dfn data-part="villus" data-def="The folds that line the small intestine and take food in.">villi</dfn>, and they line the small intestine. Calcium from food drifts past them, and without help most of it goes by. <dfn data-part="calcitriol">Calcitriol</dfn> arrives in the blood and acts on the lining cells, and then much more calcium crosses into the blood. PTH never acts on the gut itself. Its message goes the long way round: PTH, kidney, calcitriol, gut.</p>
+    </article>
+    <article data-step="8" data-step-title="Enough calcium turns PTH down" data-kind="feedback" hidden>
+      <p class="eyebrow">Build the picture</p>
+      <h2 tabindex="-1">Enough calcium turns PTH down</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Now all of it at once. Calcium is low and PTH is high, so <dfn data-part="bone" data-def="The body's large store of calcium, which PTH can draw on.">bone</dfn>, <dfn data-part="kidney" data-def="Where PTH saves calcium, lets phosphate go and has vitamin D switched on.">kidney</dfn> and <dfn data-part="gut" data-def="Where active vitamin D brings more calcium in from food.">gut</dfn> each send calcium into the blood. As it climbs back into its healthy band the sensors fill again, and the glands hold PTH back: that is the <dfn data-part="brake" data-def="The sign in this picture for a signal being held back.">red bar</dfn>. A result that turns down its own cause is <dfn data-part="brake" data-def="A result that turns down its own cause.">negative feedback</dfn>. It keeps calcium steady between meals and through the night.</p>
+    </article>
+    <article data-step="9" data-step-title="The thyroid can bring calcium down" data-kind="calcitonin" hidden>
+      <p class="eyebrow">Build the picture</p>
+      <h2 tabindex="-1">The thyroid can bring calcium down</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The thyroid has a small say of its own. Between its round <dfn data-part="follicle" data-def="The round, hormone-filled balls of cells that make up most of the thyroid.">follicles</dfn> sit pale <dfn data-part="c-cell" data-def="Pale cells between the thyroid's follicles that release calcitonin.">C cells</dfn>, and when calcium runs high they release <dfn data-part="calcitonin" data-def="The hormone released when calcium runs high; it holds bone breakdown back.">calcitonin</dfn>. It quiets the osteoclasts, and the kidneys and the gut keep less calcium, so the level comes down. In people its part is small. PTH and calcitriol do most of the daily work.</p>
+    </article>
+    <article data-step="10" data-step-title="PTH keeps calcium and sheds phosphate" data-kind="phosphate" hidden>
+      <p class="eyebrow">Build the picture</p>
+      <h2 tabindex="-1">PTH keeps calcium and sheds phosphate</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn data-part="phosphate">Phosphate</dfn> is the mineral that sits beside calcium in bone, so when bone is broken down both come out. PTH sorts them at the kidney, where it sends them opposite ways. Calcium goes back to the blood by the <dfn data-part="vessels" data-def="The vein that carries blood, and the saved calcium, out of the kidney.">renal vein</dfn>. Phosphate leaves by the <dfn data-part="ureter" data-def="The tube that carries urine, and the phosphate in it, from kidney to bladder.">ureter</dfn>, out in the urine. High PTH therefore means low phosphate, as long as the kidneys work.</p>
+    </article>
+    <article data-step="11" data-step-title="One gland ignores calcium" data-kind="phpt" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">One gland ignores calcium</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">In <dfn data-part="parathyroid" data-def="Too much PTH because a parathyroid gland no longer listens to its calcium sensors.">primary hyperparathyroidism</dfn> one gland, most often because of a benign growth called an <dfn data-part="parathyroid" data-def="A benign growth; in a parathyroid gland it is the usual cause of too much PTH.">adenoma</dfn>, makes PTH whatever its sensors say. Bone, kidney and gut go on sending calcium until it is above its healthy band: <dfn data-part="reading-calcium">hypercalcemia</dfn>. High calcium should have switched PTH off, so finding both high together gives it away. Over the years it can thin the bones and form kidney stones.</p>
+    </article>
+    <article data-step="12" data-step-title="Lost glands leave no PTH" data-kind="hypopara" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Lost glands leave no PTH</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">In <dfn data-part="parathyroid" data-def="Too little PTH, most often after neck surgery.">hypoparathyroidism</dfn> there is too little PTH, most often because the glands were injured or removed in neck surgery. Bone and kidney stop defending calcium, less calcitriol is made, and calcium falls: <dfn data-part="reading-calcium">hypocalcemia</dfn>. Phosphate, which PTH would have shed, builds up. Low calcium makes nerves and muscles jumpy, so there is tingling, then cramps, and <dfn data-part="reading-calcium" data-def="Muscles locked in spasm because low calcium makes nerves jumpy.">tetany</dfn>, muscles locked in spasm, can follow.</p>
+    </article>
+    <article data-step="13" data-step-title="The body runs short of vitamin D" data-kind="vitd" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">The body runs short of vitamin D</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">In <dfn data-part="villus" data-def="Too little vitamin D to make calcitriol, so the gut lets most calcium pass by.">vitamin D deficiency</dfn> there is too little to make into calcitriol, so the gut lets most calcium pass by, and phosphate with it. Calcium slips down. The glands are healthy, so they answer, and PTH rises. High PTH that is answering low calcium is <dfn data-part="reading-pth" data-def="High PTH that is a proper answer to low calcium.">secondary hyperparathyroidism</dfn>. It draws on bone and sheds still more phosphate, and over the years bones soften or thin.</p>
+    </article>
+    <article data-step="14" data-step-title="Failing kidneys lose two jobs" data-kind="ckd" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Failing kidneys lose two jobs</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">In <dfn data-part="kidney" data-def="Kidneys that have lost working tissue and do not recover it.">chronic kidney disease</dfn> the kidneys lose working tissue, and two of their jobs here fail. They shed less phosphate, so it builds up in the blood: <dfn data-part="phosphate reading-phosphate" data-def="Too much phosphate in the blood, as when failing kidneys shed less of it.">hyperphosphatemia</dfn>. They also switch on less vitamin D, so the gut takes in less calcium, and calcium drifts down. The glands answer with more and more PTH, and calcium stays low all the same, because the fault is in the kidney.</p>
+    </article>
+    <article data-step="15" data-step-title="Three readings name the cause" data-kind="compare" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Three readings name the cause</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Four patients, three readings each. Read calcium first, then PTH, and ask whether the two make sense together. High calcium with high PTH means a gland is running on. Low calcium with low PTH means the glands are missing. Low calcium with high PTH means the glands are answering, and phosphate says to what: low for too little vitamin D, high for failing kidneys.</p>
     </article>
 
-    <article data-step="2" data-step-title="When calcium falls, the parathyroid glands answer" data-kind="sense" hidden>
-      <div class="step-left"><div class="fig-slot"></div></div>
-      <div class="step-right">
-        <p class="eyebrow">Build the picture</p>
-        <h2 tabindex="-1">When calcium falls, the parathyroid glands answer</h2>
-        <div class="predict" data-predict></div>
-        <div class="reveal" data-reveal hidden>
-          <p class="caption">Usually four tiny <dfn>parathyroid glands</dfn> sit on the back of the thyroid, and their cells carry calcium sensors. When blood calcium drops, they release more of a <dfn>hormone</dfn> (a chemical messenger carried in the blood) called <dfn>parathyroid hormone</dfn>, or PTH: the amber hexagons.</p>
-        </div>
-      </div>
-    </article>
+    <div class="step-nav">
+      <button type="button" data-step-back disabled>Back</button>
+      <span data-step-progress aria-live="polite">Step 1 of 15</span>
+      <button type="button" data-step-next>Next</button>
+    </div>
+    <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture.</p>
+  </section>
 
-    <article data-step="3" data-step-title="PTH at bone: calcium comes out of the store" data-kind="bone" hidden>
-      <div class="step-left"><div class="fig-slot"></div></div>
-      <div class="step-right">
-        <p class="eyebrow">Build the picture</p>
-        <h2 tabindex="-1">PTH at bone: calcium comes out of the store</h2>
-        <div class="predict" data-predict></div>
-        <div class="reveal" data-reveal hidden>
-          <p class="caption">Bone is the body’s calcium store. PTH stimulates <dfn>osteoclasts</dfn>, bone cells that break bone down and release its calcium into the blood. It also holds back <dfn>osteoblasts</dfn>, the bone-building cells, which spares blood calcium.</p>
-        </div>
-      </div>
-    </article>
+  <section id="quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></section>
 
-    <article data-step="4" data-step-title="PTH at the kidney: less calcium lost in urine" data-kind="kidney" hidden>
-      <div class="step-left"><div class="fig-slot"></div></div>
-      <div class="step-right">
-        <p class="eyebrow">Build the picture</p>
-        <h2 tabindex="-1">PTH at the kidney: less calcium lost in urine</h2>
-        <div class="predict" data-predict></div>
-        <div class="reveal" data-reveal hidden>
-          <p class="caption">In the kidney, fluid filtered out of the blood flows along tubules and becomes urine. PTH makes the tubules <dfn>reabsorb</dfn> more calcium, taking it back from that fluid into the blood, so less calcium is lost in urine.</p>
-        </div>
-      </div>
-    </article>
+  <section id="summary" role="tabpanel" aria-labelledby="tab-summary" hidden></section>
 
-    <article data-step="5" data-step-title="The kidney makes calcitriol for the gut" data-kind="activate" hidden>
-      <div class="step-left"><div class="fig-slot"></div></div>
-      <div class="step-right">
-        <p class="eyebrow">Build the picture</p>
-        <h2 tabindex="-1">The kidney makes calcitriol for the gut</h2>
-        <div class="predict" data-predict></div>
-        <div class="reveal" data-reveal hidden>
-          <p class="caption"><dfn>Calcitriol</dfn> (violet triangles) is the active form of vitamin D. OpenStax gives this step in two sentences:</p>
-          <blockquote class="caption-quote" data-quote="q175_calcitriol q175_gut"></blockquote>
-          <p class="path-line" aria-label="The path: PTH to kidney, kidney makes calcitriol, calcitriol to gut">PTH → kidney → calcitriol → gut</p>
-        </div>
-      </div>
-    </article>
+  <section id="clinical" role="tabpanel" aria-labelledby="tab-clinical" hidden>
+    <h2>The numbers, and what moves them.</h2>
+    <div id="clinical-body"><p>Loading the reference values…</p></div>
+  </section>
 
-    <article data-step="6" data-step-title="Enough calcium turns PTH down; calcitonin" data-kind="feedback" hidden>
-      <div class="step-left"><div class="fig-slot"></div></div>
-      <div class="step-right">
-        <p class="eyebrow">Build the picture</p>
-        <h2 tabindex="-1">Enough calcium turns PTH down; calcitonin</h2>
-        <div class="predict" data-predict></div>
-        <div class="reveal" data-reveal hidden>
-          <p class="caption">Rising calcium inhibits further PTH release: <dfn>negative feedback</dfn>, a loop whose result switches off its cause. If calcium runs high, the thyroid’s <dfn>C cells</dfn> release <dfn>calcitonin</dfn> (blue squares), which inhibits osteoclasts, reduces gut absorption and signals the kidneys to reabsorb less calcium.</p>
-        </div>
-      </div>
-    </article>
-
-    <article data-step="7" data-step-title="Phosphate: the kidney sends it the other way" data-kind="phosphate" hidden>
-      <div class="step-left"><div class="fig-slot"></div></div>
-      <div class="step-right">
-        <p class="eyebrow">Build the picture</p>
-        <h2 tabindex="-1">Phosphate: the kidney sends it the other way</h2>
-        <div class="predict" data-predict></div>
-        <div class="reveal" data-reveal hidden>
-          <p class="caption"><dfn>Phosphate</dfn> is a mineral that bone stores alongside calcium (grey rings). When PTH breaks bone down, calcium-phosphate salts come out together. At the kidney PTH treats them oppositely: it keeps calcium but increases the loss of phosphate in urine.</p>
-        </div>
-      </div>
-    </article>
-
-    <article data-step="8" data-step-title="Primary hyperparathyroidism: PTH that ignores calcium" data-kind="phpt" data-state="phpt" hidden>
-      <div class="step-left"><div class="fig-slot"></div></div>
-      <div class="step-right">
-        <p class="eyebrow">What changes it</p>
-        <h2 tabindex="-1">Primary hyperparathyroidism: PTH that ignores calcium</h2>
-        <div class="predict" data-predict></div>
-        <div class="reveal" data-reveal hidden>
-          <p class="caption">In <dfn>primary hyperparathyroidism</dfn> a parathyroid gland overproduces PTH on its own, and keeps secreting it even when calcium is already high. Bone breakdown, kidney reabsorption and gut absorption of calcium all increase, so calcium climbs.</p>
-          <div class="changes" data-changes></div>
-          <button type="button" class="replay" data-replay>↺ Replay the change</button>
-        </div>
-      </div>
-    </article>
-
-    <article data-step="9" data-step-title="Hypoparathyroidism: too little PTH" data-kind="hypopara" data-state="hypopara" hidden>
-      <div class="step-left"><div class="fig-slot"></div></div>
-      <div class="step-right">
-        <p class="eyebrow">What changes it</p>
-        <h2 tabindex="-1">Hypoparathyroidism: too little PTH</h2>
-        <div class="predict" data-predict></div>
-        <div class="reveal" data-reveal hidden>
-          <p class="caption">In <dfn>hypoparathyroidism</dfn> the glands make too little PTH, most often after injury during neck surgery. Calcium falls and phosphate rises, and calcitriol, the active vitamin D the kidney makes, is decreased.</p>
-          <div class="changes" data-changes></div>
-          <button type="button" class="replay" data-replay>↺ Replay the change</button>
-        </div>
-      </div>
-    </article>
-
-    <article data-step="10" data-step-title="Vitamin D deficiency: the gut absorbs less" data-kind="vitd" data-state="vitd" hidden>
-      <div class="step-left"><div class="fig-slot"></div></div>
-      <div class="step-right">
-        <p class="eyebrow">What changes it</p>
-        <h2 tabindex="-1">Vitamin D deficiency: the gut absorbs less</h2>
-        <div class="predict" data-predict></div>
-        <div class="reveal" data-reveal hidden>
-          <p class="caption">With too little vitamin D, the gut absorbs less calcium from food, and over time calcium stores are drawn out of the skeleton. It is a common cause of low blood calcium. The blood test that defines it, <dfn>25-hydroxyvitamin D</dfn> (25-OH D), reads in the deficiency zone.</p>
-          <div class="changes" data-changes></div>
-          <button type="button" class="replay" data-replay>↺ Replay the change</button>
-        </div>
-      </div>
-    </article>
-
-    <article data-step="11" data-step-title="Decreased renal function: phosphate builds up" data-kind="ckd" data-state="ckd" hidden>
-      <div class="step-left"><div class="fig-slot"></div></div>
-      <div class="step-right">
-        <p class="eyebrow">What changes it</p>
-        <h2 tabindex="-1">Decreased renal function: phosphate builds up</h2>
-        <div class="predict" data-predict></div>
-        <div class="reveal" data-reveal hidden>
-          <p class="caption">The kidneys are the main exit for ions. When they work less well, as in <dfn>chronic kidney disease</dfn> (CKD), phosphate builds up in the blood: <dfn>hyperphosphatemia</dfn>. CKD is also a common cause of low blood calcium.</p>
-          <div class="changes" data-changes></div>
-          <button type="button" class="replay" data-replay>↺ Replay the change</button>
-        </div>
-      </div>
-    </article>
-
-    <article data-step="12" data-step-title="Compare the four states" data-kind="compare" hidden>
-      <div class="step-left"><div class="fig-slot"></div></div>
-      <div class="step-right">
-        <p class="eyebrow">Put it together</p>
-        <h2 tabindex="-1">Compare the four states</h2>
-        <div class="predict" data-predict></div>
-        <div class="reveal" data-reveal hidden>
-          <p class="caption">Pick a state. The picture replays from normal into it: solid arrows and labels mark each change, and whatever these sources do not state is drawn dotted and listed as not stated.</p>
-          <fieldset class="state-pick" data-state-pick>
-            <legend>State</legend>
-          </fieldset>
-          <div class="changes" data-changes></div>
-        </div>
-      </div>
-    </article>
-
-    <div class="dock" id="dock">
-      <div class="player" role="group" aria-label="Animation player">
-        <p class="beat" id="beat"><span class="beat-n"></span> <span class="beat-t"></span></p>
-        <div class="player-row">
-          <button type="button" class="pl" data-pl="restart" aria-label="Restart">↺</button>
-          <button type="button" class="pl" data-pl="back" aria-label="Step back">⏮</button>
-          <button type="button" class="pl pl-main" data-pl="play" aria-label="Play">▶</button>
-          <button type="button" class="pl" data-pl="fwd" aria-label="Step forward">⏭</button>
-          <div class="speed" role="group" aria-label="Speed">
-            <button type="button" data-speed="0.5" aria-pressed="false">0.5×</button>
-            <button type="button" data-speed="1" aria-pressed="true">1×</button>
-            <button type="button" data-speed="2" aria-pressed="false">2×</button>
-          </div>
-        </div>
-      </div>
-      <div class="step-nav">
-        <button type="button" data-step-back disabled>← Back</button>
-        <span data-step-progress aria-live="polite">Step 1 of 12</span>
-        <button type="button" data-step-next>Next →</button>
+  <section id="explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
+    <h2>Feed the loop, or break it.</h2>
+    <p class="model-intro">Change what comes in, then what the glands and kidneys can do, and watch the whole body answer. This is a teaching model: it shows which way things go, not how far they would go in a person.</p>
+    <div class="explore-grid">
+      <div id="explore-visual" class="visual"></div>
+      <div class="controls">
+        <fieldset>
+          <legend>What comes in</legend>
+          <label for="diet">Calcium in food <output id="diet-out" for="diet">usual</output></label>
+          <input id="diet" type="range" min="0" max="200" step="10" value="100">
+          <label for="vitd">Vitamin D <output id="vitd-out" for="vitd">usual</output></label>
+          <input id="vitd" type="range" min="0" max="200" step="10" value="100">
+        </fieldset>
+        <fieldset>
+          <legend>The body</legend>
+          <label for="gland">Parathyroid glands</label>
+          <select id="gland">
+            <option value="healthy">Healthy: they answer calcium</option>
+            <option value="runs">One gland ignores calcium</option>
+            <option value="gone">Missing</option>
+          </select>
+          <label for="kidneys">Working kidney <output id="kidney-out" for="kidneys">all of it</output></label>
+          <input id="kidneys" type="range" min="20" max="100" step="10" value="100">
+        </fieldset>
+        <button type="button" id="reset">Back to healthy</button>
+        <p id="explore-result" class="model-results" aria-live="polite"></p>
       </div>
     </div>
   </section>
 
-  <section id="clinical" role="tabpanel" aria-labelledby="tab-clinical" hidden>
-    <h2 tabindex="-1">Clinical values</h2>
-    <p class="disclaimer" id="cv-disclaimer">Loading the reference values…</p>
-    <fieldset class="state-pick" id="cv-pick">
-      <legend>Compare a state</legend>
-    </fieldset>
-    <p class="cv-state" id="cv-state" aria-live="polite"></p>
-    <div id="cv-rows" class="cv-rows"></div>
-    <h3>Direction only</h3>
-    <p class="no-range" id="no-range">No reference range is shown for PTH, calcitriol or phosphate: the sources used here give none.</p>
-    <div id="cv-dirs" class="cv-dirs"></div>
-    <div id="cv-defs" class="cv-defs"></div>
-    <h3>Reading total calcium with albumin</h3>
-    <div id="cv-albumin"></div>
-    <h3>Sources for this tab</h3>
-    <ul id="cv-sources" class="cv-sources"></ul>
-    <p class="load-error" id="cv-error" hidden></p>
-  </section>
-
-  <section id="quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></section>
-  <section id="summary" role="tabpanel" aria-labelledby="tab-summary" hidden></section>
-  <section id="sources" role="tabpanel" aria-labelledby="tab-sources" hidden></section>
-
-  <p id="live" class="visually-hidden" aria-live="polite"></p>
   <footer>Lesson 23 of The Lab · Added 2026-11-11 · <a href="/lab/">All lessons</a></footer>
 </main>
 </body>

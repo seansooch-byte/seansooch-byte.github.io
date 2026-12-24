@@ -6,10 +6,9 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg">
 <title>Art library gallery (tools, not linked)</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/lab/kit/kit.css">
 <style>
-  body{margin:0;padding:16px;background:#fff;font-family:'Space Grotesk',sans-serif;color:#171916}
+  body{margin:0;padding:16px;background:#fff;font-family:Commissioner,sans-serif;color:#111d29}
   h1{font-size:22px;margin:0 0 4px}
   h2{font-size:18px;margin:28px 0 8px;border-top:1px solid #babeb3;padding-top:12px}
   p.note{margin:0 0 8px;color:#53584d;font-size:14px;max-width:900px}
@@ -24,6 +23,7 @@
 <body>
 <h1>The Lab: shared illustration library</h1>
 <p class="note">Every primitive in /lab/kit/art at full size (480 px), at the phone width (375 px) and small (200 px), with its parameters swept. Not linked from anywhere; tools/ is never shipped. tools/lab-art-shoot.mjs photographs every figure and measures set().</p>
+<p class="note">Module galleries (each takes ?only=&lt;section&gt; and &amp;w=480,375,200): <a href="/tools/art-gallery/heart.html">heart</a>, <a href="/tools/art-gallery/vessels.html">vessels</a>, <a href="/tools/art-gallery/blood.html">blood</a>, <a href="/tools/art-gallery/cell.html">cell</a>, <a href="/tools/art-gallery/molecules.html">molecules</a>, <a href="/tools/art-gallery/kidney.html">kidney</a>, <a href="/tools/art-gallery/lung.html">lung</a>. This page holds core.js, the left heart and chart.js.</p>
 <div id="out"></div>
 <script type="module">
 import { P, scopeArt, artContext, placeLabels, labelBudget, leader, tube, cutFace, streamline, artGhost, magnifier, inhibit, activationWash, blob, behind, occlusionBreak, spec, textWidth } from '/lab/kit/art/core.js';

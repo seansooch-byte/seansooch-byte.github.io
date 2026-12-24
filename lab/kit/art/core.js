@@ -21,10 +21,11 @@ import { CHARS, W500, W700 } from './metrics.js';
 /* ---------- palette (art direction section 2; the tables' exact values) ---------- */
 const m = (hi, base, lo, line, extra) => ({ ...(hi && { hi }), base, ...(lo && { lo }), ...(line && { line }), ...extra });
 export const P = {
+  // The shell's colours (lab/kit/ATLAS.md), equal to C in draw.js and the day tokens of kit.css. panel is the plate.
   ui: {
-    ink: '#171916', blue: '#254dff', blueWash: '#d1d8fd', red: '#b3261e', redWash: '#f3d9d4', amber: '#a34700',
-    green: '#2c6a2c', purple: '#6b3fa0', muted: '#53584d', ghost: '#8a8f84', rule: '#babeb3', panel: '#ecefe5',
-    paper: '#f7f7f2', teal: '#0b6b70', white: '#ffffff',
+    ink: '#111d29', blue: '#0a6ebd', blueWash: '#d6e7f6', red: '#b3261e', redWash: '#f3d9d4', amber: '#a34700',
+    green: '#2c6a2c', purple: '#6b3fa0', muted: '#5b554c', ghost: '#8c887e', rule: '#cfc6b8', panel: '#ffffff',
+    paper: '#fffaf1', teal: '#0b6b70', white: '#ffffff',
   },
   // blood
   oxy: m('#e2685b', '#c8352f', '#8e1e1f', '#6e1518', { cut: '#7a1a1a' }),
@@ -139,10 +140,10 @@ export const P = {
   prostaglandin: { base: '#d08a3a', line: '#6a4c26' }, thromboxane: { base: '#b85a5a', line: '#5f3635' }, leukotriene: { base: '#5a8ab8', line: '#354c5f' },
   tnf: { base: '#d4733a', line: '#6c4226' }, il2: { base: '#9a6ac0', line: '#523d62' }, arachidonic: { base: '#b8892a', line: '#5f4b1f' },
   // fluids and spaces: flat tints, no gradient
-  space: { ecf: '#e2ecec', filtrate: '#f4ecc4', gutLumen: '#efe3c8', air: '#f4f9fb', paper: '#f7f7f2', lensRim: '#53584d',
+  space: { ecf: '#e2ecec', filtrate: '#f4ecc4', gutLumen: '#efe3c8', air: '#f4f9fb', paper: '#fffaf1', lensRim: '#5b554c',
     // renal interstitium tints (kidney.js): cortex hi 80 %, outer medulla hi 76 %, inner medulla base 50 % toward
     // the panel; the zone edge is cortex line 55 % toward the panel
-    renalCortex: '#e5d6ca', renalOuter: '#dac7bd', renalInner: '#be958c', renalEdge: '#aa9289' },
+    renalCortex: '#f4e2df', renalOuter: '#e9d4d1', renalInner: '#c79d99', renalEdge: '#b59b97' },
 };
 
 /* ---------- strokes, detail, numbers, colour ---------- */
@@ -571,12 +572,16 @@ export function cutFace(x, y, rx, ry, { wall = 'artery', lumen = 'oxy', rot = 0,
   const svg = `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(rx)}" ry="${f(ry)}"${tf} fill="${W_.hi || W_.base}" stroke="${W_.line}" stroke-width="1"/><ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(lr)}" ry="${f(ry * lr / rx)}"${tf} fill="${L_.cut || L_.lo}"/>`;
   return artOf(svg, [x - rx, y - rx, 2 * rx, 2 * rx].map(f), { centre: [x, y] });
 }
-// A translucent flow streamline with a small chevron head. phase in [0, 1) loops seamlessly.
-export function streamline(d, { phase = 0, opacity = 1, w = 3, head = true, cls = '' } = {}) {
-  const off = f(-24 * phase);
+// A translucent flow streamline with a small chevron head; phase loops seamlessly every 1. A string with
+// no parts. Called as streamline(d, opts) or streamline({ d, ...opts }); x, y, s place it (one transform).
+export function streamline(d, opts = {}) {
+  if (typeof d === 'object') { opts = d; d = opts.d; }
+  const { phase = 0, opacity = 1, w = 3, head = true, cls = '', x = 0, y = 0, s: k = 1 } = opts;
+  const off = f(-24 * (((phase % 1) + 1) % 1));
   let s = `<path d="${d}" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="10 14" stroke-dashoffset="${off}"/>`;
-  if (head) { const q = sampleAlong(d, 16), [x, y, a] = q[q.length - 1]; s += chevron(x, y, a, 6); }
-  return `<g opacity="${f(opacity)}"${cls ? ` class="${cls}"` : ''}>${s}</g>`;
+  if (head) { const q = sampleAlong(d, 16), [hx, hy, a] = q[q.length - 1]; s += chevron(hx, hy, a, 6); }
+  const g = `<g opacity="${f(opacity)}"${cls ? ` class="${cls}"` : ''}>${s}</g>`;
+  return x || y || k !== 1 ? `<g transform="translate(${f(x)} ${f(y)})${k !== 1 ? ` scale(${f(k)})` : ''}">${g}</g>` : g;
 }
 export const chevronD = (x, y, ang, size = 6) => {
   const a = ang * Math.PI / 180, b = 0.6, p = (k, s) => [x - size * Math.cos(a + k * b) * s, y - size * Math.sin(a + k * b) * s];
@@ -687,10 +692,11 @@ export function placeLabels(items, { column, side = 'right', minGap = 4, keepOut
 }
 
 /* ---------- insets, inhibition, activation ---------- */
-export function magnifier({ from, to, body, id = uid('lens') }) {
+// lines: false leaves out the small circle and its two lines, for a page that draws them itself.
+export function magnifier({ from, to, body, id = uid('lens'), lines = true }) {
   const dx = to.x - from.x, dy = to.y - from.y, d = Math.hypot(dx, dy), a = Math.atan2(dy, dx), b = Math.acos(Math.max(-1, Math.min(1, (to.r - from.r) / d)));
   const tan = k => { const t = a + k * b; return `M${pt([from.x - from.r * Math.cos(t), from.y - from.r * Math.sin(t)])} L${pt([to.x - to.r * Math.cos(t), to.y - to.r * Math.sin(t)])}`; };
-  const svg = `<g data-part="inset"><path d="${tan(1)} ${tan(-1)}" fill="none" stroke="${P.space.lensRim}" stroke-width="1.25"/><circle cx="${f(from.x)}" cy="${f(from.y)}" r="${f(from.r)}" fill="none" stroke="${P.space.lensRim}" stroke-width="1.5"/><clipPath id="${id}"><circle cx="${f(to.x)}" cy="${f(to.y)}" r="${f(to.r)}"/></clipPath><circle cx="${f(to.x)}" cy="${f(to.y)}" r="${f(to.r)}" fill="${P.space.paper}"/><g clip-path="url(#${id})">${body}</g><circle cx="${f(to.x)}" cy="${f(to.y)}" r="${f(to.r)}" fill="none" stroke="${P.space.lensRim}" stroke-width="1.5"/></g>`;
+  const svg = `<g data-part="inset">${lines ? `<path d="${tan(1)} ${tan(-1)}" fill="none" stroke="${P.space.lensRim}" stroke-width="1.25"/><circle cx="${f(from.x)}" cy="${f(from.y)}" r="${f(from.r)}" fill="none" stroke="${P.space.lensRim}" stroke-width="1.5"/>` : ''}<clipPath id="${id}"><circle cx="${f(to.x)}" cy="${f(to.y)}" r="${f(to.r)}"/></clipPath><circle cx="${f(to.x)}" cy="${f(to.y)}" r="${f(to.r)}" fill="${P.space.paper}"/><g clip-path="url(#${id})">${body}</g><circle cx="${f(to.x)}" cy="${f(to.y)}" r="${f(to.r)}" fill="none" stroke="${P.space.lensRim}" stroke-width="1.5"/></g>`;
   return artOf(svg, [to.x - to.r, to.y - to.r, 2 * to.r, 2 * to.r].map(f), { lens: [to.x, to.y] });
 }
 export function inhibit(d, { w = 3, bar = 14 } = {}) {

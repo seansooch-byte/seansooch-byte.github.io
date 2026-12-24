@@ -204,14 +204,15 @@ function ionNative(key, { rot = 0, flip = false, s = 1, charge } = {}) {
   return { markup: o, pts };
 }
 
-/* ion(key, { x, y, s, rot, flip, charge = true | false | '2-', emphasis, parts, key }) -> Art anchored at the
-   ion's centre. Part: sodium, potassium, calcium, chloride, hydrogen, bicarbonate, phosphate, magnesium. */
+/* ion(key, { x, y, s, rot, flip, charge = true | false | '2-', part: false (draws no part, for a primitive that
+   names the group it sits in), emphasis, parts, key }) -> Art anchored at the ion's centre. Part: sodium, potassium, calcium, chloride, hydrogen, bicarbonate, phosphate, magnesium. */
 export function ion(key, opts = {}) {
   if (!ION[key]) throw new Error(`ion: unknown species ${key}`);
   const { x = 0, y = 0, s = 1, rot = 0, flip = false, parts = {} } = opts;
   const n = ionNative(key, { rot, flip, s, charge: opts.charge });
   const b = bboxOf(n.pts);
-  const art = place(artOf(`<g data-part="${nameOf(parts, ION[key].part)}">${n.markup}</g>`, b, { centre: [0, 0] }), { x, y, s });
+  const g = opts.part === false ? n.markup : `<g data-part="${nameOf(parts, ION[key].part)}">${n.markup}</g>`;
+  const art = place(artOf(g, b, { centre: [0, 0] }), { x, y, s });
   const sil = n.pts.map(mapper({ x, y, s }));
   return artOf(art.svg, art.box, art.at, () => pathOf(sil));
 }
@@ -402,6 +403,26 @@ export function histamine(opts = {}) {
   const b = bboxOf(sil), cx = b[0] + b[2] / 2, cy = b[1] + b[3] / 2;
   return finish(`<g transform="translate(${f(-cx)} ${f(-cy)})">${svg}</g>`, shift(sil, -cx, -cy), { centre: [0, 0], ring: [-3 - cx, -cy] }, opts, 'histamine');
 }
+/* messenger(key, { r = 5, ...common }) -> Art: a messenger drawn as a sphere in its colour, for cargo in a
+   vesicle or a ligand on a receptor where the molecule's own glyph would be too fine. key is a P messenger
+   row ('noradrenaline', 'ach', 'insulin', ...) or a literal colour. Part: the key (messenger for a colour). */
+export function messenger(key, opts = {}) {
+  const r = opts.r ?? 5, s = opts.s || 1, pts = circlePts(0, 0, r);
+  return finish(solid(pts, mat(key), { s, size: 2 * r }), pts, { centre: [0, 0] }, opts, P[key] ? key : 'messenger');
+}
+/* species(key, { r = 6 (sodium's radius at this size), ...common }) -> Art: any small species a carrier,
+   channel or pore moves, drawn at one common size so a row of them reads at a glance: an ion keeps its own
+   shape and its size relative to sodium; glucose is a ring 2.2 sodium radii across; water a drop as wide as
+   sodium; any other key (a P messenger row, or a literal colour) a messenger sphere 0.92 of sodium. The
+   one entry point cell.js and kidney.js use for cargo. */
+export function species(key, opts = {}) {
+  const k = (opts.r ?? ION.na.r) / ION.na.r, s = (opts.s || 1) * k, o = { ...opts, s };
+  delete o.r;
+  if (ION[key]) return ion(key, o);
+  if (key === 'glucose') return glucose({ ...o, s: s * 1.1 * ION.na.r / 8.4 });
+  if (key === 'water') return water({ ...o, s: s * ION.na.r / 5 });
+  return messenger(key, { ...o, r: 0.92 * ION.na.r });
+}
 /* transmitter(key, opts): 'ach' | 'ne' | 'adrenaline' | 'histamine'. */
 export function transmitter(key, opts = {}) {
   const fn = { ach: acetylcholine, ne: noradrenaline, adrenaline, histamine }[key];
@@ -528,11 +549,11 @@ export function steroid(opts = {}) {
     svg += `<path data-tail="" d="${pathOf(g.tail, false)}" fill="none" stroke="${lc}" stroke-width="${f(Math.max(2, 1.25 / s))}" stroke-linecap="round" stroke-linejoin="round"/>`;
     svg += `<path d="M${pt(g.v3)} L${pt(g.oh)}" stroke="${lc}" stroke-width="${f(Math.max(2, 1.25 / s))}" stroke-linecap="round"/><circle cx="${f(g.oh[0])}" cy="${f(g.oh[1])}" r="2.1" fill="${P.oxygen.base}" stroke="${P.oxygen.line}" stroke-width="${f(0.9 / s)}"/>`;
   }
-  for (const r of g.rings) {
-    const cen = centroid(r);
-    if (isDrug) svg += `<path d="${pathOf(r)}" fill="${c.base}" fill-opacity="0.3"/>`;
-    else svg += `<path d="${pathOf(r)}" fill="${c.base}"/><path d="${pathOf(shift(scaleAbout(r, cen, 0.56), -0.5, -0.6))}" fill="${mix(c.base, WHITE, 0.42)}"/>`;
-  }
+  g.rings.forEach((r, i) => {
+    const cen = centroid(r), ring = ` data-ring="${'ABCD'[i]}"`;
+    if (isDrug) svg += `<path${ring} d="${pathOf(r)}" fill="${c.base}" fill-opacity="0.3"/>`;
+    else svg += `<path${ring} d="${pathOf(r)}" fill="${c.base}"/><path d="${pathOf(shift(scaleAbout(r, cen, 0.56), -0.5, -0.6))}" fill="${mix(c.base, WHITE, 0.42)}"/>`;
+  });
   const edges = g.rings.map(r => pathOf(r)).join(' ');
   svg += `<path data-outline="" d="${edges}" fill="none" stroke="${c.line}" stroke-width="${isDrug ? f(Math.max(1.6, ow)) : ow}" stroke-linejoin="round"/>`;
   let sil = g.rings.flat();

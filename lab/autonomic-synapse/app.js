@@ -2,6 +2,10 @@
 // the pictures, and the Clinical values and Explore freely tabs.
 import { lesson } from '/lab/kit/kit.js';
 import { C, svg, text, f, clamp, lerp, span, ease, arrow, readout } from '/lab/kit/draw.js';
+import { leader } from '/lab/kit/art/core.js';
+import { heartIcon } from '/lab/kit/art/heart.js';
+import { lungsFrontal } from '/lab/kit/art/lung.js';
+import { kidneySection } from '/lab/kit/art/kidney.js';
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
@@ -61,7 +65,7 @@ const mix = (a, b, t) => { const out = { ...a }; for (const k in b) if (typeof b
    Red is the sympathetic branch and its messengers, green the parasympathetic branch and acetylcholine,
    purple a drug, blue what a change moved. */
 const INK = C.ink, SYM = C.red, PARA = C.green, DRUG = C.purple, BLUE = C.blue, MUTED = C.muted;
-const ORGAN = '#f1d6d0', WALL = '#a8584c', ENZ = '#d6d9cc', IRIS = '#8c9b80', AIR = '#e7cfc8';
+const ORGAN = '#f1d6d0', WALL = '#a8584c', ENZ = '#dbd7cf', IRIS = '#8c9b80', AIR = '#e7cfc8';
 const T = text;
 // A fade; a fully faded label is written as opacity 0 (and is not a label a reader can see).
 const op = a => { const v = clamp(a, 0, 1); return v < .005 ? 'opacity="0"' : `opacity="${v.toFixed(2)}"`; };
@@ -77,8 +81,8 @@ function enzyme(x, y, r = 12, open = .5) {
   const a = (.22 + .4 * clamp(open, 0, 1)) * Math.PI / 2, ax = Math.sin(a) * r, ay = Math.cos(a) * r;
   return `<path d="M${f(x)} ${f(y)} L${f(x - ax)} ${f(y - ay)} A${r} ${r} 0 1 0 ${f(x + ax)} ${f(y - ay)} Z" fill="${ENZ}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
 }
-const HEART = 'M0 -6 C-6 -20 -30 -18 -28 2 C-26 16 -8 26 0 34 C8 26 26 16 28 2 C30 -18 6 -20 0 -6 Z';
-const heartIcon = (x, y, s) => `<path d="${HEART}" transform="translate(${f(x)} ${f(y)}) scale(${s.toFixed(3)})" fill="${ORGAN}" stroke="${WALL}" stroke-width="${(3 / s).toFixed(2)}"/>`;
+// The organs are the library's, the same hearts, lungs and kidney as every other lesson.
+const heartAt = (x, y, k) => heartIcon({ x, y, s: k }).svg;
 const bez = (p0, p1, p2, p3, u) => { const v = 1 - u; return [0, 1].map(k => v * v * v * p0[k] + 3 * v * v * u * p1[k] + 3 * v * u * u * p2[k] + u * u * u * p3[k]); };
 const bezPath = ([p0, p1, p2, p3]) => `M${p0.join(' ')} C${p1.join(' ')} ${p2.join(' ')} ${p3.join(' ')}`;
 
@@ -86,8 +90,8 @@ const bezPath = ([p0, p1, p2, p3]) => `M${p0.join(' ')} C${p1.join(' ')} ${p2.jo
 const ORGANS = [['eyes', 36], ['lungs', 106], ['heart', 176], ['blood vessels', 246], ['gut', 316]];
 function organIcons() {
   let b = `<path d="M342 36 Q380 12 418 36 Q380 60 342 36 Z" fill="#fff" stroke="${INK}" stroke-width="2"/>${dot(380, 36, 12, IRIS)}${dot(380, 36, 5, INK)}`;
-  b += `<path d="M376 88 C356 84 342 104 344 124 C346 138 370 138 376 126 Z M384 88 C404 84 418 104 416 124 C414 138 390 138 384 126 Z" fill="${ORGAN}" stroke="${WALL}" stroke-width="2.5"/>`;
-  b += heartIcon(380, 172, .95);
+  b += lungsFrontal({ x: 380, y: 77, s: .205, key: 'icon' }).svg;
+  b += heartAt(380, 174, .92);
   b += `<rect x="340" y="237" width="80" height="18" fill="${ORGAN}"/><path d="M340 237 H420 M340 255 H420" stroke="${WALL}" stroke-width="3"/>`;
   b += `<path d="M346 316 C356 302 366 330 376 316 C386 302 396 330 406 316 C412 308 418 320 412 330" fill="none" stroke="${WALL}" stroke-width="6" stroke-linecap="round"/>`;
   for (const [name, y] of ORGANS) b += T(380, y + 40, name, 'sm');
@@ -269,8 +273,8 @@ function heartArt(kind, t) {
   b += T(X1, 254, 'beats over time →', 'xs muted', 'end');
   if (!para) b += T(X0, 282, 'bigger dots: stronger beats', 'xs', 'start');
   // The heart, its nerve and the messenger docking on it.
-  const s = 1.45 * (1 + (para ? .07 : .13) * beat);
-  b += heartIcon(76, 152, s) + T(76, 254, 'heart', 'sm b');
+  const s = 1.7 * (1 + (para ? .07 : .13) * beat);
+  b += heartAt(76, 166, s) + T(76, 254, 'heart', 'sm b');
   const nerve = 'M22 0 C24 40 54 54 68 96';
   b += `<path d="${nerve}" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round"${para ? ' stroke-dasharray="10 6"' : ''}/>`;
   b += [[-6, 108], [6, 116], [-2, 124]].map(([dx, y]) => dot(70 + dx, y, 4, col)).join('');
@@ -314,22 +318,25 @@ function alphaArt(t) {
 function adrenalArt(t) {
   let b = `<rect x="392" y="24" width="44" height="352" fill="${ORGAN}"/><path d="M392 24 V376 M436 24 V376" stroke="${WALL}" stroke-width="3"/>`;
   b += arrow('M414 70 V34', INK, 2.5) + T(386, 42, 'to the whole body', 'xs b', 'end');
-  b += `<path d="M80 256 C60 196 150 186 196 214 C226 232 270 228 282 262 C296 304 250 342 194 338 C146 334 96 318 80 256 Z" fill="${ORGAN}" stroke="${WALL}" stroke-width="3"/>${T(186, 290, 'kidney', 'sm on-organ')}`;
-  b += `<g data-part="adrenal"><path d="M104 214 Q138 150 182 146 Q226 152 246 210 Q178 190 104 214 Z" fill="#f0dfb4" stroke="#7a5c00" stroke-width="3"/>${T(12, 132, 'adrenal gland', 'sm b', 'start')}</g>`;
-  b += `<path d="M240 190 C300 186 330 196 392 196" fill="none" stroke="${ORGAN}" stroke-width="18"/><path d="M240 181 C300 177 330 187 392 187 M240 199 C300 195 330 205 392 205" fill="none" stroke="${WALL}" stroke-width="2"/>`;
+  const k = kidneySection({ x: 224, y: 262, s: 1.2, side: 'right', adrenal: true, hilum: false, key: 'adr' }), [gx, gy] = k.at.adrenal;
+  // the gland's vein, from its base to the large vein
+  const vein = `M${f(gx + 12)} ${f(gy + 6)} C${f(gx + 70)} ${f(gy - 6)} 330 164 394 168`;
+  b += `<path d="${vein}" fill="none" stroke="${WALL}" stroke-width="19"/><path d="${vein}" fill="none" stroke="${ORGAN}" stroke-width="15"/>`;
+  b += k.svg + T(12, 270, 'kidney', 'sm', 'start') + leader([68, 264], k.at['cortex-lateral'], { elbow: false }) + `<g data-part="adrenal">${T(12, 156, 'adrenal gland', 'sm b', 'start')}${leader([124, 150], [gx - 16, gy + 4], { elbow: false })}</g>`;
   // The sympathetic nerve fires; the gland answers with adrenaline into the blood.
-  b += `<path d="M30 0 C60 60 130 90 172 150" fill="none" stroke="${SYM}" stroke-width="6" stroke-linecap="round"/>`;
+  const wire = [[30, 0], [50, 60], [120, 90], [gx, gy - 14]], out = [[gx + 12, gy + 6], [gx + 70, gy - 6], [330, 164], [410, 168]];
+  b += `<path d="${bezPath(wire)}" fill="none" stroke="${SYM}" stroke-width="6" stroke-linecap="round"/>`;
   const p = span(t, 0, .18);
-  if (p > 0 && p < 1) { const [x, y] = bez([30, 0], [60, 60], [130, 90], [172, 150], p); b += dot(x, y, 9, SYM, 'opacity=".85"'); }
+  if (p > 0 && p < 1) { const [x, y] = bez(...wire, p); b += dot(x, y, 9, SYM, 'opacity=".85"'); }
   b += T(70, 24, 'sympathetic nerve', 'xs b red', 'start');
   let a = '';
   for (let k = 0; k < 9; k++) {
     const u = span(t, .16 + k * .04, .62 + k * .04);
     if (u <= 0 || u >= 1) continue;
-    const x = u < .4 ? lerp(200, 414, u / .4) : 414 + (k % 3 - 1) * 8, y = u < .4 ? lerp(186, 196, u / .4) : lerp(196, 40, (u - .4) / .6);
-    a += dot(x, y, 7, SYM);
+    const v = bez(...out, Math.min(1, u / .4)), r = (u - .4) / .6, [x, y] = u < .4 ? v : [lerp(410, 414 + (k % 3 - 1) * 8, Math.min(1, r * 4)), lerp(168, 40, r)];
+    a += dot(x, y, 5.5, SYM);
   }
-  b += `<g data-part="adrenaline">${a}${dot(30, 366, 7, SYM)}${T(46, 372, 'adrenaline, carried in the blood', 'sm', 'start')}</g>`;
+  b += `<g data-part="adrenaline">${a}${dot(30, 402, 6, SYM)}${T(46, 408, 'adrenaline, carried in the blood', 'sm', 'start')}</g>`;
   return b;
 }
 
@@ -398,7 +405,7 @@ function reflexArt(t) {
   // The heart slows, and pressure falls back.
   const rate = lerp(1, .55, span(t, .4, .55) * (1 - span(t, .88, 1)));
   const beat = Math.pow(Math.max(0, Math.sin(Math.PI * ((t * 9 * rate) % 1))), 8);
-  b += heartIcon(294, 290, 1.2 * (1 + .1 * beat)) + T(294, 356, 'heart', 'sm b');
+  b += heartAt(294, 300, 1.2 * (1 + .1 * beat)) + T(294, 356, 'heart', 'sm b');
   b += `<g ${op(span(t, .45, .55))}>${T(350, 304, 'slower beats', 'xs b', 'start')}</g>`;
   b += arrow('M252 306 C170 326 96 300 64 262', INK, 2.5, 'stroke-dasharray="6 5"');
   b += `<g ${op(span(t, .72, .82))}>${T(150, 352, 'pressure falls back', 'xs b blue')}</g>`;
@@ -572,7 +579,7 @@ const scenes = {
   'para-heart': heartScene('para-heart'),
   beta: heartScene('beta'),
   alpha: { duration: 3400, render: t => svg('A sympathetic nerve above an arteriole, a small artery ringed with muscle. Red noradrenaline dots fall onto the muscle’s alpha-1 receptors, the muscle tightens and the tube narrows inside its dashed, wider outline. Blue arrows mark it narrower, and a blood pressure bar below grows past its dashed normal: higher.', alphaArt(t), { h: 340 }) },
-  adrenal: { duration: 4400, loop: true, render: t => svg('A kidney with an adrenal gland sitting on top. A red sympathetic nerve fires into the gland, and red dots of adrenaline leave it through a small vein into a large blood vessel that carries them up to the whole body.', adrenalArt(t), { h: 384 }) },
+  adrenal: { duration: 4400, loop: true, render: t => svg('A kidney with an adrenal gland sitting on top. A red sympathetic nerve fires into the gland, and red dots of adrenaline leave it through a small vein into a large blood vessel that carries them up to the whole body.', adrenalArt(t), { h: 420 }) },
   pupil: { duration: 5200, loop: true, render: t => svg('A large eye. Around the black pupil, a green ring muscle with M receptors pulls it smaller when acetylcholine arrives; red spoke-like muscles with alpha-1 receptors pull it larger when noradrenaline arrives. The pupil shrinks while the brake wins, then grows while the accelerator wins.', pupilArt(t), { h: 392 }) },
   airway: { duration: 5200, loop: true, render: t => svg('An airway in cross-section: air in the middle, wrapped in a ring of muscle. First a dashed green parasympathetic nerve releases acetylcholine onto M receptors: the muscle tightens and the airway narrows. Then red adrenaline from a blood vessel on the right reaches beta-2 receptors: the muscle relaxes and the airway widens.', airwayArt(t), { h: 394 }) },
   reflex: { duration: 6400, loop: true, render: t => svg('The baroreflex as a loop. A blood pressure bar rises; blue signals from pressure sensors run faster to the brainstem; the brainstem eases the red accelerator nerve and presses the green brake nerve; the heart beats more slowly; and the pressure bar falls back to its dashed normal level.', reflexArt(t), { h: 364 }) },

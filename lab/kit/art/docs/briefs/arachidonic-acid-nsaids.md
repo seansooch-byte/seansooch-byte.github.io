@@ -21,7 +21,7 @@ Audited 2026-11-13 from lab-shoot captures at t=0.35 and t=1 (shots in `scratchp
    - Thromboxane: red `#b3261e`.
    - COX-2 inflammatory prostaglandins: amber `#a34700`.
    - Leukotrienes: **purple `#6b3fa0`** (moved off blue).
-   - Blue `#254dff` is reserved for change words, change arrows and the key-measure frames.
+   - Blue `#0a6ebd` is reserved for change words, change arrows and the key-measure frames.
    - Drugs: ink plugs, a blue COX-2-selective plug (it is "the thing taught" in step 12), and a red acetyl tag.
    - Steroid: green.
 2. **Shading.**
@@ -36,7 +36,7 @@ Audited 2026-11-13 from lab-shoot captures at t=0.35 and t=1 (shots in `scratchp
 4. **Type.** Kit classes only, nothing under `.xs` (17). Enzyme names go *inside* protein bodies only where the body is at least 20 units wider than the text. Otherwise label beside them with a leader. "lipoxygenase" now touches its box edges, so either widen the body or use "5-LOX" with the full name in the caption. The caption already says lipoxygenase, so the short form "5-lipoxygenase" is accurate and allowed.
 5. **The right-hand column becomes "target icon + gauge".** Each row ends in a 34x34 icon of the tissue it acts on, then the effect words, then the meter. The meter keeps `data-meter`, `data-level` and its geometry rule `meterFrac`. Restyle it as a rounded vertical gauge with a light track, a gradient fill, and a small tick for normal: half full, because 1 = the untreated injury.
 6. **Change steps.**
-   - Ghosts stay dashed grey (`#8a8f84`).
+   - Ghosts stay dashed grey (`#8c887e`).
    - Draw ghosts *above* the live flow when the flow is wider. In the NSAID, COX-2-selective and aspirin steps the thicker leukotriene flow currently hides its own ghost.
    - The ghost line on each meter must stop 4 units clear of the effect text. Today it starts at x=441 and touches "platelet clumping".
 

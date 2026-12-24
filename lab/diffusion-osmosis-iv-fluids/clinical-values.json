@@ -39,7 +39,7 @@
       "note": "Sodium is the main particle outside cells, so it carries most of the fluid's tonicity."
     },
     {
-      "id": "bcop", "label": "Blood colloid osmotic pressure", "unit": "mm Hg",
+      "id": "bcop", "label": "Blood colloid osmotic pressure", "unit": "mmHg",
       "low": null, "high": null, "typical": 25, "display": "about 25", "decimals": 1,
       "source": "openstax", "where": "Section 20.3 Capillary Exchange, Interaction of Hydrostatic and Osmotic Pressures",
       "excerpt": "the BCOP remains fairly constant at about 25 mm Hg throughout the length of the capillary",

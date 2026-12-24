@@ -1,200 +1,221 @@
 {
-  "minutes": 25,
+  "minutes": 27,
   "prerequisites": [
     "adh-water-balance"
   ],
   "objectives": [
-    "Explain the two spaces and the forces across a capillary.",
-    "Describe how proteins and tissue pressure influence fluid movement.",
-    "Predict the effects of altered capillary pressure or plasma protein.",
-    "Distinguish impaired drainage from permeability and tissue protein changes."
+    "Name the four Starling forces and say which way each moves water across a capillary wall.",
+    "Work out from the push and the pull whether water leaves or enters the blood at a point along a capillary.",
+    "Explain why most tissues leak slightly all the time, and how lymph returns that fluid.",
+    "Explain what edema is, why it can appear late, and why pressing on it can leave a dent.",
+    "Predict how raised capillary pressure, low plasma protein, blocked lymph, a leaky wall and protein left in the tissue each cause swelling."
   ],
   "checks": {
     "hydro": {
-      "prompt": "Capillary hydrostatic pressure rises. What happens to the outward push?",
+      "prompt": "A clot blocks a deep vein in the left leg, and blood backs up behind it into the capillaries. The proteins in the plasma have not changed. What happens in the left leg?",
       "choices": [
-        "outward push grows",
-        "The opposite change",
-        "No change in the mechanism"
+        "More water leaves the capillaries, and the leg can swell",
+        "Water is pulled into the capillaries, because blood is stuck there",
+        "Nothing, because a clot in a vein cannot affect capillaries",
+        "Both legs swell equally"
       ],
       "answer": 0,
-      "why": "A stronger pressure inside the capillary pushes more fluid outward."
+      "why": "Pressure backs up from the blocked vein into the capillaries that drain into it, so the push outward rises while the pull inward stays the same. Only the capillaries behind that clot are affected, which is why one leg swells."
     },
     "oncotic": {
-      "prompt": "Plasma protein concentration falls. What happens to the inward pull?",
+      "prompt": "A failing liver makes less albumin, so there is less protein in the plasma all over the body. Capillary pressure has not changed. Which way does the balance tip?",
       "choices": [
-        "inward pull shrinks",
-        "The opposite change",
-        "No change in the mechanism"
+        "Outward: the pull holding water in is weaker",
+        "Inward: thinner plasma soaks into the blood vessels",
+        "Outward: the push of the blood has risen",
+        "Neither way: only pressure can move water"
       ],
       "answer": 0,
-      "why": "Fewer plasma proteins weaken the inward pull, favoring fluid leaving the vessel."
+      "why": "Proteins in the plasma hold water in the blood. With fewer of them the inward pull weakens all along every capillary, so the same push now moves more water out. The push itself did not have to change."
     },
     "lymph": {
-      "prompt": "A lymph vessel becomes blocked. What happens to tissue fluid drainage?",
+      "prompt": "Lymph nodes in the armpit are removed during surgery, and the arm’s lymph vessels can no longer drain well. The capillaries in the arm leak no more than before. What happens to the arm?",
       "choices": [
-        "drainage falls",
-        "The opposite change",
-        "No change in the mechanism"
+        "It swells, because the normal leak is no longer cleared",
+        "Nothing, because the capillaries are healthy",
+        "It swells, because lymph runs backward out of the veins",
+        "It shrinks, because less fluid reaches it"
       ],
       "answer": 0,
-      "why": "A blocked lymph vessel drains less fluid, so fluid accumulates in tissue."
+      "why": "Healthy capillaries leak a little all the time, and lymph vessels carry that fluid and its stray protein away. Take the drain away and even a normal leak builds up. The forces across the wall do not have to change first."
     },
     "permeability": {
-      "prompt": "The capillary wall becomes more permeable. What happens to protein movement?",
+      "prompt": "A bee sting releases histamine, and gaps open between the cells lining nearby small vessels. The gaps are now wide enough for albumin. What escapes?",
       "choices": [
-        "proteins leak out",
-        "The opposite change",
-        "No change in the mechanism"
+        "Water and protein, so the inward pull falls as well",
+        "Water only, because proteins are always held back",
+        "Protein only, because water was already free to cross",
+        "Red cells only, which make the skin red"
       ],
       "answer": 0,
-      "why": "A leakier wall lets proteins and fluid enter the tissue."
+      "why": "Wide gaps let albumin through along with the water. Once it is outside, protein no longer holds water in the blood and starts drawing it into the tissue, so the leak feeds itself for as long as the gaps stay open."
     },
     "interstitial": {
-      "prompt": "Protein concentration in the tissue rises. What happens to water movement?",
+      "prompt": "Protein collects in the fluid between the cells, while the blood pressure in the capillary and the protein in the plasma stay the same. What does the protein outside do?",
       "choices": [
-        "more water moves toward tissue",
-        "less water moves toward tissue",
-        "No change in water movement"
+        "Draws more water out of the capillary",
+        "Pushes water back into the capillary",
+        "Nothing, because only proteins in blood pull water",
+        "Raises the pressure inside the capillary"
       ],
       "answer": 0,
-      "why": "More protein in tissue draws water toward the tissue."
+      "why": "Protein draws water toward itself on whichever side of the wall it sits. Outside, it works against the pull of the plasma, so less of that pull is left to hold water in the blood and more water moves out."
     }
   },
   "quiz": [
     {
       "id": "q1",
       "objective": 1,
-      "step": "capillary",
-      "stem": "Where is plasma found?",
+      "step": "wall",
+      "stem": "Why do albumin molecules stay mostly in the blood while water moves in and out?",
       "choices": [
-        "Inside a capillary",
-        "Inside a lymph node only",
-        "Inside every cell",
-        "Only in tissue"
+        "The capillary wall and its sugar coat let water through but hold back large proteins",
+        "Albumin is attached to red cells",
+        "Water is pumped across the wall by the lining cells",
+        "Albumin is too heavy to be carried to the capillaries"
       ],
       "answer": 0,
-      "why": "Plasma is the liquid inside blood vessels."
+      "why": "Gaps between the lining cells let water and small dissolved substances pass, while the glycocalyx, the sugar coat on the blood side, filters out large proteins. No pump is involved: water moves with the forces across the wall."
     },
     {
       "id": "q2",
       "objective": 1,
       "step": "hydrostatic",
-      "stem": "What does capillary hydrostatic pressure do?",
+      "stem": "Which force pushes water out of a capillary?",
       "choices": [
-        "Pushes fluid outward",
-        "Pulls fluid inward through proteins",
-        "Drains tissue through lymph",
-        "Makes proteins inside cells"
+        "The pressure of the blood inside it",
+        "The pull of the proteins in the plasma",
+        "The contraction of the capillary’s own muscle",
+        "Suction from the lymph vessels alone"
       ],
       "answer": 0,
-      "why": "Pressure in the vessel pushes outward."
+      "why": "Capillary hydrostatic pressure is blood pressing on its wall, and it drives water out. Plasma proteins do the opposite. A capillary wall is a single layer of cells with no muscle coat, so it cannot squeeze."
     },
     {
       "id": "q3",
-      "objective": 2,
+      "objective": 1,
       "step": "plasma",
-      "stem": "What does plasma protein pull favor?",
+      "stem": "What does the oncotic pressure of plasma do?",
       "choices": [
-        "Water staying in the vessel",
-        "Water moving out of the vessel",
-        "Lymph blockage",
-        "Protein production in tissue"
+        "Draws water into the blood",
+        "Pushes water out of the blood",
+        "Pushes proteins out through the wall",
+        "Squeezes the capillary shut"
       ],
       "answer": 0,
-      "why": "Plasma proteins favor water staying inside the vessel."
+      "why": "Although it is called a pressure, oncotic pressure is a pull: the proteins kept in plasma draw water toward them. Reading it as a push outward is the usual slip. Water is held in the blood by it, about 25 mmHg worth."
     },
     {
       "id": "q4",
       "objective": 2,
-      "step": "tissue",
-      "stem": "What does tissue protein pull favor?",
+      "step": "along",
+      "stem": "At one point in a capillary the push out is 30 mmHg and the pull in is 25. Count the tissue forces as zero. What happens there?",
       "choices": [
-        "Water moving toward tissue",
-        "Water moving toward plasma",
-        "Blocking lymph drainage",
-        "Lowering capillary pressure"
+        "Water leaves, driven by 5 mmHg",
+        "Water enters, driven by 5 mmHg",
+        "Water leaves, driven by 55 mmHg",
+        "No water moves, because the two forces cancel"
       ],
       "answer": 0,
-      "why": "Tissue proteins favor water moving toward tissue."
+      "why": "Subtract the pull from the push: 30 minus 25 leaves 5 mmHg outward, so water is filtered. Adding them to 55 treats both forces as pointing the same way, and they oppose each other."
     },
     {
       "id": "q5",
       "objective": 3,
-      "step": "hydro",
-      "stem": "A rise in capillary pressure changes which force?",
+      "step": "steady",
+      "stem": "In most tissues, once things have settled, what is happening at the venule end of a capillary?",
       "choices": [
-        "Outward push increases",
-        "Inward protein pull increases",
-        "Lymph drainage stops",
-        "Tissue pressure disappears"
+        "A slight leak outward continues",
+        "All the water that left has come back in",
+        "Water rushes in faster than it left",
+        "Water has stopped crossing the wall altogether"
       ],
       "answer": 0,
-      "why": "Higher capillary pressure strengthens the outward push."
+      "why": "The textbook sum predicts water returning at the venule end, but in most tissues that return is brief: protein outside becomes more concentrated and the inward pull fades. A slight leak remains, and lymph clears it. The kidney and gut lining are exceptions."
     },
     {
       "id": "q6",
       "objective": 3,
-      "step": "oncotic",
-      "stem": "Low plasma protein has what effect?",
+      "step": "drainage",
+      "stem": "What opens the flaps of a lymph capillary?",
       "choices": [
-        "Inward pull weakens",
-        "Outward pressure vanishes",
-        "Lymph vessels close",
-        "Tissue protein disappears"
+        "Fluid building up in the tissue, which pulls on threads tied to the flaps",
+        "A pump in the lymph vessel’s blind end",
+        "Pressure from the heart, carried along the lymph vessel",
+        "Blood flowing backward out of the veins"
       ],
       "answer": 0,
-      "why": "Less plasma protein means a weaker inward pull."
+      "why": "As tissue fills with fluid, the threads that anchor the flaps are pulled and the gaps open, so more fluid enters just when more has collected. The heart does not pump lymph; body movement, breathing and one-way valves move it on."
     },
     {
       "id": "q7",
       "objective": 4,
-      "step": "lymph",
-      "stem": "A lymph vessel is blocked. Why can tissue swell?",
+      "step": "edema",
+      "stem": "Capillary pressure rises a little and stays there, yet no swelling appears. Why?",
       "choices": [
-        "Drainage is reduced",
-        "Capillary pressure must rise",
-        "Plasma protein must rise",
-        "The capillary moves"
+        "Lymph flow rises and carries off the extra fluid",
+        "A small rise in pressure moves no extra water",
+        "The plasma proteins grow stronger to match",
+        "The capillary wall becomes thicker"
       ],
       "answer": 0,
-      "why": "Blocked drainage allows fluid to accumulate even without an increased outward push."
+      "why": "A higher push does move more water out, but lymph drainage rises with it and takes the extra away. Swelling begins when the leak passes the most that lymph can carry. That is why edema can appear only after a problem has grown."
     },
     {
       "id": "q8",
       "objective": 4,
-      "step": "permeability",
-      "stem": "What can a leakier capillary wall allow?",
+      "step": "pitting",
+      "stem": "A finger pressed into a swollen shin leaves a dent. What is the dent?",
       "choices": [
-        "Protein to enter tissue",
-        "Protein to disappear",
-        "Lymph to stop in every case",
-        "Tissue pressure to become zero"
+        "A spot where loose fluid has been pushed aside",
+        "A place where the bone has softened",
+        "A clot that has been flattened",
+        "Skin that has lost its fat"
       ],
       "answer": 0,
-      "why": "A leakier wall permits proteins to escape into tissue."
+      "why": "Extra fluid lies loose between the cells, so steady pressure moves it sideways and the hollow stays for a while after the finger lifts. Long-standing lymphedema turns firm with fibrous tissue, and then pressing leaves less of a dent."
     },
     {
       "id": "q9",
-      "objective": 4,
-      "step": "interstitial",
-      "stem": "More tissue protein favors which movement?",
+      "objective": 5,
+      "step": "oncotic",
+      "stem": "A person loses large amounts of albumin in the urine and both legs swell. Which change came first in the capillaries?",
       "choices": [
-        "Water toward tissue",
-        "Water toward plasma",
-        "Water into red cells only",
-        "No water movement"
+        "The inward pull of the plasma weakened",
+        "The outward push of the blood doubled",
+        "The lymph vessels became blocked",
+        "The gaps in the wall opened wide"
       ],
       "answer": 0,
-      "why": "Tissue protein increases the pull toward tissue."
+      "why": "Losing albumin lowers the plasma’s oncotic pressure, so less holds water in the blood. The kidneys then often retain salt and water, which can raise capillary pressure too, but the first step is the missing protein."
+    },
+    {
+      "id": "q10",
+      "objective": 5,
+      "step": "permeability",
+      "stem": "Which swelling is likely to hold the most protein in its fluid?",
+      "choices": [
+        "Swelling around an infected cut, where the vessel wall leaks",
+        "Ankle swelling from high pressure in the veins",
+        "Swelling from too little protein in the plasma",
+        "All of them equally, since the fluid comes from plasma"
+      ],
+      "answer": 0,
+      "why": "Where the wall itself has opened, protein escapes along with water. With raised pressure or low plasma protein the wall still filters, so mostly water comes through. Blocked lymph also leaves protein-rich fluid, because clearing protein is the lymph vessels’ job."
     }
   ],
   "takeaways": [
-    "Capillaries exchange fluid with the space between cells.",
-    "Capillary hydrostatic pressure pushes fluid outward; positive tissue hydrostatic pressure pushes inward, while negative tissue pressure favors outward movement.",
-    "Plasma proteins favor water remaining in the vessel, while tissue proteins favor water moving outward.",
-    "Lymph vessels return filtered fluid to the circulation.",
-    "Edema is excess fluid in the tissue space when filtration and drainage are out of balance.",
-    "Higher capillary pressure, lower plasma protein, leakier vessels, more tissue protein or blocked lymph drainage can favor edema."
+    "Two forces dominate at the capillary wall: the pressure of the blood pushes water out, and the proteins kept in plasma pull it in.",
+    "The push falls from about 35 to about 18 mmHg along a capillary; the pull stays near 25.",
+    "By the textbook sum water leaves at the arteriole end and returns at the venule end. Measured over time, most tissues leak slightly all the way along.",
+    "Lymph vessels take up the leak and its stray protein and return them to the blood.",
+    "Edema is swelling from extra interstitial fluid. It appears when the leak outruns the most that lymph can drain.",
+    "Raised capillary pressure, low plasma protein, blocked lymph, a leaky wall and protein left in the tissue all reach the same end by different routes.",
+    "Leaky walls and blocked lymph leave protein-rich fluid; raised pressure and low plasma protein leave fluid that is mostly water."
   ]
 }

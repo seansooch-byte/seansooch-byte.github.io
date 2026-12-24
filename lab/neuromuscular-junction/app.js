@@ -62,7 +62,7 @@ const mix = (a, b, t) => { const out = { ...a }; for (const k in b) out[k] = a[k
    Green is acetylcholine, amber sodium, red calcium and antibodies, purple a drug, blue the end plate's voltage,
    the twitches, and what a change moved. */
 const INK = C.ink, ACH = C.green, NA = C.amber, CAL = C.red, BLUE = C.blue, DRUG = C.purple, MUTED = C.muted, RULE = C.rule;
-const ORGAN = '#f1d6d0', WALL = '#a8584c', GATE = '#dfe3d6', ENZ = '#d6d9cc', BLUE_FILL = '#d1d8fd';
+const ORGAN = '#f1d6d0', WALL = '#a8584c', GATE = '#e5e0d8', ENZ = '#dbd7cf', BLUE_FILL = '#d6e7f6';
 const T = text;
 const op = a => { const v = clamp(a, 0, 1); return v < .005 ? 'opacity="0"' : `opacity="${v.toFixed(2)}"`; };
 const fadeIn = (a, body) => a < .005 ? '' : `<g ${op(a)}>${body}</g>`;

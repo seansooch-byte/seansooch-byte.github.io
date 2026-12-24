@@ -10,10 +10,13 @@
 <meta property="og:description" content="How a nerve signal becomes a muscle contraction, and how paralytic and reversal drugs act at the junction, one picture at a time.">
 <meta property="og:url" content="https://seansooch.dev/lab/neuromuscular-junction/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css?v=2">
-<script type="module" src="app.js?v=2"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=0e5dc9493b">
+<script type="module" src="app.js?v=aea82d0aab"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -32,7 +35,7 @@
 <main id="main" data-slug="neuromuscular-junction">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#signals">Unit 2: Nerves, rhythm and muscle</a> / Lesson 8</p>
-    <h1>The neuromuscular<br><span>junction.</span></h1>
+    <h1>The neuromuscular junction.</h1>
     <p class="lede">Every movement you make starts as a nerve signal that has to jump a gap too small to see. Follow one signal across it into a muscle, then watch how paralysing drugs, the drugs that reverse them, and one disease change the crossing.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -51,55 +54,55 @@
       <p class="eyebrow">Build the signal</p>
       <h2 tabindex="-1">Muscles move only when a nerve tells them</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="muscle">Skeletal muscles</dfn>, the ones that move your bones, act only on orders from the brain and spinal cord. A <dfn data-part="nerve">motor nerve</dfn> carries them: a cable of axons, thin wires each reaching out from one <dfn data-part="cellbody">nerve cell</dfn> in the brainstem or spinal cord to the muscle.</p>
+      <p class="caption"><dfn data-part="muscle">Skeletal muscles</dfn>, the ones that move your bones, act only on orders from the brain and spinal cord. A <dfn data-part="nerve" data-def="A cable of axons that carries commands from the brainstem or spinal cord to a muscle.">motor nerve</dfn> carries them: a cable of axons, thin wires each reaching out from one <dfn data-part="cellbody" data-def="The cell each thin wire, or axon, in the nerve grows from.">nerve cell</dfn> in the brainstem or spinal cord to the muscle.</p>
     </article>
     <article data-step="2" data-step-title="Each nerve ending meets one muscle fibre" data-kind="junctions" hidden>
       <p class="eyebrow">Build the signal</p>
       <h2 tabindex="-1">Each nerve ending meets one muscle fibre</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A muscle is a bundle of long, thin cells called <dfn data-part="fibres">muscle fibres</dfn>. The motor nerve branches, and each branch ends near the middle of one fibre. That meeting point is the <dfn data-part="nmj">neuromuscular junction</dfn>. This lesson zooms into it.</p>
+      <p class="caption">A muscle is a bundle of long, thin cells called <dfn data-part="fibres">muscle fibres</dfn>. The motor nerve branches, and each branch ends near the middle of one fibre. That meeting point is the <dfn data-part="nmj" data-def="The place where a motor nerve ending meets a muscle fibre.">neuromuscular junction</dfn>. This lesson zooms into it.</p>
     </article>
     <article data-step="3" data-step-title="A gap, and a folded landing pad" data-kind="gap" hidden>
       <p class="eyebrow">Build the signal</p>
       <h2 tabindex="-1">A gap, and a folded landing pad</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The nerve ending never touches the fibre. A tiny gap, the <dfn data-part="gap">synaptic gap</dfn>, separates them. Under the gap, the fibre’s surface is pleated into deep folds. This patch is the <dfn data-part="endplate">end plate</dfn>, and it packs a lot of surface into a small space.</p>
+      <p class="caption">The nerve ending never touches the fibre. A tiny gap, the <dfn data-part="gap" data-def="The tiny space between the nerve ending and the muscle fibre.">synaptic gap</dfn>, separates them. Under the gap, the fibre’s surface is pleated into deep folds. This patch is the <dfn data-part="endplate" data-def="The folded patch of muscle membrane under the nerve ending, packed with receptors.">end plate</dfn>, and it packs a lot of surface into a small space.</p>
     </article>
     <article data-step="4" data-step-title="The messenger waits in packets" data-kind="packets" hidden>
       <p class="eyebrow">Build the signal</p>
       <h2 tabindex="-1">The messenger waits in packets</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The signal crosses the gap as a chemical. The nerve ending makes acetylcholine, the same messenger as the brake nerves in <a href="/lab/autonomic-synapse/">Lesson 6</a>, and stores it in <dfn data-part="vesicles">vesicles</dfn>: tiny bubbles, each holding thousands of acetylcholine molecules.</p>
+      <p class="caption">The signal crosses the gap as a chemical. The nerve ending makes acetylcholine, the same messenger as the brake nerves in <a href="/lab/autonomic-synapse/">Lesson 6</a>, and stores it in <dfn data-part="vesicles" data-def="Tiny bubbles in the nerve ending, each holding thousands of acetylcholine molecules.">vesicles</dfn>: tiny bubbles, each holding thousands of acetylcholine molecules.</p>
     </article>
     <article data-step="5" data-step-title="A nerve impulse spills the packets" data-kind="release" hidden>
       <p class="eyebrow">Build the signal</p>
       <h2 tabindex="-1">A nerve impulse spills the packets</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A <dfn>nerve impulse</dfn> is the electrical signal racing down the nerve. When it reaches the ending, calcium doors open and <dfn data-part="calcium">calcium</dfn> flows in. Calcium makes vesicles merge with the ending’s wall and spill their <dfn data-part="ach">acetylcholine</dfn> into the gap.</p>
+      <p class="caption">A <dfn>nerve impulse</dfn> is the electrical signal racing down the nerve. When it reaches the ending, calcium doors open and <dfn data-part="calcium" data-def="The ion that flows into the nerve ending and makes the vesicles release their load.">calcium</dfn> flows in. Calcium makes vesicles merge with the ending’s wall and spill their <dfn data-part="ach" data-def="The messenger that carries the command across the gap from nerve to muscle.">acetylcholine</dfn> into the gap.</p>
     </article>
     <article data-step="6" data-step-title="Receptors are gates that acetylcholine opens" data-kind="receptors" hidden>
       <p class="eyebrow">Build the signal</p>
       <h2 tabindex="-1">Receptors are gates that acetylcholine opens</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The end plate is studded with <dfn data-part="gates">acetylcholine receptors</dfn>: gates in the fibre’s surface. These are nicotinic receptors, a different kind from the organs’ muscarinic ones. A gate opens only while two acetylcholine molecules are docked in it, and an open gate lets <dfn data-part="sodium">sodium</dfn> rush into the fibre.</p>
+      <p class="caption">The end plate is studded with <dfn data-part="gates" data-def="Gates in the end plate that open when two acetylcholine molecules dock.">acetylcholine receptors</dfn>: gates in the fibre’s surface. These are nicotinic receptors, a different kind from the organs’ muscarinic ones. A gate opens only while two acetylcholine molecules are docked in it, and an open gate lets <dfn data-part="sodium" data-def="The ion that rushes into the fibre through open gates and raises its voltage.">sodium</dfn> rush into the fibre.</p>
     </article>
     <article data-step="7" data-step-title="Sodium makes the end plate’s voltage jump" data-kind="voltage" hidden>
       <p class="eyebrow">Build the signal</p>
       <h2 tabindex="-1">Sodium makes the end plate’s voltage jump</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">At rest, the inside of a fibre is negative compared with the outside; that difference is its voltage. Incoming sodium makes the inside less negative, a change called <dfn data-part="trace">depolarization</dfn>. This brief bump at the end plate is the <dfn data-part="trace">end plate potential</dfn>.</p>
+      <p class="caption">At rest, the inside of a fibre is negative compared with the outside; that difference is its voltage. Incoming sodium makes the inside less negative, a change called <dfn data-part="trace">depolarization</dfn>. This brief bump at the end plate is the <dfn data-part="trace" data-def="The brief change in voltage at the end plate when acetylcholine opens its channels.">end plate potential</dfn>.</p>
     </article>
     <article data-step="8" data-step-title="A wide margin of safety" data-kind="margin" hidden>
       <p class="eyebrow">Build the signal</p>
       <h2 tabindex="-1">A wide margin of safety</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">To fire, the fibre’s voltage must reach a set level, its <dfn data-part="threshold">threshold</dfn>. A normal end plate potential overshoots the threshold by a wide margin, so every impulse fires the fibre. That spare room is the <dfn data-part="margin">safety margin</dfn>.</p>
+      <p class="caption">To fire, the fibre’s voltage must reach a set level, its <dfn data-part="threshold" data-def="The set level of voltage at which the muscle fibre fires.">threshold</dfn>. A normal end plate potential overshoots the threshold by a wide margin, so every impulse fires the fibre. That spare room is the <dfn data-part="margin" data-def="The spare room between the signal that arrives and the signal the muscle needs to fire.">safety margin</dfn>.</p>
     </article>
     <article data-step="9" data-step-title="The fibre fires, then twitches" data-kind="fire" hidden>
       <p class="eyebrow">Build the signal</p>
       <h2 tabindex="-1">The fibre fires, then twitches</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Reaching threshold sets off a <dfn data-part="wave">muscle action potential</dfn>: a wave of voltage that sweeps along the whole fibre and makes it shorten. One impulse gives one quick contraction, a <dfn data-part="twitch">twitch</dfn>. Then the end plate’s voltage settles back, ready for the next impulse.</p>
+      <p class="caption">Reaching threshold sets off a <dfn data-part="wave">muscle action potential</dfn>: a wave of voltage that sweeps along the whole fibre and makes it shorten. One impulse gives one quick contraction, a <dfn data-part="twitch" data-def="One quick contraction, the answer to one impulse.">twitch</dfn>. Then the end plate’s voltage settles back, ready for the next impulse.</p>
     </article>
     <article data-step="10" data-step-title="An enzyme wipes the gap clean" data-kind="enzyme" hidden>
       <p class="eyebrow">Build the signal</p>
@@ -129,25 +132,25 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Succinylcholine: the end plate held depolarized</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Succinylcholine, a <dfn data-part="drug">depolarizing blocker</dfn>, is two acetylcholine molecules joined. It opens the gates again and again, and the junction’s cholinesterase cannot break it down, so the end plate stays depolarized: a brief flurry of small twitches, then the sodium doors around it lock and the fibre cannot fire. This phase I block shrinks twitches evenly, without fade, until an enzyme in the blood clears it.</p>
+      <p class="caption">Succinylcholine, a <dfn data-part="drug" data-def="A drug, succinylcholine, that opens the receptors and holds the end plate switched on until it stops answering.">depolarizing blocker</dfn>, is two acetylcholine molecules joined. It opens the gates again and again, and the junction’s cholinesterase cannot break it down, so the end plate stays depolarized: a brief flurry of small twitches, then the sodium doors around it lock and the fibre cannot fire. This phase I block shrinks twitches evenly, without fade, until an enzyme in the blood clears it.</p>
     </article>
     <article data-step="15" data-step-title="Cholinesterase inhibitors: reversing the block" data-kind="che" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Cholinesterase inhibitors: reversing the block</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">An <dfn data-part="enzyme">inhibitor</dfn> stops an enzyme. After a nondepolarizing blocker, an inhibitor such as neostigmine lets acetylcholine pile up, so it wins gates back and twitches recover. A muscarinic antagonist is given with it so the heart does not slow (<a href="/lab/autonomic-synapse/">Lesson 6</a>). It deepens succinylcholine’s phase I block instead, and too much can itself cause weakness.</p>
+      <p class="caption">An <dfn data-part="enzyme" data-def="A drug or chemical that stops an enzyme from working.">inhibitor</dfn> stops an enzyme. After a nondepolarizing blocker, an inhibitor such as neostigmine lets acetylcholine pile up, so it wins gates back and twitches recover. A muscarinic antagonist is given with it so the heart does not slow (<a href="/lab/autonomic-synapse/">Lesson 6</a>). It deepens succinylcholine’s phase I block instead, and too much can itself cause weakness.</p>
     </article>
     <article data-step="16" data-step-title="Myasthenia gravis: too few gates" data-kind="mg" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Myasthenia gravis: too few gates</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">In most <dfn data-part="antibody">myasthenia gravis</dfn>, the immune system makes <dfn data-part="antibody">antibodies</dfn>, proteins that tag a target for attack, against acetylcholine receptors, blocking and destroying them (in a few, against other junction proteins). With fewer gates, end plate potentials barely clear threshold, so muscles tire with use and twitches fade. Cholinesterase inhibitors such as pyridostigmine ease it; too much causes weakness of its own.</p>
+      <p class="caption">In most <dfn data-part="antibody" data-def="A disease in which the immune system attacks the junction, most often its acetylcholine receptors.">myasthenia gravis</dfn>, the immune system makes <dfn data-part="antibody" data-def="Immune proteins that tag a target for attack.">antibodies</dfn>, proteins that tag a target for attack, against acetylcholine receptors, blocking and destroying them (in a few, against other junction proteins). With fewer gates, end plate potentials barely clear threshold, so muscles tire with use and twitches fade. Cholinesterase inhibitors such as pyridostigmine ease it; too much causes weakness of its own.</p>
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 16</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Sizes, counts and heights are illustrative, not measurements.</p>
   </section>

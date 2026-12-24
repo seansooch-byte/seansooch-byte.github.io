@@ -248,7 +248,7 @@ const cyclaseScene = {
     b += text(16, 30, 'outside the cell', 'sm b', 'start');
     b += named(464, 222, 'adenylyl cyclase', 'sm b', 'end', [EX + 30, MY + 50]);
     b += text(16, 384, 'ATP in', 'sm b', 'start');
-    b += text(464, 396, 'cyclic AMP out', 'sm b', 'end');
+    b += text(464, 390, 'cyclic AMP out', 'sm b', 'end');
     b += text(16, 244, 'Gs alpha, on', 'xs b blue', 'start');
     return svg('Hormone bound, the receptor\'s Gs alpha, holding GTP, sits against adenylyl cyclase, an enzyme hanging from the inside of the membrane. ATP molecules drift into the enzyme and come out as cyclic AMP, which gathers in the cell\'s fluid.', b, { h: 400 });
   },

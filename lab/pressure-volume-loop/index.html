@@ -10,12 +10,15 @@
 <meta property="og:description" content="Learn the pressure-volume loop one step at a time: how the left ventricle fills and empties, what the loop's shape means, and how fluids, drugs and heart failure change it.">
 <meta property="og:url" content="https://seansooch.dev/lab/pressure-volume-loop/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f7f7f2">
+<meta name="theme-color" content="#fffaf1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css?v=5">
-<script type="module" src="app.js?v=7"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/kit/art/chart.js":"/lab/kit/art/chart.js?v=5d74baf3b7","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/heart.js":"/lab/kit/art/heart.js?v=9e759d8f55","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524","/lab/pressure-volume-loop/beat.js":"/lab/pressure-volume-loop/beat.js?v=c5643678a8","/lab/pressure-volume-loop/explore.js":"/lab/pressure-volume-loop/explore.js?v=67699fc317","/lab/pressure-volume-loop/model.js":"/lab/pressure-volume-loop/model.js?v=a0958018e8"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=867e3f34c3">
+<script type="module" src="app.js?v=e255bcd68d"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -36,7 +39,7 @@
 <main id="main" data-slug="pressure-volume-loop">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#circulation">Unit 1: The heart, the kidney and blood pressure</a> / Lesson 1</p>
-    <h1>The pressure-volume <span>loop</span>.</h1>
+    <h1>The pressure-volume loop.</h1>
     <p class="lede">How the heart's main pumping chamber fills and empties with every beat, drawn as one simple picture, one step at a time: then what fluids, blood pressure, heart drugs and heart failure do to it.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -57,7 +60,7 @@
       <p class="eyebrow">How the loop works</p>
       <h2 tabindex="-1">Meet the left ventricle</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The <dfn data-part="ventricle">left ventricle</dfn> is the heart's main pumping chamber: a muscle bag that fills with blood, then squeezes it out to the body. One-way doors called <dfn>valves</dfn> keep blood moving forward: the <dfn data-part="mitral">mitral valve</dfn> lets blood in from the <dfn data-part="atrium">left atrium</dfn>, a small chamber that collects blood from the lungs, and the <dfn data-part="aortic">aortic valve</dfn> lets it out.</p>
+      <p class="caption">The <dfn data-part="ventricle">left ventricle</dfn> is the heart's main pumping chamber: a muscle bag that fills with blood, then squeezes it out to the body. One-way doors called <dfn data-def="One-way doors that keep blood moving forward through the heart.">valves</dfn> keep blood moving forward: the <dfn data-part="mitral" data-def="The one-way door from the left atrium into the left ventricle.">mitral valve</dfn> lets blood in from the <dfn data-part="atrium" data-def="The small chamber that collects blood from the lungs and passes it to the left ventricle.">left atrium</dfn>, a small chamber that collects blood from the lungs, and the <dfn data-part="aortic" data-def="The one-way door from the left ventricle out to the body's main artery.">aortic valve</dfn> lets it out.</p>
     </article>
 
     <article data-step="2" data-step-title="Two things to watch: volume and pressure" data-kind="axes" hidden>
@@ -78,28 +81,28 @@
       <p class="eyebrow">How the loop works</p>
       <h2 tabindex="-1">Squeezing with both valves shut: the right edge</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><b>Phase 2, <dfn>isovolumic contraction</dfn></b> (a "same-volume squeeze"). The muscle starts to squeeze. The mitral valve snaps shut and the aortic valve is still shut, so no blood gets in or out. Pressure climbs straight up while volume stays the same: the right edge.</p>
+      <p class="caption"><b>Phase 2, <dfn data-def="The squeeze with both valves shut: pressure climbs while the volume stays the same.">isovolumic contraction</dfn></b> (a "same-volume squeeze"). The muscle starts to squeeze. The mitral valve snaps shut and the aortic valve is still shut, so no blood gets in or out. Pressure climbs straight up while volume stays the same: the right edge.</p>
     </article>
 
     <article data-step="5" data-step-title="Ejection: the top edge" data-kind="eject" hidden>
       <p class="eyebrow">How the loop works</p>
       <h2 tabindex="-1">Ejection: the top edge</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><b>Phase 3, <dfn>ejection</dfn></b> (pumping out). Once the pressure inside is higher than in the <dfn data-part="aorta">aorta</dfn>, the main pipe out to the body, the aortic valve opens and blood rushes out. Volume falls while pressure stays high, so the dot runs left along the top edge.</p>
+      <p class="caption"><b>Phase 3, <dfn data-def="The part of the beat when the aortic valve is open and blood is pumped out.">ejection</dfn></b> (pumping out). Once the pressure inside is higher than in the <dfn data-part="aorta" data-def="The main artery, the pipe that carries blood from the heart to the body.">aorta</dfn>, the main pipe out to the body, the aortic valve opens and blood rushes out. Volume falls while pressure stays high, so the dot runs left along the top edge.</p>
     </article>
 
     <article data-step="6" data-step-title="Relaxing with both valves shut: the left edge" data-kind="relax" hidden>
       <p class="eyebrow">How the loop works</p>
       <h2 tabindex="-1">Relaxing with both valves shut: the left edge</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><b>Phase 4, <dfn>isovolumic relaxation</dfn></b> (a "same-volume relax"). The muscle lets go. The aortic valve shuts and the mitral valve is not yet open, so volume cannot change while pressure drops straight down: the left edge. Then the mitral valve opens and filling begins again.</p>
+      <p class="caption"><b>Phase 4, <dfn data-def="The relaxing with both valves shut: pressure falls while the volume stays the same.">isovolumic relaxation</dfn></b> (a "same-volume relax"). The muscle lets go. The aortic valve shuts and the mitral valve is not yet open, so volume cannot change while pressure drops straight down: the left edge. Then the mitral valve opens and filling begins again.</p>
     </article>
 
     <article data-step="7" data-step-title="One heartbeat, once round the loop" data-kind="loop" hidden>
       <p class="eyebrow">How the loop works</p>
       <h2 tabindex="-1">One heartbeat, once round the loop</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Put the four phases together and you get the <dfn data-part="loop">pressure-volume loop</dfn>: one heartbeat drawn as one lap. The dot runs round anticlockwise (against a clock's hands): fill along the bottom, squeeze up the right, pump out across the top, relax down the left. At each corner a valve moves: a ring marks one opening, a dot marks one shutting.</p>
+      <p class="caption">Put the four phases together and you get the <dfn data-part="loop" data-def="One heartbeat drawn as one lap: pressure against volume in the ventricle.">pressure-volume loop</dfn>: one heartbeat drawn as one lap. The dot runs round anticlockwise (against a clock's hands): fill along the bottom, squeeze up the right, pump out across the top, relax down the left. At each corner a valve moves: a ring marks one opening, a dot marks one shutting.</p>
     </article>
 
     <article data-step="8" data-step-title="Stroke volume: the loop's width" data-kind="sv" hidden>
@@ -127,7 +130,7 @@
       <p class="eyebrow">What shapes the loop</p>
       <h2 tabindex="-1">Afterload: what the ventricle pushes against</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn>Afterload</dfn> is how hard the ventricle must push to open the aortic valve and drive blood into the <dfn>arteries</dfn>, the vessels leading away from the heart. On the loop it shows in the top edge: more push-back means pumping happens at a higher pressure.</p>
+      <p class="caption"><dfn data-def="How hard the ventricle must push to open the aortic valve and drive blood out.">Afterload</dfn> is how hard the ventricle must push to open the aortic valve and drive blood into the <dfn data-def="Vessels that carry blood away from the heart.">arteries</dfn>, the vessels leading away from the heart. On the loop it shows in the top edge: more push-back means pumping happens at a higher pressure.</p>
     </article>
 
     <article data-step="12" data-step-title="Contractility: how strongly the muscle squeezes" data-kind="contractility" hidden>
@@ -141,14 +144,14 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">More preload: fluid through a drip</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A drip puts fluid into a <dfn>vein</dfn>, a vessel bringing blood back to the heart. More blood returns and the ventricle fills further: more preload. Stretched muscle squeezes harder, so the loop grows right and wider: more blood per beat. It also rises a little, as the extra blood raises the pressure in the arteries, and its left edge shifts a little right too: a little more is left behind after each beat.</p>
+      <p class="caption">A drip puts fluid into a <dfn data-def="A vessel that brings blood back to the heart.">vein</dfn>, a vessel bringing blood back to the heart. More blood returns and the ventricle fills further: more preload. Stretched muscle squeezes harder, so the loop grows right and wider: more blood per beat. It also rises a little, as the extra blood raises the pressure in the arteries, and its left edge shifts a little right too: a little more is left behind after each beat.</p>
     </article>
 
     <article data-step="14" data-step-title="More afterload: high blood pressure or a vessel-tightening drug" data-kind="constrict" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">More afterload: high blood pressure or a vessel-tightening drug</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">When small arteries tighten, as in high blood pressure or with a drug that narrows them (an <dfn>arterial vasoconstrictor</dfn>), the ventricle must push harder to get blood out: more afterload. The loop grows taller and narrower: more blood left behind, less pumped per beat.</p>
+      <p class="caption">When small arteries tighten, as in high blood pressure or with a drug that narrows them (an <dfn data-def="A drug that narrows small arteries, so the heart must push harder.">arterial vasoconstrictor</dfn>), the ventricle must push harder to get blood out: more afterload. The loop grows taller and narrower: more blood left behind, less pumped per beat.</p>
     </article>
 
     <article data-step="15" data-step-title="More contractility: a positive inotrope" data-kind="inotrope" hidden>
@@ -176,13 +179,13 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Heart failure with reduced ejection fraction</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">In <dfn>heart failure</dfn> the heart cannot pump enough for the body. In this kind the muscle is weak: low contractility. It empties poorly, so more blood is left behind and the ventricle enlarges. The loop moves right and usually sits lower: the ejection fraction falls. Here the ventricle is only a little larger than normal; over months to years a failing ventricle can grow far larger.</p>
+      <p class="caption">In <dfn data-def="A heart that cannot pump enough blood for the body.">heart failure</dfn> the heart cannot pump enough for the body. In this kind the muscle is weak: low contractility. It empties poorly, so more blood is left behind and the ventricle enlarges. The loop moves right and usually sits lower: the ejection fraction falls. Here the ventricle is only a little larger than normal; over months to years a failing ventricle can grow far larger.</p>
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 18</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under each picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. The loops come from the same model as Explore freely, drawn without numbers: the shapes carry the idea.</p>
   </section>

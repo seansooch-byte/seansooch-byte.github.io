@@ -1,56 +1,76 @@
 {
-  "minutes": 20,
+  "minutes": 22,
   "prerequisites": [
     "nephron-diuretics",
     "renin-angiotensin-aldosterone"
   ],
-  "prerequisiteTitles": {
-    "nephron-diuretics": "Lesson 2: The Nephron and Diuretics",
-    "renin-angiotensin-aldosterone": "Lesson 5: The Renin-Angiotensin-Aldosterone System"
-  },
-  "before": "renin-angiotensin-aldosterone",
   "objectives": [
     "Explain how the concentration of the blood controls the release of ADH, the water-saving hormone.",
-    "Trace how ADH opens water channels in the kidney's last tubes and changes the urine.",
-    "Predict how much urine is made, and how concentrated, when the body has too little or too much water.",
+    "Trace how ADH puts water channels into the kidney's last tubes, and what that does to the urine.",
+    "Predict how much urine is made, how concentrated it is and where sodium goes when the body has too little or too much water.",
     "Tell apart four ways the loop breaks: too little ADH, a kidney that ignores ADH, ADH that will not switch off, and drinking far too much."
   ],
   "checks": {
     "deficit": {
-      "prompt": "Water has been lost, so the blood is more concentrated: the osmoreceptors fire and ADH rises. What happens to urine volume?",
-      "choices": ["It goes up", "It goes down", "No change"],
+      "prompt": "Water has been lost, so the blood is more concentrated, the sensor fires and ADH rises. What happens to the amount of urine?",
+      "choices": [
+        "It goes up",
+        "It goes down",
+        "It stays the same"
+      ],
       "answer": 1,
-      "why": "More ADH puts more water channels into the collecting duct, so more water returns to the blood and less is left in the urine. Source: OpenStax A&P 2e, section 17.3."
+      "why": "More ADH puts more water channels into the duct's wall, so more water returns to the blood and less is left as urine. What is left is darker, because the same waste sits in less water."
     },
     "excess": {
-      "prompt": "A lot of water has been drunk, so the blood is more dilute and less ADH is released. What happens to urine volume?",
-      "choices": ["It goes up", "It goes down", "No change"],
+      "prompt": "A lot of water has been drunk, so the blood is more dilute and less ADH is released. What happens to the amount of urine?",
+      "choices": [
+        "It goes up",
+        "It goes down",
+        "It stays the same"
+      ],
       "answer": 0,
-      "why": "With less ADH, water channels are removed from the collecting duct, less water returns to the blood, and the extra leaves as more, dilute urine. Source: OpenStax A&P 2e, section 26.2."
+      "why": "With less ADH the water channels are taken out of the wall. Less water returns to the blood, so the surplus leaves as more, paler urine."
     },
     "avpd": {
-      "prompt": "Sometimes the brain makes and releases too little ADH. What happens to urine volume?",
-      "choices": ["It goes up", "It goes down", "No change"],
+      "prompt": "Suppose the brain makes far too little ADH, whatever the blood asks for. What happens to the amount of urine?",
+      "choices": [
+        "It goes up",
+        "It goes down",
+        "It stays the same"
+      ],
       "answer": 0,
-      "why": "Little ADH means few water channels, so little water is kept and large volumes of dilute urine pass: polyuria. Source: StatPearls NBK470458 and OpenStax A&P 2e, section 17.3."
+      "why": "Little ADH means few water channels, so the kidney cannot keep water. A flood of dilute urine passes, and thirst has to make up for it."
     },
     "avpr": {
-      "prompt": "Sometimes ADH reaches the collecting duct, but its cells do not respond to it. What happens to urine volume?",
-      "choices": ["It goes up", "It goes down", "No change"],
+      "prompt": "Now ADH is made and reaches the duct's cells, but they do not respond to it. What happens to the amount of urine?",
+      "choices": [
+        "It goes up",
+        "It goes down",
+        "It stays the same"
+      ],
       "answer": 0,
-      "why": "ADH is present, but without a response from the cells the water channels are not put in, so the urine looks as it does when too little ADH is made: large in volume and dilute. Source: StatPearls NBK470458."
+      "why": "ADH is there, but without an answer from the cell the channels are never put in. The urine is the same as when ADH is missing: a flood, and dilute."
     },
     "siadh": {
-      "prompt": "Sometimes ADH keeps being released when it should be turned down. What happens to urine volume?",
-      "choices": ["It goes up", "It goes down", "No change"],
-      "answer": null,
-      "why": "The abstract says ADH that is not switched off impairs water excretion and leads to hyponatremia, but it does not say which way urine volume goes, so this prediction has no graded answer. Source: StatPearls NBK507777."
+      "prompt": "The blood is already dilute, but ADH keeps being released. What is the urine like?",
+      "choices": [
+        "Pale and dilute, to clear the extra water",
+        "Concentrated, even though the blood is dilute",
+        "Large in amount, as in diabetes insipidus",
+        "Unchanged, because only the blood is affected"
+      ],
+      "answer": 1,
+      "why": "ADH keeps every channel in the wall, so water goes on returning to blood that already has too much of it. The urine stays concentrated and the blood's sodium is diluted."
     },
     "pp": {
-      "prompt": "Sometimes a person drinks far more fluid than the body needs, every day. What happens to urine volume?",
-      "choices": ["It goes up", "It goes down", "No change"],
-      "answer": 0,
-      "why": "The excess fluid leads to polyuria with diluted urine and, ultimately, hyponatremia. Source: StatPearls NBK562251."
+      "prompt": "A person drinks far more than the body needs, every day. The sensor, the pituitary and the kidneys all work. What happens to ADH?",
+      "choices": [
+        "It rises, to deal with the extra water",
+        "It falls almost to nothing",
+        "It stays the same, because drinking does not reach the sensor"
+      ],
+      "answer": 1,
+      "why": "Dilute blood calms the sensor, so ADH is switched off and dilute urine pours out. The loop is doing its job; there is only more water than the kidneys can pass."
     }
   },
   "quiz": [
@@ -66,7 +86,7 @@
         "Pressure sensors in the aorta and neck arteries"
       ],
       "answer": 0,
-      "why": "Osmoreceptors, sensor cells in the hypothalamus, monitor the concentration of solutes in the blood. The posterior pituitary only stores and releases ADH; the pressure sensors in the aorta and neck feel blood pressure, not concentration. Source: OpenStax A&P 2e, sections 26.2 and 17.3."
+      "why": "Osmoreceptors in the hypothalamus check how crowded the particles in the blood are. The posterior pituitary only stores and releases ADH, and the sensors in the aorta and neck feel pressure, not concentration."
     },
     {
       "id": "made-where",
@@ -80,7 +100,7 @@
         "Made in the collecting duct; released into the blood beside it"
       ],
       "answer": 0,
-      "why": "ADH is produced in the hypothalamus and delivered to the posterior pituitary for storage and release. The pituitary stores it but does not make it. Source: OpenStax A&P 2e, section 26.2."
+      "why": "Nerve cells in the hypothalamus make ADH and their fibers carry it down to the posterior pituitary, which stores it and releases it. The pituitary does not make it."
     },
     {
       "id": "channels",
@@ -94,21 +114,21 @@
         "Makes the urine flow faster down the duct"
       ],
       "answer": 0,
-      "why": "ADH causes collecting duct cells to move aquaporins from the cell interior to the surface facing the urine, where they are inserted into the membrane, so more water passes back to the blood. Keeping sodium is aldosterone's job, from the previous lesson. Source: OpenStax A&P 2e, section 26.2."
+      "why": "Vesicles carrying aquaporins join the membrane that faces the urine, and water can cross. Keeping sodium is aldosterone's job; pulling the channels out is what happens when ADH leaves."
     },
     {
       "id": "urine",
       "objective": 2,
       "step": "output",
-      "stem": "With more water channels in the collecting duct membrane, how does the urine change?",
+      "stem": "With more water channels in the duct's wall, how does the urine change?",
       "choices": [
         "Less urine, more concentrated",
         "More urine, more dilute",
         "Less urine, more dilute",
-        "No change, because the channels only carry sodium"
+        "No change, because the channels carry only sodium"
       ],
       "answer": 0,
-      "why": "More water is reabsorbed into the blood, so less is left in the urine, and the urine that remains is more concentrated. Source: OpenStax A&P 2e, section 17.3; StatPearls NBK441960."
+      "why": "More water goes back to the blood, so less is left. The waste stays behind in that smaller amount of water, so the urine is more concentrated as well."
     },
     {
       "id": "hot-run",
@@ -122,27 +142,27 @@
         "ADH down; a small amount of concentrated urine"
       ],
       "answer": 0,
-      "why": "Concentrated blood makes the osmoreceptors signal ADH release, and ADH makes the kidney keep water, so the urine is less and more concentrated. Source: OpenStax A&P 2e, sections 17.3 and 26.2."
+      "why": "Concentrated blood makes the sensor call for ADH, and ADH makes the kidney keep water. More ADH with a lot of dilute urine happens only when the kidney does not answer it."
     },
     {
       "id": "big-drink",
       "objective": 3,
       "step": "excess",
-      "stem": "Someone drinks a large amount of water quickly. Which happens over the next hour?",
+      "stem": "Someone drinks a large amount of water quickly. What happens over the next hour?",
       "choices": [
         "ADH falls, water channels are removed, and more dilute urine is made",
         "ADH rises, so the extra water is kept in the blood",
         "ADH falls, but the urine becomes more concentrated",
-        "Nothing changes until the blood sodium crosses the hyponatremia line"
+        "Nothing changes until sodium has fallen out of its healthy band"
       ],
       "answer": 0,
-      "why": "As the blood is diluted, ADH secretion falls and aquaporins are removed from the collecting duct, so more water stays in the urine: diuresis. The loop responds long before sodium is out of range. Source: OpenStax A&P 2e, sections 17.3 and 26.2."
+      "why": "The blood is diluted, ADH falls and the channels leave the wall, so the extra water goes out in the urine. The loop answers small drifts, long before sodium is out of range."
     },
     {
       "id": "two-di",
       "objective": 4,
       "step": "avpr",
-      "stem": "In both kinds of diabetes insipidus, large volumes of dilute urine pass. What tells AVP resistance (nephrogenic) apart from AVP deficiency (central)?",
+      "stem": "Two people each pass a flood of dilute urine. What tells AVP resistance (nephrogenic) from AVP deficiency (central)?",
       "choices": [
         "In resistance, ADH is made but the kidney does not respond to it; in deficiency, too little ADH is made",
         "In resistance, too little ADH is made; in deficiency, the kidney does not respond to it",
@@ -150,31 +170,31 @@
         "In resistance, the person drinks too much; in deficiency, too little"
       ],
       "answer": 0,
-      "why": "The abstract separates insufficient ADH secretion (central causes, AVP deficiency) from insufficient renal response to AVP (nephrogenic causes, AVP resistance). Drinking too much is primary polydipsia. Source: StatPearls NBK470458."
+      "why": "The urine looks the same in both. The difference is the broken link: the message is never sent in deficiency, and never answered in resistance. That is why ADH given as a medicine helps the first far more than the second."
     },
     {
       "id": "siadh",
       "objective": 4,
       "step": "siadh",
-      "stem": "A condition is defined by ADH release that is not suppressed, with impaired water excretion leading to hyponatremia. Which is it?",
+      "stem": "Two people both have low blood sodium. One has concentrated urine, the other a flood of dilute urine. Which pair fits?",
       "choices": [
-        "SIADH",
-        "Primary polydipsia",
-        "AVP deficiency (central diabetes insipidus)",
-        "AVP resistance (nephrogenic diabetes insipidus)"
+        "Concentrated urine: SIADH. Dilute urine: primary polydipsia",
+        "Concentrated urine: primary polydipsia. Dilute urine: SIADH",
+        "Concentrated urine: AVP deficiency. Dilute urine: SIADH",
+        "Both are SIADH, because sodium is low in both"
       ],
       "answer": 0,
-      "why": "That is the definition of SIADH. Primary polydipsia can also end in hyponatremia, but there the cause is drinking far too much fluid, not ADH left switched on. Source: StatPearls NBK507777 and NBK562251."
+      "why": "In SIADH, ADH holds the channels in the wall, so the urine stays concentrated. In primary polydipsia ADH is switched off and the kidneys pour out dilute urine, but drinking still outruns them."
     }
   ],
   "takeaways": [
-    "Osmolality is how concentrated the blood is: how many solute particles for its water. A healthy body holds it in a narrow range.",
-    "Osmoreceptors in the hypothalamus sense it. When the blood grows too concentrated, they make the posterior pituitary release ADH, also called vasopressin.",
-    "ADH docks on collecting duct cells and moves aquaporins, water channels, into the membrane facing the urine, so water returns to the blood.",
+    "Osmolality is how crowded the particles in the blood are. Lose water and it rises; drink and it falls.",
+    "Osmoreceptors in the hypothalamus sense it. When the blood is too concentrated, the posterior pituitary releases ADH, also called vasopressin.",
+    "ADH docks on the blood side of collecting duct cells, and aquaporins, water channels, move into the membrane facing the urine. Water returns to the blood.",
     "More ADH: less urine, more concentrated. Less ADH: more urine, more dilute.",
-    "Negative feedback: as the blood dilutes, the osmoreceptors calm, ADH falls and the channels are pulled back out.",
-    "AVP deficiency (too little ADH) and AVP resistance (a kidney that does not respond to it) both give polyuria with dilute urine.",
-    "SIADH leaves ADH switched on: water is held back and sodium falls into hyponatremia.",
-    "Primary polydipsia is drinking far too much fluid: polyuria with diluted urine and, ultimately, hyponatremia."
+    "Negative feedback: once the blood is less concentrated the sensor calms, ADH falls and the channels are taken back.",
+    "Blood sodium is mostly a gauge of water. Too much water reads as low sodium, too little as high.",
+    "AVP deficiency (too little ADH) and AVP resistance (a kidney that does not answer) both give a flood of dilute urine.",
+    "SIADH and primary polydipsia both dilute sodium. In SIADH, ADH is high and the urine concentrated; in polydipsia, ADH is low and the urine dilute."
   ]
 }

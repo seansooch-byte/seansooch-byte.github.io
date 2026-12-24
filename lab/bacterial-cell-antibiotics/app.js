@@ -22,7 +22,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 
 /* ---------- Drawing ---------- */
 const CYTO = '#fbf5e8', LIPID = '#e6dcc4', RIBO_L = '#d8cfb8', RIBO_S = '#ece5d3', NUC = '#e9e2cf';
-const WASH = '#7d93ff', GATE = '#8b8f82';
+const WASH = '#5fa5dd', GATE = '#918c85';
 // f(0) is 0, so a fully faded group reads opacity="0", which the lesson walk skips.
 const fade = a => `opacity="${f(clamp(a, 0, 1))}"`;
 const show = (a, body) => (a <= 0.02 ? '' : `<g ${fade(a)}>${body}</g>`);
@@ -234,7 +234,7 @@ function gramPic() {
   let s = line(240, 20, 240, 290, C.rule, 1.5);
   const brickRow = (x0, x1, y) => { let r = ''; for (let x = x0; x + 24 <= x1; x += 28) r += rect(x, y, 24, 11, C.amber, 'none', 0, 'rx="2"'); return r; };
   const mem = (x0, x1, y) => rect(x0, y, x1 - x0, 9, LIPID) + line(x0, y, x1, y, C.ink, 2.5) + line(x0, y + 9, x1, y + 9, C.ink, 2.5);
-  const big = (x, y) => circle(x, y, 13, '#c9ccc2', C.ink, 1.8) + circle(x - 4, y - 3, 3, C.ink);
+  const big = (x, y) => circle(x, y, 13, '#cfcac2', C.ink, 1.8) + circle(x - 4, y - 3, 3, C.ink);
   // Gram-positive: a thick wall, many rows, outside the membrane.
   let pw = '';
   for (let r = 0; r < 6; r++) pw += brickRow(16 + (r % 2) * 12, 140, 110 + r * 15);
@@ -418,7 +418,7 @@ function folateScene(o) {
   let s = '';
   s += line(FX.raw, FY, FX.dna - 20, FY, C.rule, 4);
   s += arrowTo(FX.fol + 18, FY, FX.dna - 22, FY, C.muted, 2.5);
-  s += part('raw', circle(FX.raw, FY, 13, '#c9ccc2', C.ink, 1.5));
+  s += part('raw', circle(FX.raw, FY, 13, '#cfcac2', C.ink, 1.5));
   s += part('step', rect(FX.e1 - 46, FY - 18, 92, 36, '#fff', C.ink, 2, 'rx="18"') + rect(FX.e2 - 46, FY - 18, 92, 36, '#fff', C.ink, 2, 'rx="18"'));
   s += rect(FX.mid - 20, FY - 13, 40, 26, '#fff', C.muted, 1.5, 'rx="13" stroke-dasharray="3 3"');
   s += text(FX.e1, FY + 6, 'earlier', 'xs b on-white') + text(FX.e2, FY + 6, 'later', 'xs b on-white');
@@ -432,7 +432,7 @@ function folateScene(o) {
     const x = lerp(FX.raw + 16, FX.fol - 18, (o.u + k / 5) % 1);
     const a = x > stopAt ? 0 : Math.min(1, (stopAt - x) / 30);
     const made = x > FX.e2 + 30 ? 2 : x > FX.e1 + 30 ? 1 : 0;
-    if (a > 0.02) s += circle(x, FY - 26, 5.5, made === 2 ? C.ink : made === 1 ? C.muted : '#c9ccc2', '#fff', 1.2, fade(a));
+    if (a > 0.02) s += circle(x, FY - 26, 5.5, made === 2 ? C.ink : made === 1 ? C.muted : '#cfcac2', '#fff', 1.2, fade(a));
   }
   if (o.s1 > 0.02) s += part('drug', block(FX.e1, FY - 30 - 30 * (1 - o.s1), 34, 16, fade(Math.min(1, o.s1 * 2))));
   if (o.s2 > 0.02) s += part('drug', block(FX.e2, FY - 30 - 30 * (1 - o.s2), 34, 16, fade(Math.min(1, o.s2 * 2))));
@@ -473,7 +473,7 @@ function rod(x, w, pinch = 0) {
   const body = cap(x, 140, w, RODH, `fill="${CYTO}" stroke="${C.amber}" stroke-width="2.6"`);
   if (pinch < 0.02) return body;
   // The waist narrows as the rod pinches in two.
-  return body + rect(x - 3, 140 - RODH / 2 - 2, 6, RODH * pinch / 2 + 2, '#ecefe5') + rect(x - 3, 140 + RODH / 2 - RODH * pinch / 2, 6, RODH * pinch / 2 + 2, '#ecefe5');
+  return body + rect(x - 3, 140 - RODH / 2 - 2, 6, RODH * pinch / 2 + 2, '#ffffff') + rect(x - 3, 140 + RODH / 2 - RODH * pinch / 2, 6, RODH * pinch / 2 + 2, '#ffffff');
 }
 function dividePic(t) {
   const G = 3, g = Math.min(G - 1, Math.floor(t * G)), u = t >= 1 ? 1 : t * G - g;

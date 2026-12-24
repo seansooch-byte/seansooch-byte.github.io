@@ -1,75 +1,82 @@
 {
-  "minutes": 25,
+  "minutes": 28,
   "prerequisites": [
     "cardiac-cycle-wiggers",
     "oxygen-hemoglobin-dissociation"
   ],
   "objectives": [
-    "Explain when and why blood reaches the heart muscle.",
-    "Predict how rate, filling and squeeze strength change oxygen demand.",
-    "Compare how nitrates, beta-blockers and calcium channel blockers alter supply or demand.",
-    "Explain how reduced oxygen carrying affects delivery."
+    "Explain when in the beat, and why, blood reaches the muscle of the left ventricle.",
+    "Explain why the heart meets a greater need with more flow, and how a narrowed artery uses up that reserve.",
+    "Predict how heart rate, wall tension and contractility change the heart’s need for oxygen.",
+    "Compare how nitrates, beta-blockers and the two kinds of calcium channel blocker ease angina.",
+    "Explain how a fast rate or less oxygen in the blood can leave heart muscle short."
   ],
   "checks": {
     "nitrates": {
-      "prompt": "Veins relax and the ventricle fills less. What happens to wall tension?",
+      "prompt": "Someone with a narrowed coronary artery gets chest pressure on a hill and puts nitroglycerin under the tongue. The drug relaxes veins most of all. How does that help the heart?",
       "choices": [
-        "It falls",
-        "It rises",
-        "It stays fixed"
+        "The ventricle fills less, so its wall pulls less hard",
+        "The ventricle fills more, so each beat sends out more blood",
+        "The heart beats faster, so more blood reaches the muscle",
+        "The plaque dissolves, so the artery reopens"
       ],
       "answer": 0,
-      "why": "Less filling reduces stretch and wall tension."
+      "why": "Relaxed veins hold more blood, so less returns to the heart. A smaller chamber at a lower pressure has less wall tension, and the muscle needs less oxygen. Nitrates widen coronary arteries a little as well, but they leave the plaque where it is."
     },
     "beta": {
-      "prompt": "A medicine slows the heart and weakens its squeeze. What happens to oxygen demand?",
+      "prompt": "A beta-blocker slows the heart from 120 to 85 beats a minute during effort. The artery is as narrow as before. What happens to the time available for blood to enter the heart muscle?",
       "choices": [
-        "It falls",
-        "It rises",
-        "It stays fixed"
+        "It grows, because the gaps between squeezes are longer",
+        "It shrinks, because there are fewer beats to bring blood in",
+        "It stays the same, because the artery has not changed",
+        "It shrinks, because each squeeze lasts longer"
       ],
       "answer": 0,
-      "why": "Both fewer beats and a weaker squeeze reduce demand."
+      "why": "Blood enters the left ventricle’s wall while the muscle is relaxed. Fewer beats a minute means more of each minute spent relaxed, even though each squeeze lasts slightly longer. The heart needs less oxygen and has more time to receive it."
     },
     "dhp": {
-      "prompt": "A medicine widens coronary and peripheral arteries. What changes?",
+      "prompt": "Amlodipine relaxes the muscle in the walls of small arteries all over the body. What does the left ventricle feel?",
       "choices": [
-        "The coronary route opens and resistance to ejection falls",
-        "The coronary route narrows",
-        "The heart must squeeze against more resistance"
+        "Less pressure to push against, so less wall tension",
+        "More pressure to push against, so more wall tension",
+        "A slower pacemaker, so fewer beats",
+        "Less blood returning, because the veins have opened"
       ],
       "answer": 0,
-      "why": "Wider arteries reduce resistance; coronary dilation can improve supply."
+      "why": "Wider small arteries offer less resistance, so blood pressure falls and the ventricle works against a lower load. Slowing the pacemaker is the mark of diltiazem and verapamil, and opening veins is the mark of nitrates."
     },
     "nondhp": {
-      "prompt": "A medicine slows the heart and reduces squeeze strength. What happens to demand?",
+      "prompt": "Verapamil blocks calcium channels in the heart as well as in arteries. Which change in the heart lowers its need for oxygen?",
       "choices": [
-        "It falls",
-        "It rises",
-        "It cannot change"
+        "A slower rate and a weaker squeeze",
+        "A faster rate and a weaker squeeze",
+        "A slower rate and a stronger squeeze",
+        "No change in the heart; only the arteries respond"
       ],
       "answer": 0,
-      "why": "A slower and less forceful heart needs less oxygen."
+      "why": "Calcium entry sets the pace of the sinus node and the force of the squeeze. Block it and both fall, so each minute costs less oxygen. That second effect is also the danger: a ventricle that already pumps poorly can be weakened further."
     },
     "fast": {
-      "prompt": "The heart beats faster. What happens to relaxation time per beat?",
+      "prompt": "At rest, with a narrowed coronary artery, the heart rate jumps to 130. What happens to the oxygen the muscle needs, and to the most that can reach it?",
       "choices": [
-        "It shortens",
-        "It lengthens",
-        "It stays fixed"
+        "The need rises, and the most that can reach it falls",
+        "Both rise, because blood is pumped around faster",
+        "The need rises, and the supply is unchanged",
+        "The need falls, because each beat is shorter"
       ],
       "answer": 0,
-      "why": "A faster cycle leaves less time in relaxation."
+      "why": "Every extra beat costs oxygen, so the need climbs with the rate. A faster beat gives up more of its relaxed time than its squeeze, and the relaxed time is when blood gets in. Both changes push the muscle toward running short."
     },
     "oxygen": {
-      "prompt": "Blood carries less oxygen because of anemia or low blood oxygen. What reaches the muscle?",
+      "prompt": "Someone has lost half of their hemoglobin. The heart rate and the narrowed artery are unchanged. What happens to the heart’s oxygen?",
       "choices": [
-        "Less oxygen for the same blood flow",
-        "More oxygen for the same blood flow",
-        "The same oxygen regardless of blood content"
+        "It needs the same, but less can be delivered",
+        "It needs less, because there are fewer cells to pump",
+        "Nothing, because blood flow has not changed",
+        "It takes a larger share from each cell and has plenty"
       ],
       "answer": 0,
-      "why": "Less oxygen carried means less delivery at the same flow."
+      "why": "Oxygen delivered depends on the flow and on how much oxygen each drop of blood carries. Halve the hemoglobin and the same flow brings about half the oxygen. The heart already takes most of what passes, so it cannot make up much by taking a larger share."
     }
   },
   "quiz": [
@@ -77,122 +84,150 @@
       "id": "coronary",
       "objective": 1,
       "step": "supply",
-      "stem": "What do coronary arteries supply?",
+      "stem": "The left ventricle is full of blood. How does its muscle get its oxygen?",
       "choices": [
-        "Heart muscle",
-        "Only the lungs",
-        "Only the brain",
-        "The heart valves alone"
+        "From coronary arteries that branch off the aorta",
+        "From the blood inside the chamber, soaking through the wall",
+        "From the pulmonary artery, on its way to the lungs",
+        "From the blood passing through the heart valves"
       ],
       "answer": 0,
-      "why": "Coronary arteries feed heart muscle, rather than only other organs."
+      "why": "The wall is too thick to live on the blood in the chamber. Two coronary arteries leave the aorta just above its valve and send branches through the muscle. The pulmonary artery carries blood that has already given up much of its oxygen."
     },
     {
       "id": "relax",
       "objective": 1,
       "step": "diastole",
-      "stem": "When does most left ventricular coronary flow occur?",
+      "stem": "When does most blood flow into the wall of the left ventricle?",
       "choices": [
-        "During relaxation",
-        "Only during a squeeze",
-        "Only between heartbeats when the heart stops",
-        "Equally in every part of the beat"
+        "Early in diastole, as the muscle relaxes",
+        "At the peak of the squeeze, when blood pressure is highest",
+        "Evenly through the whole beat",
+        "As the aortic valve opens"
       ],
       "answer": 0,
-      "why": "Relaxation releases compressed vessels; flow is restricted during the squeeze."
+      "why": "Blood pressure peaks during the squeeze, but the squeezing muscle presses its own branches shut at the same moment. When it lets go they spring open while the aorta is still under pressure, so flow surges early in diastole."
     },
     {
-      "id": "rate",
-      "objective": 2,
-      "step": "rate",
-      "stem": "What does a faster heart rate generally do to oxygen demand?",
+      "id": "inner",
+      "objective": 1,
+      "step": "compression",
+      "stem": "Which part of the left ventricle’s wall is pressed hardest during the squeeze?",
       "choices": [
-        "Raises it",
-        "Lowers it",
-        "Leaves it unchanged",
-        "Stops the heart using oxygen"
+        "The inner layer, next to the chamber",
+        "The outer layer, next to the fat",
+        "The arteries on the surface of the heart",
+        "All layers equally"
       ],
       "answer": 0,
-      "why": "More beats mean more work; it does not save energy."
+      "why": "The press on the vessels nearly matches the pressure in the chamber at the inner surface and fades toward the outside. So the inner layer is fed only in diastole, and it is the first to run short when the supply is limited."
+    },
+    {
+      "id": "reserve",
+      "objective": 2,
+      "step": "delivery",
+      "stem": "A healthy heart starts to work harder. How does it get most of the extra oxygen?",
+      "choices": [
+        "More blood flows through it",
+        "It takes a much larger share from each red cell",
+        "It switches to working without oxygen",
+        "It draws on oxygen stored in the fat around it"
+      ],
+      "answer": 0,
+      "why": "Even at rest, heart muscle takes more than 70% of the oxygen that reaches it, so there is little left to take. Its arterioles widen and flow rises, up to four or five times the resting level in a healthy heart."
+    },
+    {
+      "id": "stenosis",
+      "objective": 2,
+      "step": "balance",
+      "stem": "A coronary artery is narrowed, yet the person feels well at rest. Why?",
+      "choices": [
+        "The small arteries beyond it have widened to keep flow up",
+        "Heart muscle uses no oxygen at rest",
+        "The narrowing opens up when the person sits still",
+        "Blood from the chamber feeds the muscle instead"
+      ],
+      "answer": 0,
+      "why": "Arterioles beyond the narrowing relax to hold resting flow steady. That uses up the reserve that effort would call on. On a hill the need climbs, the arterioles have little left to give, and the muscle runs short."
     },
     {
       "id": "fill",
-      "objective": 2,
+      "objective": 3,
       "step": "tension",
-      "stem": "What does less ventricular filling generally do to wall tension?",
+      "stem": "Two ventricles hold the same pressure, but one is stretched larger. Which has the greater wall tension?",
       "choices": [
-        "Reduces it",
-        "Raises it",
-        "Makes it independent of the wall",
-        "Always increases contractility"
+        "The larger one",
+        "The smaller one, because its wall is tighter",
+        "Neither: tension depends on pressure alone",
+        "Neither: tension depends on the rate alone"
       ],
       "answer": 0,
-      "why": "Less filling means less stretch and lower tension, not more."
+      "why": "The wall of a larger chamber has to pull harder to hold the same pressure. That is why more filling, and a heart that has stretched, both cost oxygen, and why medicines that reduce filling save it."
     },
     {
       "id": "nitrate",
-      "objective": 3,
+      "objective": 4,
       "step": "nitrates",
-      "stem": "How do nitrates reduce heart oxygen demand?",
+      "stem": "What is the main way nitrates ease angina?",
       "choices": [
-        "They reduce filling and wall tension",
-        "They make the heart beat faster",
-        "They increase wall tension",
-        "They remove hemoglobin"
+        "They relax veins, so the heart fills less and its wall pulls less hard",
+        "They slow the heart by blocking adrenaline",
+        "They strengthen the squeeze, so more blood reaches the muscle",
+        "They remove plaque from the coronary arteries"
       ],
       "answer": 0,
-      "why": "Venous relaxation reduces filling and tension; it does not remove hemoglobin."
+      "why": "Nitrates act most on veins. With less blood returning and a lower pressure, wall tension falls and so does the need for oxygen. They also widen coronary arteries. Slowing the heart by blocking adrenaline is what beta-blockers do."
     },
     {
       "id": "beta",
-      "objective": 3,
+      "objective": 4,
       "step": "beta",
-      "stem": "A beta-blocker slows the heart and weakens its squeeze. What is its direct effect on demand?",
+      "stem": "Which medicine lowers the heart rate, and so lengthens the time for blood to enter the heart muscle?",
       "choices": [
-        "Demand falls",
-        "Demand rises",
-        "Demand is unchanged",
-        "Blood carries no oxygen"
+        "A beta-blocker",
+        "Nitroglycerin",
+        "Amlodipine",
+        "A short-acting nifedipine capsule"
       ],
       "answer": 0,
-      "why": "Slower and weaker contractions lower demand; oxygen carrying is a separate factor."
+      "why": "Beta-blockers slow the heart; diltiazem and verapamil do too. Nitroglycerin and the dihydropyridines, amlodipine and nifedipine, do not slow it. By dropping the blood pressure, nitroglycerin and short-acting nifedipine can even make it speed up."
     },
     {
-      "id": "dilation",
-      "objective": 3,
-      "step": "dhp",
-      "stem": "What is a direct effect of a dihydropyridine calcium channel blocker?",
+      "id": "rate",
+      "objective": 5,
+      "step": "fast",
+      "stem": "Why is a very fast heart rate risky for someone with a narrowed coronary artery?",
       "choices": [
-        "Arterial dilation",
-        "Loss of hemoglobin",
-        "Increased filling",
-        "Compression of coronary vessels"
+        "It raises the need for oxygen and shortens the time for blood to enter",
+        "It raises the need for oxygen, but the extra beats bring in extra blood",
+        "It empties the coronary arteries into the chamber",
+        "It lowers the need for oxygen until the muscle stops"
       ],
       "answer": 0,
-      "why": "These drugs dilate arteries, rather than compress them."
+      "why": "More beats cost more oxygen. Most of the time they take comes out of diastole, when the left ventricle is fed. A healthy heart covers this by widening its arterioles; beyond a tight narrowing, that reserve is already in use."
     },
     {
       "id": "anemia",
-      "objective": 4,
+      "objective": 5,
       "step": "oxygen",
-      "stem": "At unchanged blood flow, what can anemia do to oxygen delivery?",
+      "stem": "A person with severe anemia has angina, though the coronary arteries are only mildly narrowed. What is the likeliest reason?",
       "choices": [
-        "Reduce it",
-        "Increase it",
-        "Leave it necessarily unchanged",
-        "Stop every coronary beat"
+        "Each drop of blood carries too little oxygen",
+        "Fewer red cells make the blood too thick to flow",
+        "The narrowing blocks red cells but lets plasma through",
+        "Anemia makes the ventricle squeeze its arteries harder"
       ],
       "answer": 0,
-      "why": "Less hemoglobin carries less oxygen; flow alone does not determine delivery."
+      "why": "Oxygen delivered is flow times the oxygen in the blood. With little hemoglobin, even good flow brings too little, and the heart cannot take a much larger share. Blood with fewer red cells is thinner and flows more easily."
     }
   ],
   "takeaways": [
-    "Coronary arteries bring blood to heart muscle.",
-    "Left ventricular coronary flow is greatest in relaxation because contraction compresses small vessels.",
-    "Faster beats, greater wall tension and stronger squeezes raise oxygen demand.",
-    "Nitrates reduce filling and wall tension; beta-blockers slow and weaken the squeeze.",
-    "Dihydropyridines dilate arteries; non-dihydropyridines slow and weaken the heart.",
-    "Faster heart rate shortens relaxation and can limit time for coronary flow.",
-    "Anemia or low blood oxygen can reduce oxygen delivery even when blood flow is unchanged."
+    "The heart’s muscle is fed by coronary arteries that leave the aorta just above its valve and send branches down through the wall.",
+    "The squeezing left ventricle pinches those branches shut, so it is fed almost entirely in diastole, and its inner layer only then.",
+    "Heart muscle takes more than 70% of the oxygen that arrives even at rest, so a greater need has to be met with more flow: up to four or five times the resting level in a healthy heart.",
+    "Heart rate, wall tension and contractility set most of its need for oxygen.",
+    "A narrowed artery uses up the reserve at rest. With effort the need passes the supply, and the inner layer runs short first.",
+    "Nitrates cut filling and tension. Beta-blockers, diltiazem and verapamil slow and soften the beat. Dihydropyridines lower the pressure the heart pumps against.",
+    "A fast rate raises the need while shortening the time for supply. Anemia lowers the oxygen in every drop, even when flow is good."
   ]
 }

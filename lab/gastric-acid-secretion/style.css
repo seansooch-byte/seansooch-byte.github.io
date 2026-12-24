@@ -1,8 +1,1 @@
 /* Lesson 16: only what this lesson's own tabs need beyond /lab/kit/kit.css (its pictures use the kit's classes). */
-.gauge{height:auto}
-.gauge text{font-family:var(--text);font-size:14px;font-weight:600;fill:var(--ink)}
-.gauge text.end{font-weight:500;fill:var(--muted)}
-.gauge .cmp-marker{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 3}
-.value-row .compare{font-size:13px}
-.value-row .evidence{font-size:13px;background:#fff;border-left:3px solid var(--rule);padding:6px 10px;overflow-wrap:anywhere}
-.value-row .evidence:empty{display:none}

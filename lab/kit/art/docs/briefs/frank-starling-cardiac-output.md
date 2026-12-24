@@ -46,7 +46,7 @@ grey rule splits the panes. The outcome words ("fills less" / "starts fuller") a
 as a short capped stub with its valve shut). The incoming **pulmonary vein is a real tube** whose lumen width
 is the stream (6 vs 20 now). Better: draw the vein at constant width and vary **how many drops, and how fast,
 flow down it**. Variable lumen wrongly implies a narrower vessel. Use drop density 2 vs 6 and speed 1 vs 1.8.
-Under each LV, place an **end-diastolic outline ghost of the normal fill** (dashed `#8a8f84`), so "less" and
+Under each LV, place an **end-diastolic outline ghost of the normal fill** (dashed `#8c887e`), so "less" and
 "more" read against normal. Keep `data-part="return"` on the vein and its drops. Bottom words should be
 parallel: "fills less" / "fills more". Keep `u` from `span(t, .1, .85)` and the targets .74 and 1.14.
 
@@ -78,7 +78,7 @@ overlap or "crowding" story, while the caption also says stretch "makes them res
 
 **Redraw (keep the `sarcomere(L)` force model exactly, since it computes `force`):**
 - **Z discs**: zig-zag vertical lines (classic EM-schematic look), ink.
-- **Thin filament (actin)**: a double row of small beads (two offset circle rows, r ≈ 2.5, `#8a8f84` fill with ink 0.75 stroke), anchored to the Z disc.
+- **Thin filament (actin)**: a double row of small beads (two offset circle rows, r ≈ 2.5, `#8c887e` fill with ink 0.75 stroke), anchored to the Z disc.
 - **Thick filament (myosin)**: a rod with **golf-club heads** (a short neck plus an oval head). A pulling head is blue, angled 45° toward the M line, and touching an actin bead. An idle head is grey, at 90° and not touching. Bare zone in the middle, **M line** as a thin vertical.
 - **Titin**: a thin spring (sine or coil) from each Z disc to the thick filament tip. It stretches visibly with `L`. This is accurate and is the best visual cue for "stretch".
 - Labels with leaders (17-unit text): "Z disc", "thin filament (actin)", "thick filament (myosin)". Keep "myosin heads that can pull" as a small key swatch (blue head glyph) rather than the free sentence.
@@ -115,7 +115,7 @@ part is not visibly "steep" relative to the axes. Axes have no anchoring ticks.
 ## Step 7: "Strength is a separate input" (`strength`, still): grade 7, a good graph
 
 **Good:** three curves, end labels, a same-filling guide, and dots stacked on it. **Lift:**
-- Draw the normal curve as the **dashed ghost** (`#8a8f84`, 3 wide) to match the change steps' convention for "normal".
+- Draw the normal curve as the **dashed ghost** (`#8c887e`, 3 wide) to match the change steps' convention for "normal".
 - Fill the band between normal and stronger with blue-wash and the band between normal and weaker with red-wash (opacity 0.18), so "whole curve sits higher or lower" reads as an area, not three lines.
 - Add short vertical arrows from the normal dot up to the blue dot and down to the red dot.
 - `data-part="contractility"` is currently on two separate groups (curves and dots). Keep both, or merge them into one group.

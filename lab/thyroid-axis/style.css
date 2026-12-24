@@ -1,14 +1,1 @@
 /* Lesson 14: only what this lesson's own pictures and reference tabs need. Everything else is /lab/kit/kit.css. */
-h1 span{color:var(--amber)}
-h1 .axis{color:var(--blue)}
-/* Clinical values: a second, dashed marker for the state a drug is compared with, and the quoted evidence. */
-.value-row .compare{font-size:13px}
-.value-row .evidence:not(:empty){background:#fff;border-left:3px solid var(--rule);padding:6px 10px;font-size:13px}
-.gauge{height:auto}
-.gauge .cmp-marker{stroke:var(--ink);stroke-width:2.5;stroke-dasharray:4 3}
-.gauge text{font-family:var(--text);font-size:14px;font-weight:600;fill:var(--ink)}
-.gauge text.end{font-weight:500;fill:var(--muted)}
-/* Explore freely */
-.choice-row{display:flex;flex-wrap:wrap;gap:6px 8px}
-.chart-title{font-size:18px;margin:26px 0 10px}
-.chart{max-width:760px}

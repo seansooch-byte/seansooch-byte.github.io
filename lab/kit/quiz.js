@@ -9,6 +9,10 @@
 //     the rest dimmed.
 const MARKS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
+// What a saved answer shows as picked. The record holds right, wrong or 'skip', and the choice's index; a lesson rewritten
+// since may have moved its choices, so the index never contradicts the verdict (tests: tools/lab-quiz-test.mjs).
+export const chosen = (got, pick, answer) => got === undefined ? undefined : got === true ? answer : got === 'skip' || pick === undefined || pick === answer ? -1 : pick;
+
 // A stable shuffle per question, so the right answer is not always where the author wrote it.
 export function order(n, seed) {
   let h = 2166136261;

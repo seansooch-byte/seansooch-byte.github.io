@@ -27,7 +27,7 @@ Overall grade: **4 / 10.** The graphs (steps 7, 8, 11) are clean and already clo
 
 - **Tissue palette:** muscle cytoplasm `#f1d0c8` to `#e3aea3` (radial gradient), sarcolemma stroke `#a8584c` 2.5; axon/terminal cytoplasm `#fbf6ec` to `#efe4cf` with ink stroke 2.5; myelin `#f4ecd8` with a `#c9b98f` edge; Schwann cell `#e8dcc0`; cleft/basal lamina `#f7f3ea` at about 0.7. Use `<defs>` gradients with ids namespaced per scene (for example `nmj-mus-g`), because several SVGs share one page.
 - **Membranes as bilayers:** the presynaptic bottom membrane and the end plate (including its folds) drawn as a 6-unit bilayer strip (two thin ink lines with pale head beads every 5 units, or two strokes with a light fill between). Elsewhere, a single 2.5 stroke. The bilayer appears only where the step is about the membrane (steps 3 to 6 and 10).
-- **Line weights:** structure outlines 2.5; proteins 1.5; leader lines 1.25 in muted `#53584d`, ending in a 2.5-radius dot on the part. Labels sit outside the tissue wherever space allows. Use `on-organ` halos only when a label must sit on tissue.
+- **Line weights:** structure outlines 2.5; proteins 1.5; leader lines 1.25 in muted `#5b554c`, ending in a 2.5-radius dot on the part. Labels sit outside the tissue wherever space allows. Use `on-organ` halos only when a label must sit on tissue.
 - **Depth:** one soft highlight per organelle (white at 0.5, offset top-left) and one shadow (multiply ink at 0.08, offset down). No drop shadows on text.
 
 ---

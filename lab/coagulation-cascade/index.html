@@ -10,10 +10,13 @@
 <meta property="og:description" content="How a clot is built, from platelet plug to fibrin mesh, and where each anticoagulant and clot-busting drug acts, one picture at a time.">
 <meta property="og:url" content="https://seansooch.dev/lab/coagulation-cascade/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css?v=2">
-<script type="module" src="app.js?v=2"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=abbb7924f8">
+<script type="module" src="app.js?v=6fc3ea14d4"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -32,7 +35,7 @@
 <main id="main" data-slug="coagulation-cascade">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#breath-and-blood">Unit 3: Breath and blood</a> / Lesson 12</p>
-    <h1>The <span class="red">coagulation</span><br><span>cascade.</span></h1>
+    <h1>The coagulation cascade.</h1>
     <p class="lede">A torn blood vessel seals itself in three moves: it squeezes, plugs the hole, then knits the plug into a tough patch. Coagulation means clotting; the cascade is the chain reaction that builds the clot. Build it one picture at a time, then see where blood thinners and clot-busting drugs step in.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -57,7 +60,7 @@
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Step one: the vessel squeezes</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Muscle in the vessel wall clamps down around the tear. This <dfn>vascular spasm</dfn> narrows the tube so less blood escapes, buying time. It is set off by chemicals from the damaged lining and by pain sensors.</p>
+      <p class="caption">Muscle in the vessel wall clamps down around the tear. This <dfn data-def="The torn vessel’s own squeeze, which narrows it so that less blood escapes.">vascular spasm</dfn> narrows the tube so less blood escapes, buying time. It is set off by chemicals from the damaged lining and by pain sensors.</p>
     </article>
     <article data-step="3" data-step-title="Platelets: tiny fragments on patrol" data-kind="platelets" hidden>
       <p class="eyebrow">Build the idea</p>
@@ -81,31 +84,31 @@
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Step three: the plug needs a net</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A plug of platelets alone is soft. Clotting knits it into a tough patch. Blood carries <dfn data-part="fibrinogen">fibrinogen</dfn>, a dissolved protein. Turned into <dfn data-part="fibrin">fibrin</dfn>, long sticky threads, it weaves a net through the plug. Something has to flip that switch.</p>
+      <p class="caption">A plug of platelets alone is soft. Clotting knits it into a tough patch. Blood carries <dfn data-part="fibrinogen" data-def="The dissolved blood protein that thrombin turns into fibrin.">fibrinogen</dfn>, a dissolved protein. Turned into <dfn data-part="fibrin" data-def="The sticky threads that weave a loose plug into a firm clot.">fibrin</dfn>, long sticky threads, it weaves a net through the plug. Something has to flip that switch.</p>
     </article>
     <article data-step="7" data-step-title="Clotting factors: a chain of switches" data-kind="switches" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Clotting factors: a chain of switches</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn>Clotting factors</dfn> are proteins, most made by the liver, that float in blood switched off. One switched on turns on the next, and that one the next: a <dfn>cascade</dfn>, like water dropping down a waterfall. Each step turns on more.</p>
+      <p class="caption"><dfn>Clotting factors</dfn> are proteins, most made by the liver, that float in blood switched off. One switched on turns on the next, and that one the next: a <dfn data-def="A chain in which each switched-on factor turns on the next, like water down a waterfall.">cascade</dfn>, like water dropping down a waterfall. Each step turns on more.</p>
     </article>
     <article data-step="8" data-step-title="Two ways in, one shared path" data-kind="paths" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Two ways in, one shared path</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A tear exposes <dfn data-part="tf">tissue factor</dfn> on cells outside the vessel, which with factor VII starts the fast <dfn data-part="tf">extrinsic pathway</dfn>. Contact inside the vessel starts the slower <dfn data-part="contact">intrinsic pathway</dfn>, through factors XII, XI and IX. Both switch on <dfn data-part="ten">factor X</dfn> (ten), the first step of a shared <dfn>common pathway</dfn>.</p>
+      <p class="caption">A tear exposes <dfn data-part="tf" data-def="A protein on cells outside the vessel; a tear exposes it and clotting starts.">tissue factor</dfn> on cells outside the vessel, which with factor VII starts the fast <dfn data-part="tf" data-def="The fast start of the cascade, set off by tissue factor with factor VII.">extrinsic pathway</dfn>. Contact inside the vessel starts the slower <dfn data-part="contact" data-def="The slower start of the cascade, from contact inside the vessel, through factors XII, XI and IX.">intrinsic pathway</dfn>, through factors XII, XI and IX. Both switch on <dfn data-part="ten" data-def="The clotting factor where both starting pathways meet, number ten.">factor X</dfn> (ten), the first step of a shared <dfn data-def="The shared last stretch of the cascade, from factor X to fibrin.">common pathway</dfn>.</p>
     </article>
     <article data-step="9" data-step-title="Factor ten makes the net-builder" data-kind="thrombin" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Factor ten makes the net-builder</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Switched-on factor X, written <dfn data-part="ten">Xa</dfn> (say “ten-a”), works with calcium on the platelets’ surface to turn <dfn data-part="pro">prothrombin</dfn> (factor II), an idle blood protein, into <dfn data-part="thrombin">thrombin</dfn>: an <dfn>enzyme</dfn>, a protein that speeds up a chemical reaction.</p>
+      <p class="caption">Switched-on factor X, written <dfn data-part="ten" data-def="Factor X once it is switched on; say “ten-a”.">Xa</dfn> (say “ten-a”), works with calcium on the platelets’ surface to turn <dfn data-part="pro" data-def="Factor II, the idle blood protein that factor Xa turns into thrombin.">prothrombin</dfn> (factor II), an idle blood protein, into <dfn data-part="thrombin" data-def="The enzyme that turns fibrinogen into fibrin threads.">thrombin</dfn>: an <dfn data-def="A protein that speeds up a chemical reaction.">enzyme</dfn>, a protein that speeds up a chemical reaction.</p>
     </article>
     <article data-step="10" data-step-title="Thrombin spins the fibrin net" data-kind="mesh" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Thrombin spins the fibrin net</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Thrombin turns fibrinogen into fibrin threads. They weave through the platelet plug and trap red blood cells, and <dfn>factor XIII</dfn> (thirteen) ties the threads together into a firm net. Platelets then pull the threads tight, like lacing a shoe.</p>
+      <p class="caption">Thrombin turns fibrinogen into fibrin threads. They weave through the platelet plug and trap red blood cells, and <dfn data-def="The factor, number thirteen, that ties fibrin threads together into a firm net.">factor XIII</dfn> (thirteen) ties the threads together into a firm net. Platelets then pull the threads tight, like lacing a shoe.</p>
     </article>
     <article data-step="11" data-step-title="A natural brake: antithrombin" data-kind="brake" hidden>
       <p class="eyebrow">Build the idea</p>
@@ -117,7 +120,7 @@
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Clean-up: plasmin cuts the net away</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">As the wall heals, the clot must go. <dfn>Plasminogen</dfn>, an idle blood protein, is switched on into <dfn data-part="plasmin">plasmin</dfn>, an enzyme that gradually breaks down the fibrin threads. This slow clean-up is called <dfn>fibrinolysis</dfn>.</p>
+      <p class="caption">As the wall heals, the clot must go. <dfn data-def="The idle blood protein that becomes plasmin when it is switched on.">Plasminogen</dfn>, an idle blood protein, is switched on into <dfn data-part="plasmin" data-def="The enzyme that gradually cuts up the fibrin threads.">plasmin</dfn>, an enzyme that gradually breaks down the fibrin threads. This slow clean-up is called <dfn data-def="The slow clearing of a clot by plasmin once the vessel has healed.">fibrinolysis</dfn>.</p>
     </article>
     <article data-step="13" data-step-title="The whole picture: plug and net" data-kind="whole" hidden>
       <p class="eyebrow">Build the idea</p>
@@ -129,13 +132,13 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Heparins: boosting the antithrombin brake</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="brake">Heparins</dfn> are <dfn>anticoagulants</dfn>, drugs that oppose clotting. They work through antithrombin: heparin latches on and makes it switch off thrombin and factor Xa far faster. Some newer heparins act mostly on factor Xa. With less thrombin, the fibrin net thins.</p>
+      <p class="caption"><dfn data-part="brake" data-def="Anticoagulants that work by speeding up antithrombin, the body’s own brake on clotting.">Heparins</dfn> are <dfn data-def="Drugs that oppose the clotting factors, so less fibrin forms.">anticoagulants</dfn>, drugs that oppose clotting. They work through antithrombin: heparin latches on and makes it switch off thrombin and factor Xa far faster. Some newer heparins act mostly on factor Xa. With less thrombin, the fibrin net thins.</p>
     </article>
     <article data-step="15" data-step-title="Vitamin K antagonists: faulty switches" data-kind="vka" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Vitamin K antagonists: faulty switches</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">The liver needs <dfn data-part="vitk">vitamin K</dfn> to finish factors II, VII, IX and X, and the brakes proteins C and S. Each use spends the vitamin, so it is recycled. <dfn data-part="vitk">Vitamin K antagonists</dfn> such as warfarin block that recycling, so the liver releases factors that cannot work. With fewer working switches, less thrombin and fibrin are made.</p>
+      <p class="caption">The liver needs <dfn data-part="vitk" data-def="The vitamin the liver needs to finish factors II, VII, IX and X.">vitamin K</dfn> to finish factors II, VII, IX and X, and the brakes proteins C and S. Each use spends the vitamin, so it is recycled. <dfn data-part="vitk" data-def="Anticoagulants such as warfarin that leave the liver’s clotting factors unfinished.">Vitamin K antagonists</dfn> such as warfarin block that recycling, so the liver releases factors that cannot work. With fewer working switches, less thrombin and fibrin are made.</p>
     </article>
     <article data-step="16" data-step-title="Factor Xa inhibitors: jamming factor X" data-kind="xa" hidden>
       <p class="eyebrow">What changes it</p>
@@ -147,25 +150,25 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Direct thrombin inhibitors: blocking thrombin</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="thrombin">Direct thrombin inhibitors</dfn> act on thrombin itself. Factor X still switches on, but thrombin’s work is held back, so fibrinogen is not turned into fibrin and the net barely forms. The platelet plug is left without its net.</p>
+      <p class="caption"><dfn data-part="thrombin" data-def="Anticoagulants that block thrombin itself, the enzyme that makes fibrin.">Direct thrombin inhibitors</dfn> act on thrombin itself. Factor X still switches on, but thrombin’s work is held back, so fibrinogen is not turned into fibrin and the net barely forms. The platelet plug is left without its net.</p>
     </article>
     <article data-step="18" data-step-title="Antiplatelet drugs: less sticky platelets" data-kind="antiplatelet" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Antiplatelet drugs: less sticky platelets</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="signals">Antiplatelet drugs</dfn> stop platelets calling in more platelets. <dfn data-part="txa">Aspirin</dfn> stops them making thromboxane; <dfn data-part="adp">P2Y12 blockers</dfn>, such as clopidogrel, block the landing site for ADP. Fewer platelets pile on, so the plug is smaller and looser, and the cascade has less platelet surface to work on.</p>
+      <p class="caption"><dfn data-part="signals">Antiplatelet drugs</dfn> stop platelets calling in more platelets. <dfn data-part="txa" data-def="An antiplatelet drug that stops platelets making thromboxane.">Aspirin</dfn> stops them making thromboxane; <dfn data-part="adp" data-def="Antiplatelet drugs, such as clopidogrel, that block the landing site for ADP on platelets.">P2Y12 blockers</dfn>, such as clopidogrel, block the landing site for ADP. Fewer platelets pile on, so the plug is smaller and looser, and the cascade has less platelet surface to work on.</p>
     </article>
     <article data-step="19" data-step-title="Thrombolytics: dissolving the net" data-kind="lytic" hidden>
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Thrombolytics: dissolving the net</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn>Thrombolytics</dfn> are clot-busting drugs. One, <dfn data-part="plasmin">tissue plasminogen activator</dfn>, is an enzyme the vessel lining releases naturally; given as a drug, it turns plasminogen into plasmin, which cuts up the fibrin net of an unwanted clot blocking a vessel, so blood can flow again.</p>
+      <p class="caption"><dfn data-def="Clot-busting drugs that switch on plasmin inside an unwanted clot.">Thrombolytics</dfn> are clot-busting drugs. One, <dfn data-part="plasmin" data-def="The enzyme that turns plasminogen into plasmin, made by the vessel lining and also given as a drug.">tissue plasminogen activator</dfn>, is an enzyme the vessel lining releases naturally; given as a drug, it turns plasminogen into plasmin, which cuts up the fibrin net of an unwanted clot blocking a vessel, so blood can flow again.</p>
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 19</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Pictures are illustrative, not measurements. For how blood flow is driven, see <a href="/lab/blood-pressure-regulation/">Lesson 4</a>.</p>
   </section>

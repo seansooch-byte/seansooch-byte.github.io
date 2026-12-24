@@ -610,7 +610,7 @@ function buildClinical() {
     right.querySelector('.key').textContent = `${v.threshold ? `Cited criterion: ${v.display} ${v.unit} (shaded side meets it)` : range ? `Cited range ${v.display} ${v.unit} (shaded)` : `Cited typical value ${v.display} ${v.unit} (tick; no range given)`} · bar runs ${fmtV(v, lo)} to ${fmtV(v, hi)}${modelled ? ' · blue line: model' : ''}`;
     const cite = document.createElement('div');
     cite.className = 'citation';
-    cite.textContent = `"${v.excerpt}" ${v.where} [${v.source}; file ${v.file}]${v.note ? ' · ' + v.note : ''}`;
+    cite.textContent = `"${v.excerpt}" ${v.where} [${v.source}]${v.note ? ' · ' + v.note : ''}`;
     row.append(left, right, cite);
     $('#value-rows').append(row);
   }
@@ -632,7 +632,7 @@ function renderClinical() {
   $('#state-summary').textContent = st
     ? `${st.label}: ${st.summary}${st.model ? '' : ' (Described only: the teaching model cannot show this state, so it keeps its current settings.)'}`
     : `Custom settings: ${TISSUES[m.tissue].label.toLowerCase()}, demand ${signed(+u.demand.value)}. No cited state matches, so no directions are shown.`;
-  $('#state-evidence').innerHTML = st ? st.evidence.map(q => `<p>"${esc(q.excerpt)}" <span>${esc(q.where)} [${esc(q.source)}; file ${esc(q.file)}]</span></p>`).join('') + (st.unstatedNote ? `<p>${esc(st.unstatedNote)}</p>` : '') : '<p>Custom settings: no cited state matches.</p>';
+  $('#state-evidence').innerHTML = st ? st.evidence.map(q => `<p>"${esc(q.excerpt)}" <span>${esc(q.where)} [${esc(q.source)}]</span></p>`).join('') + (st.unstatedNote ? `<p>${esc(st.unstatedNote)}</p>` : '') : '<p>Custom settings: no cited state matches.</p>';
   for (const v of cv.values) {
     const row = document.querySelector(`[data-cv="${v.id}"]`);
     if (!row) continue;

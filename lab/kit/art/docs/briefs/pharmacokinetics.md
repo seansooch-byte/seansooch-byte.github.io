@@ -34,7 +34,7 @@ Rules for the strip:
 - Ghost of a changed flow (`flowGhost`) must be drawn as a dashed outline of the *vessel walls at normal width*, offset so it is visible beside, not under, the new vessel (today the dashed polygon sits on top of the solid arrow and renders as jagged noise: see s13/s14/s15/s16 around liver->blood, broken down and urine). Draw ghost first, solid on top, and when the new width is *smaller* make the ghost wider so it shows as a dashed halo; when bigger, draw the ghost dashed *inside* the solid in white.
 - Names never inside the silhouettes' dot lanes; put names above or beside each organ with a short leader where needed. Use `sm b` as now.
 - Highlight (`hi`) = blue 3 px outline glow around the organ silhouette plus dimming the non-highlighted organs to 55% opacity, so steps 3 to 6 differ at a glance.
-- Colours: oxygenated circulation red, portal (venous) purple, tissue green-grey, kidney red-brown, gut tan, drug always blue #254dff with a white 1.4 px rim (keep `drugDot`).
+- Colours: oxygenated circulation red, portal (venous) purple, tissue green-grey, kidney red-brown, gut tan, drug always blue #0a6ebd with a white 1.4 px rim (keep `drugDot`).
 
 ## B. Per step
 

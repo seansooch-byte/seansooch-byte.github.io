@@ -10,11 +10,14 @@
 <meta property="og:description" content="A tour of a bacterium’s wall, ribosomes and DNA machinery, and the antibiotic families that attack each one.">
 <meta property="og:url" content="https://seansooch.dev/lab/bacterial-cell-antibiotics/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/lab/kit/kit.css">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="model.js?v=2" defer></script>
-<script type="module" src="app.js?v=2"></script>
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=8e06701ace">
+<script src="model.js?v=1fe557186c" defer></script>
+<script type="module" src="app.js?v=8f5c9e4ff8"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
@@ -33,7 +36,7 @@
 <main id="main" data-slug="bacterial-cell-antibiotics">
   <div class="intro">
     <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#defence">Unit 6: Inflammation, infection, immunity and cancer</a> / Lesson 19</p>
-    <h1>The bacterial cell and its <span>antibiotic targets</span>.</h1>
+    <h1>The bacterial cell and its antibiotic targets.</h1>
     <p class="lede">A bacterium is a single cell with a few parts your own cells lack or build differently: a woven wall, its own protein factories, a coiled loop of instructions and a home-made vitamin. Take one apart, piece by piece, then watch six families of antibiotics each break a different piece.</p>
     <p class="note">Educational, not for clinical use</p>
     <div class="lx-plan" data-lx-plan></div>
@@ -52,61 +55,61 @@
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">A bacterium is one tiny living cell</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A <dfn data-part="bacterium">bacterium</dfn> (plural bacteria) is a living thing made of a single cell, far smaller than one of your own cells. Most bacteria are harmless, but some cause <dfn>infections</dfn>: they get into the body and multiply where they should not.</p>
+      <p class="caption">A <dfn data-part="bacterium">bacterium</dfn> (plural bacteria) is a living thing made of a single cell, far smaller than one of your own cells. Most bacteria are harmless, but some cause <dfn data-def="Bacteria that get into the body and multiply where they should not.">infections</dfn>: they get into the body and multiply where they should not.</p>
     </article>
     <article data-step="2" data-step-title="The membrane holds everything in" data-kind="membrane" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">The membrane holds everything in</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Like your cells, a bacterium is wrapped in a thin, oily skin, its <dfn data-part="membrane">cell membrane</dfn>. It keeps the watery inside in, and lets food in and waste out through small <dfn data-part="gate">gates</dfn>.</p>
+      <p class="caption">Like your cells, a bacterium is wrapped in a thin, oily skin, its <dfn data-part="membrane" data-def="The thin, oily skin that wraps the bacterium.">cell membrane</dfn>. It keeps the watery inside in, and lets food in and waste out through small <dfn data-part="gate" data-def="Small openings in the membrane that let food in and waste out.">gates</dfn>.</p>
     </article>
     <article data-step="3" data-step-title="The wall: a net around the balloon" data-kind="wall" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">The wall: a net around the balloon</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Outside the membrane, most bacteria have a tough <dfn data-part="wall">cell wall</dfn> of <dfn data-part="wall">peptidoglycan</dfn>: sugar chains tied by short bridges, like a woven net. Water keeps seeping in, so the inside presses out; the wall stops the cell swelling until it bursts. Your cells have no wall at all.</p>
+      <p class="caption">Outside the membrane, most bacteria have a tough <dfn data-part="wall" data-def="The tough net around a bacterium that stops it bursting.">cell wall</dfn> of <dfn data-part="wall" data-def="What the wall is made of: sugar chains tied together by short bridges.">peptidoglycan</dfn>: sugar chains tied by short bridges, like a woven net. Water keeps seeping in, so the inside presses out; the wall stops the cell swelling until it bursts. Your cells have no wall at all.</p>
     </article>
     <article data-step="4" data-step-title="Building the wall, bridge by bridge" data-kind="build" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Building the wall, bridge by bridge</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn>Proteins</dfn>, chains of small building blocks, do the cell’s work; most <dfn>enzymes</dfn> are proteins that each speed up one chemical reaction. New wall bricks arrive with a two-part tip, <dfn data-part="tip">D-Ala-D-Ala</dfn>. <dfn data-part="enzyme">Wall-building enzymes</dfn>, also called penicillin-binding proteins, grip the tip, cut off the last D-Ala and tie the brick in with a fresh bridge.</p>
+      <p class="caption"><dfn data-def="Chains of small building blocks that do nearly all of the cell’s work.">Proteins</dfn>, chains of small building blocks, do the cell’s work; most <dfn data-def="Proteins that each speed up one chemical reaction.">enzymes</dfn> are proteins that each speed up one chemical reaction. New wall bricks arrive with a two-part tip, <dfn data-part="tip" data-def="The two-part tip on each new wall brick that the linking enzymes grip.">D-Ala-D-Ala</dfn>. <dfn data-part="enzyme">Wall-building enzymes</dfn>, also called penicillin-binding proteins, grip the tip, cut off the last D-Ala and tie the brick in with a fresh bridge.</p>
     </article>
     <article data-step="5" data-step-title="Two kinds of wall" data-kind="gram" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Two kinds of wall</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">A purple stain sorts bacteria in two. <dfn data-part="pos">Gram-positive</dfn> bacteria have a thick wall on the outside and stay purple. <dfn data-part="neg">Gram-negative</dfn> bacteria stain pink: their thin wall is hidden under an extra <dfn data-part="outer">outer membrane</dfn>, a second oily skin that keeps many large drug molecules out.</p>
+      <p class="caption">A purple stain sorts bacteria in two. <dfn data-part="pos" data-def="Said of bacteria that stain purple: a thick wall on the outside and no outer membrane.">Gram-positive</dfn> bacteria have a thick wall on the outside and stay purple. <dfn data-part="neg" data-def="Said of bacteria that stain pink: a thin wall hidden under an extra outer membrane.">Gram-negative</dfn> bacteria stain pink: their thin wall is hidden under an extra <dfn data-part="outer" data-def="The second oily skin of Gram-negative bacteria, which keeps many drugs out.">outer membrane</dfn>, a second oily skin that keeps many large drug molecules out.</p>
     </article>
     <article data-step="6" data-step-title="DNA: the instruction loop" data-kind="dna" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">DNA: the instruction loop</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Inside floats the bacterium’s <dfn data-part="dna">DNA</dfn>, the long molecule that carries its instructions for building every part. Your DNA sits in a walled-off centre, the nucleus; in most bacteria it is one loop, coiled up tightly and loose in the cell.</p>
+      <p class="caption">Inside floats the bacterium’s <dfn data-part="dna" data-def="The long molecule that carries the bacterium’s building instructions.">DNA</dfn>, the long molecule that carries its instructions for building every part. Your DNA sits in a walled-off centre, the nucleus; in most bacteria it is one loop, coiled up tightly and loose in the cell.</p>
     </article>
     <article data-step="7" data-step-title="Untangling enzymes let DNA be copied" data-kind="copy" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Untangling enzymes let DNA be copied</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Copying the loop winds the DNA ahead tighter and tighter. <dfn data-part="enzyme">DNA gyrase</dfn> eases it: it cuts both strands, passes another stretch of DNA through the gap and reseals it. <dfn data-part="topo4">Topoisomerase IV</dfn> does the same to unhook the two finished copies so they can separate. These are the bacterium’s <dfn data-part="enzyme topo4">untangling enzymes</dfn>.</p>
+      <p class="caption">Copying the loop winds the DNA ahead tighter and tighter. <dfn data-part="enzyme" data-def="The enzyme that eases twisted DNA by cutting it, passing a stretch through and resealing it.">DNA gyrase</dfn> eases it: it cuts both strands, passes another stretch of DNA through the gap and reseals it. <dfn data-part="topo4" data-def="The enzyme that unhooks two finished copies of DNA so they can part.">Topoisomerase IV</dfn> does the same to unhook the two finished copies so they can separate. These are the bacterium’s <dfn data-part="enzyme topo4" data-def="The enzymes that take the twists out of a bacterium’s DNA while it is copied.">untangling enzymes</dfn>.</p>
     </article>
     <article data-step="8" data-step-title="Ribosomes build proteins" data-kind="ribosome" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Ribosomes build proteins</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="large small">Ribosomes</dfn> are the cell’s protein factories. Building blocks dock at the small part, the <dfn data-part="small">30S subunit</dfn>, which reads a copied instruction. The large part, the <dfn data-part="large">50S subunit</dfn>, links them into a protein chain that leaves through an exit. Bacterial ribosomes are built differently from yours, so a drug can grip theirs and largely spare yours.</p>
+      <p class="caption"><dfn data-part="large small" data-def="The factories where a cell builds its proteins.">Ribosomes</dfn> are the cell’s protein factories. Building blocks dock at the small part, the <dfn data-part="small">30S subunit</dfn>, which reads a copied instruction. The large part, the <dfn data-part="large">50S subunit</dfn>, links them into a protein chain that leaves through an exit. Bacterial ribosomes are built differently from yours, so a drug can grip theirs and largely spare yours.</p>
     </article>
     <article data-step="9" data-step-title="Folate: a vitamin it makes itself" data-kind="folate" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Folate: a vitamin it makes itself</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Copying DNA needs fresh DNA letters, and making some of them, the purines and thymidine, needs <dfn data-part="folate">folate</dfn>, a vitamin. You get folate from food. Many bacteria cannot take it in, so they build their own, one enzyme per step. Two enzymes matter here: an earlier one, dihydropteroate synthase, and a later one, dihydrofolate reductase.</p>
+      <p class="caption">Copying DNA needs fresh DNA letters, and making some of them, the purines and thymidine, needs <dfn data-part="folate" data-def="A vitamin the bacterium must make for itself to build fresh DNA letters.">folate</dfn>, a vitamin. You get folate from food. Many bacteria cannot take it in, so they build their own, one enzyme per step. Two enzymes matter here: an earlier one, dihydropteroate synthase, and a later one, dihydrofolate reductase.</p>
     </article>
     <article data-step="10" data-step-title="Grow, split, repeat" data-kind="divide" hidden>
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Grow, split, repeat</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">With its wall, proteins and copied DNA ready, the bacterium grows and pinches in two. Each half grows and splits again, so their numbers double and double. This <dfn data-part="bacterium">growth</dfn> is what lets an infection spread, and it needs every part you have met.</p>
+      <p class="caption">With its wall, proteins and copied DNA ready, the bacterium grows and pinches in two. Each half grows and splits again, so their numbers double and double. This <dfn data-part="bacterium" data-def="One bacterium becoming two, again and again, which lets an infection spread.">growth</dfn> is what lets an infection spread, and it needs every part you have met.</p>
     </article>
     <article data-step="11" data-step-title="The whole bacterium: four targets" data-kind="targets" hidden>
       <p class="eyebrow">Build the idea</p>
@@ -118,7 +121,7 @@
       <p class="eyebrow">Build the idea</p>
       <h2 tabindex="-1">Kill or stop: the key measures</h2>
       <div class="visual" data-visual></div>
-      <p class="caption">Some antibiotics kill the bacteria they reach: they are <dfn data-part="kill">bactericidal</dfn>. Others mainly stop them multiplying: they are <dfn data-part="stop">bacteriostatic</dfn>, and your <dfn>white blood cells</dfn>, the body’s defence cells (<a href="/lab/arachidonic-acid-nsaids/">Lesson 18</a>), clear them. Which one a drug is depends on the drug, the germ and the conditions. Key measures: growth, and bacteria alive.</p>
+      <p class="caption">Some antibiotics kill the bacteria they reach: they are <dfn data-part="kill" data-def="Said of an antibiotic that kills the bacteria it reaches.">bactericidal</dfn>. Others mainly stop them multiplying: they are <dfn data-part="stop" data-def="Said of an antibiotic that stops bacteria multiplying, so white blood cells can clear them.">bacteriostatic</dfn>, and your <dfn data-def="The body’s own defence cells, which clear the bacteria a drug has held back.">white blood cells</dfn>, the body’s defence cells (<a href="/lab/arachidonic-acid-nsaids/">Lesson 18</a>), clear them. Which one a drug is depends on the drug, the germ and the conditions. Key measures: growth, and bacteria alive.</p>
     </article>
     <article data-step="13" data-step-title="Beta-lactams: the bridges stop" data-kind="betalactam" hidden>
       <p class="eyebrow">What changes it</p>
@@ -130,7 +133,7 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Vancomycin: the brick tips covered</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="drug">Glycopeptides</dfn> such as <dfn data-part="drug">vancomycin</dfn> leave the enzymes alone and clamp onto the D-Ala-D-Ala tip of each new brick instead, so the enzymes cannot tie it in. Wall building fails, which kills many growing gram-positive bacteria, though not all: enterococci are usually only stopped. The molecule is too big to pass an outer membrane, so gram-negative bacteria escape.</p>
+      <p class="caption"><dfn data-part="drug" data-def="Antibiotics that clamp onto the tip of each new wall brick, so it cannot be tied in.">Glycopeptides</dfn> such as <dfn data-part="drug" data-def="The best-known glycopeptide, which grips the D-Ala-D-Ala tip of the brick.">vancomycin</dfn> leave the enzymes alone and clamp onto the D-Ala-D-Ala tip of each new brick instead, so the enzymes cannot tie it in. Wall building fails, which kills many growing gram-positive bacteria, though not all: enterococci are usually only stopped. The molecule is too big to pass an outer membrane, so gram-negative bacteria escape.</p>
     </article>
     <article data-step="15" data-step-title="Aminoglycosides: the instructions misread" data-kind="aminoglycoside" hidden>
       <p class="eyebrow">What changes it</p>
@@ -154,13 +157,13 @@
       <p class="eyebrow">What changes it</p>
       <h2 tabindex="-1">Sulfonamides and trimethoprim: folate cut off</h2>
       <div class="visual" data-visual></div>
-      <p class="caption"><dfn data-part="drug">Sulfonamides</dfn> mimic the raw material and block the earlier step; <dfn data-part="drug">trimethoprim</dfn> blocks the later one. With little folate, too few purines and thymidine are made, so copying and growth stall, and two blocks on one line work better than either alone. Your cells take folate from food, and trimethoprim grips the bacterial dihydrofolate reductase far more tightly than yours.</p>
+      <p class="caption"><dfn data-part="drug" data-def="Antibiotics that block the earlier step in making folate by mimicking its raw material.">Sulfonamides</dfn> mimic the raw material and block the earlier step; <dfn data-part="drug" data-def="An antibiotic that blocks the later step in making folate.">trimethoprim</dfn> blocks the later one. With little folate, too few purines and thymidine are made, so copying and growth stall, and two blocks on one line work better than either alone. Your cells take folate from food, and trimethoprim grips the bacterial dihydrofolate reductase far more tightly than yours.</p>
     </article>
 
     <div class="step-nav">
-      <button type="button" data-step-back disabled>← Back</button>
+      <button type="button" data-step-back disabled>Back</button>
       <span data-step-progress aria-live="polite">Step 1 of 18</span>
-      <button type="button" data-step-next>Next →</button>
+      <button type="button" data-step-next>Next</button>
     </div>
     <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. Pictures are illustrative, not measurements. How long a drug stays in the blood is <a href="/lab/pharmacokinetics/">Lesson 17</a>.</p>
   </section>

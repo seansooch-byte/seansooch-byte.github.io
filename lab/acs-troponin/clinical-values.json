@@ -1,20 +1,38 @@
 {
   "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "healthy": "The artery is open and all the muscle is alive. A healthy person can have a little troponin in the blood, under the upper limit.",
   "sources": {
     "westwood": "Westwood M, van Asselt T, Ramaekers B, Whiting P, Thokala P, Joore M, Armstrong N, Ross J, Severens J, Kleijnen J. High-sensitivity troponin assays for the early rule-out or diagnosis of acute myocardial infarction in people with acute chest pain: a systematic review and cost-effectiveness analysis. Health Technology Assessment. NIHR Journals Library; 2015;19(44). https://doi.org/10.3310/hta19440",
     "acs": "Merck Manual Professional Edition. Overview of Acute Coronary Syndromes. Classification of Acute Coronary Syndromes. https://www.merckmanuals.com/professional/cardiovascular-disorders/coronary-artery-disease/overview-of-acute-coronary-syndromes-acs",
-    "kinetics": "Merck Manual Consumer Version. Acute Coronary Syndromes. Diagnosis, Blood tests. https://www.merckmanuals.com/home/heart-and-blood-vessel-disorders/coronary-artery-disease/acute-coronary-syndromes-unstable-angina-and-heart-attack-myocardial-infarction"
+    "kinetics": "Merck Manual Consumer Version. Acute Coronary Syndromes. Diagnosis, Blood tests. https://www.merckmanuals.com/home/heart-and-blood-vessel-disorders/coronary-artery-disease/acute-coronary-syndromes-unstable-angina-and-heart-attack-myocardial-infarction",
+    "kraler2025": "Kraler S, Mueller C, Libby P, et al. Acute coronary syndromes: mechanisms, challenges, and new opportunities. European Heart Journal. 2025;46(29):2866 (CC BY 4.0). https://doi.org/10.1093/eurheartj/ehaf289",
+    "theofilis2023": "Theofilis P, Oikonomou E, Chasikidis C, et al. Pathophysiology of Acute Coronary Syndromes: Diagnostic and Treatment Considerations. Life. 2023;13(7):1543 (CC BY 4.0). https://doi.org/10.3390/life13071543",
+    "dziewierz2025": "Dziewierz A, Zdzierak B, Wańha W, et al. The Irreversible March of Time: Ischemic Delay and Impact on Outcomes in ST-Segment Elevation Myocardial Infarction. Journal of Cardiovascular Development and Disease. 2025;12(12):474 (CC BY 4.0). https://doi.org/10.3390/jcdd12120474",
+    "zwart2020": "Zwart B, Parker WAE, Storey RF. New Antithrombotic Drugs in Acute Coronary Syndrome. Journal of Clinical Medicine. 2020;9(7):2059 (CC BY 4.0). https://doi.org/10.3390/jcm9072059",
+    "haizler2025": "Haizler A, Loutati R, Taha L, et al. Kinetics of High-Sensitive Cardiac Troponin I in Patients with ST-Segment Elevation Myocardial Infarction and Non-ST Segment Elevation Myocardial Infarction. Diagnostics. 2025;15(18):2390 (CC BY 4.0). https://doi.org/10.3390/diagnostics15182390"
+  },
+  "markers": {
+    "flow": "Blood past the clot",
+    "muscle": "Dead heart muscle",
+    "st": "ST segment",
+    "clot": "Clot",
+    "peak": "Time until troponin peaks"
   },
   "values": [
     {
       "id": "troponin",
       "label": "Roche Elecsys high-sensitivity cardiac troponin T",
       "unit": "ng/L",
+      "kind": "threshold",
+      "side": "below",
       "low": null,
       "high": 14,
       "typical": null,
-      "scaleMax": 60,
-      "modelKey": "troponin",
+      "display": "under 14",
+      "scale": [
+        0,
+        60
+      ],
       "source": "westwood",
       "where": "Chapter 1, Roche Elecsys high-sensitivity troponin T assay, page 5",
       "excerpt": "Both versions of the assay can detect cTnT in 61% of the reference population and have a recommended 99th percentile cut-off of 14 ng/l, with a CV of < 10%.",
@@ -23,50 +41,149 @@
   ],
   "states": [
     {
-      "id": "baseline",
-      "label": "Baseline",
-      "kind": "physiologic",
-      "summary": "An illustrative value below the upper limit.",
-      "shifts": {},
-      "source": "westwood",
-      "where": "Chapter 1, page 5",
-      "excerpt": "Both versions of the assay can detect cTnT in 61% of the reference population and have a recommended 99th percentile cut-off of 14 ng/l, with a CV of < 10%."
-    },
-    {
       "id": "angina",
-      "label": "Ischemia without infarction",
-      "kind": "disease",
-      "summary": "No infarction-related troponin rise in this example.",
-      "shifts": {
-        "troponin": "none"
-      },
-      "source": "acs",
-      "where": "Classification of Acute Coronary Syndromes",
-      "excerpt": "Troponin may be detectable with high-sensitivity troponin tests (hs-cTn), but, by definition, is < 99th percentile of the upper reference limit (URL) (1, 2)."
+      "label": "Unstable angina: ischemia without infarction",
+      "against": "Compared with a healthy heart",
+      "summary": "In spells, the clot leaves only a narrow stream and the inner layers of the muscle run short of blood. The shortage passes, none of the muscle dies, and troponin does not go over its limit.",
+      "arrows": {
+        "flow": {
+          "dir": "down",
+          "words": "reduced, in spells",
+          "source": "theofilis2023",
+          "where": "Theofilis and colleagues, 2023, section 3.3",
+          "excerpt": "unstable angina (transient ischemia without myocardial injury)"
+        },
+        "muscle": {
+          "dir": "same",
+          "words": "none",
+          "source": "kraler2025",
+          "where": "Kraler and colleagues, 2025, introduction",
+          "excerpt": "unstable angina (UA) may occur in the absence of cardiomyocyte injury, as defined by hs-cTn"
+        },
+        "troponin": {
+          "dir": "same",
+          "words": "stays under the limit",
+          "source": "acs",
+          "where": "Classification of Acute Coronary Syndromes",
+          "excerpt": "Troponin may be detectable with high-sensitivity troponin tests (hs-cTn), but, by definition, is < 99th percentile of the upper reference limit (URL) (1, 2)."
+        }
+      }
     },
     {
       "id": "infarction",
-      "label": "Infarction, later sample",
-      "kind": "disease",
-      "summary": "An illustrative rise after injury becomes detectable.",
-      "shifts": {
-        "troponin": "up"
-      },
-      "source": "acs",
-      "where": "Classification of Acute Coronary Syndromes",
-      "excerpt": "Non–ST-segment elevation MI (NSTEMI, subendocardial MI) is myocardial necrosis (evidenced by circulating cardiac troponin levels ≥ 99th percentile) without acute ST-segment elevation that meets criteria for STEMI."
+      "label": "NSTEMI, a later sample",
+      "against": "Compared with a healthy heart",
+      "summary": "The shortage went on, and the inner layers of the wall have died. Hours later troponin is over its limit, and the ST segment is not raised.",
+      "arrows": {
+        "muscle": {
+          "dir": "up",
+          "words": "the inner layers",
+          "source": "acs",
+          "where": "Classification of Acute Coronary Syndromes",
+          "excerpt": "Non–ST-segment elevation MI (NSTEMI, subendocardial MI) is myocardial necrosis (evidenced by circulating cardiac troponin levels ≥ 99th percentile) without acute ST-segment elevation that meets criteria for STEMI."
+        },
+        "st": {
+          "dir": "same",
+          "words": "not raised",
+          "source": "acs",
+          "where": "Classification of Acute Coronary Syndromes",
+          "excerpt": "Non–ST-segment elevation MI (NSTEMI, subendocardial MI) is myocardial necrosis (evidenced by circulating cardiac troponin levels ≥ 99th percentile) without acute ST-segment elevation that meets criteria for STEMI."
+        },
+        "troponin": {
+          "dir": "up",
+          "words": "over the limit",
+          "source": "acs",
+          "where": "Classification of Acute Coronary Syndromes",
+          "excerpt": "Non–ST-segment elevation MI (NSTEMI, subendocardial MI) is myocardial necrosis (evidenced by circulating cardiac troponin levels ≥ 99th percentile) without acute ST-segment elevation that meets criteria for STEMI."
+        }
+      }
+    },
+    {
+      "id": "stemi",
+      "label": "STEMI, a later sample",
+      "against": "Compared with a healthy heart",
+      "summary": "The artery is closed. The ST segment rose early, before troponin did. Hours later the wall has died right through and troponin is over its limit.",
+      "arrows": {
+        "flow": {
+          "dir": "down",
+          "words": "none, in most people",
+          "source": "kraler2025",
+          "where": "Kraler and colleagues, 2025, on management",
+          "excerpt": "While ST-segment elevation on ECG indicates transmural infarction and thus coronary occlusion, ∼5% of patients with STEMI have no occlusion"
+        },
+        "muscle": {
+          "dir": "up",
+          "words": "through the whole wall, in time",
+          "source": "kraler2025",
+          "where": "Kraler and colleagues, 2025, on management",
+          "excerpt": "While ST-segment elevation on ECG indicates transmural infarction and thus coronary occlusion, ∼5% of patients with STEMI have no occlusion"
+        },
+        "st": {
+          "dir": "up",
+          "words": "raised, early",
+          "source": "kraler2025",
+          "where": "Kraler and colleagues, 2025, on management",
+          "excerpt": "While ST-segment elevation on ECG indicates transmural infarction and thus coronary occlusion, ∼5% of patients with STEMI have no occlusion"
+        },
+        "troponin": {
+          "dir": "up",
+          "words": "over the limit within hours",
+          "source": "kinetics",
+          "where": "Diagnosis, Blood tests",
+          "excerpt": "Levels in the blood are elevated within 6 hours of a heart attack and remain elevated for several days."
+        }
+      }
+    },
+    {
+      "id": "drugs",
+      "label": "Antithrombotic drugs, while the clot is growing",
+      "against": "Compared with the same tear and no drugs",
+      "summary": "Platelets stick less and less fibrin is made, so the clot stays smaller and more blood gets past. Muscle that has died stays dead.",
+      "arrows": {
+        "clot": {
+          "dir": "down",
+          "words": "grows less",
+          "source": "zwart2020",
+          "where": "Zwart and colleagues, 2020, section 4, on anticoagulants",
+          "excerpt": "It reduces the generation and/or action of thrombin and thereby targets another pathway in thrombus generation"
+        }
+      }
     },
     {
       "id": "reperfusion",
-      "label": "After reperfusion, later sample",
-      "kind": "disease",
-      "summary": "After an infarction and reperfusion, this illustrative later sample remains elevated; reperfusion does not erase existing injury.",
-      "shifts": {
-        "troponin": "up"
-      },
-      "source": "kinetics",
-      "where": "Diagnosis, Blood tests",
-      "excerpt": "Levels in the blood are elevated within 6 hours of a heart attack and remain elevated for several days."
+      "label": "After reperfusion, a later sample",
+      "against": "Compared with an artery that stays closed",
+      "summary": "The artery was reopened. The muscle that was still alive is saved. Troponin is still over its limit, because reopening does not undo the injury that came before.",
+      "arrows": {
+        "flow": {
+          "dir": "up",
+          "words": "returns",
+          "source": "haizler2025",
+          "where": "Haizler and colleagues, 2025, discussion",
+          "excerpt": "opening the infarct-related artery leads to a rapid “wash-out” of intracellular troponin"
+        },
+        "muscle": {
+          "dir": "down",
+          "words": "less of it: more is saved",
+          "source": "dziewierz2025",
+          "where": "Dziewierz and colleagues, 2025, section 3.2",
+          "excerpt": "Reperfusion within two hours yields the greatest salvage and the highest myocardial salvage index"
+        },
+        "peak": {
+          "dir": "down",
+          "words": "sooner",
+          "source": "haizler2025",
+          "where": "Haizler and colleagues, 2025, discussion",
+          "excerpt": "opening the infarct-related artery leads to a rapid “wash-out” of intracellular troponin"
+        },
+        "troponin": {
+          "dir": "up",
+          "words": "over the healthy limit, for days",
+          "source": "kinetics",
+          "where": "Diagnosis, Blood tests",
+          "excerpt": "Levels in the blood are elevated within 6 hours of a heart attack and remain elevated for several days."
+        }
+      }
     }
   ]
 }

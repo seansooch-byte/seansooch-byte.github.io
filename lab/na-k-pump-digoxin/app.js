@@ -168,13 +168,13 @@ function balancePicture(t) {
 
 /* ---------- Step 7: the sodium-calcium exchanger ---------- */
 function exchangerPicture(t) {
-  const s = 1.6, keep = [[40, MY - 100, 140, 22], [300, MY - 100, 164, 22], [222, MY + 84, 242, 22], [128, MY - 76, 24, 152], [328, MY - 76, 24, 152]];
+  const s = 1.6, keep = [[40, MY - 100, 140, 22], [300, MY - 100, 164, 22], [222, MY + 90, 242, 24], [128, MY - 76, 24, 152], [328, MY - 76, 24, 152]];
   let b = membrane({ naOut: 12, naIn: 2, kIn: 5, caIn: 3, keep, proteins: [{ x: 240, ...EXCH(s) }] });
   b += exchangerArt(240, MY, s, t).svg;
   const naOn = t < 0.5 ? 1 : 0.3, caOn = t >= 0.5 ? 1 : 0.3;
   b += arrowC([140, MY - 70], [140, MY + 70], P.ui.amber, 4, naOn) + `<g ${fade(0.35 + 0.65 * naOn)}>${text(176, MY - 84, '3 sodium in', 'sm b amber', 'end')}</g>`;
   b += arrowC([340, MY + 70], [340, MY - 70], P.ui.teal, 4, caOn) + `<g ${fade(0.35 + 0.65 * caOn)}>${text(306, MY - 84, '1 calcium out', 'sm b teal', 'start')}</g>`;
-  b += text(464, MY + 100, 'sodium-calcium exchanger', 'sm b', 'end') + leader([392, MY + 92], [262, MY + 22]);
+  b += text(464, MY + 108, 'sodium-calcium exchanger', 'sm b', 'end') + leader([300, MY + 90], [258, MY + 26]);
   b += rows(32, 378);
   return b;
 }

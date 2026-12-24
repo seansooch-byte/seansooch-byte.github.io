@@ -264,4 +264,4 @@ Keep: `stateAt`, `STAGE_1/STAGE_2`, `boardBody` data attributes (`data-new-state
   TPR; direct vasodilator mechanism (hydralazine) should not be drawn as a specific receptor or channel;
   dihydropyridine CCBs block L-type channels in vascular smooth muscle (not the heart, per the caption); keep
   the arterial wall thicker than the venous wall; veins hold most blood volume.
-- **Ghost colour**: FORMAT says ghost is dashed ink or `#8a8f84`; bars and ghost currently share strokes.
+- **Ghost colour**: FORMAT says ghost is dashed ink or `#8c887e`; bars and ghost currently share strokes.

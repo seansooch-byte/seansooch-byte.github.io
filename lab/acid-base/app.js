@@ -38,29 +38,30 @@ const BASE = model(NORMAL);
 
 /* ---------- Drawing ----------
    Every picture is 480 wide and at most 420 tall, with the kit's type (20 / .sm 18 / .xs 17). The seesaw carries six
-   tokens a side at the normal mix: carbon dioxide (rings) on the acid side, bicarbonate (blue discs) on the base side.
+   tokens a side at the normal mix: carbon dioxide (rings) on the acid side, bicarbonate (teal discs) on the base side.
    A token lost since normal stays as a dashed ring; a token added carries a ring of its own. Badges number the changes:
    1, the first change; 2, the other side answering (or, for salicylate, a second problem). */
-const INK = '#171916', BLUE = '#254dff', ACID = '#b3261e', RULE = '#babeb3', MUTED = '#53584d';
-const ACIDL = '#f3d6d1', BASEL = '#d6defd', NEUTRAL = '#e4e2d8';
+// Red is acid, teal is base; blue is only ever a change (the way the needle moved, where the blood is now).
+const INK = '#111d29', BLUE = '#0a6ebd', ALKALI = '#0b6b70', ACID = '#b3261e', RULE = '#cfc6b8', MUTED = '#5b554c';
+const ACIDL = '#f3d6d1', BASEL = '#d5e8e6', NEUTRAL = '#e6e1d9';
 let pictureId = 0;  // each picture gets its own ids: a gradient or marker referenced from a hidden step would not draw
 const svg = (label, body, h) => { const id = `p${++pictureId}-`; return `<svg viewBox="0 0 480 ${f(h)}" role="img" aria-label="${esc(label)}">${body.replace(/ah-/g, id + 'ah-')}</svg>`; };
 const text = (x, y, s, cls = '', anchor = 'middle', extra = '') => `<text x="${f(x)}" y="${f(y)}" text-anchor="${anchor}" class="${cls}" ${extra}>${s}</text>`;
-const MARK = { [INK]: 'k', [BLUE]: 'b', [ACID]: 'r', [MUTED]: 'm' };
+const MARK = { [INK]: 'k', [BLUE]: 'b', [ALKALI]: 't', [ACID]: 'r', [MUTED]: 'm' };
 const arrow = (d, color = INK, w = 2.5, extra = '') => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#ah-${MARK[color] || 'k'})" ${extra}/>`;
-const DEFS = `<defs>${Object.entries(MARK).map(([c, k]) => `<marker id="ah-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="${c}"/></marker>`).join('')}<linearGradient id="ah-ph" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${ACID}"/><stop offset=".5" stop-color="${NEUTRAL}"/><stop offset="1" stop-color="${BLUE}"/></linearGradient></defs>`;
+const DEFS = `<defs>${Object.entries(MARK).map(([c, k]) => `<marker id="ah-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="${c}"/></marker>`).join('')}<linearGradient id="ah-ph" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="${ACID}"/><stop offset=".5" stop-color="${NEUTRAL}"/><stop offset="1" stop-color="${ALKALI}"/></linearGradient></defs>`;
 const part = (name, body) => `<g data-part="${name}">${body}</g>`;
 const fade = a => `opacity="${f(clamp(a, 0, 1))}"`;
 
 // Little symbols used across the pictures.
 const bubble = (x, y, r = 9, extra = '') => `<circle data-co2 cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#fff" stroke="${ACID}" stroke-width="2" ${extra}/>`;
 const hion = (x, y, r = 5, extra = '') => `<circle data-h cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${ACID}" ${extra}/>`;
-const bicarb = (x, y, r = 12, extra = '') => `<circle data-bicarb cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${BLUE}" ${extra}/>`;
-const carbonic = (x, y, r = 12) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${BASEL}" stroke="${BLUE}" stroke-width="2.5"/>` + hion(x + r * .8, y - r * .8, r * .42);
+const bicarb = (x, y, r = 12, extra = '') => `<circle data-bicarb cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${ALKALI}" ${extra}/>`;
+const carbonic = (x, y, r = 12) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${BASEL}" stroke="${ALKALI}" stroke-width="2.5"/>` + hion(x + r * .8, y - r * .8, r * .42);
 const drop = (x, y, s = 1) => `<path d="M${f(x)} ${f(y - 16 * s)} C${f(x + 12 * s)} ${f(y)} ${f(x + 16 * s)} ${f(y + 8 * s)} ${f(x)} ${f(y + 16 * s)} C${f(x - 16 * s)} ${f(y + 8 * s)} ${f(x - 12 * s)} ${f(y)} ${f(x)} ${f(y - 16 * s)} Z" fill="#cfe0f2" stroke="${INK}" stroke-width="2"/>`;
 const lungsIcon = (x, y, s = 1) => `<g transform="translate(${f(x)} ${f(y)}) scale(${s})"><path d="M0 -24 V-4 M0 -6 C-4 2 -8 2 -12 4 M0 -6 C4 2 8 2 12 4" fill="none" stroke="${INK}" stroke-width="3" stroke-linecap="round"/><path d="M-6 -6 C-22 -10 -30 10 -28 22 C-27 30 -18 32 -10 28 C-6 26 -5 20 -5 14 Z" fill="${ACIDL}" stroke="${INK}" stroke-width="2"/><path d="M6 -6 C22 -10 30 10 28 22 C27 30 18 32 10 28 C6 26 5 20 5 14 Z" fill="${ACIDL}" stroke="${INK}" stroke-width="2"/></g>`;
 const kidneyIcon = (x, y, s = 1) => `<g transform="translate(${f(x)} ${f(y)}) scale(${s})"><path d="M-6 -26 C-26 -26 -30 -6 -26 8 C-22 22 -10 30 2 24 C10 20 6 10 4 4 C2 -2 10 -6 8 -14 C6 -22 2 -26 -6 -26 Z" fill="${BASEL}" stroke="${INK}" stroke-width="2"/><path d="M4 0 C14 2 18 12 18 28" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linecap="round"/></g>`;
-const plusIcon = (x, y) => `<circle cx="${x}" cy="${y}" r="20" fill="#fff" stroke="${BLUE}" stroke-width="2.5"/><path d="M${x - 10} ${y} H${x + 10} M${x} ${y - 10} V${y + 10}" stroke="${BLUE}" stroke-width="5" stroke-linecap="round"/>`;
+const plusIcon = (x, y) => `<circle cx="${x}" cy="${y}" r="20" fill="#fff" stroke="${ALKALI}" stroke-width="2.5"/><path d="M${x - 10} ${y} H${x + 10} M${x} ${y - 10} V${y + 10}" stroke="${ALKALI}" stroke-width="5" stroke-linecap="round"/>`;
 const acidIcon = (x, y) => `<circle cx="${x}" cy="${y}" r="20" fill="#fff" stroke="${ACID}" stroke-width="2.5"/>${hion(x - 6, y - 3, 5.5)}${hion(x + 6, y + 6, 5.5)}`;
 
 /* ---------- The pH meter ---------- */
@@ -90,7 +91,7 @@ function meter(o, ghost, word = '', from = ghost) {
   const [b0, b1] = bandX(), n = needleFor(o);
   let s = text(MX0, 18, 'blood pH', 'xs b', 'start') + text((b0 + b1) / 2, 18, 'healthy band', 'xs b');
   s += part('meter', `<rect x="${MX0}" y="28" width="${MX1 - MX0}" height="14" fill="url(#ah-ph)" stroke="${INK}" stroke-width="1.5"/><rect data-band x="${f(b0)}" y="23" width="${f(b1 - b0)}" height="24" fill="none" stroke="${INK}" stroke-width="2.5"/>`);
-  s += text(MX0 - 8, 41, 'acidic', 'xs b acid', 'end') + text(MX1 + 8, 41, 'alkaline', 'xs b blue', 'start');
+  s += text(MX0 - 8, 41, 'acidic', 'xs b acid', 'end') + text(MX1 + 8, 41, 'alkaline', 'xs b teal', 'start');
   if (ghost) {
     const g = needleFor(ghost);
     s += `<path class="ghost" data-ghost-needle d="M${g} 46 L${f(g - 9)} 62 L${f(g + 9)} 62 Z" fill="none" stroke="${INK}" stroke-width="1.8" stroke-dasharray="3 2"/>`;
@@ -109,8 +110,8 @@ function ends(theta) {
   return { L: { x: PIV.x - c, y: PIV.y - s }, R: { x: PIV.x + c, y: PIV.y + s } };
 }
 function token(x, y, kind, added = false, op = 1, r = TOK) {
-  const col = kind === 'acid' ? ACID : BLUE;
-  let s = kind === 'acid' ? `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#fff" stroke="${ACID}" stroke-width="2.5"/>` : `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${BLUE}"/>`;
+  const col = kind === 'acid' ? ACID : ALKALI;
+  let s = kind === 'acid' ? `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="#fff" stroke="${ACID}" stroke-width="2.5"/>` : `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="${ALKALI}"/>`;
   if (added) s += `<circle data-added cx="${f(x)}" cy="${f(y)}" r="${f(r + 4)}" fill="none" stroke="${col}" stroke-width="1.8"/>`;
   return op < 1 ? `<g ${fade(op)}>${s}</g>` : s;
 }
@@ -133,7 +134,7 @@ function note(side, n) {
   const left = side === 'left', ix = left ? 34 : 446, tx = left ? 72 : 408, anchor = left ? 'start' : 'end';
   let s = n.icon === 'lungs' ? lungsIcon(ix, 140, 1) : n.icon === 'kidney' ? kidneyIcon(ix, 140, 1) : n.icon === 'add' ? plusIcon(ix, 136) : n.icon === 'acid' ? acidIcon(ix, 136) : '';
   if (n.badge) {
-    const bx = left ? tx + 11 : tx - 11, col = n.badge === 1 ? INK : n.tone === 'second' ? ACID : BLUE;
+    const bx = left ? tx + 11 : tx - 11, col = n.badge === 1 ? INK : n.tone === 'second' ? ACID : ALKALI;
     s += `<circle data-badge="${n.badge}" cx="${bx}" cy="110" r="11.5" fill="${col}"/>` + text(bx, 116, String(n.badge), 'xs b on-badge');
     s += text(left ? tx + 30 : tx - 30, 116, n.lines[0], 'xs b', anchor);
   } else s += text(tx, 116, n.lines[0], 'xs b', anchor);
@@ -155,7 +156,7 @@ function seesaw(o, opt = {}) {
   b += `<g data-new-state ${attrs(o)}>${part('acid-side', stack(L.x, L.y - 6, o.rP, 'acid'))}${part('base-side', stack(R.x, R.y - 6, o.rH, 'base'))}</g>`;
   b += note('left', left) + note('right', right);
   b += part('acid-side', text(70, 362, 'acid side:', 'xs b acid') + text(70, 384, 'carbon dioxide', 'xs b'));
-  b += part('base-side', text(410, 362, 'base side:', 'xs b blue') + text(410, 384, 'bicarbonate', 'xs b'));
+  b += part('base-side', text(410, 362, 'base side:', 'xs b teal') + text(410, 384, 'bicarbonate', 'xs b'));
   const keys = [];
   if (anyLost(o)) keys.push([lost(0, -6, 8), 'lost']);
   if (anyAdded(o)) keys.push([`<circle cx="0" cy="-6" r="7" fill="${MUTED}"/><circle cx="0" cy="-6" r="10.5" fill="none" stroke="${MUTED}" stroke-width="1.6"/>`, 'added']);
@@ -188,16 +189,16 @@ function scalePicture() {
   const X = u => 30 + 420 * u;
   let b = DEFS + part('scale', `<rect x="30" y="76" width="420" height="22" fill="url(#ah-ph)" stroke="${INK}" stroke-width="1.5"/>`);
   const mark = (u, word, cls) => `<path d="M${f(X(u))} 76 V60" stroke="${INK}" stroke-width="2"/>` + text(X(u), 52, word, `xs b ${cls}`);
-  b += mark(.12, 'lemon juice', 'acid') + mark(.5, 'water', '') + mark(.82, 'soap', 'blue');
+  b += mark(.12, 'lemon juice', 'acid') + mark(.5, 'water', '') + mark(.82, 'soap', 'teal');
   b += `<rect data-blood-band x="${f(X(.525))}" y="72" width="${f(420 * .03)}" height="30" fill="#fff" stroke="${INK}" stroke-width="2.5"/>` + text(X(.54), 126, 'blood', 'xs b');
-  b += text(30, 126, 'acidic', 'xs b acid', 'start') + text(450, 126, 'alkaline', 'xs b blue', 'end');
+  b += text(30, 126, 'acidic', 'xs b acid', 'start') + text(450, 126, 'alkaline', 'xs b teal', 'end');
   // Zoomed view of blood's band.
   b += `<path d="M${f(X(.525))} 102 L40 176 M${f(X(.555))} 102 L440 176" stroke="${INK}" stroke-width="1.2" stroke-dasharray="4 4"/>`;
   b += `<rect x="40" y="176" width="400" height="116" fill="#fff" stroke="${INK}" stroke-width="1.5"/>`;
   b += text(240, 200, 'zoomed in on blood', 'xs b muted on-white');
   b += `<rect x="60" y="212" width="360" height="18" fill="url(#ah-ph)" stroke="${INK}" stroke-width="1.2"/><rect x="196" y="204" width="88" height="34" fill="none" stroke="${INK}" stroke-width="3"/>`;
   b += `<path d="M240 230 L231 246 H249 Z" fill="${INK}"/>`;
-  b += text(60, 274, 'too acidic', 'xs b acid on-white', 'start') + text(240, 274, 'healthy band', 'xs b on-white') + text(420, 274, 'too alkaline', 'xs b blue on-white', 'end');
+  b += text(60, 274, 'too acidic', 'xs b acid on-white', 'start') + text(240, 274, 'healthy band', 'xs b on-white') + text(420, 274, 'too alkaline', 'xs b teal on-white', 'end');
   return b;
 }
 // Moving: carbon dioxide and other acids stream out of a working cell into the blood.
@@ -255,11 +256,11 @@ function bicarbPicture(t) {
   const hx = lerp(70, 222, go), hy = lerp(56, 66, go);
   let top = '';
   top += caught < 1 ? part('bicarb', bicarb(240, 84, 24, fade(1 - caught))) : '';
-  top += caught > 0 ? part('carbonic', `<g ${fade(caught)}><circle cx="240" cy="84" r="24" fill="${BASEL}" stroke="${BLUE}" stroke-width="3"/></g>`) : '';
+  top += caught > 0 ? part('carbonic', `<g ${fade(caught)}><circle cx="240" cy="84" r="24" fill="${BASEL}" stroke="${ALKALI}" stroke-width="3"/></g>`) : '';
   top += hion(caught > 0 ? 222 : hx, caught > 0 ? 66 : hy, 9);
   if (go < .3) top += `<g ${fade(1 - span(go, .1, .3))}>${text(70, 34, 'hydrogen ion', 'xs b acid')}</g>`;
-  if (caught < 1) top += `<g ${fade(1 - caught)}>${text(240, 136, 'bicarbonate', 'xs b blue')}</g>`;
-  if (caught > 0) top += `<g ${fade(caught)}>${text(240, 136, 'carbonic acid: holds on', 'xs b')}</g>`;
+  if (caught < .5) top += `<g ${fade(1 - 2 * caught)}>${text(240, 136, 'bicarbonate', 'xs b teal')}</g>`;
+  if (caught > .5) top += `<g ${fade(2 * caught - 1)}>${text(240, 136, 'carbonic acid: holds on', 'xs b')}</g>`;
   b += `<g ${fade(out)}>${top}</g>`;
   b += `<rect x="30" y="166" width="420" height="160" fill="${ACIDL}" stroke="${ACID}" stroke-width="2"/>` + text(46, 190, 'in blood', 'xs b acid', 'start');
   let crowd = '', one = '';
@@ -277,15 +278,15 @@ function swapPicture(t) {
   b += text(16, 36, 'the split also runs backward:', 'xs muted', 'start') + text(16, 58, 'carbon dioxide and water rejoin', 'xs muted', 'start');
   b += lungsIcon(420, 66, 1.3) + text(420, 128, 'lungs', 'xs b');
   b += `<rect x="20" y="196" width="440" height="124" rx="16" fill="${ACIDL}" stroke="${ACID}" stroke-width="2"/>` + text(36, 220, 'blood', 'xs b acid', 'start');
-  b += arrow('M100 272 H296', BLUE, 3, 'stroke-dasharray="2 7"');
-  b += part('enzyme', `<path d="M130 272 l14 -24 h102 l14 24 l-14 24 h-102 z" fill="#fff" stroke="${BLUE}" stroke-width="2.5"/>${text(195, 268, 'carbonic', 'xs b blue on-white')}${text(195, 288, 'anhydrase', 'xs b blue on-white')}`);
+  b += arrow('M100 272 H296', ALKALI, 3, 'stroke-dasharray="2 7"');
+  b += part('enzyme', `<path d="M130 272 l14 -24 h102 l14 24 l-14 24 h-102 z" fill="#fff" stroke="${ALKALI}" stroke-width="2.5"/>${text(195, 268, 'carbonic', 'xs b teal on-white')}${text(195, 288, 'anhydrase', 'xs b teal on-white')}`);
   b += `<g ${fade(1 - split)}>${carbonic(70, 272, 20)}</g>` + (split > 0 ? `<circle cx="70" cy="272" r="20" fill="none" stroke="${INK}" stroke-width="1.6" stroke-dasharray="3.5 3" ${fade(split * .75)}/>` : '');
   // The path the carbon dioxide takes out to the lungs.
   b += `<path d="M330 248 C334 196 360 150 400 108" fill="none" stroke="${ACID}" stroke-width="2.5" stroke-dasharray="4 5"/>` + text(316, 178, 'breathed out', 'xs b acid', 'end');
   const bx = lerp(330, 404, rise), by = lerp(264, 84, rise) + (rise > 0 && rise < 1 ? -10 * Math.sin(Math.PI * rise) : 0);
   b += bubble(bx, by, 16, fade(split * (1 - .55 * span(t, .82, .95))));
   b += `<g ${fade(split * (1 - back))}>${drop(420, 270, 1)}</g>`;
-  b += text(70, 346, 'carbonic acid', 'xs b') + text(318, 346, 'carbon dioxide', 'xs b') + text(420, 346, 'water', 'xs b') + text(195, 370, 'speeds the split', 'xs b blue');
+  b += text(70, 346, 'carbonic acid', 'xs b') + text(318, 346, 'carbon dioxide', 'xs b') + text(420, 346, 'water', 'xs b') + text(195, 370, 'speeds the split', 'xs b teal');
   return b;
 }
 // The four disorders, each on a small seesaw: which side changed first, and which way the beam tips.
@@ -302,9 +303,9 @@ function mini(cx, cy, o, title, tone, word) {
 function fourPicture() {
   let b = DEFS + `<path d="M240 8 V386 M8 196 H472" stroke="${RULE}" stroke-width="1.5"/>`;
   b += mini(124, 126, model({ m: 1, r: 1.5, c: 0 }), 'respiratory acidosis', 'acid', '↑ carbon dioxide first');
-  b += mini(356, 126, model({ m: 1, r: .62, c: 0 }), 'respiratory alkalosis', 'blue', '↓ carbon dioxide first');
+  b += mini(356, 126, model({ m: 1, r: .62, c: 0 }), 'respiratory alkalosis', 'teal', '↓ carbon dioxide first');
   b += mini(124, 322, model({ m: .62, r: 1, c: 0 }), 'metabolic acidosis', 'acid', '↓ bicarbonate first');
-  b += mini(356, 322, model({ m: 1.45, r: 1, c: 0 }), 'metabolic alkalosis', 'blue', '↑ bicarbonate first');
+  b += mini(356, 322, model({ m: 1.45, r: 1, c: 0 }), 'metabolic alkalosis', 'teal', '↑ bicarbonate first');
   return b;
 }
 // Moving: the three defences start one after another as time runs on.
@@ -332,13 +333,13 @@ const LUNGS_SET = { icon: 'lungs', lines: ['lungs set', 'this side'], cls: 'mute
 function lungsLoop(t) {
   const r = 1 - .38 * Math.sin(2 * Math.PI * t), o = model({ m: 1, r, c: 0 });
   const fast = t < .5, level = Math.abs(r - 1) < .07;
-  const left = { icon: 'lungs', part: 'lungs', lines: level ? ['lungs set', 'this side'] : fast ? ['breathe faster:', 'carbon dioxide', 'blown off'] : ['breathe slower:', 'carbon dioxide', 'builds up'], cls: level ? 'muted' : fast ? 'blue' : 'acid' };
+  const left = { icon: 'lungs', part: 'lungs', lines: level ? ['lungs set', 'this side'] : fast ? ['breathe faster:', 'carbon dioxide', 'blown off'] : ['breathe slower:', 'carbon dioxide', 'builds up'], cls: level ? 'muted' : fast ? 'teal' : 'acid' };
   return { o, left, word: o.dpH > .01 ? 'pH rises' : o.dpH < -.01 ? 'pH falls' : '' };
 }
 function kidneysLoop(t) {
   const m = 1 + .38 * Math.sin(2 * Math.PI * t), o = model({ m, r: 1, c: 0 });
   const keep = t < .5, level = Math.abs(m - 1) < .07;
-  const right = { icon: 'kidney', part: 'kidneys', lines: level ? ['kidneys set', 'this side'] : keep ? ['kidneys keep', 'more bicarbonate'] : ['kidneys let', 'more go'], cls: level ? 'muted' : keep ? 'blue' : 'acid' };
+  const right = { icon: 'kidney', part: 'kidneys', lines: level ? ['kidneys set', 'this side'] : keep ? ['kidneys keep', 'more bicarbonate'] : ['kidneys let', 'more go'], cls: level ? 'muted' : keep ? 'teal' : 'acid' };
   return { o, left: LUNGS_SET, right, word: o.dpH > .01 ? 'pH rises' : o.dpH < -.01 ? 'pH falls' : '' };
 }
 // Each change runs in two parts: the first change (badge 1), then the other side answering (badge 2).
@@ -350,13 +351,13 @@ const CHANGES = {
   // Salicylate: breathing is driven first (carbon dioxide falls), then acids build up (bicarbonate falls): a mixed picture.
   salicylate: [{ m: 1, r: .62, c: 0 }, { m: .65, r: .62, c: 0 }]
 };
-const ANSWER_SLOWER = { side: 'left', icon: 'lungs', badge: 2, part: 'answer', lines: ['lungs answer:', 'breathe slower'], cls: 'blue' };
+const ANSWER_SLOWER = { side: 'left', icon: 'lungs', badge: 2, part: 'answer', lines: ['lungs answer:', 'breathe slower'], cls: 'teal' };
 const NOTES = {
-  compensate: [{ side: 'right', icon: 'acid', badge: 1, lines: ['bicarbonate', 'falls first'], cls: 'acid' }, { side: 'left', icon: 'lungs', badge: 2, part: 'answer', lines: ['lungs answer:', 'breathe off', 'carbon dioxide'], cls: 'blue' }],
-  cai: [{ side: 'right', icon: 'kidney', badge: 1, part: 'kidney', lines: ['enzyme blocked:', 'bicarbonate', 'lost in urine'], cls: 'acid' }, { side: 'left', icon: 'lungs', badge: 2, part: 'answer', lines: ['lungs answer:', 'breathe faster'], cls: 'blue' }],
-  diuretic: [{ side: 'right', icon: 'kidney', badge: 1, part: 'kidney', lines: ['less fluid, same', 'bicarbonate:', 'it rises'], cls: 'blue' }, ANSWER_SLOWER],
-  sodium: [{ side: 'right', icon: 'add', badge: 1, part: 'added', lines: ['bicarbonate', 'added directly'], cls: 'blue' }, ANSWER_SLOWER],
-  salicylate: [{ side: 'left', icon: 'lungs', badge: 1, part: 'drive', lines: ['breathing', 'driven hard'], cls: 'blue' }, { side: 'right', icon: 'acid', badge: 2, tone: 'second', lines: ['then acids', 'build up, using', 'up bicarbonate'], cls: 'acid' }]
+  compensate: [{ side: 'right', icon: 'acid', badge: 1, lines: ['bicarbonate', 'falls first'], cls: 'acid' }, { side: 'left', icon: 'lungs', badge: 2, part: 'answer', lines: ['lungs answer:', 'breathe off', 'carbon dioxide'], cls: 'teal' }],
+  cai: [{ side: 'right', icon: 'kidney', badge: 1, part: 'kidney', lines: ['enzyme blocked:', 'bicarbonate', 'lost in urine'], cls: 'acid' }, { side: 'left', icon: 'lungs', badge: 2, part: 'answer', lines: ['lungs answer:', 'breathe faster'], cls: 'teal' }],
+  diuretic: [{ side: 'right', icon: 'kidney', badge: 1, part: 'kidney', lines: ['less fluid, same', 'bicarbonate:', 'it rises'], cls: 'teal' }, ANSWER_SLOWER],
+  sodium: [{ side: 'right', icon: 'add', badge: 1, part: 'added', lines: ['bicarbonate', 'added directly'], cls: 'teal' }, ANSWER_SLOWER],
+  salicylate: [{ side: 'left', icon: 'lungs', badge: 1, part: 'drive', lines: ['breathing', 'driven hard'], cls: 'teal' }, { side: 'right', icon: 'acid', badge: 2, tone: 'second', lines: ['then acids', 'build up, using', 'up bicarbonate'], cls: 'acid' }]
 };
 function twoPart(kind, t) {
   const [a, b] = CHANGES[kind], first = t < .5;
@@ -372,11 +373,11 @@ function twoPart(kind, t) {
 
 /* ---------- The lesson's scenes, one per step kind ---------- */
 const CHANGE_WHERE = {
-  compensate: 'First, badge 1: bicarbonate falls, three of the six blue tokens become dashed rings, the beam tips down on the acid side and the pH needle moves toward acidic. Then, badge 2: the lungs answer by breathing off carbon dioxide, so the carbon dioxide side loses tokens too; the beam comes back toward level and the needle back toward the band, but not past normal.',
-  cai: 'First, badge 1 on the base side: with the kidney enzyme blocked, bicarbonate is lost in urine; blue tokens leave, the beam tips down on the acid side and the needle moves toward acidic. Then, badge 2 on the acid side: the lungs answer by breathing faster, carbon dioxide tokens leave too, and the needle comes part of the way back.',
-  diuretic: 'First, badge 1 on the base side: with less fluid around the same bicarbonate, bicarbonate rises; ringed blue tokens are added, the beam tips down on the base side and the needle moves toward alkaline. Then, badge 2 on the acid side: the lungs answer by breathing slower, a little carbon dioxide is added, and the needle comes a little way back.',
-  sodium: 'First, badge 1 on the base side: bicarbonate is added directly; ringed blue tokens appear, the beam tips down on the base side and the needle moves toward alkaline. Then, badge 2 on the acid side: the lungs answer by breathing slower, a little carbon dioxide is added, and the needle comes a little way back.',
-  salicylate: 'First, badge 1 on the acid side: breathing is driven hard and carbon dioxide tokens leave, so the beam tips down on the base side and the needle swings toward alkaline: a respiratory alkalosis. Then, badge 2 in red on the base side: acids build up and use up bicarbonate, so blue tokens leave too and the needle swings back near normal, with both sides now short: a mixed picture.'
+  compensate: 'First, badge 1: bicarbonate falls, three of the six teal tokens become dashed rings, the beam tips down on the acid side and the pH needle moves toward acidic. Then, badge 2: the lungs answer by breathing off carbon dioxide, so the carbon dioxide side loses tokens too; the beam comes back toward level and the needle back toward the band, but not past normal.',
+  cai: 'First, badge 1 on the base side: with the kidney enzyme blocked, bicarbonate is lost in urine; teal tokens leave, the beam tips down on the acid side and the needle moves toward acidic. Then, badge 2 on the acid side: the lungs answer by breathing faster, carbon dioxide tokens leave too, and the needle comes part of the way back.',
+  diuretic: 'First, badge 1 on the base side: with less fluid around the same bicarbonate, bicarbonate rises; ringed teal tokens are added, the beam tips down on the base side and the needle moves toward alkaline. Then, badge 2 on the acid side: the lungs answer by breathing slower, a little carbon dioxide is added, and the needle comes a little way back.',
+  sodium: 'First, badge 1 on the base side: bicarbonate is added directly; ringed teal tokens appear, the beam tips down on the base side and the needle moves toward alkaline. Then, badge 2 on the acid side: the lungs answer by breathing slower, a little carbon dioxide is added, and the needle comes a little way back.',
+  salicylate: 'First, badge 1 on the acid side: breathing is driven hard and carbon dioxide tokens leave, so the beam tips down on the base side and the needle swings toward alkaline: a respiratory alkalosis. Then, badge 2 in red on the base side: acids build up and use up bicarbonate, so teal tokens leave too and the needle swings back near normal, with both sides now short: a mixed picture.'
 };
 const TITLE = { compensate: 'Compensation', cai: 'Carbonic anhydrase inhibitor', diuretic: 'Loop or thiazide diuretic', sodium: 'Sodium bicarbonate', salicylate: 'Salicylate toxicity' };
 function changeScene(kind, withReadout = true) {
@@ -392,14 +393,14 @@ function changeScene(kind, withReadout = true) {
 }
 const still = (label, body, h) => () => svg(label, body(), h);
 const scenes = {
-  scale: still('A pH scale running from acidic on the left, red, to alkaline on the right, blue. Lemon juice sits far toward the acidic end, water in the middle, soap toward the alkaline end. Blood is a small box just on the alkaline side of water. A zoomed-in view shows that narrow healthy band, with too acidic on one side and too alkaline on the other.', scalePicture, 302),
+  scale: still('A pH scale running from acidic on the left, red, to alkaline on the right, teal. Lemon juice sits far toward the acidic end, water in the middle, soap toward the alkaline end. Blood is a small box just on the alkaline side of water. A zoomed-in view shows that narrow healthy band, with too acidic on one side and too alkaline on the other.', scalePicture, 302),
   made: { duration: 3200, loop: true, rest: .4, render: t => svg('A working cell on the left with two arrows into a blood vessel on the right. Along the upper arrow, white carbon dioxide bubbles keep streaming into the blood; along the lower arrow, red dots, hydrogen ions from other acids.', madePicture(t), 342) },
-  buffer: { duration: 4200, render: t => svg('Two beakers, each with a drop of acid falling in. Left: plain water; the acid breaks up into free red hydrogen ions and the pH pointer below swings far toward acidic. Right: blood with a buffer; a blue bicarbonate catches the acid and becomes carbonic acid, and the pH pointer barely moves.', bufferPicture(t), 366) },
-  bicarb: { duration: 3600, loop: true, rest: .7, render: t => svg('A red hydrogen ion drifts toward a blue bicarbonate, which catches it and becomes carbonic acid, a pale circle holding on to the red dot. Below, a box of blood holds many blue bicarbonates and just one carbonic acid: far more bicarbonate than carbonic acid.', bicarbPicture(t), 368) },
+  buffer: { duration: 4200, render: t => svg('Two beakers, each with a drop of acid falling in. Left: plain water; the acid breaks up into free red hydrogen ions and the pH pointer below swings far toward acidic. Right: blood with a buffer; a teal bicarbonate catches the acid and becomes carbonic acid, and the pH pointer barely moves.', bufferPicture(t), 366) },
+  bicarb: { duration: 3600, loop: true, rest: .7, render: t => svg('A red hydrogen ion drifts toward a teal bicarbonate, which catches it and becomes carbonic acid, a pale circle holding on to the red dot. Below, a box of blood holds many teal bicarbonates and just one carbonic acid: far more bicarbonate than carbonic acid.', bicarbPicture(t), 368) },
   swap: { duration: 4200, render: t => svg('Inside a blood vessel, carbonic acid passes the enzyme carbonic anhydrase, which speeds its split into a carbon dioxide bubble and a drop of water. The carbon dioxide bubble then rises along a dotted path out of the blood to the lungs: breathed out. A note says the split also runs backward: carbon dioxide and water rejoin.', swapPicture(t), 380) },
   balance: () => seesawSvg(`A pH meter above a seesaw. On the left, the acid side, six carbon dioxide tokens; on the right, the base side, six bicarbonate tokens: the normal mix. ${tiltWords(BASE)}`, BASE, { ghost: null, center: ['level beam:', 'pH in its band'] }),
   lungs: { duration: 6400, loop: true, rest: .25, render: t => { const s = lungsLoop(t); return svg(`The seesaw with lungs above the acid side, breathing faster and then slower. Breathing faster blows off carbon dioxide tokens, the beam tips down on the base side and the pH needle rises; breathing slower lets carbon dioxide build up, the beam tips down on the acid side and the needle falls. ${tokenWords(s.o)}`, seesaw(s.o, { left: s.left, word: s.word }), SEESAW_H); } },
-  kidneys: { duration: 7000, loop: true, rest: .25, render: t => { const s = kidneysLoop(t); return svg(`The seesaw with lungs above the acid side and kidneys above the base side. The kidneys keep more bicarbonate, adding ringed blue tokens so the beam tips toward alkaline, then let more go, so blue tokens leave and the beam tips toward acidic. ${tokenWords(s.o)}`, seesaw(s.o, { left: s.left, right: s.right, word: s.word }), SEESAW_H); } },
+  kidneys: { duration: 7000, loop: true, rest: .25, render: t => { const s = kidneysLoop(t); return svg(`The seesaw with lungs above the acid side and kidneys above the base side. The kidneys keep more bicarbonate, adding ringed teal tokens so the beam tips toward alkaline, then let more go, so teal tokens leave and the beam tips toward acidic. ${tokenWords(s.o)}`, seesaw(s.o, { left: s.left, right: s.right, word: s.word }), SEESAW_H); } },
   speeds: { duration: 4600, render: t => svg('A timeline that runs on from seconds to days. Buffers start within seconds, a bar from the start; the lungs join within minutes; the kidneys join over hours and keep working for days.', speedsPicture(t), 364) },
   four: still('Four small seesaws in a grid. Respiratory acidosis: carbon dioxide up first, tokens added on the acid side, tipping toward acidic. Respiratory alkalosis: carbon dioxide down first, tokens lost, tipping toward alkaline. Metabolic acidosis: bicarbonate down first, tipping toward acidic. Metabolic alkalosis: bicarbonate up first, tipping toward alkaline.', fourPicture, 392),
   compensate: changeScene('compensate', false),
@@ -429,13 +430,13 @@ function phMap(o) {
   let b = DEFS + `<clipPath id="ah-plot"><rect x="${x0}" y="${y1}" width="${x1 - x0}" height="${y0 - y1}"/></clipPath>`;
   // Shaded wedge between the two pH limits of the source's normal range.
   const lo = iso(K.phLo), hi = iso(K.phHi);
-  b += `<path data-ph-band d="M${X(pLo)} ${Y(lo(pLo))} L${X(pHi)} ${Y(lo(pHi))} L${X(pHi)} ${Y(hi(pHi))} L${X(pLo)} ${Y(hi(pLo))} Z" fill="#d1d8fd" clip-path="url(#ah-plot)"/>`;
+  b += `<path data-ph-band d="M${X(pLo)} ${Y(lo(pLo))} L${X(pHi)} ${Y(lo(pHi))} L${X(pHi)} ${Y(hi(pHi))} L${X(pLo)} ${Y(hi(pLo))} Z" fill="#d6e7f6" clip-path="url(#ah-plot)"/>`;
   b += `<path d="M${x0} ${y1 - 10} V${y0} H${x1 + 6}" fill="none" stroke="${INK}" stroke-width="2"/>`;
   for (let p = Math.ceil(pLo / 10) * 10; p <= pHi; p += 10) b += `<path d="M${X(p)} ${y0} V${y0 + 6}" stroke="${INK}" stroke-width="1.5"/>` + text(X(p), y0 + 24, String(p), 'xs');
   for (let h = Math.ceil(hLo / 10) * 10; h <= hHi; h += 10) b += `<path d="M${x0 - 6} ${Y(h)} H${x0}" stroke="${INK}" stroke-width="1.5"/>` + text(x0 - 10, Y(h) + 6, String(h), 'xs', 'end');
-  b += text(x1, y0 + 50, 'carbon dioxide, PCO2 (mm Hg) →', 'xs b', 'end') + text(12, 14, 'bicarbonate (mM) ↑', 'xs b', 'start');
-  b += text(X(pHi * .86), Y(hi(pHi * .86)) - 12, `pH ${K.phLo} to ${K.phHi}`, 'xs b blue', 'end');
-  b += text(x0 + 12, y1 + 20, '← more alkaline', 'xs b blue', 'start') + text(x1 - 6, y0 - 12, 'more acidic →', 'xs b acid', 'end');
+  b += text(x1, y0 + 50, 'carbon dioxide, PCO2 (mmHg) →', 'xs b', 'end') + text(12, 14, 'bicarbonate (mM) ↑', 'xs b', 'start');
+  b += text(X(pHi * .86), Y(hi(pHi * .86)) - 12, `pH ${K.phLo} to ${K.phHi}`, 'xs b teal', 'end');
+  b += text(x0 + 12, y1 + 20, '← more alkaline', 'xs b teal', 'start') + text(x1 - 6, y0 - 12, 'more acidic →', 'xs b acid', 'end');
   const n = absolute(BASE), pr = absolute(model({ ...o.p, c: 0 })), now = absolute(o);
   b += `<circle cx="${X(n.pco2)}" cy="${Y(n.hco3)}" r="5" fill="${INK}"/>` + text(X(n.pco2) + 10, Y(n.hco3) + 22, 'normal', 'xs b', 'start');
   if (o.who) b += `<circle data-primary cx="${X(pr.pco2)}" cy="${Y(pr.hco3)}" r="8" fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="3 3"/>` + arrow(`M${X(pr.pco2)} ${Y(pr.hco3)} L${X(now.pco2)} ${Y(now.hco3)}`, MUTED, 2);
@@ -456,10 +457,10 @@ function syncControls() {
 // The notes for any model state: badge 1 on the side that changed first, badge 2 on the side that answers.
 function notesFor(o) {
   const p = o.p, side = { left: null, right: null };
-  if (Math.abs(p.r - 1) > .015) side.left = { icon: 'lungs', badge: 1, lines: ['carbon dioxide', p.r > 1 ? 'rises first' : 'falls first'], cls: p.r > 1 ? 'acid' : 'blue' };
-  if (Math.abs(p.m - 1) > .015) side.right = { icon: 'kidney', badge: 1, lines: ['bicarbonate', p.m > 1 ? 'rises first' : 'falls first'], cls: p.m > 1 ? 'blue' : 'acid' };
-  if (o.who === 'lungs') side.left = { icon: 'lungs', badge: 2, lines: ['lungs answer:', o.rP < p.r ? 'breathe faster' : 'breathe slower'], cls: 'blue' };
-  if (o.who === 'kidneys') side.right = { icon: 'kidney', badge: 2, lines: ['kidneys answer:', o.rH < p.m ? 'let more go' : 'keep more'], cls: 'blue' };
+  if (Math.abs(p.r - 1) > .015) side.left = { icon: 'lungs', badge: 1, lines: ['carbon dioxide', p.r > 1 ? 'rises first' : 'falls first'], cls: p.r > 1 ? 'acid' : 'teal' };
+  if (Math.abs(p.m - 1) > .015) side.right = { icon: 'kidney', badge: 1, lines: ['bicarbonate', p.m > 1 ? 'rises first' : 'falls first'], cls: p.m > 1 ? 'teal' : 'acid' };
+  if (o.who === 'lungs') side.left = { icon: 'lungs', badge: 2, lines: ['lungs answer:', o.rP < p.r ? 'breathe faster' : 'breathe slower'], cls: 'teal' };
+  if (o.who === 'kidneys') side.right = { icon: 'kidney', badge: 2, lines: ['kidneys answer:', o.rH < p.m ? 'let more go' : 'keep more'], cls: 'teal' };
   return side;
 }
 const valueOf = id => data.values.find(v => v.id === id);
@@ -501,9 +502,9 @@ function update() {
     return;
   }
   const a = absolute(o);
-  $('#model-results').textContent = `Illustrative model output: pH ${a.ph.toFixed(2)} · carbon dioxide (PCO2) ${a.pco2.toFixed(0)} mm Hg · bicarbonate ${a.hco3.toFixed(1)} mM · bicarbonate to carbonic acid ratio ${a.ratio.toFixed(1)} to 1. ${changeWords(o)}`;
+  $('#model-results').textContent = `Illustrative model output: pH ${a.ph.toFixed(2)} · carbon dioxide (PCO2) ${a.pco2.toFixed(0)} mmHg · bicarbonate ${a.hco3.toFixed(1)} mM · bicarbonate to carbonic acid ratio ${a.ratio.toFixed(1)} to 1. ${changeWords(o)}`;
   const pr = absolute(model({ ...o.p, c: 0 }));
-  $('#ph-map').innerHTML = svg(`Illustrative pH map: bicarbonate up the side, carbon dioxide along the bottom. A shaded wedge between two straight lines through the origin marks the pH range from the reference file, ${K.phLo} to ${K.phHi}. The normal point sits inside it. The model now sits at carbon dioxide ${a.pco2.toFixed(0)} mm Hg and bicarbonate ${a.hco3.toFixed(1)} mM, pH ${a.ph.toFixed(2)}${o.who ? `; before compensation it sat at ${pr.pco2.toFixed(0)} mm Hg and ${pr.hco3.toFixed(1)} mM, pH ${pr.ph.toFixed(2)}, and an arrow shows compensation moving it toward the wedge` : ''}.`, phMap(o), 336);
+  $('#ph-map').innerHTML = svg(`Illustrative pH map: bicarbonate up the side, carbon dioxide along the bottom. A shaded wedge between two straight lines through the origin marks the pH range from the reference file, ${K.phLo} to ${K.phHi}. The normal point sits inside it. The model now sits at carbon dioxide ${a.pco2.toFixed(0)} mmHg and bicarbonate ${a.hco3.toFixed(1)} mM, pH ${a.ph.toFixed(2)}${o.who ? `; before compensation it sat at ${pr.pco2.toFixed(0)} mmHg and ${pr.hco3.toFixed(1)} mM, pH ${pr.ph.toFixed(2)}, and an arrow shows compensation moving it toward the wedge` : ''}.`, phMap(o), 336);
   const state = data.states.find(s => s.id === $('#clinical-state').value);
   const m = { ph: a.ph, pco2: a.pco2, hco3: a.hco3, ratio: a.ratio };
   for (const v of data.values) {

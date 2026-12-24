@@ -85,7 +85,7 @@ Structures, top to bottom:
   aortic valve and round the arch in ejection. Use small chevron heads, not black triangles. Opacity follows `m.inflow` / `m.outflow` as now.
 - **Fixed parts vs moving parts:** the LA, annuli, aortic root and arch are FIXED. Only the LV cavity, wall, papillary muscles, leaflets and cusps move.
   The overhang bug then cannot happen.
-- **Refs** (`ref`): dashed outlines of the CAVITY (endocardium) at the given volumes, `#8a8f84` 1.5 px. In condition steps add a two-word key
+- **Refs** (`ref`): dashed outlines of the CAVITY (endocardium) at the given volumes, `#8c887e` 1.5 px. In condition steps add a two-word key
   beside the heart or in the readout: dashed = "normal full / normal emptied". Better still, draw only the EDV ref dashed and the ESV ref dotted, and
   name them in the key.
 - **Marks:** preload = a blue dashed endocardial outline at EDV plus a small blue arrow stretching the free wall outward.
@@ -194,7 +194,7 @@ Redraw:
 ## Graphs: verdict
 The loop graphs are the strong part of this lesson: model-driven, worded axes, clear dot plus projection guides, edges drawn in order, mid-edge arrowheads,
 a clean ghost-and-morph on the change steps. They are about 6/10 against the bar. What would lift them:
-- Consistent marks: one loop stroke (4 px red) and one ghost (3 px dashed #8a8f84), and stop drawing guides on top of loop edges (s08, s09).
+- Consistent marks: one loop stroke (4 px red) and one ghost (3 px dashed #8c887e), and stop drawing guides on top of loop edges (s08, s09).
 - A very light area fill inside the active loop (stroke work), the same across steps.
 - Valve-event corner markers on step 7 and onward.
 - Optional model-derived ESPVR/EDPVR reference lines for steps 10, 12 and the inotrope, beta and hfref steps. Add them only with caption support.
