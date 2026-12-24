@@ -400,11 +400,11 @@
    "host": "anatomy-bench.pages.dev",
    "wake": false,
    "note": "best on desktop",
-   "tech": "The human body as 1,659 separately named structures in eleven layers, built from the open BodyParts3D atlas and keyed to the Foundational Model of Anatomy. A builder simplifies, quantizes and packs 2.3 million triangles into 14 MB; the page draws them in WebGL2 with no library, one mesh a layer, each structure's state held in a texture. Layers go solid, ghost or off; any structure can be named, peeled, isolated or cut by a section plane; two quiz drills. A bench: each model that works on it leaves a dated run.",
-   "plain": "A body you can turn, take apart and cut through, one named structure at a time: bones, muscles, vessels, organs and brain. Click anything to learn its name and where it belongs, search for a structure, or have it quiz you. It names and places structures; it does not yet teach what they do. For study, not for patient care.",
+   "tech": "The human body as 1,652 separately named structures in eleven layers, built from the open BodyParts3D atlas and keyed to the Foundational Model of Anatomy. Every name was checked against where its surface lies, which led to 37 corrections, each shown on its card. A slicing engine cuts the body on three axes and draws the filled, labeled plate; the 3D body is drawn in WebGL2 with no library. Cards give level, neighbors and, for 57 muscles, origin, insertion, nerve and action from Gray's Anatomy (1918), with the page linked. The quiz works on the body or on a plate.",
+   "plain": "Drag a line through a standing body and see the cross-section there, drawn and named. Turn the body and it is cut open at the same place. Pick any structure to learn where it lies and what it touches, or have it quiz you. For 57 muscles it also says where they attach and what they do, from the 1918 edition of Gray's Anatomy. For study, not for patient care.",
    "stats": [
     [
-     "1,659",
+     "1,652",
      "structures"
     ],
     [
@@ -412,19 +412,26 @@
      "layers"
     ],
     [
-     "2.3M",
-     "triangles"
+     "3",
+     "ways to cut"
     ]
    ],
    "go": "Open the bench",
    "index": "Anatomy Bench",
-   "kw": "medicine anatomy 3d body atlas skeleton muscles vessels brain webgl quiz bodyparts3d fma",
+   "kw": "medicine anatomy 3d body atlas skeleton muscles vessels brain webgl quiz bodyparts3d fma cross-section plate sagittal transverse coronal gray muscles origin insertion",
    "editions": [
     {
      "n": 1,
      "name": "Run 01",
      "by": "Claude Fable 5.2",
      "date": "2026-11-10",
+     "url": "https://anatomy-bench-v1.pages.dev"
+    },
+    {
+     "n": 2,
+     "name": "Run 02, The Cut",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-24",
      "current": true
     }
    ]
@@ -1214,7 +1221,7 @@
    "wake": false,
    "note": null,
    "tech": "Bowl pick'em for any group, friends or a whole office, on a Cloudflare Worker and D1: private pools with their own scoring, picks that lock at kickoff, lines synced from ESPN every minute, a research page per game with schedule-adjusted ratings and a projection, availability read from ESPN headlines and a bowl opt-out tracker and priced into that projection, and the 12-team College Football Playoff bracket with exact title odds. Accounts are a username and password; the commissioner's role passes by offer or a one-time link.",
-   "plain": "Pick every college bowl game with your friends. Each game shows the betting line, a research page and who is not playing, the standings keep themselves, and the College Football Playoff bracket shows each team's odds of winning it all.",
+   "plain": "Pick every college bowl game with your friends. One line runs down the page, the point spread: each game shows how far a team is ahead of it or behind, and who in your pool took which side. The standings keep themselves, each game has a research page, and the College Football Playoff bracket shows each team's odds of winning it all.",
    "stats": [
     [
      "47",
@@ -1225,14 +1232,30 @@
      "playoff seeds"
     ],
     [
-     "213",
+     "400",
      "tests"
     ]
    ],
    "go": "Make your picks",
    "index": "BowlHQ",
-   "kw": "sports college football bowl games pickem pick em playoff bracket cfp lines opt-outs",
-   "editions": []
+   "kw": "sports college football bowl games pickem pick em playoff bracket cfp lines opt-outs the number point spread",
+   "editions": [
+    {
+     "n": 1,
+     "name": null,
+     "by": null,
+     "date": "2026-12-15",
+     "url": null
+    },
+    {
+     "n": 2,
+     "name": "The Number",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-24",
+     "current": true
+    }
+   ],
+   "editions_note": "Edition 1 was not kept."
   },
   {
    "id": "greatbooks",
