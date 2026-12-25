@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Vehicle Bench</title>
-<link rel="modulepreload" href="app-NHE4MRLF.js"><link rel="modulepreload" href="chunk-U5CMFX54.js"><link rel="modulepreload" href="chunk-AZMVQZZW.js"><link rel="modulepreload" href="chunk-3CE37TEO.js"><link rel="modulepreload" href="chunk-K3LA56SH.js"><link rel="modulepreload" href="chunk-72EBFOBU.js">
+<link rel="modulepreload" href="app-BLMQFB7T.js"><link rel="modulepreload" href="chunk-U5CMFX54.js"><link rel="modulepreload" href="chunk-AZMVQZZW.js"><link rel="modulepreload" href="chunk-3CE37TEO.js"><link rel="modulepreload" href="chunk-K3LA56SH.js"><link rel="modulepreload" href="chunk-DLGXNS5I.js">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0B1018">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -225,7 +225,6 @@ kbd{font:600 15px/1 "Archivo","Archivo Fallback",Arial,sans-serif;display:inline
 .switch{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:56px}
 .switch h3{margin:0;color:var(--type);font-weight:600;font-size:18px}
 .switch button{min-width:44px;text-align:right;font-size:18px;color:#fff;border-bottom:3px solid var(--sun);min-height:44px;padding:8px 0 4px}
-#aid[aria-pressed=false]{border-color:#5b6673}
 #credits p{line-height:1.55;margin-bottom:10px}
 summary{cursor:pointer;min-height:44px;line-height:44px;font-weight:600}
 pre{white-space:pre-wrap;font:450 13px/1.5 "Archivo","Archivo Fallback",Arial,sans-serif;user-select:text;-webkit-user-select:text}
@@ -257,9 +256,7 @@ pre{white-space:pre-wrap;font:450 13px/1.5 "Archivo","Archivo Fallback",Arial,sa
 #center{left:0;right:0;top:5%;text-align:center;font-size:clamp(84px,11vw,190px);line-height:.95;font-weight:580;letter-spacing:-.06em}
 #center b{font-weight:inherit}
 #center.words{font-size:clamp(38px,5.4vw,84px);letter-spacing:-.045em}
-#center.words.long{font-size:clamp(20px,2.4vw,32px);letter-spacing:-.01em}
 #hint{position:absolute;z-index:1;left:50%;bottom:28px;transform:translateX(-50%);padding:0 20px;width:max-content;max-width:max(280px,calc(100vw - 2*(290px + var(--edge))));text-align:center;text-wrap:balance;font-size:18px;font-weight:550;color:#fff;text-shadow:var(--rim)}
-#unstick{position:absolute;left:50%;top:58%;transform:translateX(-50%)}
 #touch{display:none}
 /* A car beside you: a sharp wedge at that edge of the picture. */
 .flank{position:absolute;top:44%;width:14px;height:112px;clip-path:polygon(0 0,100% 50%,0 100%);background:#fff;filter:drop-shadow(0 0 3px #05080D)}
@@ -415,7 +412,9 @@ body[data-screen=paused] #next .go{margin-bottom:12px}
  #thumb button:first-child::before,#thumb button:first-child::after{content:"";position:absolute;left:10px;bottom:7px;height:4px;width:calc(100% - 20px);background:#ffffff4d}
  #thumb button:first-child::after{width:calc((100% - 20px)*var(--tank,1));background:var(--sun)}
  #thumb button.on:first-child::after{background:var(--night)}
- #thumb button:is(.on,.ask),#actions button.on{background:var(--sun);color:#1B1007}
+ body:not([data-air]) #thumb [data-key=ArrowDown]{display:none}
+ body:not([data-air]) #thumb [data-key=Space]{grid-column:1/3}
+ #thumb button.on,#actions button.on{background:var(--sun);color:#1B1007}
  #speed{right:16px;bottom:128px;width:auto}
  #speed :is(#tank,#nitro){display:none}
  body[data-air] #nitro{display:block}
@@ -651,11 +650,10 @@ body[data-screen=paused] #next .go{margin-bottom:12px}
  <canvas id="map" width="320" height="400" aria-label="Map of the course"></canvas>
  <div id="speed"><p><b id="km">0</b> km/h</p><div id="tank"><i></i></div><p id="nitro">Nitro</p></div>
  <div class="flank" id="flankLeft" hidden aria-label="Car alongside left"></div><div class="flank" id="flankRight" hidden aria-label="Car alongside right"></div>
- <button id="unstick" hidden>Back on the road</button>
  <p id="hint"></p>
  <div id="touch">
   <div id="stick" role="group" aria-label="Steer"><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M5 20L17 8V32ZM95 20L83 8V32Z"/></svg><i></i></div>
-  <div id="thumb"><button data-key="ShiftLeft"><span>Nitro</span></button><button data-key="ArrowDown"><span>Brake</span></button><button data-key="Space"><span>Handbrake</span></button></div>
+  <div id="thumb"><button data-key="ShiftLeft"><span>Nitro</span></button><button data-key="ArrowDown"><span></span></button><button data-key="Space"><span>Drift</span></button></div>
  </div>
 </section>
 <p id="center" aria-live="assertive"></p>
@@ -773,21 +771,19 @@ body[data-screen=paused] #next .go{margin-bottom:12px}
  <div id="lists">
  <div id="kb"><h3>Keyboard</h3><dl>
   <dt><kbd>W</kbd><kbd>↑</kbd></dt><dd>Accelerate</dd>
-  <dt><kbd>S</kbd><kbd>↓</kbd></dt><dd>Brake, and back up when stopped. On Easy a tap is enough: see Driving aid.</dd>
+  <dt><kbd>S</kbd><kbd>↓</kbd></dt><dd>Slow down. No bend needs it.</dd>
   <dt><kbd>A</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd></dt><dd>Steer</dd>
   <dt><kbd>Shift</kbd></dt><dd>Nitro</dd>
-  <dt><kbd>Space</kbd></dt><dd>Handbrake: swings the tail. Sliding round a bend refills the nitro.</dd>
-  <dt><kbd>Backspace</kbd></dt><dd>Put a stuck car back on the road</dd>
+  <dt><kbd>Space</kbd></dt><dd>Drift: hold it while steering. It holds a hard bend and refills the nitro.</dd>
   <dt><kbd>C</kbd></dt><dd>Change the view</dd>
   <dt><kbd>M</kbd></dt><dd>Next radio station</dd>
   <dt><kbd>R</kbd></dt><dd>Restart the race</dd>
   <dt><kbd>Esc</kbd><kbd>P</kbd></dt><dd>Pause</dd>
   <dt><kbd>H</kbd></dt><dd>This list</dd></dl></div>
- <div id="tc"><h3>Phone or tablet</h3><dl><dt>Gas</dt><dd>The car accelerates by itself</dd><dt>Left pad</dt><dd>Slide to steer. The further from the middle, the more the wheels turn.</dd><dt>Brake</dt><dd>Hold to slow down before a bend, and to back up when stopped. On Easy a tap is enough: see Driving aid.</dd><dt>Handbrake</dt><dd>Hold while steering to swing the tail. Sliding round a bend refills the nitro.</dd><dt>Nitro</dt><dd>Hold for a burst of speed</dd></dl><p>For a full screen on an iPhone, use Share, then Add to Home Screen.</p></div>
+ <div id="tc"><h3>Phone or tablet</h3><dl><dt>Gas</dt><dd>The car accelerates by itself</dd><dt>Left pad</dt><dd>Slide to steer. The further from the middle, the more the wheels turn.</dd><dt>Drift</dt><dd>Hold it while steering. It holds a hard bend and refills the nitro.</dd><dt>Nitro</dt><dd>Hold for a burst of speed</dd></dl><p>For a full screen on an iPhone, use Share, then Add to Home Screen.</p></div>
  <div id="air"><h3>In a jet</h3><dl><dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Swing the nose. Let go to hold the new heading.</dd><dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Climb and dive</dd><dt><kbd>Shift</kbd></dt><dd>Boost</dd></dl></div>
  </div>
  <div class="switch"><h3>View</h3><button id="view"></button></div>
- <div id="aidBox"><div class="switch"><h3>Driving aid</h3><button id="aid" aria-pressed="true"></button></div><p>On Easy the car says Brake before a bend. Tap the brake once and it slows down to the right speed by itself. It also steers a little with you. If you do not brake, it will not.</p></div>
 </dialog>
 <dialog class="sheet side" id="listen" aria-labelledby="h-listen">
  <header><h2 id="h-listen">Sound</h2><button class="shut">Close</button></header>
@@ -862,6 +858,6 @@ THE SOFTWARE.
   Object.assign($('start'),{textContent:'Load again',disabled:false,onclick(){location.reload()}})
  }
  addEventListener('error',fail,true);addEventListener('unhandledrejection',fail)
-})({"worlds":[["meridian-273YWZJF.js","chunk-6S6SC3HK.js","chunk-5MKLYREW.js"],["mesa-2PMAFUHT.js"],["polar-RDHGJIM3.js","chunk-6S6SC3HK.js","chunk-5MKLYREW.js"],["violet-Q74YTU7A.js","chunk-6S6SC3HK.js"],["caldera-IXBYJVYG.js","chunk-5MKLYREW.js"],["redwoods-GS5B2PGC.js"],["tuscany-KLZUAUPV.js","chunk-6S6SC3HK.js"],["harbor-ONZWZE6O.js","chunk-5MKLYREW.js"]],"cars":["car-0-7N5WSPVQ.bin","car-1-NMGLHB3D.bin","","car-3-B25OJXPV.bin","","car-5-R7IGTKIS.bin","car-6-DZWGVOQ5.bin","car-7-FKL5L2I6.bin","car-8-UYO5CLKR.bin","car-9-DJXYF324.bin","car-10-UN55CRQD.bin"],"titles":["Meridian Bay, blue hour","Copper Mesa, high noon","Polar Sound, midwinter midday","Violet Circuit, after the storm","Caldera Coast, first light","Redwood Divide, morning fog","Val d’Orcia, last gold","North Quay, before dawn"]},document)</script>
-<script type="module" src="app-NHE4MRLF.js"></script>
+})({"worlds":[["meridian-DVVNGUJO.js","chunk-Y4OM3X3D.js","chunk-5MKLYREW.js"],["mesa-MVJDWAP3.js"],["polar-A2O5C4PR.js","chunk-Y4OM3X3D.js","chunk-5MKLYREW.js"],["violet-QCWL446H.js","chunk-Y4OM3X3D.js"],["caldera-4ZVQUOQL.js","chunk-5MKLYREW.js"],["redwoods-GKH7FYLW.js"],["tuscany-JI6EWESJ.js","chunk-Y4OM3X3D.js"],["harbor-RCVPDIVG.js","chunk-5MKLYREW.js"]],"cars":["car-0-7N5WSPVQ.bin","car-1-NMGLHB3D.bin","","car-3-B25OJXPV.bin","","car-5-R7IGTKIS.bin","car-6-DZWGVOQ5.bin","car-7-FKL5L2I6.bin","car-8-UYO5CLKR.bin","car-9-DJXYF324.bin","car-10-UN55CRQD.bin"],"titles":["Meridian Bay, blue hour","Copper Mesa, high noon","Polar Sound, midwinter midday","Violet Circuit, after the storm","Caldera Coast, first light","Redwood Divide, morning fog","Val d’Orcia, last gold","North Quay, before dawn"]},document)</script>
+<script type="module" src="app-BLMQFB7T.js"></script>
 </body></html>
