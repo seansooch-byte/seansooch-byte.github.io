@@ -646,13 +646,15 @@ flowchart LR
   `HANDLING.md` how a car drives. Never edit the copy here. Build there, then replace the folder: the names of the pieces change with
   their bytes, so the old ones go in the same commit.
 - **The rules of driving and flying** are modules without a picture, so the tests drive whole races without a browser. The player and
-  the seven rivals share them. A level changes only how the rivals drive and whether the car helps with the brake.
+  the seven rivals share them. The road turns the car, as in Edition 1, and no bend needs the brake. On the road a level changes
+  only how the rivals drive; for a jet it sets the gates and the time limit.
 - **The light** of each course is one table: sun, sky, air, wet, lamps, exposure. Quality steps down when frames run long, and is
   tried again at the next race.
 - **The radio** is eight instrumentals made with Suno on a paid plan, credited in the game's own credits, about 32 MB together. A
   track is fetched only while its station plays. The files keep plain names.
 - **What it stores** in the visitor's browser, under keys that begin `vb`: each vehicle's design, the chosen vehicle, course, station,
-  camera, replay camera, sound, driving aid and level, and best times. Times from Edition 1 are shown as such and never written over.
+  camera, replay camera, sound and level, and best times. Cars go on with the times of Edition 1, since they drive as they did then;
+  for a jet those are shown as such and never written over.
 - **Addresses.** `?route=0` to `7` opens a course, `#maps` the course wall, `#sunbreak` the flight, as in Edition 1.
 - **In the record** it is `vehiclebench`, under Machines. Its plate comes from this repo's own copy (`plate_url` is a path, so serve
   the repo at `--base` to retake it). Edition 1 has no address of its own; this repo's history holds it.
