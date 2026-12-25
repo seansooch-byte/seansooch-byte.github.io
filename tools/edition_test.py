@@ -7,8 +7,10 @@
 What it holds the edition to:
   - Census: every work, edition, paper, film, volume, view and lesson in the record and the Lab's ledger
     reaches a page, with its link. A dataset cannot drop out of the site silently.
-  - Chapters: every work, paper and film is in exactly one room of one chapter, with its picture, its figures and a way
-    in; an address to anything on the front page names the chapter that holds it.
+  - Chapters: every work, paper and film is in exactly one chapter, named, with one sentence, its picture, its figures
+    and a way in; an address to anything on the front page names the chapter that holds it.
+  - The scene: the still picture of it is in the page without scripts, every file its script fetches is asked for by a
+    stamp the builder wrote, and a browser that cannot draw it is given the page as a list with every picture.
   - Derived counts: every count a page prints is computed from the record, so two pages cannot disagree.
   - Hygiene: no em dash, unique ids, every in-page link lands, legacy anchors still land, shared assets are
     asked for by their current stamp, no inline script or style, every outside link is to a host the
@@ -370,8 +372,14 @@ class Census(Base):
                     self.assertIn(squash(html.escape(v['name'], quote=False)), self.rflat)
                 if v.get('href'):
                     self.assertIn(v['href'], hrefs)
+                if v.get('was'):       # nothing is deleted: what a volume was before is kept too, and the record leads to it
+                    self.assertIn(v['was_href'], hrefs)
+                    self.assertIn('v["was_href"]', (ROOT / 'tools' / 'stage.sh').read_text(encoding='utf-8'), 'nothing is staged before that copy answers')
                 for name in v.get('by', []):
                     self.assertIn(squash(name), self.rflat)
+                for words in ('design', 'was'):       # what it is, and what it was called or was like before
+                    if v.get(words) and v['status'] != 'awaiting':
+                        self.assertIn(squash(html.escape(v[words][1:], quote=False)), self.rflat, words)
                 for view in v.get('views', []):
                     self.assertIn(squash(view['name']), self.rflat)
                     self.assertIn(squash(view['by']), self.rflat)
@@ -443,54 +451,79 @@ class Census(Base):
                 self.assertNotRegex(Doc(text).words, r'\{[A-Za-z_]+\}', f'{path}: a brace was printed instead of filled')
 
 class Chapters(Base):
-    """The front page: an index of seven chapters, and in each chapter a room for everything it holds."""
+    """The front page: the front, seven chapters, and in each chapter a line for every work it holds."""
 
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.sections = {m.group(1): m.group(0) for m in re.finditer(r'<section class="chapter wrap" id="([IVX]+)".*?</section>', cls.home, flags=re.S)}
-        cls.rooms = {m.group(1): m.group(0) for m in re.finditer(r'<li id="([a-z0-9-]+)"(?: class="is-on")?>\s*<a class="room".*?(?=<li id="[a-z0-9-]+"(?: class="is-on")?>\s*<a class="room"|</section>)', cls.home, flags=re.S)}
+        cls.sections = {m.group(1): m.group(0) for m in re.finditer(r'<section class="chapter" id="([IVX]+)".*?</section>', cls.home, flags=re.S)}
+        cls.works = {m.group(1): m.group(0) for m in re.finditer(r'<li class="work" id="([a-z0-9-]+)">.*?(?=<li class="work"|</section>)', cls.home, flags=re.S)}
 
-    def test_the_index_lists_every_chapter_in_order(self):
-        nav = re.search(r'<nav aria-label="Chapters">(.*?)</nav>', self.home, flags=re.S).group(1)
-        want = [(c['id'], c['id'], c['name']) for c in self.rec['chapters']]
-        self.assertEqual([tuple(map(html.unescape, m)) for m in re.findall(r'<a href="#([IVX]+)"><b>([IVX]+)</b>([^<]+)<svg', nav)], want)
+    def test_the_foot_of_the_window_lists_every_chapter_in_order(self):
+        nav = re.search(r'<nav [^>]*aria-label="Chapters">(.*?)</nav>', self.home, flags=re.S).group(1)
+        want = [(c['id'], f"{c['id']}. ", c['name']) for c in self.rec['chapters']]
+        self.assertEqual([tuple(map(html.unescape, m)) for m in re.findall(r'<a href="#([IVX]+)"><svg.*?</svg><span class="visually-hidden">([^<]+)</span><span class="named">([^<]+)</span></a>', nav)], want)
         self.assertEqual(list(self.sections), [c['id'] for c in self.rec['chapters']])
         for c in self.rec['chapters']:
-            self.assertIn(f'<i>{c["id"]}</i>{html.escape(c["name"])}</h2>', self.sections[c['id']])
+            heading = re.search(rf'<h2 id="{c["id"]}-h" tabindex="-1">(.*?)</h2>', self.sections[c['id']]).group(1)
+            self.assertEqual(norm(heading), f"{c['id']}. {c['name']}", 'a chapter says its numeral and its name')
             self.assertIn(f'data-name="{html.escape(c["name"])}"', self.sections[c['id']], 'the page title is read from here')
 
-    def test_everything_has_one_room_and_a_number_that_says_its_chapter(self):
+    def test_each_numeral_is_drawn_from_its_own_letters(self):
+        """The numerals of the row are drawn once, and are as wide as their letters: a chapter added is drawn too."""
+        drawn = dict(re.findall(r'<path id="n-([IVX]+)" d="([^"]+)"', self.home))
+        self.assertEqual(list(drawn), [c['id'] for c in self.rec['chapters']])
+        for numeral, d in drawn.items():
+            self.assertEqual(d.count('M'), len(numeral), numeral)
+        scene = json.loads((ROOT / 'tools' / 'colonnade' / 'numerals.json').read_text(encoding='utf-8'))
+        self.assertEqual({n: build.numeral(n)[0] for n in drawn}, {n: scene[n]['width'] for n in drawn}, 'the same letters as the ones that stand in the picture')
+        with self.assertRaises(ValueError):
+            build.numeral('IX')
+        self.assertEqual([build.roman(n) for n in (1, 4, 5, 6, 9, 14, 40)], ['I', 'IV', 'V', 'VI', 'IX', 'XIV', 'XL'])
+        self.assertIn(f"Vol. {build.roman(self.rec['edition']['n'])}", self.doc.words, 'the front says which volume this is')
+
+    def test_everything_is_in_one_chapter_in_the_records_order(self):
         everything = [x['id'] for k in ('works', 'papers', 'films') for x in self.rec[k]]
         own = [x['id'] for c in self.rec['chapters'] for x in c['rooms'] if not x.get('of')]
-        self.assertEqual(sorted(self.rooms), sorted(everything + own))
-        for n, c in enumerate(self.rec['chapters'], 1):
-            numbers = re.findall(r'<a class="room"[^>]*><small>(\d+)</small>', self.sections[c['id']])
-            self.assertEqual(numbers, [str(n * 100 + i + 1) for i in range(len(c['rooms']))], c['name'])
+        self.assertEqual(sorted(self.works), sorted(everything + own))
+        for c in self.rec['chapters']:
+            self.assertEqual(re.findall(r'<li class="work" id="([^"]+)"', self.sections[c['id']]), [x.get('of') or x['id'] for x in c['rooms']], c['name'])
 
-    def test_a_room_says_what_it_opens_and_opens_it(self):
+    def test_every_work_is_named_and_can_be_opened(self):
+        """Its name, which is its address on this page; what a reader does there; one sentence; its picture; the way in."""
         links = {**{w['id']: w['url'] for w in self.rec['works']}, **{p['id']: p['links'][0]['href'] for p in self.rec['papers']},
                  **{x['id']: x['url'] for c in self.rec['chapters'] for x in c['rooms'] if not x.get('of')}}
+        names = {x['id']: x['name'] for x in [*self.rec['works'], *self.rec['papers'], *self.rec['films'], *(x for c in self.rec['chapters'] for x in c['rooms'] if not x.get('of'))]}
         for c in self.rec['chapters']:
-            for i, x in enumerate(c['rooms']):
+            for x in c['rooms']:
                 wid = x.get('of') or x['id']
-                with self.subTest(room=wid):
-                    block, on = self.rooms[wid], i == 0
-                    self.assertIn(f'href="#{wid}" aria-expanded="{str(on).lower()}" aria-controls="{wid}-show"', block, 'one room is open, the first')
-                    self.assertEqual(block.startswith(f'<li id="{wid}" class="is-on">'), on)
-                    for k in ('do', 'line'):
+                with self.subTest(work=wid):
+                    block = self.works[wid]
+                    name = re.search(rf'<a class="name" href="#{wid}"><h3>(.*?)</h3>\s*<span class="do">(.*?)</span></a>', block, flags=re.S)
+                    self.assertTrue(name, 'its name leads to its own address')
+                    self.assertEqual(squash(name.group(1)), squash(html.escape(names[wid], quote=False)))
+                    line = re.search(r'<p class="line">(.*?)</p>', block, flags=re.S).group(1)
+                    self.assertGreater(len(norm(line)), 10, 'one sentence')
+                    for k, said in (('do', name.group(2)), ('line', line)):
                         if x.get(k):
-                            self.assertIn(squash(html.escape(x[k], quote=False)), squash(block))
+                            self.assertIn(squash(html.escape(x[k], quote=False)), squash(said), k)
+                    ways = [(a['class'], a['href'], a.get('data-film')) for t, a in Doc(block).els if t == 'a' and a.get('class') in ('shot', 'open')]
+                    self.assertNotRegex(re.sub(r'<div class="about">.*', '', block, flags=re.S), 'js-only|<noscript|<button', 'its picture and its way in need no script')
                     if wid in links:
-                        ways = [a for t, a in Doc(block).els if t == 'a' and a.get('href') == links[wid] and a.get('class') in ('shot', 'open')]
-                        self.assertEqual([a['class'] for a in ways], ['shot', 'open'], 'the picture and the button both open it')
+                        self.assertEqual(ways, [('shot', links[wid], None), ('open', links[wid], None)], 'the picture and the way in both open it')
+                        for t, a in Doc(block).els:
+                            if t == 'a' and a.get('class') == 'open' and links[wid].startswith('https:'):
+                                self.assertEqual(a.get('target'), '_blank')
                     else:
-                        self.assertIn('data-film=', block)
+                        film = next(f for f in self.rec['films'] if f['id'] == wid)
+                        self.assertEqual(ways, [('shot', film['src'], film['src']), ('open', film['src'], film['src'])], 'the picture and the way in both play it, and without scripts lead to its file')
+                    way = re.search(r'<a class="open".*?</a>', block, flags=re.S).group(0)
+                    self.assertIn(squash(html.escape(names[wid], quote=False)), squash(way), 'read aloud, the way in says what it opens')
 
-    def test_a_room_shows_the_work_and_every_kept_edition_there_is_a_picture_of(self):
+    def test_a_work_shows_its_picture_and_every_kept_edition_there_is_a_picture_of(self):
         plates, pairs = self.site['plates'], 0
         for w in self.rec['works']:
-            block = self.rooms[w['id']]
+            block = self.works[w['id']]
             shot = re.search(r'<a class="shot".*?</a>', block, flags=re.S).group(0)
             self.assertEqual(f'/plates/{w["id"]}-720.webp' in shot, w['id'] in plates, f"{w['id']}: its picture")
             self.assertEqual('class="sheet"' in shot, w['id'] not in plates, f"{w['id']}: a title page where there is no picture")
@@ -500,13 +533,12 @@ class Chapters(Base):
         self.assertGreater(pairs, 10, 'CONTROL: many works have an earlier edition to show')
         self.assertLess(pairs, sum(1 for w in self.rec['works'] if len(w['editions']) > 1),
                         'CONTROL: the record holds a work whose earlier edition was not kept, so counting editions would overcount')
-        for t, a in self.doc.els:
-            if t == 'img':
-                self.assertEqual(a.get('loading'), 'lazy', f"{a.get('src')}: a chapter nobody opened would be downloaded")
+        first = [a['src'] for t, a in self.doc.els if t == 'img' and a.get('loading') != 'lazy']
+        self.assertEqual([re.sub(r'\?.*', '', src) for src in first], ['/v5/light/first-wide.webp'], 'only the first picture is asked for before it is needed')
 
     def test_every_place_on_the_page_names_its_chapter(self):
-        """boot.js opens the chapter that holds what an address names, so the list it reads holds every place in every
-        chapter, each once."""
+        """boot.js and home.js open the chapter that holds what an address names, so the list they read holds every place
+        in every chapter, each once. boot.js alone sends on what the front page gave up, with the scene or without it."""
         listed = [c.split(' ') for c in re.search(r'<html [^>]*data-chapters="([^"]*)"', self.home).group(1).split(',')]
         self.assertEqual([c[0] for c in listed], list(self.sections))
         flat = [i for c in listed for i in c]
@@ -516,18 +548,89 @@ class Chapters(Base):
             for i in c:
                 self.assertIn(i, ids, f'{i} is not in chapter {c[0]}')
             for i in ids:
-                if not i.endswith('-show') and i != c[0] + '-h':
-                    self.assertIn(i, c, f'an address to #{i} would open the index, not chapter {c[0]}')
+                if i != c[0] + '-h':
+                    self.assertIn(i, c, f'an address to #{i} would open the front, not chapter {c[0]}')
+        for x in [x for k in ('works', 'papers', 'films') for x in self.rec[k]]:
+            self.assertIn(x['id'], flat)
         for old in ('ch4', 'appb', 'writing', 'films', *('world-' + w['slug'] for w in self.rec['worlds'] if any(x['world'] == w['id'] for x in self.rec['works']))):
             self.assertIn(old, flat, f'#{old}, an address earlier editions used, opens no chapter')
-        sheet, boot = ((ROOT / 'v5' / f).read_text(encoding='utf-8') for f in ('site.css', 'boot.js'))
-        for numeral in self.sections:
-            self.assertIn(f'html[data-at={numeral}] #{numeral}', sheet, 'the sheet does not show the chapter boot.js names')
+        boot, page = ((ROOT / 'v5' / f).read_text(encoding='utf-8') for f in ('boot.js', 'home.js'))
         self.assertIn("setAttribute('data-at'", boot)
+        self.assertIn("getAttribute('data-chapters')", page)
+        self.assertRegex(boot, r"names\('data-moved'\)[^;]*location\.hash")
+        self.assertRegex(boot, r"addEventListener\('hashchange', function \(e\) \{ if \(moved\(\)\) \{ e\.stopImmediatePropagation\(\); send\(\); \} \}\)", 'also when the address of an open page is changed to one')
 
     def test_the_medical_chapter_says_what_it_is_for(self):
         self.assertIn('for studying, not for patient care', norm(self.sections['I']))
-        self.assertIn('Flagged for clinician review', norm(self.rooms['tccc']))
+        self.assertIn('Flagged for clinician review', norm(self.works['tccc']))
+
+    def test_the_foot_of_the_page_can_be_reached_from_the_front(self):
+        front = re.search(r'<section class="front".*?</section>', self.home, flags=re.S).group(0)
+        self.assertIn('href="#foot"', front)
+        foot = self.home[self.home.index('id="foot"'):self.home.index('</footer>')]
+        for want in ('href="/status/"', 'href="/record/"', 'href="/record/#editions"', 'href="/astra/" data-edition="astra"', 'data-palette-open', 'data-voice-toggle',
+                     'data-theme-set="light"', 'data-theme-set="dark"', 'data-theme-set="usa"'):
+            self.assertIn(want, foot)
+
+
+class Scene(Base):
+    """The numerals and the panels: a picture of them in the page, and the script that draws them."""
+
+    def test_the_still_picture_is_there_without_scripts(self):
+        """Wide and tall, in each look. The day's is in the HTML and asked for at once; the others wait."""
+        stage = re.search(r'<div class="stage".*?</canvas></div>', self.home, flags=re.S).group(0)
+        self.assertIn('aria-hidden="true"', stage[:stage.index('>')])
+        self.assertEqual(re.findall(r'<picture class="still (\w+)">', stage), ['day', 'night', 'usa'])
+        for ground, look in (('day', ''), ('night', '-night'), ('usa', '-usa')):
+            still = re.search(rf'<picture class="still {ground}">.*?</picture>', stage, flags=re.S).group(0)
+            for shape in ('wide', 'tall'):
+                name = f'/v5/light/first-{shape}{look}.webp'
+                self.assertIn(f'{name}?v={build.stamp(ROOT, name)}', still)
+            img = next(a for t, a in Doc(still).els if t == 'img')
+            self.assertEqual((int(img['width']), int(img['height'])), build.webp_size(ROOT / 'v5' / 'light' / f'first-wide{look}.webp'))
+            self.assertEqual(img.get('loading'), None if ground == 'day' else 'lazy')
+        self.assertNotIn('js-only', stage)
+        self.assertNotIn('<noscript', stage)
+
+    def test_what_the_scene_fetches_is_stamped_by_the_builder(self):
+        """Every file in v5/light/ but the stills is named, with its stamp, on the canvas's parent, and home.js hands
+        those addresses on: neither script holds an address of its own."""
+        asked = dict(a.split('?v=') for a in re.search(r'<div class="stage"[^>]* data-light="([^"]*)"', self.home).group(1).split(' '))
+        held = {'/v5/light/' + p.name: hashlib.md5(p.read_bytes()).hexdigest()[:10] for p in (ROOT / 'v5' / 'light').iterdir()}
+        stills = {f'/v5/light/first-{shape}{look}.webp' for look in ('', '-night', '-usa') for shape in ('wide', 'tall')}
+        self.assertLessEqual(stills, set(held))
+        self.assertEqual(asked, {k: v for k, v in held.items() if k not in stills})
+        names = [re.sub(r'\.\w+$', '', k) for k in asked]
+        self.assertEqual(len(names), len(set(names)), 'the scene asks for a file by its name without the extension, so no two share one')
+        self.assertIn('data-light', (ROOT / 'v5' / 'home.js').read_text(encoding='utf-8'))
+        for script in ('home.js', 'colonnade.js'):
+            self.assertNotRegex((ROOT / 'v5' / script).read_text(encoding='utf-8'), r'v5/light|\?v=[0-9a-f]{10}', f'{script} holds an address of its own')
+
+    def test_the_scene_is_two_scripts_in_order_and_on_the_front_page_only(self):
+        for path, text in self.out.items():
+            if path.endswith('.html'):
+                scripts = [re.sub(r'\?.*', '', a['src']) for t, a in Doc(text).els if t == 'script' and 'defer' in a]
+                self.assertEqual([s for s in scripts if s in ('/v5/colonnade.js', '/v5/home.js')], ['/v5/colonnade.js', '/v5/home.js'] if path == 'index.html' else [], path)
+        self.assertIn('Colonnade', (ROOT / 'v5' / 'colonnade.js').read_text(encoding='utf-8'))
+        self.assertIn('Colonnade.open(', (ROOT / 'v5' / 'home.js').read_text(encoding='utf-8'))
+
+    def test_a_browser_that_cannot_draw_it_gets_the_page_as_a_list(self):
+        """boot.js says the scene is the page ("place") only where it can be drawn, takes that back when the scripts did
+        not run, and home.js takes it back when the scene does not open or is lost, and gives the browser its own Back. The
+        sheet hides a picture or a part of a work only under that word."""
+        boot, page = ((ROOT / 'v5' / f).read_text(encoding='utf-8') for f in ('boot.js', 'home.js'))
+        self.assertIn('WebGL2RenderingContext', boot)
+        self.assertIn("classList.remove('place')", boot)
+        self.assertIn("classList.remove('place')", page)
+        self.assertIn('onGone: flat', page)
+        self.assertIn("history.scrollRestoration = 'auto'", page)
+        self.assertNotIn('place', re.search(r'<html [^>]*>', self.home).group(0))
+        css = re.sub(r'/\*.*?\*/', '', (ROOT / 'v5' / 'home.css').read_text(encoding='utf-8'), flags=re.S)
+        for selector, rule in re.findall(r'([^{}]+)\{([^{}]*)\}', css):
+            if re.search(r'display:none|visibility:hidden|opacity:0', rule):
+                for part in re.split(r',(?![^(]*\))', selector):
+                    if re.search(r'\.(shot|line|about|open|work|page|name|note|front)\b', part):
+                        self.assertIn('.place', part, f'{part.strip()} hides a part of the page from a reader without the scene')
 
 
 class Derived(Base):
@@ -558,7 +661,7 @@ class Derived(Base):
     def test_the_home_page_says_of_the_lab_only_what_an_added_lesson_keeps_true(self):
         """Lessons, hours and question counts move with every lesson, and a lesson's own deploy does not rebuild this
         page: so it prints none of them, and the browser reads how many lessons there are when the room is opened."""
-        room = re.search(r'<li id="lab">.*?(?=<li id="anatomy">)', self.home, flags=re.S).group(0)
+        room = re.search(r'<li class="work" id="lab">.*?(?=<li class="work")', self.home, flags=re.S).group(0)
         self.assertIn('<ul class="figures" data-lessons hidden></ul>', room)
         self.assertNotRegex(norm(room), r'\d+ (lessons|questions|hours|min|units)')
         self.assertNotIn('data-lessons', self.record)
@@ -581,6 +684,11 @@ class Derived(Base):
             for near in (n - 1, n, n + 1):
                 self.assertNotRegex(prose, rf'\b{build.word(near)}\b', f'"{build.word(near)}" is typed into a sentence (the count of {name} is {n}); use a {{brace}}')
         self.assertIn('{Works}', text)
+        # the chapters are few, so their number may be typed by chance elsewhere: here it may not, nor where the edition is described
+        chapters, now = build.word(len(self.rec['chapters'])), next(v for v in self.rec['volumes'] if v['status'] == 'current')
+        for said in (self.rec['prose']['practice'], self.rec['prose']['since'], now['design']):
+            self.assertNotRegex(json.dumps(said).lower(), rf'\b{chapters}\b', f'the count of chapters is typed as "{chapters}"; use {{chapters}}')
+        self.assertIn('{chapters}', json.dumps(self.rec['prose']['practice']))
 
 
 class Hygiene(Base):
@@ -661,22 +769,25 @@ class Hygiene(Base):
                 continue
             for tag, a in Doc(text).els:
                 refs = [a.get('src')] if tag in ('script', 'img') else [a.get('href')] if tag == 'link' and a.get('rel') == 'stylesheet' else []
-                refs += [part.split()[0] for part in a.get('srcset', '').split(',') if part.strip()] if tag == 'img' else []
+                refs += [part.split()[0] for part in a.get('srcset', '').split(',') if part.strip()] if tag in ('img', 'source') else []
+                refs += a.get('data-light', '').split()      # what the front page's script fetches
                 for ref in refs:
                     if ref and ref.startswith(('/v4/', '/v5/')):
                         asset, _, stamp = ref.partition('?v=')
                         now = hashlib.md5((ROOT / asset.lstrip('/')).read_bytes()).hexdigest()[:10]
                         self.assertEqual(stamp, now, f'{path} asks for {asset} by {stamp or "no stamp"}; the file is {now}')
                         seen.add(asset)
-        held = {'/' + p.relative_to(ROOT).as_posix() for v in ('v4', 'v5') for p in (ROOT / v).rglob('*') if p.is_file() and p.parent.name not in ('fonts', 'stone')}
+        held = {'/' + p.relative_to(ROOT).as_posix() for v in ('v4', 'v5') for p in (ROOT / v).rglob('*') if p.is_file() and p.parent.name != 'fonts'}
         self.assertEqual(seen, held, 'a file in v4/ or v5/ that no page asks for, or the reverse')
         self.assertTrue({'/v4/site.css', '/v5/site.css'} <= seen, 'CONTROL: both dresses are worn')
 
-    def test_faces_are_served_from_this_origin_or_are_the_readers_own(self):
-        """A dress that brings faces keeps them beside its sheet, named by the first ten hex of their MD5 and declared in
-        it. This edition brings none: it names faces a device already has. No page asks another host for one."""
+    def test_each_dress_brings_its_own_faces(self):
+        """Vol. 04's dress, which the Astra view wears, keeps its faces beside its sheet, named by the first ten hex of
+        their MD5 and declared in it, and asks no other host for one. This edition asks Google Fonts for two families, by
+        one address, after a preconnect to each of its two hosts, which the policy allows; until they arrive its sheet
+        sets the page in faces the reader has, fitted to the same measure, and fetches none. No page waits for that host:
+        the sheet is asked for as one for print, which boot.js puts to use when it has come, and again without scripts."""
         self.assertIsNone(build.DRESS['v5']['fonts'])
-        self.assertNotIn('@font-face', (ROOT / 'v5' / 'site.css').read_text(encoding='utf-8'))
         for wear in (w for w in build.DRESS.values() if w['fonts']):
             folder = ROOT / wear['fonts']
             files = {p.name for p in folder.iterdir()}
@@ -684,30 +795,70 @@ class Hygiene(Base):
             self.assertEqual(set(re.findall(r'url\(fonts/([^)]+)\)', (folder.parent / 'site.css').read_text())), files, f'a face {wear["sheets"][0]} declares that is not held, or the reverse')
             for name in files:
                 self.assertEqual(name.rsplit('.', 2)[1], hashlib.md5((folder / name).read_bytes()).hexdigest()[:10], f'{name} is not named by its stamp')
+        web = build.DRESS['v5']['web']
+        self.assertRegex((ROOT / 'v5' / 'boot.js').read_text(encoding='utf-8'), r"querySelector\('link\[data-faces\]'\)[\s\S]*media = 'all'")
+        policy = next(line for line in (ROOT / '_headers').read_text(encoding='utf-8').splitlines() if 'Content-Security-Policy' in line)
+        self.assertRegex(policy, r'style-src [^;]*https://fonts\.googleapis\.com')
+        self.assertRegex(policy, r'font-src [^;]*https://fonts\.gstatic\.com')
         for path, text in self.out.items():
             if path.endswith('.html'):
-                self.assertNotIn('fonts.googleapis.com', text, f'{path} still asks Google Fonts')
-                self.assertNotIn('fonts.gstatic.com', text, f'{path} still asks Google Fonts')
-                wear = wears(path)
+                wear, d = wears(path), Doc(text)
+                asked = [(a['href'], a.get('media'), 'data-faces' in a) for t, a in d.els if t == 'link' and 'fonts.googleapis.com/' in a.get('href', '')]
+                near = [(a['href'], 'crossorigin' in a) for t, a in d.els if t == 'link' and a.get('rel') == 'preconnect']
+                self.assertEqual(asked, [(web, 'print', True), (web, None, False)] if wear.get('web') else [], path)
+                if wear.get('web'):
+                    self.assertIn(f'<noscript><link rel="stylesheet" href="{html.escape(web)}"></noscript>', text, path)
+                    self.assertLess(text.index('rel="stylesheet" href="/v5/'), text.index('data-faces'), f'{path}: its own sheet comes first')
+                self.assertEqual(near, [('https://fonts.googleapis.com', False), ('https://fonts.gstatic.com', True)] if wear.get('web') else [], path)
+                self.assertNotRegex(text.replace(html.escape(web), ''), r'fonts\.(googleapis|gstatic)\.com/', f'{path} asks Google Fonts for something else')
                 preloads = re.findall(r'<link rel="preload" href="/([^"]+)/([^"/]+)" as="font" type="font/woff2" crossorigin>', text)
                 self.assertEqual([folder for folder, _n in preloads], [wear['fonts']] * len(wear['faces']), path)
                 self.assertEqual([n.split('.')[0] for _f, n in preloads], list(wear['faces']), path)
                 for folder, name in preloads:
                     self.assertTrue((ROOT / folder / name).is_file(), f'{path} preloads {name}, which is not held')
 
-    def test_the_stone_is_asked_for_by_its_stamp(self):
-        """The sheet names every drawing of the stone by a hash of its bytes, one wide and one tall for each ground."""
-        sheet = (ROOT / 'v5' / 'site.css').read_text(encoding='utf-8')
-        asked = dict(re.findall(r'url\(stone/([a-z-]+\.webp)\?v=([0-9a-f]{10})\)', sheet))
-        held = {p.name: hashlib.md5(p.read_bytes()).hexdigest()[:10] for p in (ROOT / 'v5' / 'stone').iterdir()}
-        self.assertEqual(asked, held, 'a drawing is not held, not asked for, or asked for by an old stamp')
-        self.assertEqual(set(held), {'grain.webp'} | {f'{g}-{shape}.webp' for g in ('ivory', 'night', 'usa') for shape in ('wide', 'tall')})
-        self.assertEqual(sheet.count('url('), len(re.findall(r'url\(stone/[a-z-]+\.webp\?v=[0-9a-f]{10}\)', sheet)), 'the sheet asks for something without a stamp')
+    def test_the_sheets_set_only_the_faces_and_weights_that_are_asked_for(self):
+        """Two families by their tokens and nothing else, in weights the address asks for: a weight that is not there
+        would be drawn by the browser, thicker and wrong."""
+        web = build.DRESS['v5']['web']
+        display = [int(w) for w in re.search(r'Noto\+Serif\+Display:wght@([\d;]+)', web).group(1).split(';')]
+        low, high = map(int, re.search(r'Wix\+Madefor\+Text:wght@(\d+)\.\.(\d+)', web).groups())
+        faces = self.rec['edition']['faces']
+        self.assertIn('Noto Serif Display', faces)
+        self.assertIn('Wix Madefor Text', faces)
+        for p in sorted((ROOT / 'v5').glob('*.css')):
+            css = re.sub(r'/\*.*?\*/', '', p.read_text(encoding='utf-8'), flags=re.S)
+            for face in re.findall(r'@font-face\{([^}]*)\}', css):
+                self.assertRegex(face, r'src:local\(', p.name)
+                self.assertNotIn('url(', face, f'{p.name} fetches a face')
+                self.assertIn('size-adjust:', face, f'{p.name}: a stand-in that is not fitted moves the page when the face arrives')
+            css = re.sub(r'@font-face\{[^}]*\}', '', css)
+            for value in re.findall(r'(?<![\w-])font(?:-family)?:([^;}]+)', re.sub(r':root[^{]*\{[^}]*\}', '', css)):
+                if value.strip() == 'inherit':
+                    continue
+                family = re.search(r'var\(--(name|text)\)$', value.strip())
+                self.assertTrue(family, f'{p.name}: font:{value} is neither of the two faces')
+                weight = re.match(r'(\d00) ', value)
+                if family.group(1) == 'name' and weight:
+                    self.assertIn(int(weight.group(1)), display, f'{p.name}: font:{value}')
+            for weight in re.findall(r'(?:font-weight:|(?<![\w-])font:)(\d00)\b', css):
+                self.assertTrue(low <= int(weight) <= high, f'{p.name}: weight {weight}')
+        for old in ('Bodoni', 'Georgia', 'Didot', 'Travertine', 'travertine', 'stone'):
+            for p in [*(ROOT / 'v5').glob('*.css'), *(ROOT / 'v5').glob('*.js')]:
+                css = re.sub(r'@font-face\{[^}]*\}', '', p.read_text(encoding='utf-8'))
+                self.assertNotIn(old, css, f'{p.name} still speaks of {old}')
+
+    def test_the_ground_is_plain(self):
+        """Ivory by day, ink by night: no picture lies under the words, and a sheet asks for no file at all."""
+        for p in sorted((ROOT / 'v5').glob('*.css')):
+            css = re.sub(r'/\*.*?\*/', '', p.read_text(encoding='utf-8'), flags=re.S)
+            self.assertEqual([u for u in re.findall(r'url\(([^)]*)\)', css) if not u.startswith('#')], [], p.name)
+        self.assertFalse((ROOT / 'v5' / 'stone').exists(), 'the ground Vol. 05 was first issued on is asked for by nothing')
 
     def test_what_is_stamped_may_be_kept_for_a_year(self):
-        """The folders of faces and stone have their rule in _headers: the browser need not ask again."""
+        """The folders of faces and of the scene's light have their rule in _headers: the browser need not ask again."""
         rules = (ROOT / '_headers').read_text(encoding='utf-8')
-        for folder in ['v5/stone'] + [w['fonts'] for w in build.DRESS.values() if w['fonts']]:
+        for folder in ['v5/light'] + [w['fonts'] for w in build.DRESS.values() if w['fonts']]:
             rule = re.search(rf"^/{folder}/\*\n((?:  .*\n?)+)", rules, flags=re.M)
             self.assertTrue(rule and 'immutable' in rule.group(1), folder)
             self.assertTrue((ROOT / folder).is_dir(), f'_headers names {folder}, which is not here')
@@ -738,7 +889,7 @@ class Hygiene(Base):
             if not path.endswith('.html'):
                 continue
             d = Doc(text)
-            asked = [a['href'] for t, a in d.els if t == 'link' and a.get('rel') == 'stylesheet'] + [a['src'] for t, a in d.els if t == 'script' and a.get('src', '').startswith('/')]
+            asked = [a['href'] for t, a in d.els if t == 'link' and a.get('rel') == 'stylesheet' and a['href'].startswith('/')] + [a['src'] for t, a in d.els if t == 'script' and a.get('src', '').startswith('/')]
             known = ''.join((ROOT / ref.split('?')[0].lstrip('/')).read_text(encoding='utf-8') for ref in asked)
             self.assertIn(wears(path)['sheets'][0], ' '.join(asked), path)
             for cls in sorted({c for a in d.attr('class') for c in a.split()}):
@@ -772,7 +923,7 @@ class Hygiene(Base):
         noted = [w for w in self.rec['works'] if w.get('plate_note')]
         self.assertIn('handoff', [w['id'] for w in noted], 'the handoff tracker shows a board of patients: its plates must say they are made up')
         for w in noted:
-            block = re.search(rf'<div class="show" id="{w["id"]}-show">.*?</li>\s*<li id=', self.home, flags=re.S).group(0)
+            block = re.search(rf'<li class="work" id="{w["id"]}">.*?(?=<li class="work"|</section>)', self.home, flags=re.S).group(0)
             alts = re.findall(rf'<img src="/plates/{w["id"]}(?:-e\d+)?-720\.webp(?:\?v=[0-9a-f]{{10}})?"[^>]*alt="([^"]*)"', block)
             captions = re.findall(r'<figcaption.*?</figcaption>', block, flags=re.S)
             self.assertGreaterEqual(len(alts), 2, f"{w['id']}: CONTROL: the current plate and an earlier one")
@@ -808,8 +959,9 @@ class Hygiene(Base):
                 if e.get('url'):
                     allowed.add(re.sub(r'^https://([^/]+).*$', r'\1', e['url']))
         for v in self.rec['volumes']:
-            if v.get('href'):
-                allowed.add(re.sub(r'^https://([^/]+).*$', r'\1', v['href']))
+            for address in ('href', 'was_href'):
+                if v.get(address):
+                    allowed.add(re.sub(r'^https://([^/]+).*$', r'\1', v[address]))
         for p in self.rec['papers']:
             for link in p['links']:
                 if link['href'].startswith('https://'):
@@ -847,7 +999,7 @@ class Hygiene(Base):
 
     def test_every_ink_reads_on_every_ground(self):
         """Ivory, night and USA each set the same tokens. Ink, soft and the red clear 4.5 to 1 on the ground and on a
-        mount, and the words on a button clear it at rest and under the pointer. (The walk reads the stone itself.)"""
+        mount, and the words on a button clear it at rest and under the pointer."""
         css = (ROOT / 'v5' / 'site.css').read_text(encoding='utf-8')
         day = tokens(css, ':root')
         self.assertLessEqual({'ground', 'ink', 'soft', 'mark', 'rule', 'hard', 'mount', 'edge', 'press', 'turn', 'on'}, set(day))
@@ -866,7 +1018,7 @@ class Hygiene(Base):
 
     def test_the_sheet_has_no_colour_but_its_tokens(self):
         """A colour is written once, as a token. Black, for a shadow, a film and what a dialog covers, is the only other."""
-        for name in ('site.css', 'lab.css'):
+        for name in ('site.css', 'home.css', 'lab.css'):
             css = re.sub(r'/\*.*?\*/', '', (ROOT / 'v5' / name).read_text(encoding='utf-8'), flags=re.S)
             css = re.sub(r':root[^{]*\{[^}]*\}', '', css, flags=re.S)
             self.assertEqual(set(re.findall(r'#[0-9a-fA-F]{3,8}\b(?=[^{]*\})', css)) - {'#000'}, set(), name)
@@ -1489,6 +1641,8 @@ class Hostile(unittest.TestCase):
             'a plate scrolled to something that is not an id': lambda r, e, p: r['works'][0].update(plate_scroll='body *'),
             'a work whose address has a space in it': lambda r, e, p: r['works'][0].update(url='https://example.com/a b'),
             'a volume whose address is a script': lambda r, e, p: r['volumes'][0].update(href='javascript:alert(1)'),
+            'a volume that was something else and does not say where that is kept': lambda r, e, p: next(v for v in r['volumes'] if v.get('was')).pop('was_href'),
+            'a volume whose first form is kept at a script': lambda r, e, p: next(v for v in r['volumes'] if v.get('was')).update(was_href='javascript:alert(1)'),
             'a paper link to another host by a backslash': lambda r, e, p: r['papers'][0]['links'][0].update(href='/\\example.com/x'),
             'a paper link to another host by a tab': lambda r, e, p: r['papers'][0]['links'][0].update(href='/\t/example.com/x'),
             'a plate with no day': lambda r, e, p: p[next(iter(p))].pop('taken'),

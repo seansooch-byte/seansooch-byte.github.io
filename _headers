@@ -26,8 +26,8 @@ https://:version.:project.pages.dev/*
 # www.admissionsacademy.org redirect target), and Cloudflare Web Analytics'
 # two hosts, for when it is switched on (on 2026-11-09 live HTML carried no
 # beacon: Cloudflare adds only a challenge script and a hidden link, both
-# from this origin), and 'wasm-unsafe-eval' for the WebAssembly physics in
-# /vehicle-bench/ (it compiles wasm only; JavaScript eval stays blocked).
+# from this origin), and 'wasm-unsafe-eval' for the WebAssembly that unpacks
+# the cars in /vehicle-bench/ (it compiles wasm only; JavaScript eval stays blocked).
 # The edition's own pages (everything tools/build.py writes) hold no inline script or
 # style: 'unsafe-inline' stays for the tool pages and lessons, which do.
 # https://seansooch.dev is listed beside 'self' because the probes of the works
@@ -49,12 +49,26 @@ https://:version.:project.pages.dev/*
 /lab/*
   Cache-Control: no-cache
 
-# The stone every page stands on, and the faces of Vol. 04, which the Astra view still wears. Each is asked for by a
-# hash of its bytes (the stone in /v5/site.css as ?v=, a face in its own name), so a changed file is a new address and
+# The light of the front page's colonnade, and the faces of Vol. 04, which the Astra view still wears. Each is asked for
+# by a hash of its bytes (the light in the page as ?v=, a face in its own name), so a changed file is a new address and
 # a browser may keep these for a year.
-/v5/stone/*
+/v5/light/*
   Cache-Control: public, max-age=31536000, immutable
 
 /v4/fonts/*
   Cache-Control: public, max-age=31536000, immutable
   Access-Control-Allow-Origin: *
+
+# Vehicle Bench is built into pieces whose names carry a hash of their bytes. index.html, og.jpg, icon.svg and the radio have
+# plain names and must not match these: they keep Pages' default.
+/vehicle-bench/*.bin
+  Cache-Control: public, max-age=31536000, immutable
+
+/vehicle-bench/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/vehicle-bench/*.webp
+  Cache-Control: public, max-age=31536000, immutable
+
+/vehicle-bench/rock-*.jpg
+  Cache-Control: public, max-age=31536000, immutable

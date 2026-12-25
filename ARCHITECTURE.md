@@ -5,12 +5,13 @@ install to serve it. Branch `main` is the site. The edition's own pages (the hom
 page, the Two Stories paper, the Lab's course page, the not-found page and the Astra view) are written by one script, `python3 tools/build.py` (standard library only),
 from one record, and their output is committed like every other file.
 
-**What the tools need.** Building, checking and staging need `python3` (3.9 or later), `git`, `bash` and `curl`; the
-lab pipeline needs `python3` too, because `node tools/lab-index.mjs` runs the builder. The browser walks
+**What the tools need.** Building and checking need `python3` (3.9 or later); staging also needs `git`, `bash`, `curl`
+and Node, which checks the lessons; the lab pipeline needs `python3` too, because `node tools/lab-index.mjs` runs the builder. The browser walks
 (`tools/edition-walk.mjs`, `tools/lab-walk.mjs`) and the captures (`tools/plates.mjs`) need Node, an installed Chrome
 and `playwright-core`, which they look for in `~/aa-main/node_modules` (set `PLAYWRIGHT_FROM` to another
 `node_modules` folder to look elsewhere); the captures also need `cwebp` on the PATH.
-Drawing the stone again (`node tools/stone.mjs`) needs Node and `cwebp`. None of it ships.
+Working out the front page's light again (`tools/colonnade/`) needs Node, `clang` and `cwebp`; its stills and its
+check need the same Chrome. None of it ships.
 
 The Astra homepage has its own renderer and route at `/astra/`. Eclipse (GPT-6.3 Astra, December 11) builds its orbital subject links, project gallery, writing and films from the edition record. The cover artwork is astra/eclipse.webp. v4/site.js previews subject counts on hover or focus. Each link works without scripts. It was drawn on Vol. 04's sheet and scripts and still wears them: `v4/` stays in the tree for these two pages, and `v4/usa/` (the USA theme's photographs) for every page. The Astra Record at `/astra/record/` binds the same archive sections and anchors to a bookshelf generated from the volume list. Its styles live in `astra/record.css`. A reader who chose Astra is sent to its front page and record; the paper, the course and the status page are the current edition's for everyone (Astra's reading layout of those three is kept in the Vol. 04 archive). An explicit view link (`?view=astra`, `?view=opus`) takes precedence over the saved preference, and a saved name of an earlier edition means the current one.
 
@@ -25,15 +26,19 @@ flowchart LR
     Kit["lab/kit/: the lessons' shell"] -->|"tools/lab-shell.mjs: stamps<br>in every lesson's head"| L
     P["plates/: captures,<br>their manifest, the share card"]
     B["tools/build.py"]
-    E["index.html (the index and its seven chapters),<br>record/ (the site), status/,<br>two-stories/, lab/index.html, 404.html, sitemap.xml"]
-    V["v5/: site.css, lab.css,<br>boot.js, site.js, stone/"]
-    St["tools/stone.mjs<br>the prototype's stone, drawn once"] --> V
+    E["index.html (the front and its seven chapters),<br>record/ (the site), status/,<br>two-stories/, lab/index.html, 404.html, sitemap.xml"]
+    V["v5/: site.css, lab.css, home.css,<br>boot.js, site.js, home.js"]
+    Sc["v5/colonnade.js: the plan, the letters<br>and the drawing of the place"]
+    Li["v5/light/: its light, by day and by night,<br>and six stills of the first view"]
+    Sc -->|"the same plan and letters"| Bk["tools/colonnade/: works out<br>the light once"] --> Li
+    E -->|"the front page, served locally:<br>the stills"| Bk
+    Bk -->|"compose.mjs --write:<br>where numerals and panels stand"| Sc
     V4["v4/: Vol. 04's sheet, scripts and faces,<br>and the theme's photographs"]
     R --> B
     L --> B
     Atlas --> B
     P -->|"the manifest: which plates<br>exist, their size and day"| B
-    V -->|"a stamp of each file's bytes"| B
+    V & Sc & Li -->|"a stamp of each file's bytes"| B
     B --> E
     B --> A["/astra/: Eclipse and project gallery"]
     B --> AR["/astra/record/ and its volume links"]
@@ -55,21 +60,7 @@ flowchart LR
   T & EK & M -->|built output copied in| Repo
   Pipe["lab pipeline<br>(outside this repo)"] -->|"pull request per lesson: lab/ and the lab<br>lines of sitemap.xml, by build.py --lab"| Repo
   Repo -->|git push| GH["GitHub, private"]
-  Worlds["Eight world modules · terrain, sky, props, road profile"] --> Track["world.js · open or closed spline and elevation"]
-  Shots["course-photos.cjs · game camera stills"] -->|"course-photos.json embedded by esbuild"| Garage
-  Track --> Garage["Car race / air gates · six circuits and two point-to-point routes"]
-  Track --> Surface["Road geometry, gravel and tarmac, local sun shadows"]
-  Surface --> Game
-  Garage --> Game
-  Rescue["Sunbreak Pass · two rescue roles and open sky chase"] --> Game
-  Alpine["Alpine terrain, cockpit and closing flypast"] --> Rescue
-  Waves["Scripted volleys · shared flight clock, effects and dodge cues"] --> Rescue
-  FlightInput["Timed keyboard input and flight stick"] --> Rescue
-  Course["world.js · road geometry"] --> Field["race.mjs · drivers and car physics"]
-  Field --> Game
-  Field --> Timing["timing.mjs · gaps, proximity and standings"] --> Game
-  Field --> Film["replay.mjs · in-memory race replay"] --> Game
-  Game["vehicle-bench/index.html<br>garage, driving and air racing game"] --> Repo
+  Game["~/vehicle-bench<br>the driving game: source and tests"] -->|built output copied in| Repo
   Repo -->|"tools/stage.sh: runs lab-check and build.py --check,<br>then git archive minus export-ignore"| Bundle["/tmp/seansooch-bundle"]
   GH -->|"every pull request touching lab/:<br>tools/lab-check.mjs --base"| Gate["GitHub Actions<br>lab-check"]
   Bundle -->|tools/audit.sh| Check{"equal to live,<br>or only the intended diffs"}
@@ -77,7 +68,10 @@ flowchart LR
   CF --> Live["https://seansooch.dev"]
   Live -.->|"in the reader's browser:<br>one opaque fetch per address"| Hosts["every work's address, asked by /record/:<br>answered or not, round trips, the tally"]
   Live -.->|"in the reader's browser:<br>/lab/apps.json"| Fresh["lessons for the index on every page, and<br>how many the Lab's room says there are"]
-  Live -.->|"links from Editions;<br>/designs/* answers 301"| Old["retired editions, each its own Pages project:<br>seansooch-vol1, seansooch-vol2, seansooch-vol3, seansooch-vol4"]
+  Live -.->|"in the reader's browser:<br>one sheet and its files"| GF["Google Fonts: the two faces<br>of the edition's pages"]
+  Live -->|"/status/works.json,<br>every five minutes"| SW["workers/status:<br>its own Worker and database"]
+  SW -->|"/api/status"| Live
+  Live -.->|"links from Editions;<br>/designs/* answers 301"| Old["retired editions, each its own Pages project:<br>seansooch-vol1, seansooch-vol2, seansooch-vol3, seansooch-vol4,<br>seansooch-vol5-travertine"]
 ```
 
 - **Hosting.** Cloudflare Pages project `sean-sooch-portfolio`, production branch `main`, deployed by direct upload with
@@ -88,7 +82,7 @@ flowchart LR
   would serve the Markdown, `tools/` and `content/` that the bundle leaves out. `CNAME` is left over from when it was on,
   and still ships because it always has.
 - **The bundle** is a commit minus everything marked `export-ignore` in `.gitattributes` (Markdown, `tools/`, `content/`,
-  `plates/manifest.json`, git plumbing). That file is the only definition of the difference between the repo and the site.
+  `workers/`, `.github/`, `plates/manifest.json`, git plumbing). That file is the only definition of the difference between the repo and the site.
   `tools/stage.sh` refuses to stage from an uncommitted working tree, from a commit that holds a symlink, from a commit
   in which a page asks for an asset by a stale `?v=` stamp, from a commit in which an edition page is not what
   `tools/build.py` writes (it runs `python3 -I tools/build.py --check`, which prints what is wrong and the command that
@@ -139,29 +133,67 @@ one ship the same commit, so either may land first. GitHub Pages stays off; this
 ## The edition: one record, one builder
 
 The site is redesigned at every new model class, and each edition is designed end to end by the model it is named for.
-The current edition is **Vol. 05, "Travertine"** (Claude Opus 5.6, December 2026), built from a prototype Sean made
-(`~/app-redesign/work/home-vol5/ivory/Ivory.html`). An edition is a renderer; the record it renders outlives it.
+The current edition is **Vol. 05, "Colonnade"** (Claude Opus 5.6, December 2026). It was first issued on 21 December as
+"Travertine", an index on drawn stone; the front page was built again and the name changed on the 24th. An edition is a
+renderer; the record it renders outlives it.
 
-**The front page is an index of seven chapters.** Each chapter is a list of rooms, and a room is one work, paper or film
-(or, twice, a part of a work with an address of its own: the TCCC study aid and Graph vs Loop).
+**The front page is a place with seven chapters.** Seven Roman numerals stand on a terrace, and a work stands on a panel
+before each. Each chapter is a list of rooms, and a room is one work, paper or film (or, twice, a part of a work with an
+address of its own: the TCCC study aid and Graph vs Loop).
 
 - `chapters` in the record says which room is where, what a reader does there (`do`) and one sentence (`line`). The
   builder refuses a record in which any work, paper or film has no room or two. `figures` (0 to 3) is how many of the
-  work's own figures the room shows; the default is all three.
-- One grid holds both views: the list at the right, and at the left the name (the index) or the chosen room (a chapter).
-  Under 800 px the room opens beneath its own line instead. A room shows a dated capture of the work, a paper's title
-  page or a film's poster; its name, sentence and figures; the way in; and the rest (both tellings, the edition, each
-  kept edition's picture) folded under "More about it".
-- Every chapter and room is in the page, so it reads in full without scripts. `<html data-chapters>` lists every place
-  in every chapter; `v5/boot.js` reads it before the first paint and sets `<html data-at>` to `top` or a numeral, and
-  the sheet shows that one. An address to a room, or to a name an earlier edition used (`#world-military`, `#ch4`),
-  therefore opens the chapter that holds it.
-- **The stone** is the prototype's own drawing (computed pixel by pixel on a canvas at every load), run
-  once by `tools/stone.mjs` and kept as pictures in `v5/stone/`: a wide and a tall one for each ground, and one tile of
-  grain laid over all of them. The sheet asks for each by a stamp of its bytes, which is written by hand. `_headers` lets a browser keep them
-  for a year, so a missed stamp would leave returning readers on the old stone; a test fails until it is right.
-- **The faces are the reader's own**: Bodoni 72 for names, Georgia for numerals, Helvetica Neue for the rest. Nothing is
-  downloaded. Where a device has no Bodoni 72 or Didot (Windows, Android) the name falls back to Bodoni MT or Times.
+  work's own figures the room shows; the default is all three. A film's room has neither `do` nor `line`: it shows the
+  film's length and its plain telling.
+- **Two pages in one sheet.** `index.html` holds everything: a still picture of the place, then every chapter with every
+  work, its picture, sentence, figures, both tellings and kept editions. Read as it is written it needs no script. Where
+  the scene can be drawn, `v5/boot.js` sets the class `place` on `<html>` before the first paint, and `v5/home.css`
+  lays the same page out as a walk: the scene fills the window, a chapter is a column of paper beside it (under it, in a
+  tall window), and a chosen work has the column to itself. The sheet hides a part of a work only under `.place`; a test
+  holds that.
+- **The scene can go, and the page stays.** `boot.js` takes `place` back if `home.js` never ran. `home.js` takes it back
+  (`flat`) if the scene does not open, if the graphics card is lost and not returned within three seconds, or if the
+  light for another look does not come: it then lets go of every listener, gives the browser its own Back again, and
+  leaves the reader at the work they were at. A card that is returned in time brings the scene back as it was. While
+  another look's light is on its way the canvas is covered, so the words and the scene are never in two looks.
+- **Two ways to a place, one way to stand there.** What names a place (a numeral, a panel, an arrow key, a name in a list,
+  Search, an address) goes through `visit` in `v5/home.js`; scrolling comes upon a place through `where`. Both end in
+  `stand`, which sets the title, the bar and the scene. `<html data-chapters>` lists every place in every chapter, so an
+  address to a work, or to a name an earlier edition used (`#world-military`, `#ch4`), opens the chapter that holds it.
+  A pressed place is a step in the history; a place scrolled to renames the step.
+- **A film is a link to its own file.** `v5/site.js` opens it in the page's dialog; without scripts, or in a new tab, the
+  link does what a link does.
+- **Most of the front's panels do not stand under their own numeral.** I to III stand before the next one and IV to VI
+  across the gap after theirs. The bar names the chapters from 768 px up, and the panel pointed at lights its own name
+  there. In an upright window, which on a phone has a bar of numerals only, each panel carries its chapter's numeral and
+  name on a strip across its foot. `home.js` draws the strip from the page's own markup, for the first view alone.
+- **The scene** is `v5/colonnade.js`, plain WebGL2 with no library. It is two letter shapes, a floor, a wall and thirteen
+  panels, and three.js alone, as sent, is more than twice the page, its sheets and all its scripts together.
+  `window.Colonnade.open(options)` answers with the
+  place, and `home.js` tells it where to stand, which works are on the panels and which look to wear. It never holds an
+  address: the builder writes the stamped addresses of what the scene fetches (`light.json` and the six maps) into
+  `data-light` on the canvas's parent, and those of the six stills into the page's `<picture>` elements.
+  Its first view is laid exactly over the still: `home.js` reads where the sheet put the still and takes the camera from
+  that. Nothing is drawn while nothing changes, while a dialog is open or while the page is hidden.
+- **The light is worked out once**, by `node tools/colonnade/bake.mjs`, from the same plan and letters the page draws, and
+  looked up in the browser, which adds only what moves: the panels, their shadows and the sheen on the numerals.
+  `node tools/colonnade/shoot.mjs` then takes the six stills (wide and tall, in each look) of the built front page. Run
+  both after a change to the plan, the letters or the light. Run the second also when a front panel's work is changed or
+  captured again, or a chapter is renamed; if the record changed, run `python3 tools/build.py` first. Always finish with
+  `python3 tools/build.py` for the stamps. `_headers` lets a browser keep `v5/light/` for a year.
+- **Where things stand and what color they are.** `ROW` and `PLACE` in `v5/colonnade.js` are written by
+  `node tools/colonnade/compose.mjs --write`, from how the first picture should look; bake after it. The scene's colors
+  are in `tools/colonnade/looks.mjs`, apart from the tokens in `v5/site.css`, and no test compares the two: change both,
+  then run `node tools/colonnade/bake.mjs print`. `tools/colonnade/README.md` lists the commands.
+- **The numerals of the bar and the headings** are the scene's letters, written as short outlines in the builder
+  (`LETTERS`); a test holds their widths to `tools/colonnade/numerals.json`, and does not compare the outlines. `Vol. V` is computed from the record.
+- **The faces** are Noto Serif Display (names, 500) and Wix Madefor Text (everything else, 400 to 600), from Google Fonts,
+  asked for by one address in the builder (`DRESS['v5']['web']`). Vol. 05 first named faces a device already has; Bodoni
+  72 is missing from Windows and Android, so the name looked different on each. Until the faces arrive, and where they
+  never do, two stand-ins in `v5/site.css` (a local Georgia and Arial, sized to the same measure) hold the lines where
+  they will be. No page waits for Google: the sheet is written as one for print, which holds nothing up, and `boot.js`
+  puts it to use when it has come (a `noscript` link asks for it the plain way). The policy already allowed both of Google's hosts. Serving the files from here instead would keep that
+  request on this origin; it is the obvious next step if the two faces stay.
 
 - **`content/record.json` is the record**: every work (name, world, address, both tellings, figures, the editions it
   has had and where each is kept), the papers, the films, the volumes of this site with Vol. 03's five views, the
@@ -198,31 +230,33 @@ The current edition is **Vol. 05, "Travertine"** (Claude Opus 5.6, December 2026
   page or the sitemap that differs because of the ledger is put right by `--lab`, which is all a lesson's own deploy
   needs. Anything else needs a full build: an edited record or sheet, a changed builder, a page edited by hand. The
   Lab's build can never pass any of those.
-- **The home page is the work; `/record/` is the site.** The home page holds the index and the seven chapters. The record
+- **The home page is the work; `/record/` is the site.** The home page holds the front and the seven chapters. The record
   page holds what is about the site itself: Editions, Counted and measured (with the status table), How it was made, the
   AMA guidance, and the printed Index. The foot of every page links it. The record page
   reads nothing from the Lab's ledger (no lesson count, no lesson typed into its index; `v5/site.js` adds every lesson
   to its printed index from the ledger), so a lesson's deploy never touches it. Anchors the home page gave up
   (`#editions`, `#record`, `#index`, `#about`, each volume and view, `#appa`, `#ch1`, `#ch2`, `#indexsec`) are listed
   in the home page's `<html data-moved>`, computed as the record page's anchors less the home page's: `v5/boot.js`
-  sends a fresh load of `/#editions` on to `/record/#editions` before the first paint, and `v5/site.js` does the same
-  when the hash changes on a home page already open. `data-notebook-anchors`, beside it, lists the places the Astra front
+  sends a fresh load of `/#editions` on to `/record/#editions` before the first paint, and does the same when the hash
+  changes on a home page already open, with the scene or without it. `data-notebook-anchors`, beside it, lists the places the Astra front
   page has too: a reader who chose Astra and asks for one of those is sent there. Every index entry, searched or printed, is addressed as a path
   (`/#work`, `/record/#vol3`), so the same index works from every page.
 - **What the home page says of the Lab** is only what stays true when a lesson is added: no lesson, count, hour or
   question is printed, and the reader's browser reads how many lessons there are from the ledger when the Lab's room is
-  opened. So no lesson's deploy, revision or withdrawal touches the home page, and no sentence in the record can ask for
+  opened, or at once where the page is a list. So no lesson's deploy, revision or withdrawal touches the home page, and no sentence in the record can ask for
   a lesson count (`{lessons}` is not a brace the builder knows).
-- **`v5/` is the edition's sheets and scripts**, hand-written: `site.css`, `lab.css` (only what the course page adds),
-  `boot.js` (runs before the first paint so the chapter an address names, and a returning reader's telling and ground,
-  never flash) and `site.js` (the chapters and rooms, asking the addresses, the films, the index, the Lab's ledger). The pages hold no inline style
-  and no inline script that runs: the only inline blocks are JSON data (the addresses to ask, the index, the Lab's
-  step table, the structured data). Each asset is asked for as `/v5/<file>?v=<first 10 hex of its MD5>`; the builder
+- **`v5/` is the edition's sheets and scripts**, hand-written: `site.css` (every page), `home.css` and `lab.css` (what the
+  front page and the course page add), `boot.js` (runs before the first paint so a returning reader's telling and look
+  never flash), `site.js` (the looks, asking the addresses, the films, the index, the Lab's ledger), and for the front
+  page `colonnade.js` (the scene) and `home.js` (the walk). The pages hold no inline style
+  and no inline script that runs: the only inline blocks are JSON data (the addresses to ask, the status API's
+  address, the index, the Lab's step table, the structured data). Each asset is asked for as `/v5/<file>?v=<first 10 hex of its MD5>`; the builder
   writes the stamp and `tools/stage.sh` refuses a stale one. The next edition gets `v6/`, so an archive of this one
   keeps working paths.
-- **Three grounds.** Ivory, Night and USA, chosen in the foot of every page (`data-theme` on `<html>`, none for ivory)
+- **Three looks.** Ivory, Night and USA, chosen in the foot of every page (`data-theme` on `<html>`, none for ivory)
   and kept in the browser. Each is one set of the same tokens at the top of `v5/site.css`. Until a reader picks, the
-  ground is ivory whatever the device prefers: the stone is the design. USA (white stone, navy ink, a flag's red, no
+  ground is ivory whatever the device prefers: the day is the design. The scene has a light for each: day, night, and
+  the day on white paper for USA. USA (white paper, navy ink, a flag's red, no
   yellow) also hangs two U.S. Air Force photographs above the foot, an F-22A and an F-35A, and prints the theme's note
   and the imagery notice word for word while it is posted. The photographs are named in the record (`theme.photos`: the
   Commons file, the part of the frame kept, the filter, the credit) and made by `python3 tools/photos.py` (Pillow,
@@ -233,8 +267,9 @@ The current edition is **Vol. 05, "Travertine"** (Claude Opus 5.6, December 2026
   or, for a work whose feeds refuse a headless browser (Detroit), entered with `--png` from a picture taken in an ordinary
   window, with `plates/manifest.json` saying which exist,
   from what address and on what day. The builder only uses plates the manifest lists, and dates each on the page from
-  the manifest; a work or a volume without one has its name set in type. A picture on the home page is lazy: it loads when its
-  chapter is opened, or when a reader comes near its line, and a kept edition's only when "More about it" is opened. A room
+  the manifest; a work or a volume without one has its name set in type (on a panel, as a printed sheet drawn by `home.js`). A picture on the home page is lazy: the scene asks
+  for the ones that stand on its panels, the page as it reads for the ones a reader comes near, and a kept edition's
+  loads only when its work is opened (in the list, its "More about it"). A room
   that is a part of a work is captured under its own id (`tccc`). The tool opens only an `https://` address or one of
   this edition's own pages under `--base`. A retired volume and its views are captured from its archive, never from
   the live site. Three plates are of this edition's own pages (`vol5`, `lab` and the share image `plates/card.jpg`,
@@ -244,7 +279,7 @@ The current edition is **Vol. 05, "Travertine"** (Claude Opus 5.6, December 2026
   its plates show a board of patients, all of them seeded demo data, and a picture travels without the sentence that says so.
 - **Asking the addresses.** When the record page (or Astra's, through `v4/site.js`) loads, the reader's browser sends one
   opaque `no-cors` request to each work's address, stops it as soon as the host answers, and prints the round trip in the
-  status table. The home page asks nobody anything. An answer proves a host answered, not that the page was right, and the page says so. The request carries no cookies and no referrer. A new
+  status table. The home page asks no work's address; the only other host it asks is Google's, for the two faces. An answer proves a host answered, not that the page was right, and the page says so. The request carries no cookies and no referrer. A new
   address needs a `connect-src` entry in `_headers`, and a test fails until it has one.
 - **Checks.** `python3 -I tools/edition_test.py` (standard library) holds the build to this: a census that every work,
   kept edition, paper, film, volume, view, lesson and sentence of the record reaches a page; the chapters (one room for
@@ -259,12 +294,18 @@ The current edition is **Vol. 05, "Travertine"** (Claude Opus 5.6, December 2026
   module added to the syllabus, an edited record, an edited sheet, a renamed or withdrawn lesson and a page edited by
   hand. `node tools/edition-walk.mjs <served base>` walks the pages in installed
   Chrome at 1280 x 900, 393 x 659 and 375 x 553: no script errors, no sideways scroll, every control doing what it
-  says, every room of every chapter opened, the inks read against the stone as it is drawn, a ledger that has moved on
-  and is not to be trusted, and a planted defect to prove it can fail. Run both before an edition change ships. (Serve
-  the tree with something that takes many connections at once; the walk names any file its server drops.)
+  says, a ledger that has moved on and is not to be trusted, and a planted defect to prove it can fail. On the front page
+  it goes to every chapter by numeral and, in a wide window, by scrolling, to every work by name, and to a sample by key,
+  address and Search; reads the contrast of what
+  is written over the scene in the three looks; tries windows of every shape; and takes away, one at a time, WebGL2, the
+  graphics card, a look's light, the faces' host and the scripts. It runs three windows at once and takes about three
+  minutes; a part can be run by its name (`... <base> 'walk, phone'`). `node tools/colonnade/check.mjs` holds the scene
+  itself to its promises. Run all three before an edition change ships. (Serve the tree with
+  `node tools/colonnade/serve.mjs 8105`, which also has the videos a sparse checkout leaves out.)
 
 To add a work: one entry in `works`, one room in `chapters` (and a `connect-src` entry in `_headers`), `node tools/plates.mjs <id>`,
 `python3 tools/build.py`, `python3 -I tools/edition_test.py`. Nothing else names a work, and no count needs editing.
+A work that comes first in its chapter stands on the front, so then run `node tools/colonnade/shoot.mjs` and build again.
 
 ### Status: thirty days of answers
 
@@ -296,6 +337,10 @@ at the commit tagged `vol-03`, and the sources of views A, F and O stay on Sean'
 (`~/seansooch-astra-preview`, `~/app-redesign/work/home-astra`, `~/app-redesign/work/home-opus`) as that edition's
 build record. `_redirects` sends every `/designs/...` address to the same path in the Vol. 03 archive.
 
+Vol. 05 was redrawn inside its own class. What it was first, Travertine (21 to 24 December 2026), is kept the same way at
+`seansooch-vol5-travertine`, frozen from the commit tagged `vol-05-travertine`; the volume's `was` and `was_href` in the
+record say so and lead there, and `tools/stage.sh` will not stage until that address answers.
+
 ## What is in here
 
 | Path | What | Edit here? |
@@ -303,11 +348,11 @@ build record. `_redirects` sends every `/designs/...` address to the same path i
 | `content/` | The record and the paper (see above) | Yes. Then run `tools/build.py` |
 | `index.html`, `record/index.html`, `status/`, `two-stories/index.html`, `lab/index.html`, `404.html`, `sitemap.xml`, `astra/index.html`, `astra/record/index.html` | The edition's pages and the Astra view | No. Written by `tools/build.py` |
 | `v5/` | The edition's stylesheets and scripts, the course page's sheet among them | Yes. Then run `tools/build.py` for the stamps |
-| `v5/stone/` | The travertine every page stands on | No. Written by `tools/stone.mjs`; then restamp `v5/site.css` |
+| `v5/light/` | The light of the front page's scene, and six stills of its first view | No. Written by `tools/colonnade/`: after a change to the plan or the letters in `v5/colonnade.js`, bake and shoot, then run `tools/build.py` |
 | `v4/` | Vol. 04's sheet, scripts and faces, worn by the Astra view, and the USA theme's photographs (`v4/usa/`) | Only for the Astra view. Then run `tools/build.py` |
 | `astra/notebook.css`, `astra/record.css`, `astra/*.webp` | The Astra view's own sheets and art | Yes. Then run `tools/build.py` for the stamps |
 | `figures/` | The figure in the AMA guidance section | Yes |
-| `vehicle-bench/` | Vehicle Bench, one bundled page (see below) | No. Built elsewhere |
+| `vehicle-bench/` | Vehicle Bench: a page and the pieces it asks for (see below) | No. Built in `~/vehicle-bench` |
 | `workers/status/` | The status Worker (see above) | Yes. Its own deploy |
 | `plates/` | Captures of every work, kept edition and volume, and the share image `card.jpg` | No. Retake with `tools/plates.mjs` |
 | `antibiotic-coverage/`, `calculators/`, `differentials/`, `lab-values/`, `tccc/`, `toolkit/` | Hospital and Field Toolkit, Edition 3 "Closing Range". `toolkit/` also holds what the pages share: the style sheet, the scores, the engine, the search list. `lab-values/cbc-cmp/` is the lab page set to the 24 labs of the old CBC and CMP decoder. `/clinical-calculators/` is a redirect to `/calculators/` | No. Generated. |
@@ -323,7 +368,7 @@ build record. `_redirects` sends every `/designs/...` address to the same path i
 | `lab/` | The Lab: the course, its kit and its lessons (see The Lab below) | Yes, except `lab/index.html` |
 | `_headers`, `_redirects`, `robots.txt` | Edge behaviour and crawl rules | Yes |
 | `CNAME` | Left over from GitHub Pages; still ships | Leave it |
-| `*.md`, `tools/`, `content/`, `plates/manifest.json`, `.gitattributes`, `.gitignore` | Never shipped | Yes |
+| `*.md`, `tools/`, `content/`, `workers/`, `.github/`, `plates/manifest.json`, `.gitattributes`, `.gitignore` | Never shipped | Yes |
 
 A generated page is overwritten the next time its source is rebuilt, so a hand edit to one does not last. The edition's
 pages are generated here, from `content/`. The others have their source on Sean's laptop, outside this repo:
@@ -391,7 +436,7 @@ builder's, the course page's sheet lives outside `lab/`, and `tools/lab-check.mj
   `[data-lab-resume]`; `[data-lab-review]` holding `[data-lab-review-start]`, inside `#review`; and the `#lab-steps`
   table. `v5/lab.css` styles only what the course page adds to the edition's sheet.
 - **The ledger is an interface, and it is not trusted.** The home page types no lesson and no lesson count. When the Lab's
-  room is opened `v5/site.js` reads `/lab/apps.json` in the reader's browser and says how many there are, so a lesson the
+  room is opened, or at once where the page is a list, `v5/site.js` reads `/lab/apps.json` in the reader's browser and says how many there are, so a lesson the
   pipeline ships is counted without a rebuild. The printed index on `/record/` has no lesson typed into it: the same script adds every lesson there, in its
   alphabetical place. The index a reader searches (the "/" palette on every page) has no lesson
   typed into it at all: it reads the same ledger the first time it opens, which is why a new lesson leaves the paper
@@ -548,24 +593,25 @@ the old page had answers with a 301 to the new site.
 
 ## Third-party requests at runtime
 
-Google Fonts on most pages outside the edition, and `hls.js` from cdn.jsdelivr.net (pinned by integrity hash) on `/music/`,
+Google Fonts on the edition's own pages and most others (not the two Astra pages), and `hls.js` from cdn.jsdelivr.net (pinned by integrity hash) on `/music/`,
 `/music/last-light/` and `/music/three-roads/`. Nothing else is loaded from another origin (the record page's requests
 to each address are opaque and never read), and no page posts data anywhere.
 
-The edition's own pages (everything `tools/build.py` writes, Astra included) ask no other host for type since
-2026-12-12. The current edition names faces a device already has and downloads none. The two Astra pages wear Vol. 04's:
+The edition's own pages ask Google Fonts for two faces, by one address (see "The edition"); the test file fails if a page
+asks Google for anything else, or if a sheet sets a weight that was not asked for. The two Astra pages ask no other host for
+type and wear Vol. 04's faces:
 Mona Sans and Roboto Serif, variable woff2 in `/v4/fonts/`, latin and latin-ext only, declared at the top of
 `v4/site.css` and named by the first ten hex of their MD5 so `_headers` can cache them for a year. Those pages preload
-the latin uprights their dress names (`DRESS` in `build.py`); `edition_test.py` fails if a page asks Google Fonts again
+the latin uprights their dress names (`DRESS` in `build.py`); `edition_test.py` fails if one of them asks Google Fonts
 or a file and its name disagree. Lessons, the toolkit and the other
 laptop-built pages still use Google Fonts; their sources are outside this repo.
 
 ## Other hosts
 
 Most of the works on the home page (Step 2 CK, Detroit Sports, the simulators, the AGI tracker and the rest) are
-separate Cloudflare Pages projects with their own sources. Read This, the Field Toolkit, Force Multipliers, Music and
-the Lab are paths on this origin; the rest live outside this repo. Each app keeps editions of its own: the record lists
-them, and a retired edition stays online at its own address.
+separate Cloudflare Pages projects with their own sources. Read This, the Field Toolkit, Force Multipliers, Vehicle Bench,
+Music and the Lab are paths on this origin; the rest live outside this repo. Each app keeps editions of its own: the record
+lists them, and a retired edition stays online at its own address unless the record says that it was not kept.
 
 ## Clinical content
 
@@ -578,14 +624,35 @@ is checked against that work's own records when the edition is.
 
 ## Vehicle Bench
 
-`/vehicle-bench/index.html` is a self-contained WebGL racing game built with Three.js. Cars and original USAF and Navy display jets share a garage, circuit spline, minimap, controls and race clock. The route query selects a world at load time. Cars compete against seven rivals. Jets fly a gate trial over the same road. Its compressed vehicle meshes, shaders, styles, sound and model attribution dialog are embedded. The engine and effects are synthesized in the browser. The radio plays the sound files its build finds in `work/radio/`: the build lists them in the page and writes them to `outputs/radio/`, which is copied here as `/vehicle-bench/radio/`, and the page streams them from that folder, its only runtime requests. Today that is eight MP3 instrumentals made with Suno on a paid plan (Neon Mile, Drift Club, Bay Bridge, Bayside Bounce, Sunbreak, Redline, Freedom Flight, Tunnel Run; about 32 MB together, each fetched only when its station plays), credited in the game's credits dialog from `work/radio/credit.txt`. In the air (a jet chosen, or Sunbreak Pass open) the radio turns to Freedom Flight and, on landing, back to the road's station; only the road's station is stored, and a radio that is off stays off. A build with no files ships no folder, makes no requests, and plays three stations synthesized from patterns in its source instead. It stores only each vehicle's design (paint, finish, decal, decal color, race number, rims, wing), the chosen vehicle, the radio station, the camera, the sound setting and difficulty and best times by event, circuit and difficulty in browser localStorage, under keys that begin `vb`. The source build lives in the Codex racing workspace (`work/main.js`, `work/airframe.js`, `work/index.html`, built by `work/build.sh`) and the built HTML is copied into this site. It is a work in the record (`vehiclebench`, Machines), so the home page and the index list it like any other; its plate is taken from this repo's own copy (`plate_url` is a path, so serve the repo at `--base` to retake it).
+`/vehicle-bench/` is a WebGL game built with Three.js: eleven cars, three display jets, eight courses and Sunbreak Pass, a strike
+flight. Since Edition 2 ("First light", Claude Opus 5.6, 24 December 2026) it is not one page but a small page and the pieces it asks
+for: about 0.84 MB before the first car stands on the road, the loading picture included, and 9.5 MB in all without the radio. Every piece but `index.html`, `og.jpg`,
+`icon.svg` and the radio has a hash of its bytes in its name, and `_headers` lets a browser keep those for a year. Nothing is asked of another
+host but the typeface.
 
-Road racing runs entirely in the page. `work/race.mjs` samples the selected course, builds a racing line and braking references, and advances the eight cars on a fixed simulation clock. Seven local drivers choose controls from the road and nearby traffic. The player and rivals share acceleration, steering, contact, slipstream and nitro rules. Difficulty changes driver decisions. Road position comes from distance and line crossings. The display in `work/timing.mjs` reads the running order for road races only. The garage, controls, camera, audio, personal bests and rendering stay in `work/main.js`. Flight trials keep their own scoring and timing.
+```mermaid
+flowchart LR
+  src["~/vehicle-bench<br>src/ and its tests"] -->|"bash build.sh: esbuild"| out["site/vehicle-bench/"]
+  out -->|"copied in, links followed"| page["index.html<br>over a still of the course"]
+  page --> app["app and Three.js"] --> world["one course of eight"]
+  page --> car["car-N.bin, the chosen car"]
+  app --> light["car-N-light.bin, seven rivals"]
+  app -.->|"when opened"| wall["wall-N.webp, the course wall"]
+  app -.->|"when opened"| mission["Sunbreak Pass and its rock pictures"]
+  app -.->|"while a station plays"| radio["radio/*.mp3"]
+```
 
-The driver roster and its grid order are stable on a retry and rotate by venue. The car selected in the garage sets the performance class for the field. Driver profiles vary launch timing, braking confidence, line choice, passing strategy and use of the tank. Nearby cars supply panned engine sounds and side indicators. Interpolated crossing times determine the order, including when two cars cross in one rendered frame. The road results screen can play back the race to the first crossing. `work/replay.mjs` keeps a bounded sample of car poses and inputs in memory for the current run. The viewer interpolates those frames locally. It never advances the simulation or changes records.
-
-The game source in `work/` uses `world.js` to sample a plan-view spline by distance. The first four route IDs keep their original lengths, titles and record keys. Caldera Coast (4, the default) and Redwood Divide (5) have open splines, a staging area and a finish runoff. Val d’Orcia (6) is a rolling circuit. North Quay (7) is a flat, rain-soaked port circuit. Their modules are `caldera.js`, `redwoods.js`, `tuscany.js` and `harbor.js`. Only the selected world is built. Its optional `backdrop` camera renders a garage panorama once. The Maps dialog decodes the small WebP previews from the bundle on demand. `node course-photos.cjs` refreshes them from the built page before a final rebuild. The route query is shared by the menu and the original course selector. Its elevation profile sets the heights of the road, terrain bed, props, vehicles, camera and air gates. The new dry roads use a textured ribbon and local sun shadows in `surface.js`. A small recycled particle pool draws dust behind moving cars on gravel. The renderer requests spatial batches for long rows of props so distant sections can be culled separately. Race progress and gate count use the same route format as the minimap and results. A sprint ends at the far end of the spline after one traversal with 12 gates in the air. A circuit ends after two laps with 24 gates in the air.
-
-Sunbreak Pass is a separate point-to-point rescue flight reached from the garage or `#sunbreak`. The game builds its alpine scene on demand and reuses the renderer, garage jets, sound system, camera preferences and pause lifecycle. `work/pass.mjs` owns the deterministic course, controls, handoff, retry snapshots and finish rules. `work/alpine.js` renders the landscape and formation. `work/mission.js` binds those to the briefing, flight instruments and results. During flight, the main key handlers record the previous key state with each transition time. The mission applies those changes in order within a frame. In the pass, direction keys change turn rate and key release holds the heading. Only the wingmate follows the course automatically. The ceiling follows the valley floor, opening for the icefall. At the crest, the gorge, terrain checks and height limit end. Full throttle is automatic. In open sky, stick input moves the jet across the flight path. In `work/pass.mjs`, the chase uses a fixed speed and a schedule of eight arcade volleys. Their shared positions drive the warnings, clearance checks and effects in `work/pursuit.js`. A hit or a valley ceiling breach freezes scoring during a scripted loss sequence. Attempts stay in memory. Best clean times per role and difficulty use `vbSunbreak-sky-` keys. Earlier times still unlock the finish. A clean record unlocks the Sunbreak finish for jets through the existing design setting. The mission needs no additional runtime requests. The terrain mesh and wing clearance tests use the same sampled cross sections in `work/pass.mjs`. The chase and scripted flypast in `work/pursuit.js` share the flight clock, with scoring time frozen for the closing shot. The world materials live in `work/mountain.js`. The pilot camera carries a cockpit drawn by `work/cockpit.js`, with instruments reading the same flight state as the chase view. The build inlines the CC0 Rock Face 03 colour and normal maps as byte arrays decoded with `createImageBitmap`. Bridge members and marker masts share a single box list in `work/pass.mjs` for rendering and collision.
-
-On a touch screen (a coarse pointer) the game drives differently: the car accelerates by itself, one pad steers, and NITRO, BRAKE and DRIFT sit under the right thumb; the interface keeps inside the device's safe-area insets. Rendering quality follows the measured frame rate during a race, stepping down the pixel ratio and the road mirror's refresh when it falls under 45 frames a second, and stepping back when a step does not help. The renderer takes its size from the canvas's own box, which the stylesheet pins to the screen, not from the window, whose reported size shrinks on iOS while the page is zoomed or the keyboard is up; text fields are 16px on touch screens so Safari does not zoom to them.
+- **Built elsewhere.** The source, its tests and its own notes are in `~/vehicle-bench`: `MODULES.md` says what each file does and
+  `HANDLING.md` how a car drives. Never edit the copy here. Build there, then replace the folder: the names of the pieces change with
+  their bytes, so the old ones go in the same commit.
+- **The rules of driving and flying** are modules without a picture, so the tests drive whole races without a browser. The player and
+  the seven rivals share them. A level changes only how the rivals drive and whether the car helps with the brake.
+- **The light** of each course is one table: sun, sky, air, wet, lamps, exposure. Quality steps down when frames run long, and is
+  tried again at the next race.
+- **The radio** is eight instrumentals made with Suno on a paid plan, credited in the game's own credits, about 32 MB together. A
+  track is fetched only while its station plays. The files keep plain names.
+- **What it stores** in the visitor's browser, under keys that begin `vb`: each vehicle's design, the chosen vehicle, course, station,
+  camera, replay camera, sound, driving aid and level, and best times. Times from Edition 1 are shown as such and never written over.
+- **Addresses.** `?route=0` to `7` opens a course, `#maps` the course wall, `#sunbreak` the flight, as in Edition 1.
+- **In the record** it is `vehiclebench`, under Machines. Its plate comes from this repo's own copy (`plate_url` is a path, so serve
+  the repo at `--base` to retake it). Edition 1 has no address of its own; this repo's history holds it.

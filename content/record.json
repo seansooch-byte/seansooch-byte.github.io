@@ -16,11 +16,11 @@
  "edition": {
   "n": 5,
   "vol": "Vol. 05",
-  "name": "Travertine",
+  "name": "Colonnade",
   "by": "Claude Opus 5.6",
-  "issued": "2026-12-21",
+  "issued": "2026-12-24",
   "counted": "2026-12-22",
-  "faces": "Bodoni 72, Georgia and Helvetica Neue, where your device has them"
+  "faces": "Noto Serif Display and Wix Madefor Text"
  },
  "theme": {
   "id": "usa",
@@ -133,11 +133,11 @@
    "plain": "The check only proves that each site answered, not that the page it sent back was the right one. An answer means the lights are on. Click through for anything that matters."
   },
   "practice": {
-   "tech": "This site is rebuilt from the ground up at every new Anthropic model class, as a personal benchmark of frontier capability. Each edition is designed end to end by the model it is named for, then **retired, not deleted**, when its successor arrives. The archive is the measurement: put two volumes side by side and you can see, in typography and judgment rather than benchmark scores, how far the frontier moved. Vol. 01 wore the newsroom, Vol. 02 wore the clinic, and Vol. 03 wore the uniform, then four more costumes at once. Vol. 04 wore nothing, and set each work beside its own earlier edition. Vol. 05 is an index cut in stone, and it began as a prototype drawn by the author.",
-   "plain": "Every time a new class of Claude comes out, I have it redesign this entire site. The old version gets retired and archived, not deleted. Compare any two editions side by side and you can see how much better the models are getting: **taste is harder to fake than a test score**. The last edition set old and new side by side. This one is an index on stone, and it started from a prototype I made."
+   "tech": "This site is rebuilt from the ground up at every new Anthropic model class, as a personal benchmark of frontier capability. Each edition is designed end to end by the model it is named for, then **retired, not deleted**, when its successor arrives. The archive is the measurement: put two volumes side by side and you can see, in typography and judgment rather than benchmark scores, how far the frontier moved. Vol. 01 wore the newsroom, Vol. 02 wore the clinic, and Vol. 03 wore the uniform, then four more costumes at once. Vol. 04 wore nothing, and set each work beside its own earlier edition. Vol. 05 is a colonnade: {chapters} Roman numerals, and the work standing in front of them.",
+   "plain": "Every time a new class of Claude comes out, I have it redesign this entire site. The old version gets retired and archived, not deleted. Compare any two editions side by side and you can see how much better the models are getting: **taste is harder to fake than a test score**. The last edition set old and new side by side. This one is a row of {chapters} tall Roman numerals, with the apps standing in front of them."
   },
   "since": {
-   "tech": "What changed since Vol. 04 was issued in November, beyond the design. Open Campus, Vehicle Bench and BowlHQ joined the work. The AGI tracker, Monitoring the Situation and Edge Draft Terminal were each redesigned; in December Claude Opus 5.6 redesigned most of the others and those first two again, and {kept} apps now have an earlier edition kept at its own address. A status page began asking every address around the clock, a section now sets this site against the AMA's guidance on AI, and GPT-6.3 Astra drew a second view of the front page. The lines were recounted from source: {lines} in {files} files, up from {previous_lines} in {previous_files}. What this edition adds is order: {chapters} numbered chapters, and in each one a list on one side and one large picture on the other.",
+   "tech": "What changed since Vol. 04 was issued in November, beyond the design. Open Campus, Vehicle Bench and BowlHQ joined the work. The AGI tracker, Monitoring the Situation and Edge Draft Terminal were each redesigned; in December Claude Opus 5.6 redesigned most of the others and those first two again, and {kept} apps now have an earlier edition kept at its own address. A status page began asking every address around the clock, a section now sets this site against the AMA's guidance on AI, and GPT-6.3 Astra drew a second view of the front page. The lines were recounted from source: {lines} in {files} files, up from {previous_lines} in {previous_files}. What this edition adds is order: {chapters} numbered chapters, each with its numeral, its works standing in front of it and a list beside them.",
    "plain": "Since the last edition: an online college that is still being built, a driving and flying game and a bowl pick'em were added. Most of the apps were redesigned, and the old versions of {kept} are still online. A status page now checks every app all day long, and a new section measures this site against the AMA's guidance on AI. In this edition, everything sits in {chapters} numbered chapters, and each app has one large picture, one sentence and its main numbers."
   },
   "status_method": {
@@ -146,7 +146,7 @@
   }
  },
  "text": {
-  "colophon": "Designed and built by {designer} in {issued}, from a prototype by {name}, who specified and built everything it describes.",
+  "colophon": "Designed and built by {designer} in {issued} for {name}, who specified and built everything it describes.",
   "editions": "One redesign per model class. Nothing is deleted.",
   "record": "What is counted, beside what your browser just measured.",
   "record_page": "How this site is made and kept, apart from the work: every edition it has had, what is counted from source, what your browser measures as you read, and an index of everything on it.",
@@ -607,16 +607,16 @@
    "host": "differential-c57.pages.dev",
    "wake": false,
    "note": null,
-   "tech": "One question, whether this is the singularity, with two answers side by side: Jack Clark's claim that it began this summer, and 66 of 100 on public tests. The best score on each of 15 tests is drawn month by month. Line the reasoning tests up at their first score and the time to reach 80 falls from 25 months to 14 to 7 in this tracker's table. 87 models, with the score table, the method and what each release lost as well as won.",
-   "plain": "Is this the singularity? One of the people building AI says yes. Public tests say 66 out of 100. See how fast each test fell, compare 87 models, and read how the number is worked out.",
+   "tech": "The singularity drawn as a black hole whose ring is the measure: 66 of 100 points lit, 15 still missing and 19 that no public test covers. Scroll, and one camera travels from the whole hole to its edge, where the best score on each of 15 tests falls in month by month. Lined up at their first score, the reasoning tests took 25, 14 and 7 months to reach 80 in this tracker's table. 87 models, nine labs, the safeguards, seven essays and the method, each with its own figure.",
+   "plain": "Are we in the singularity? One of the people building AI says yes. Public tests say 66 out of 100. Fall toward a black hole, watch each test go over the edge, compare 87 models, and read how the number is worked out.",
    "stats": [
     [
      "87",
      "models"
     ],
     [
-     "10",
-     "sectors"
+     "15",
+     "tests"
     ],
     [
      "26",
@@ -667,6 +667,13 @@
      "name": "Asymptote",
      "by": "Claude Opus 5.6",
      "date": "2026-12-23",
+     "url": "https://agi-tracker-v6.pages.dev"
+    },
+    {
+     "n": 7,
+     "name": "Photon Ring",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-24",
      "current": true
     }
    ],
@@ -845,16 +852,16 @@
    "host": "seansooch.dev/vehicle-bench",
    "wake": false,
    "note": "keyboard or touch",
-   "tech": "A bench for vehicles you can drive, cars first, in one self-contained page drawn with Three.js. Eleven cars: nine from attributed open 3D models, compressed with meshopt and embedded, and two modelled in code. Each takes a design: any paint, three finishes, four decals in any color, a race number, rims and wing, drawn in the paint shader and kept in localStorage. A 2.7 km circuit round a lagoon with a suspension bridge and a tunnel, seven rivals that race by the player's rules, three cameras including the driver's eye, an engine synthesized in the browser, and a radio of eight instrumentals made with Suno, streamed from the page's own folder. Three display jets fly a gate trial over the same circuits and a point-to-point rescue flight, Sunbreak Pass, where the radio turns to its flying anthem. Keyboard on a computer, on-screen buttons on a phone.",
-   "plain": "A game of vehicles that runs in the browser: eleven cars and three display jets. Pick one and make it yours: any paint color, gloss, matte or pearl, stripes or a race number. Then race seven others for two laps round a neon bay, over the bridge and through the tunnel, from behind the car or from the driver's seat, with the radio on. Or take a jet through the gates, or down an alpine valley on the Sunbreak Pass rescue flight. It plays on a phone too.",
+   "tech": "Eleven cars and three display jets on eight courses, each lit for its own hour and weather, drawn with Three.js. The car has its own heading and its tires share one grip between braking and steering, and seven rivals drive by the same rules. At the finish the camera climbs over the whole course and draws your line beside the winner's, marks where you lost the most time, and dives into the replay there. Any paint, three finishes, decals and a race number, kept in the browser. A gate trial and a strike flight, Sunbreak Pass, for the jets, and a radio of eight instrumentals made with Suno. The first car stands on the road after less than 1 MB, where the first edition was one page of 11 MB.",
+   "plain": "A driving game that runs in the browser: eleven cars, three display jets and eight roads, from a coast at first light to a harbor in the rain. Pick a car, paint it, and race seven others. Afterwards the game draws the way you drove and shows where you lost time. Or fly a jet through the gates, or down an alpine valley on a strike flight. It plays on a phone too.",
    "stats": [
     [
      "14",
      "vehicles"
     ],
     [
-     "2.7",
-     "km a lap"
+     "8",
+     "courses"
     ],
     [
      "8",
@@ -870,9 +877,17 @@
      "name": "Meridian Run",
      "by": "GPT-6.3 Astra with Claude Fable 5.2",
      "date": "2026-12-11",
+     "url": null
+    },
+    {
+     "n": 2,
+     "name": "First light",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-24",
      "current": true
     }
-   ]
+   ],
+   "editions_note": "Edition 1, Meridian Run, was not kept at an address of its own."
   },
   {
    "id": "forge",
@@ -887,8 +902,8 @@
    "host": "forge-8ce.pages.dev",
    "wake": false,
    "note": null,
-   "tech": "Takes a finished web page apart into its own pieces, all at one scale, each named and measured. Drag them, type on them, recolor them, carry one to another page, check the page at phone width and download it, all without a key. With your own Claude key it changes one part or the whole page, adds a part or writes a new page, and shows the cost before and after. Six sample pages to start from.",
-   "plain": "Make a web page, or take one apart. Start from a finished page, pull it into pieces, move them, change the words and colors, and keep the result. With your own Claude key, ask for changes in plain words.",
+   "tech": "Takes a finished web page apart into its own pieces, each named and measured, on a dark bench beside a board of tools made from the page itself: its colors, its typefaces, its outline and a map of its file. Drag the pieces, type on them, recolor them, carry one to another page, check the page at phone width and download it, all without a key. With your own Claude key it changes one part or the whole page, or writes a new one from a drawn plan, and shows the cost before and after. Six example pages to start from, a ticking watch movement among them.",
+   "plain": "Make a web page, or take one apart. Start from a finished page, such as the inside of a watch, pull it into pieces, move them, change the words and colors, and keep the result. With your own Claude key, ask for changes in plain words.",
    "stats": [],
    "go": "Open",
    "index": "Forge",
@@ -913,6 +928,13 @@
      "name": "Cutting Mat",
      "by": "Claude Opus 5.6",
      "date": "2026-12-23",
+     "url": "https://forge-v3.pages.dev"
+    },
+    {
+     "n": 4,
+     "name": "Shadow Board",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-24",
      "current": true
     }
    ]
@@ -930,12 +952,12 @@
    "host": "cic-dashboard.pages.dev",
    "wake": false,
    "note": null,
-   "tech": "One line from the ground under you to Voyager 1, each step ten times farther, with satellites, the Moon, the Sun and three spacecraft at their real distance from your city right now. Satellite passes are worked out in the browser for the next two days, in that city's own time. Ten sections follow in order of distance: launches, the station, Earth, the Moon, asteroids, the Sun, deep space, the picture of the day and news. No key and no library.",
-   "plain": "How far is everything in space from where you are, right now? See the space station, the Moon, the Sun and Voyager 1 on one line, and when to look up tonight to see a station cross your sky.",
+   "tech": "One flight outward from the Earth, drawn in WebGL without a library. The globe carries yesterday's satellite cloud under this minute's night, with storms, fires and volcanoes where they are. Then the station's window, about 550 far satellites, the Moon, the true paths of 61 large asteroids, the planets in the order of today's distance, the photograph Voyager 1 took of us, 22 near stars and fourteen NASA pictures of deep space, with the distance and the light time running all the way. No key, no account, no location.",
+   "plain": "Start above the Earth as it is now and keep flying out: past the space station, the Moon, the planets and Voyager 1, to galaxies whose light set out 13 billion years ago. On the way, see who is in orbit, what launches next and what is burning or storming on the ground.",
    "stats": [],
    "go": "Explore",
    "index": "Space Explorer",
-   "kw": "ancillary nasa apis iss asteroids apod",
+   "kw": "ancillary nasa apis iss asteroids apod planets moon sun hubble webb voyager",
    "editions": [
     {
      "n": 1,
@@ -956,6 +978,13 @@
      "name": "How Far",
      "by": "Claude Opus 5.6",
      "date": "2026-12-23",
+     "url": "https://cic-dashboard-v3.pages.dev"
+    },
+    {
+     "n": 4,
+     "name": "Outward",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-24",
      "current": true
     }
    ]
@@ -1894,14 +1923,16 @@
   },
   {
    "vol": "Vol. 05",
-   "name": "Travertine",
-   "design": "an index cut in stone: seven numbered chapters, a list on one side and one large picture on the other",
+   "name": "Colonnade",
+   "design": "Roman numerals stand in the open, with the work on panels in front of them and a list beside each",
    "by": [
     "Claude Opus 5.6"
    ],
    "issued": "December 2026",
    "status": "current",
-   "kw": "editions current opus 5.6 stone travertine chapters roman numerals"
+   "kw": "editions current opus 5.6 colonnade roman numerals chapters travertine stone",
+   "was": "It was first issued, on 21 December, as Travertine, an index cut in stone.",
+   "was_href": "https://seansooch-vol5-travertine.pages.dev/"
   },
   {
    "vol": "Vol. 06",
@@ -2043,7 +2074,7 @@
     {
      "of": "space",
      "do": "Look at space, live",
-     "line": "Today's astronomy picture, the space station, launches and asteroids."
+     "line": "Fly from the space station past the planets to distant galaxies."
     },
     {
      "of": "multipliers",
