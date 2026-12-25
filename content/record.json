@@ -1756,6 +1756,19 @@
  },
  "films": [
   {
+   "id": "vol-05-launch-film",
+   "name": "Vol. 05 launch film",
+   "title": "Vol. 05 launch film",
+   "tech": "Vol. 05 in motion: an eclipse, a V cut in stone, all 26 works in their seven chapters, a race and a strike mission flown in Vehicle Bench, and the front page at the end. The pages are the live ones. Music: \"Ominous Brass Stabs\", our own, made with Suno; \"Main Title\" by Ramin Djawadi; \"Open Letter\" by Lil Wayne.",
+   "plain": "The December 2026 version of this site, shown in motion in just over two minutes. Most of the music is by Ramin Djawadi and Lil Wayne.",
+   "length": "2:12",
+   "made_with": "HyperFrames",
+   "src": "/videos/vol5-launch-film.mp4",
+   "poster": "/videos/vol5-poster.jpg",
+   "index": "Vol. 05 launch film",
+   "kw": "films video edition launch colonnade opus 5.6 hyperframes main title"
+  },
+  {
    "id": "vol-04-launch-film",
    "name": "Vol. 04 launch film",
    "title": "Vol. 04 launch film",
@@ -2181,6 +2194,9 @@
    "id": "VII",
    "name": "Films",
    "rooms": [
+    {
+     "of": "vol-05-launch-film"
+    },
     {
      "of": "vol-04-launch-film"
     },

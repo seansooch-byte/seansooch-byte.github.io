@@ -62,8 +62,8 @@
  "card": {
   "w": 1200,
   "h": 630,
-  "url": "http://localhost:8531/",
-  "taken": "2026-12-24"
+  "url": "http://localhost:8127/",
+  "taken": "2026-12-25"
  },
  "detroit": {
   "w": 1440,
@@ -428,8 +428,8 @@
  "vol5": {
   "w": 1440,
   "h": 900,
-  "url": "http://localhost:8531/",
-  "taken": "2026-12-24"
+  "url": "http://localhost:8127/",
+  "taken": "2026-12-25"
  },
  "warrior": {
   "w": 1440,

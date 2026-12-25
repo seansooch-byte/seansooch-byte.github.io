@@ -363,7 +363,7 @@ record say so and lead there, and `tools/stage.sh` will not stage until that add
 | `music/last-light/media/` | HLS video segments (most of the repo's size) | No. Rendered elsewhere. |
 | `music/films.js`, `music/music.css` | The shared player: drives every `.bench` block on a page (each its own video, tabs, note and `<script class="films">` list; `#<slug>` opens the bench holding it; playing one pauses the rest), streams `media/<slug>/` beside the page and stylesheet of `/music/` and `/music/three-roads/`. LAST LIGHT keeps its own | Yes |
 | `music/media/<slug>/`, `music/three-roads/media/<slug>/` | One 720p HLS stream and poster per film, made by `tools/music-film.sh` (segments an H.264 720p master as is, re-encodes anything else); a song with no film is `song.m4a` + `cover.jpg` | No. Regenerate with `tools/music-film.sh`. |
-| `videos/`, `*.pdf`, `favicon.svg` | Films and their posters, papers, the site's mark | Yes |
+| `videos/`, `*.pdf`, `favicon.svg` | Films and their posters, papers, the site's mark. Cloudflare Pages takes no file over 25 MiB, so a longer film is encoded to fit (Vol. 05's: H.264, two passes, 1080p, 24.5 MiB). The first film of chapter VII stands on the front page: a new one needs the stills (`tools/colonnade/shoot.mjs`) and the plates `vol5` and `card` again | Yes |
 | `screenshots/` | Share images that Edition 2 of the tool pages and of Read This named in `og:image`. Posts shared then still ask for them; each tool page now names a `link.jpg` beside it | Yes |
 | `lab/` | The Lab: the course, its kit and its lessons (see The Lab below) | Yes, except `lab/index.html` |
 | `_headers`, `_redirects`, `robots.txt` | Edge behaviour and crawl rules | Yes |
