@@ -3,7 +3,7 @@
   "w": 1440,
   "h": 900,
   "url": "https://differential-c57.pages.dev/?still=1",
-  "taken": "2026-12-23"
+  "taken": "2026-12-24"
  },
  "agi-e2": {
   "w": 1440,
@@ -28,6 +28,12 @@
   "h": 900,
   "url": "https://agi-tracker-v5.pages.dev",
   "taken": "2026-12-23"
+ },
+ "agi-e6": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://agi-tracker-v6.pages.dev",
+  "taken": "2026-12-24"
  },
  "anatomy": {
   "w": 1440,
@@ -111,7 +117,7 @@
   "w": 1440,
   "h": 900,
   "url": "https://forge-8ce.pages.dev/",
-  "taken": "2026-12-23"
+  "taken": "2026-12-24"
  },
  "forge-e1": {
   "w": 1440,
@@ -124,6 +130,12 @@
   "h": 900,
   "url": "https://forge-v2.pages.dev",
   "taken": "2026-12-23"
+ },
+ "forge-e3": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://forge-v3.pages.dev",
+  "taken": "2026-12-24"
  },
  "greatbooks": {
   "w": 1440,
@@ -297,7 +309,7 @@
   "w": 1440,
   "h": 900,
   "url": "https://cic-dashboard.pages.dev/",
-  "taken": "2026-12-23"
+  "taken": "2026-12-24"
  },
  "space-e1": {
   "w": 1440,
@@ -310,6 +322,12 @@
   "h": 900,
   "url": "https://cic-dashboard-v2.pages.dev",
   "taken": "2026-12-23"
+ },
+ "space-e3": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://cic-dashboard-v3.pages.dev",
+  "taken": "2026-12-24"
  },
  "step2": {
   "w": 1440,
@@ -356,8 +374,8 @@
  "vehiclebench": {
   "w": 1440,
   "h": 900,
-  "url": "http://localhost:8104/vehicle-bench/",
-  "taken": "2026-12-16"
+  "url": "http://localhost:8531/vehicle-bench/",
+  "taken": "2026-12-24"
  },
  "vol1": {
   "w": 1440,

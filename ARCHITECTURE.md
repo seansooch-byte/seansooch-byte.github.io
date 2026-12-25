@@ -60,21 +60,7 @@ flowchart LR
   T & EK & M -->|built output copied in| Repo
   Pipe["lab pipeline<br>(outside this repo)"] -->|"pull request per lesson: lab/ and the lab<br>lines of sitemap.xml, by build.py --lab"| Repo
   Repo -->|git push| GH["GitHub, private"]
-  Worlds["Eight world modules · terrain, sky, props, road profile"] --> Track["world.js · open or closed spline and elevation"]
-  Shots["course-photos.cjs · game camera stills"] -->|"course-photos.json embedded by esbuild"| Garage
-  Track --> Garage["Car race / air gates · six circuits and two point-to-point routes"]
-  Track --> Surface["Road geometry, gravel and tarmac, local sun shadows"]
-  Surface --> Game
-  Garage --> Game
-  Rescue["Sunbreak Pass · two rescue roles and open sky chase"] --> Game
-  Alpine["Alpine terrain, cockpit and closing flypast"] --> Rescue
-  Waves["Scripted volleys · shared flight clock, effects and dodge cues"] --> Rescue
-  FlightInput["Timed keyboard input and flight stick"] --> Rescue
-  Course["world.js · road geometry"] --> Field["race.mjs · drivers and car physics"]
-  Field --> Game
-  Field --> Timing["timing.mjs · gaps, proximity and standings"] --> Game
-  Field --> Film["replay.mjs · in-memory race replay"] --> Game
-  Game["vehicle-bench/index.html<br>garage, driving and air racing game"] --> Repo
+  Game["~/vehicle-bench<br>the driving game: source and tests"] -->|built output copied in| Repo
   Repo -->|"tools/stage.sh: runs lab-check and build.py --check,<br>then git archive minus export-ignore"| Bundle["/tmp/seansooch-bundle"]
   GH -->|"every pull request touching lab/:<br>tools/lab-check.mjs --base"| Gate["GitHub Actions<br>lab-check"]
   Bundle -->|tools/audit.sh| Check{"equal to live,<br>or only the intended diffs"}
@@ -366,7 +352,7 @@ record say so and lead there, and `tools/stage.sh` will not stage until that add
 | `v4/` | Vol. 04's sheet, scripts and faces, worn by the Astra view, and the USA theme's photographs (`v4/usa/`) | Only for the Astra view. Then run `tools/build.py` |
 | `astra/notebook.css`, `astra/record.css`, `astra/*.webp` | The Astra view's own sheets and art | Yes. Then run `tools/build.py` for the stamps |
 | `figures/` | The figure in the AMA guidance section | Yes |
-| `vehicle-bench/` | Vehicle Bench, one bundled page (see below) | No. Built elsewhere |
+| `vehicle-bench/` | Vehicle Bench: a page and the pieces it asks for (see below) | No. Built in `~/vehicle-bench` |
 | `workers/status/` | The status Worker (see above) | Yes. Its own deploy |
 | `plates/` | Captures of every work, kept edition and volume, and the share image `card.jpg` | No. Retake with `tools/plates.mjs` |
 | `antibiotic-coverage/`, `calculators/`, `differentials/`, `lab-values/`, `tccc/`, `toolkit/` | Hospital and Field Toolkit, Edition 3 "Closing Range". `toolkit/` also holds what the pages share: the style sheet, the scores, the engine, the search list. `lab-values/cbc-cmp/` is the lab page set to the 24 labs of the old CBC and CMP decoder. `/clinical-calculators/` is a redirect to `/calculators/` | No. Generated. |
@@ -623,9 +609,9 @@ laptop-built pages still use Google Fonts; their sources are outside this repo.
 ## Other hosts
 
 Most of the works on the home page (Step 2 CK, Detroit Sports, the simulators, the AGI tracker and the rest) are
-separate Cloudflare Pages projects with their own sources. Read This, the Field Toolkit, Force Multipliers, Music and
-the Lab are paths on this origin; the rest live outside this repo. Each app keeps editions of its own: the record lists
-them, and a retired edition stays online at its own address.
+separate Cloudflare Pages projects with their own sources. Read This, the Field Toolkit, Force Multipliers, Vehicle Bench,
+Music and the Lab are paths on this origin; the rest live outside this repo. Each app keeps editions of its own: the record
+lists them, and a retired edition stays online at its own address unless the record says that it was not kept.
 
 ## Clinical content
 
@@ -638,14 +624,35 @@ is checked against that work's own records when the edition is.
 
 ## Vehicle Bench
 
-`/vehicle-bench/index.html` is a self-contained WebGL racing game built with Three.js. Cars and original USAF and Navy display jets share a garage, circuit spline, minimap, controls and race clock. The route query selects a world at load time. Cars compete against seven rivals. Jets fly a gate trial over the same road. Its compressed vehicle meshes, shaders, styles, sound and model attribution dialog are embedded. The engine and effects are synthesized in the browser. The radio plays the sound files its build finds in `work/radio/`: the build lists them in the page and writes them to `outputs/radio/`, which is copied here as `/vehicle-bench/radio/`, and the page streams them from that folder, its only runtime requests. Today that is eight MP3 instrumentals made with Suno on a paid plan (Neon Mile, Drift Club, Bay Bridge, Bayside Bounce, Sunbreak, Redline, Freedom Flight, Tunnel Run; about 32 MB together, each fetched only when its station plays), credited in the game's credits dialog from `work/radio/credit.txt`. In the air (a jet chosen, or Sunbreak Pass open) the radio turns to Freedom Flight and, on landing, back to the road's station; only the road's station is stored, and a radio that is off stays off. A build with no files ships no folder, makes no requests, and plays three stations synthesized from patterns in its source instead. It stores only each vehicle's design (paint, finish, decal, decal color, race number, rims, wing), the chosen vehicle, the radio station, the camera, the sound setting and difficulty and best times by event, circuit and difficulty in browser localStorage, under keys that begin `vb`. The source build lives in the Codex racing workspace (`work/main.js`, `work/airframe.js`, `work/index.html`, built by `work/build.sh`) and the built HTML is copied into this site. It is a work in the record (`vehiclebench`, Machines), so the home page and the index list it like any other; its plate is taken from this repo's own copy (`plate_url` is a path, so serve the repo at `--base` to retake it).
+`/vehicle-bench/` is a WebGL game built with Three.js: eleven cars, three display jets, eight courses and Sunbreak Pass, a strike
+flight. Since Edition 2 ("First light", Claude Opus 5.6, 24 December 2026) it is not one page but a small page and the pieces it asks
+for: about 0.84 MB before the first car stands on the road, the loading picture included, and 9.5 MB in all without the radio. Every piece but `index.html`, `og.jpg`,
+`icon.svg` and the radio has a hash of its bytes in its name, and `_headers` lets a browser keep those for a year. Nothing is asked of another
+host but the typeface.
 
-Road racing runs entirely in the page. `work/race.mjs` samples the selected course, builds a racing line and braking references, and advances the eight cars on a fixed simulation clock. Seven local drivers choose controls from the road and nearby traffic. The player and rivals share acceleration, steering, contact, slipstream and nitro rules. Difficulty changes driver decisions. Road position comes from distance and line crossings. The display in `work/timing.mjs` reads the running order for road races only. The garage, controls, camera, audio, personal bests and rendering stay in `work/main.js`. Flight trials keep their own scoring and timing.
+```mermaid
+flowchart LR
+  src["~/vehicle-bench<br>src/ and its tests"] -->|"bash build.sh: esbuild"| out["site/vehicle-bench/"]
+  out -->|"copied in, links followed"| page["index.html<br>over a still of the course"]
+  page --> app["app and Three.js"] --> world["one course of eight"]
+  page --> car["car-N.bin, the chosen car"]
+  app --> light["car-N-light.bin, seven rivals"]
+  app -.->|"when opened"| wall["wall-N.webp, the course wall"]
+  app -.->|"when opened"| mission["Sunbreak Pass and its rock pictures"]
+  app -.->|"while a station plays"| radio["radio/*.mp3"]
+```
 
-The driver roster and its grid order are stable on a retry and rotate by venue. The car selected in the garage sets the performance class for the field. Driver profiles vary launch timing, braking confidence, line choice, passing strategy and use of the tank. Nearby cars supply panned engine sounds and side indicators. Interpolated crossing times determine the order, including when two cars cross in one rendered frame. The road results screen can play back the race to the first crossing. `work/replay.mjs` keeps a bounded sample of car poses and inputs in memory for the current run. The viewer interpolates those frames locally. It never advances the simulation or changes records.
-
-The game source in `work/` uses `world.js` to sample a plan-view spline by distance. The first four route IDs keep their original lengths, titles and record keys. Caldera Coast (4, the default) and Redwood Divide (5) have open splines, a staging area and a finish runoff. Val d’Orcia (6) is a rolling circuit. North Quay (7) is a flat, rain-soaked port circuit. Their modules are `caldera.js`, `redwoods.js`, `tuscany.js` and `harbor.js`. Only the selected world is built. Its optional `backdrop` camera renders a garage panorama once. The Maps dialog decodes the small WebP previews from the bundle on demand. `node course-photos.cjs` refreshes them from the built page before a final rebuild. The route query is shared by the menu and the original course selector. Its elevation profile sets the heights of the road, terrain bed, props, vehicles, camera and air gates. The new dry roads use a textured ribbon and local sun shadows in `surface.js`. A small recycled particle pool draws dust behind moving cars on gravel. The renderer requests spatial batches for long rows of props so distant sections can be culled separately. Race progress and gate count use the same route format as the minimap and results. A sprint ends at the far end of the spline after one traversal with 12 gates in the air. A circuit ends after two laps with 24 gates in the air.
-
-Sunbreak Pass is a separate point-to-point rescue flight reached from the garage or `#sunbreak`. The game builds its alpine scene on demand and reuses the renderer, garage jets, sound system, camera preferences and pause lifecycle. `work/pass.mjs` owns the deterministic course, controls, handoff, retry snapshots and finish rules. `work/alpine.js` renders the landscape and formation. `work/mission.js` binds those to the briefing, flight instruments and results. During flight, the main key handlers record the previous key state with each transition time. The mission applies those changes in order within a frame. In the pass, direction keys change turn rate and key release holds the heading. Only the wingmate follows the course automatically. The ceiling follows the valley floor, opening for the icefall. At the crest, the gorge, terrain checks and height limit end. Full throttle is automatic. In open sky, stick input moves the jet across the flight path. In `work/pass.mjs`, the chase uses a fixed speed and a schedule of eight arcade volleys. Their shared positions drive the warnings, clearance checks and effects in `work/pursuit.js`. A hit or a valley ceiling breach freezes scoring during a scripted loss sequence. Attempts stay in memory. Best clean times per role and difficulty use `vbSunbreak-sky-` keys. Earlier times still unlock the finish. A clean record unlocks the Sunbreak finish for jets through the existing design setting. The mission needs no additional runtime requests. The terrain mesh and wing clearance tests use the same sampled cross sections in `work/pass.mjs`. The chase and scripted flypast in `work/pursuit.js` share the flight clock, with scoring time frozen for the closing shot. The world materials live in `work/mountain.js`. The pilot camera carries a cockpit drawn by `work/cockpit.js`, with instruments reading the same flight state as the chase view. The build inlines the CC0 Rock Face 03 colour and normal maps as byte arrays decoded with `createImageBitmap`. Bridge members and marker masts share a single box list in `work/pass.mjs` for rendering and collision.
-
-On a touch screen (a coarse pointer) the game drives differently: the car accelerates by itself, one pad steers, and NITRO, BRAKE and DRIFT sit under the right thumb; the interface keeps inside the device's safe-area insets. Rendering quality follows the measured frame rate during a race, stepping down the pixel ratio and the road mirror's refresh when it falls under 45 frames a second, and stepping back when a step does not help. The renderer takes its size from the canvas's own box, which the stylesheet pins to the screen, not from the window, whose reported size shrinks on iOS while the page is zoomed or the keyboard is up; text fields are 16px on touch screens so Safari does not zoom to them.
+- **Built elsewhere.** The source, its tests and its own notes are in `~/vehicle-bench`: `MODULES.md` says what each file does and
+  `HANDLING.md` how a car drives. Never edit the copy here. Build there, then replace the folder: the names of the pieces change with
+  their bytes, so the old ones go in the same commit.
+- **The rules of driving and flying** are modules without a picture, so the tests drive whole races without a browser. The player and
+  the seven rivals share them. A level changes only how the rivals drive and whether the car helps with the brake.
+- **The light** of each course is one table: sun, sky, air, wet, lamps, exposure. Quality steps down when frames run long, and is
+  tried again at the next race.
+- **The radio** is eight instrumentals made with Suno on a paid plan, credited in the game's own credits, about 32 MB together. A
+  track is fetched only while its station plays. The files keep plain names.
+- **What it stores** in the visitor's browser, under keys that begin `vb`: each vehicle's design, the chosen vehicle, course, station,
+  camera, replay camera, sound, driving aid and level, and best times. Times from Edition 1 are shown as such and never written over.
+- **Addresses.** `?route=0` to `7` opens a course, `#maps` the course wall, `#sunbreak` the flight, as in Edition 1.
+- **In the record** it is `vehiclebench`, under Machines. Its plate comes from this repo's own copy (`plate_url` is a path, so serve
+  the repo at `--base` to retake it). Edition 1 has no address of its own; this repo's history holds it.
