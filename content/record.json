@@ -137,7 +137,7 @@
    "plain": "Every time a new class of Claude comes out, I have it redesign this entire site. The old version gets retired and archived, not deleted. Compare any two editions side by side and you can see how much better the models are getting: **taste is harder to fake than a test score**. The last edition set old and new side by side. This one is a row of {chapters} tall Roman numerals, with the apps standing in front of them."
   },
   "since": {
-   "tech": "What changed since Vol. 04 was issued in November, beyond the design. Open Campus, Vehicle Bench and BowlHQ joined the work. The AGI tracker, Monitoring the Situation and Edge Draft Terminal were each redesigned; in December Claude Opus 5.6 redesigned most of the others and those first two again, and {kept} apps now have an earlier edition kept at its own address. A status page began asking every address around the clock, a section now sets this site against the AMA's guidance on AI, and GPT-6.3 Astra drew a second view of the front page. The lines were recounted from source: {lines} in {files} files, up from {previous_lines} in {previous_files}. What this edition adds is order: {chapters} numbered chapters, each with its numeral, its works standing in front of it and a list beside them.",
+   "tech": "What changed since Vol. 04 was issued in November, beyond the design. Open Campus, Vehicle Bench and BowlHQ joined the work. The AGI tracker, Monitoring the Situation and Edge Draft Terminal were each redesigned; in December Claude Opus 5.6 redesigned most of the others and those three again, and {kept} apps now have an earlier edition kept at its own address. A status page began asking every address around the clock, a section now sets this site against the AMA's guidance on AI, and GPT-6.3 Astra drew a second view of the front page. The lines were recounted from source: {lines} in {files} files, up from {previous_lines} in {previous_files}. What this edition adds is order: {chapters} numbered chapters, each with its numeral, its works standing in front of it and a list beside them.",
    "plain": "Since the last edition: an online college that is still being built, a driving and flying game and a bowl pick'em were added. Most of the apps were redesigned, and the old versions of {kept} are still online. A status page now checks every app all day long, and a new section measures this site against the AMA's guidance on AI. In this edition, everything sits in {chapters} numbered chapters, and each app has one large picture, one sentence and its main numbers."
   },
   "status_method": {
@@ -1030,8 +1030,8 @@
    "url": "https://edge-7yj.pages.dev/",
    "host": "edge-7yj.pages.dev",
    "wake": false,
-   "tech": "Fantasy football terminal for a 12-team half-PPR league, draft and season: an 862-player board valued on a weighted seven-source composite and read against the Sleeper room's market price, weekly projections priced as points above replacement, Monte Carlo pick-path simulation in a worker, an in-season wire of injuries and market movers, a league sync that reads a Sleeper or public ESPN league's rosters, lineups and matchup from keyless public APIs, and read-only replay of a live Sleeper draft room. Static PWA with a twice-daily harvest, CI-gated deploys and a test suite that also runs against production.",
-   "plain": "A fantasy football assistant that blends seven rankings and markets into one value per player, flags bargains, and simulates what happens before your next pick. In season it reads your Sleeper or public ESPN league and shows this week's lineup beside your opponent's. Every update is tested end to end before it ships.",
+   "tech": "Fantasy football for a 12-team half-PPR league, draft and season. It opens on a verdict: seven draft lists, Edge's own among them, replayed over the weeks played as a deck of 171 players that sorts itself, with how far each list missed and how Edge's own calls came out. Behind it, a board of 862 players valued on a weighted seven-source composite, a plan for every seat, a practice draft with Monte Carlo pick paths and a graded report, the wire, injuries and momentum, and a league sync that reads a Sleeper or public ESPN league from keyless public APIs, with a made-up sample league to look at first. Static PWA with a twice-daily harvest, CI-gated deploys and a test suite that also runs against production.",
+   "plain": "Were ESPN's draft rankings awful? Play the season and watch 171 players sort themselves by how it really went. Behind that is a card for every player, a practice draft, the day's injuries and moves, and a page that reads your Sleeper or public ESPN league and suggests your best lineup. Every update is tested end to end before it ships.",
    "stats": [
     [
      "862",
@@ -1042,13 +1042,13 @@
      "sources"
     ],
     [
-     "22,560",
+     "23,828",
      "lines of tests"
     ]
    ],
    "go": "Open the draft terminal",
    "index": "Edge Draft Terminal",
-   "kw": "sports fantasy football draft sleeper adp monte carlo",
+   "kw": "sports fantasy football draft sleeper espn adp rankings verdict monte carlo",
    "editions": [
     {
      "n": 1,
@@ -1062,11 +1062,16 @@
      "name": "Card Back",
      "by": "Claude Fable 5.2",
      "date": "2026-11-22",
+     "url": "https://edge-edition-2.pages.dev"
+    },
+    {
+     "n": 3,
+     "name": "Edge On",
+     "by": "Claude Opus 5.6",
+     "date": "2026-12-25",
      "current": true
     }
-   ],
-   "plate_click": "#introClose",
-   "plate_scroll": "#search"
+   ]
   },
   {
    "id": "ncaat",
@@ -2109,7 +2114,7 @@
     {
      "of": "edge",
      "do": "Plan a fantasy draft",
-     "line": "A draft assistant that values every player and flags bargains.",
+     "line": "See how the draft rankings held up, then practice your own draft.",
      "figures": 2
     },
     {

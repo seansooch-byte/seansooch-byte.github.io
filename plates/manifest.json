@@ -87,13 +87,19 @@
   "w": 1440,
   "h": 900,
   "url": "https://edge-7yj.pages.dev/",
-  "taken": "2026-11-22"
+  "taken": "2026-12-25"
  },
  "edge-e1": {
   "w": 1440,
   "h": 900,
   "url": "https://edge-v1-a16.pages.dev",
   "taken": "2026-12-22"
+ },
+ "edge-e2": {
+  "w": 1440,
+  "h": 900,
+  "url": "https://edge-edition-2.pages.dev",
+  "taken": "2026-12-25"
  },
  "ekg": {
   "w": 1440,
