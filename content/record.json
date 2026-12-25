@@ -1030,8 +1030,8 @@
    "url": "https://edge-7yj.pages.dev/",
    "host": "edge-7yj.pages.dev",
    "wake": false,
-   "tech": "Fantasy football for a 12-team half-PPR league, draft and season. It opens on a verdict: seven draft lists, Edge's own among them, replayed over the weeks played as a deck of 171 players that sorts itself, with how far each list missed and how Edge's own calls came out. Behind it, a board of 862 players valued on a weighted seven-source composite, a plan for every seat, a practice draft with Monte Carlo pick paths and a graded report, the wire, injuries and momentum, and a league sync that reads a Sleeper or public ESPN league from keyless public APIs, with a made-up sample league to look at first. Static PWA with a twice-daily harvest, CI-gated deploys and a test suite that also runs against production.",
-   "plain": "Were ESPN's draft rankings awful? Play the season and watch 171 players sort themselves by how it really went. Behind that is a card for every player, a practice draft, the day's injuries and moves, and a page that reads your Sleeper or public ESPN league and suggests your best lineup. Every update is tested end to end before it ships.",
+   "tech": "Fantasy football for a 12-team half-PPR league, draft and season. It opens on the big calls it got right: who to take and who to leave, said on September 6 before the first game, each man on his own card with his place in ESPN's drafts, his place in the season and a link to the page that said it. Behind it, a board of 862 players valued on a weighted seven-source composite, a plan for every seat, a practice draft with Monte Carlo pick paths and a graded report, the wire, injuries and momentum, and a league sync that reads a Sleeper or public ESPN league from keyless public APIs, with a made-up sample league to look at first. Static PWA with a twice-daily harvest, CI-gated deploys and a test suite that also runs against production.",
+   "plain": "Because ESPN's draft rankings are awful, this one weighs seven lists and says who to take and who to leave. It opens on the big ones it got right before the season began. Behind that is a card for every player, a practice draft, the day's injuries and moves, and a page that reads your Sleeper or public ESPN league and suggests your best lineup. Every update is tested end to end before it ships.",
    "stats": [
     [
      "862",
@@ -1042,13 +1042,13 @@
      "sources"
     ],
     [
-     "23,828",
+     "24,163",
      "lines of tests"
     ]
    ],
    "go": "Open the draft terminal",
    "index": "Edge Draft Terminal",
-   "kw": "sports fantasy football draft sleeper espn adp rankings verdict monte carlo",
+   "kw": "sports fantasy football draft sleeper espn adp rankings calls monte carlo",
    "editions": [
     {
      "n": 1,
@@ -2114,7 +2114,7 @@
     {
      "of": "edge",
      "do": "Plan a fantasy draft",
-     "line": "See how the draft rankings held up, then practice your own draft.",
+     "line": "See the big ones it called before the season, then practice your own draft.",
      "figures": 2
     },
     {
