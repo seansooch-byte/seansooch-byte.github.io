@@ -1,0 +1,152 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "about": "Every reference number rests on a verbatim excerpt from an open source, quoted with its section. A direction arrow is shown only where a quoted excerpt states that specific shift for this condition; a shift the sources do not state is left out and marked as not stated. The teaching model's starting point is in modelBaseline: illustrative choices, not reference values.",
+  "modelBaseline": {
+    "about": "Where the illustrative teaching model starts, with a healthy heart. Each figure is chosen to sit inside its cited range. These are model settings, not reference values.",
+    "co": 5.25, "lvef": 62, "hr": 75, "volume": 5.5, "na": 141, "k": 4.2, "contractility": 1
+  },
+  "sources": {
+    "anatomy194": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Section 19.4 Cardiac Physiology.",
+    "openstax263": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Section 26.3 Electrolyte Balance.",
+    "openstax181": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Section 18.1 An Overview of Blood.",
+    "openstax176": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Section 17.6 The Adrenal Glands.",
+    "ahahf2022": "Heidenreich PA, Bozkurt B, Aguilar D, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure: A Report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. Circulation. 2022;145(18):e895-e1032. doi:10.1161/CIR.0000000000001063"
+  },
+  "values": [
+    {
+      "id": "co", "label": "Cardiac output", "unit": "L/min",
+      "low": 4, "high": 8, "typical": null, "display": "4.0 to 8.0", "decimals": 2,
+      "scale": [2.5, 9],
+      "source": "anatomy194", "where": "Section 19.4 Cardiac Physiology, Resting Cardiac Output",
+      "excerpt": "Using these numbers, the mean CO is 5.25 L/min, with a range of 4.0–8.0 L/min.",
+      "modelKey": "co",
+      "note": "The blood the heart pumps each minute. A failing left ventricle lowers it; the drive props it part of the way back."
+    },
+    {
+      "id": "lvef", "label": "Left-ventricular ejection fraction", "unit": "percent",
+      "low": 55, "high": 70, "typical": null, "display": "55 to 70", "decimals": 0,
+      "scale": [16, 80],
+      "source": "anatomy194", "where": "Section 19.4 Cardiac Physiology, Resting Cardiac Output",
+      "excerpt": "Ejection fractions range from approximately 55–70 percent, with a mean of 58 percent.",
+      "modelKey": "lvef",
+      "note": "The share of the filled ventricle pumped out each beat. The source gives a mean of 58 percent; the model starts at an illustrative 62 percent inside the range. Heart failure with a reduced ejection fraction runs well below the range."
+    },
+    {
+      "id": "hr", "label": "Heart rate", "unit": "bpm",
+      "low": 60, "high": 100, "typical": null, "display": "60 to 100", "decimals": 0,
+      "scale": [60, 120],
+      "source": "anatomy194", "where": "Section 19.4 Cardiac Physiology, Resting Cardiac Output",
+      "excerpt": "An average resting HR would be approximately 75 bpm but could range from 60–100 in some individuals.",
+      "modelKey": "hr",
+      "note": "Beats each minute at rest. Sympathetic drive raises it."
+    },
+    {
+      "id": "volume", "label": "Blood volume (adult male)", "unit": "L",
+      "low": 5, "high": 6, "typical": null, "display": "5 to 6 (adult male)", "decimals": 2,
+      "scale": [4.5, 8],
+      "source": "openstax181", "where": "Section 18.1 An Overview of Blood, Characteristics of Blood",
+      "excerpt": "Adult males typically average about 5 to 6 liters of blood.",
+      "modelKey": "volume",
+      "note": "The cited range is the source's typical adult-male figure (women average a little less); the model's starting volume is set inside it. Salt and water held by the drive raise it; the drive-interrupting diuretic-type drugs lower it."
+    },
+    {
+      "id": "na", "label": "Plasma sodium", "unit": "mM",
+      "low": 136, "high": 146, "typical": null, "display": "136 to 146", "decimals": 0,
+      "source": "openstax263", "where": "Section 26.3 Electrolyte Balance, Table 26.1 Electrolyte and Ion Reference Values, Sodium, Plasma column",
+      "excerpt": "136.00–146.00 (mM)",
+      "modelKey": "na",
+      "note": "Sodium is the main particle outside cells. Free water held by antidiuretic hormone dilutes it."
+    },
+    {
+      "id": "k", "label": "Plasma potassium", "unit": "mM",
+      "low": 3.5, "high": 5, "typical": null, "display": "3.5 to 5.0", "decimals": 1,
+      "source": "openstax263", "where": "Section 26.3 Electrolyte Balance, Table 26.1 Electrolyte and Ion Reference Values, Potassium, Plasma column",
+      "excerpt": "3.50–5.00 (mM)",
+      "modelKey": "k",
+      "note": "Aldosterone sheds potassium in the urine, so the untreated spiral tends to lower it; drugs that block the axis spare it. The model's potassium is illustrative, and the sources quoted here do not state a direction for it."
+    }
+  ],
+  "states": [
+    {
+      "id": "healthy", "label": "Healthy heart", "kind": "physiologic",
+      "summary": "A healthy left ventricle meets the body's demand, so the failure-related drive is zero; a healthy body still has its own baseline sympathetic and hormonal tone.",
+      "shifts": {},
+      "source": "anatomy194", "where": "Section 19.4 Cardiac Physiology, Resting Cardiac Output",
+      "evidence": [
+        { "source": "anatomy194", "where": "Section 19.4 Cardiac Physiology, Resting Cardiac Output",
+          "excerpt": "Using these numbers, the mean CO is 5.25 L/min, with a range of 4.0–8.0 L/min." }
+      ],
+      "unstatedNote": "These are the normal resting figures the model starts on; no direction of change is claimed for a healthy heart.",
+      "scenario": "healthy"
+    },
+    {
+      "id": "hfref", "label": "Heart failure, reduced ejection fraction", "kind": "disease",
+      "summary": "A weak left ventricle pumps less with each beat, so output and ejection fraction fall and the failure drive turns on, holding salt and water and, through antidiuretic hormone, free water that dilutes the blood's sodium.",
+      "shifts": { "na": "down" },
+      "source": "openstax263", "where": "Section 26.3 Electrolyte Balance, Sodium",
+      "evidence": [
+        { "source": "openstax263", "where": "Section 26.3 Electrolyte Balance, Sodium",
+          "excerpt": "a dilution of sodium due to water retention related to edema or congestive heart failure" }
+      ],
+      "unstatedNote": "This quote names congestive heart failure and states that water retention dilutes the sodium, so it supports sodium down. The sources quoted here do not state a congestive-heart-failure direction for the other values, so no arrow is shown for cardiac output, ejection fraction, heart rate, blood volume or potassium; their markers still move with the model.",
+      "scenario": "hfref"
+    },
+    {
+      "id": "acearb", "label": "On an ACE inhibitor or ARB", "kind": "drug",
+      "summary": "An ACE inhibitor makes less angiotensin II and an ARB blocks its receptor, so the arteries loosen, the afterload falls and the kidney holds less salt and water; in the model output lifts and blood volume comes down.",
+      "shifts": {},
+      "source": "ahahf2022", "where": "Section 7.3.1, Renin-Angiotensin System Inhibition: ACE inhibitors and ARBs are recommended in guideline-directed therapy for heart failure with a reduced ejection fraction.",
+      "evidence": [
+        { "source": "openstax176", "where": "Section 17.6 The Adrenal Glands, The Renin-Angiotensin-Aldosterone System",
+          "excerpt": "drugs, known as ACE inhibitors, block the ACE enzyme from converting angiotensin I to angiotensin II, thus mitigating the latter’s ability to increase blood pressure." },
+        { "source": "openstax176", "where": "Section 17.6 The Adrenal Glands, The Renin-Angiotensin-Aldosterone System (the first of angiotensin II's three listed functions)",
+          "excerpt": "Initiating vasoconstriction of the arterioles, decreasing blood flow" }
+      ],
+      "contextNote": "These quotes give the normal action the drug blocks (an ARB blocks the receptor for the same angiotensin II actions). The guideline recommends the class for heart failure but states no per-value direction, so no arrow is shown; the markers move with the model.",
+      "scenario": "acearb"
+    },
+    {
+      "id": "arni", "label": "On an ARNI", "kind": "drug",
+      "summary": "An ARNI blocks the angiotensin II receptor and also neprilysin, sparing the body's own vessel-relaxing, salt-shedding peptides; in the model it unloads the arteries a little more than an ACE inhibitor or ARB.",
+      "shifts": {},
+      "source": "ahahf2022", "where": "Section 7.3.1, Angiotensin Receptor-Neprilysin Inhibitor (ARNI): an ARNI is recommended in heart failure with a reduced ejection fraction to reduce morbidity and mortality.",
+      "evidence": [
+        { "source": "openstax176", "where": "Section 17.6 The Adrenal Glands, The Renin-Angiotensin-Aldosterone System (the first of angiotensin II's three listed functions)",
+          "excerpt": "Initiating vasoconstriction of the arterioles, decreasing blood flow" }
+      ],
+      "contextNote": "The quote gives an angiotensin II action the ARNI's receptor block opposes. The guideline recommends the class for heart failure but states no per-value direction, so no arrow is shown; the markers move with the model.",
+      "scenario": "arni"
+    },
+    {
+      "id": "beta", "label": "On a beta-blocker", "kind": "drug",
+      "summary": "A beta-blocker blunts the sympathetic signal reaching the heart; in the model the rate falls and the ejection fraction recovers some.",
+      "shifts": {},
+      "source": "ahahf2022", "where": "Section 7.3.2, Beta Blockers: a beta blocker is recommended in heart failure with a reduced ejection fraction to reduce morbidity and mortality.",
+      "evidence": [],
+      "contextNote": "The guideline recommends a beta-blocker for heart failure with a reduced ejection fraction but states no per-value reference direction, so no arrow is shown; the markers move with the model. In the body a beta-blocker also lowers renin release, which the model does not show.",
+      "scenario": "beta"
+    },
+    {
+      "id": "mra", "label": "On an MRA", "kind": "drug",
+      "summary": "A mineralocorticoid receptor antagonist blocks aldosterone's receptor in the kidney, so less sodium and water are held; in the model blood volume comes down.",
+      "shifts": {},
+      "source": "ahahf2022", "where": "Section 7.3.3, Mineralocorticoid Receptor Antagonists: an MRA is recommended in heart failure with a reduced ejection fraction, with monitoring of serum potassium and renal function.",
+      "evidence": [
+        { "source": "openstax176", "where": "Section 17.6 The Adrenal Glands, Hormones of the Zona Glomerulosa",
+          "excerpt": "Aldosterone is the major mineralocorticoid. It is important in the regulation of the concentration of sodium and potassium ions in urine, sweat, and saliva." }
+      ],
+      "contextNote": "The quote gives aldosterone's action that an MRA blocks. The guideline recommends the class for heart failure but states no per-value direction here, so no arrow is shown; the markers move with the model.",
+      "scenario": "mra"
+    },
+    {
+      "id": "sglt2", "label": "On an SGLT2 inhibitor", "kind": "drug",
+      "summary": "An SGLT2 inhibitor makes the kidney spill glucose, pulling water out with it; in the model blood volume comes down.",
+      "shifts": {},
+      "source": "ahahf2022", "where": "Section 7.3.4, SGLT2 Inhibitors: an SGLT2 inhibitor is recommended in heart failure with a reduced ejection fraction to reduce hospitalization and cardiovascular death.",
+      "evidence": [],
+      "contextNote": "The guideline recommends an SGLT2 inhibitor for heart failure with a reduced ejection fraction but states no per-value reference direction, so no arrow is shown; the markers move with the model. Its real benefit holds even without diabetes and has causes beyond the water loss the model shows.",
+      "scenario": "sglt2"
+    }
+  ],
+  "statesNote": "Two states carry a cited arrow: a healthy heart (none) and untreated heart failure with a reduced ejection fraction, whose sodium-down direction a quoted source states for congestive heart failure. The five drug classes are selectable states too, each applied to the model so its markers move; they carry no directional arrow, because the sources cited for them (the 2022 AHA/ACC/HFSA guideline by section, with OpenStax mechanism context) recommend the class without stating a per-value reference direction."
+}

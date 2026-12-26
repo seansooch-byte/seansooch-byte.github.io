@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heart Failure: The Neurohormonal Spiral · The Lab · Sean Sooch</title>
+<meta name="description" content="A guided visual lesson: how a weak left ventricle turns on sympathetic drive, the renin axis and antidiuretic hormone, how those same responses make the failure worse, and how ACE inhibitors, ARBs, ARNIs, beta-blockers, MRAs and SGLT2 inhibitors interrupt the spiral.">
+<link rel="canonical" href="https://seansooch.dev/lab/heart-failure-neurohormonal/">
+<meta property="og:title" content="Heart Failure: The Neurohormonal Spiral">
+<meta property="og:description" content="Watch a weak left ventricle turn on sympathetic drive, the renin axis and antidiuretic hormone, then see how each drug class interrupts the spiral, one picture at a time.">
+<meta property="og:url" content="https://seansooch.dev/lab/heart-failure-neurohormonal/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/heart-failure-neurohormonal/model.js":"/lab/heart-failure-neurohormonal/model.js?v=d0b628d825","/lab/kit/art/blood.js":"/lab/kit/art/blood.js?v=96d7a7720d","/lab/kit/art/body.js":"/lab/kit/art/body.js?v=b1c17c98a2","/lab/kit/art/cell.js":"/lab/kit/art/cell.js?v=992c370ba9","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/heart.js":"/lab/kit/art/heart.js?v=9e759d8f55","/lab/kit/art/kidney.js":"/lab/kit/art/kidney.js?v=b21d39d402","/lab/kit/art/lung.js":"/lab/kit/art/lung.js?v=8492c6a621","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/art/molecules.js":"/lab/kit/art/molecules.js?v=ee157e85a5","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=8fa49d300a">
+<script type="module" src="app.js?v=e0c02a00c4"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="site-top">
+  <div class="site-top-in">
+    <a class="site-brand" href="/" aria-label="Sean Sooch, home">Sean Sooch</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-nav-home" href="/#work">Work</a>
+      <a href="/#writing">Writing</a>
+      <a href="/#films">Films</a>
+      <a href="/#editions">Editions</a>
+      <a class="site-nav-lab" href="/lab/" aria-current="true">The Lab</a>
+    </nav>
+  </div>
+</header>
+<main id="main" data-slug="heart-failure-neurohormonal">
+  <div class="intro">
+    <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#heart-and-vessels">Unit 10: Heart and vessels</a> / Lesson 49</p>
+    <h1>Heart failure: the neurohormonal spiral.</h1>
+    <p class="lede">A weak left ventricle pumps too little, so the body turns on sympathetic drive, the renin axis and antidiuretic hormone. Those responses prop up the output for a while, then, kept on, make the failing heart worse. See the spiral build, then watch each drug class interrupt it.</p>
+    <p class="note">Educational, not for clinical use</p>
+    <div class="lx-plan" data-lx-plan></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Lesson views">
+    <button type="button" role="tab" id="tab-lesson" aria-controls="lesson" aria-selected="true">Lesson</button>
+    <button type="button" role="tab" id="tab-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1">Quiz</button>
+    <button type="button" role="tab" id="tab-summary" aria-controls="summary" aria-selected="false" tabindex="-1">Summary</button>
+    <button type="button" role="tab" id="tab-clinical" aria-controls="clinical" aria-selected="false" tabindex="-1">Clinical values</button>
+    <button type="button" role="tab" id="tab-explore" aria-controls="explore" aria-selected="false" tabindex="-1">Explore freely</button>
+  </div>
+
+  <section id="lesson" role="tabpanel" aria-labelledby="tab-lesson">
+    <article data-step="1" data-step-title="The heart as a pump" data-kind="pump">
+      <p class="eyebrow">The failing pump</p>
+      <h2 tabindex="-1">The heart as a pump</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The <dfn data-part="lv" data-def="The heart's main pumping chamber, which drives blood out to the body.">left ventricle</dfn> fills with blood, then squeezes to push it out to the body. The blood it pumps each minute is the <dfn data-def="The volume of blood the heart pumps each minute.">cardiac output</dfn>. The share of the filled ventricle it ejects on one beat is the <dfn data-def="The share of the filled ventricle pumped out on one beat.">ejection fraction</dfn>; a healthy ventricle ejects well over half.</p>
+    </article>
+    <article data-step="2" data-step-title="A weak ventricle pumps too little" data-kind="weak" hidden>
+      <p class="eyebrow">The failing pump</p>
+      <h2 tabindex="-1">A weak ventricle pumps too little</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">When the muscle is weak, the ventricle empties poorly: much of its blood stays behind, so the ejection fraction drops and the cardiac output falls. This is <dfn data-def="Heart failure in which a weak left ventricle ejects a low share of its blood.">heart failure with a reduced ejection fraction</dfn>. The small dashed outline marks how far down a healthy ventricle would have squeezed.</p>
+    </article>
+    <article data-step="3" data-step-title="Four numbers tell the story" data-kind="meters" hidden>
+      <p class="eyebrow">The failing pump</p>
+      <h2 tabindex="-1">Four numbers tell the story</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Four readings track the failing heart: output, ejection fraction, heart rate and blood volume. Here they slide from a healthy heart (the dashed lines) to an untreated failing one. Output and ejection fall; rate and volume rise. Watching these four move together is how you will read every change in this lesson.</p>
+    </article>
+    <article data-step="4" data-step-title="The body reads the shortfall" data-kind="sense" hidden>
+      <p class="eyebrow">The spiral turns on</p>
+      <h2 tabindex="-1">The body reads the shortfall</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Low output means organs get too little blood: poor <dfn data-def="The flow of blood that reaches an organ or tissue.">perfusion</dfn>. Stretch sensors in the arteries, the <dfn data-def="Stretch sensors in artery walls that report blood pressure to the brain.">baroreceptors</dfn>, feel the pressure sag and report it. The body cannot tell a weak pump from blood loss, so it answers a failing heart the same way it would answer bleeding: it fights to defend the pressure.</p>
+    </article>
+    <article data-step="5" data-step-title="Sympathetic drive: faster and tighter" data-kind="sympathetic" hidden>
+      <p class="eyebrow">The spiral turns on</p>
+      <h2 tabindex="-1">Sympathetic drive: faster and tighter</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">First comes <dfn data-def="The fight-or-flight nerve signal that speeds and strengthens the heart and tightens vessels.">sympathetic drive</dfn>. It speeds the heart's <dfn data-part="sa" data-def="The heart's natural pacemaker, which sets the rate.">pacemaker</dfn>, squeezes the beat harder, and tightens the arteries to hold the pressure up. But tighter arteries mean the ventricle pushes against more resistance, its <dfn data-def="The resistance the ventricle must pump against to eject blood.">afterload</dfn>, and a weak pump struggles against a higher afterload.</p>
+    </article>
+    <article data-step="6" data-step-title="The renin axis: holding salt and water" data-kind="renin" hidden>
+      <p class="eyebrow">The spiral turns on</p>
+      <h2 tabindex="-1">The renin axis: holding salt and water</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The <dfn data-part="kidney" data-def="The organs that filter the blood and control its salt and water.">kidneys</dfn> read the low flow and release <dfn data-def="A kidney enzyme that starts the chain forming angiotensin II.">renin</dfn>, which starts a chain that forms <dfn data-def="A hormone that tightens arteries and tells the adrenal glands to hold salt.">angiotensin II</dfn>. Angiotensin II tightens arteries further and tells the adrenal glands to release <dfn data-def="An adrenal hormone that makes the kidney hold sodium and water.">aldosterone</dfn>, which makes the kidney hold sodium and water. Blood volume climbs.</p>
+    </article>
+    <article data-step="7" data-step-title="Antidiuretic hormone: holding free water" data-kind="adh" hidden>
+      <p class="eyebrow">The spiral turns on</p>
+      <h2 tabindex="-1">Antidiuretic hormone: holding free water</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The <dfn data-part="pituitary" data-def="A gland under the brain that releases antidiuretic hormone.">pituitary gland</dfn> adds <dfn data-def="A hormone that makes the kidney hold water without salt.">antidiuretic hormone</dfn>. It makes the kidney hold <dfn data-def="Water held without matching salt, which dilutes the blood.">free water</dfn>, water with no matching salt. That water dilutes the blood, so the sodium concentration drifts down even as total volume rises. In heart failure, a low sodium marks a strongly activated heart, though low sodium has other causes too.</p>
+    </article>
+    <article data-step="8" data-step-title="The spiral feeds itself" data-kind="spiral" hidden>
+      <p class="eyebrow">The spiral turns on</p>
+      <h2 tabindex="-1">The spiral feeds itself</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">These answers raise the afterload, pile on <dfn data-part="preload" data-def="The volume stretching the ventricle before it beats.">preload</dfn> (the volume filling the ventricle), and drive the rate up, all of which burden a failing heart. They prop output up a little but never back to normal, so the drive never switches off: a <dfn data-def="A self-feeding loop where the body's answers to low output keep the failing heart under strain.">neurohormonal spiral</dfn>. In this model it holds a bad standing balance; kept on for months in the body, that strain drives the failure onward.</p>
+    </article>
+    <article data-step="9" data-step-title="The fluid backs up: congestion" data-kind="congestion" hidden>
+      <p class="eyebrow">The spiral turns on</p>
+      <h2 tabindex="-1">The fluid backs up: congestion</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The held salt and water have to go somewhere. Behind a ventricle that cannot keep up, pressure rises and fluid backs up into the lungs and the tissues: <dfn data-def="Fluid backed up behind a failing heart, into the lungs and tissues.">congestion</dfn>, the breathlessness and swelling of heart failure. A <dfn data-def="A drug that makes the kidney pass more salt and water, easing congestion.">loop diuretic</dfn> drains the extra fluid and eases the symptoms, but it does not switch off the spiral driving them.</p>
+    </article>
+    <article data-step="10" data-step-title="Neurohormonal activation" data-kind="activation" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Neurohormonal activation</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Start untreated. A weak ventricle turns the full spiral on: sympathetic drive, the renin axis and antidiuretic hormone all run high. Output and ejection fraction sit low, the rate runs fast and the volume is up. This is the state every drug that follows is trying to pull back toward normal.</p>
+    </article>
+    <article data-step="11" data-step-title="ACE inhibitors and ARBs" data-kind="acearb" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">ACE inhibitors and ARBs</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">An <dfn data-def="A drug that blocks the enzyme forming angiotensin II, so less of it is made.">ACE inhibitor</dfn> makes less angiotensin II; an <dfn data-def="A drug that blocks the receptor angiotensin II acts on.">angiotensin receptor blocker</dfn> blocks the receptor it acts on. Either way the axis acts less: arteries loosen, the afterload drops, and the kidney holds less salt and water. Output lifts, the drive eases and volume comes down.</p>
+    </article>
+    <article data-step="12" data-step-title="ARNIs" data-kind="arni" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">ARNIs</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">An <dfn data-def="A drug pairing a neprilysin inhibitor with an angiotensin receptor blocker.">ARNI</dfn> blocks the angiotensin receptor and also blocks <dfn data-def="An enzyme that breaks down natriuretic peptides, which shed salt and relax vessels.">neprilysin</dfn>, the enzyme that breaks down the body's own vessel-relaxing, salt-shedding peptides. So it unloads the arteries like an ARB and lets those helpful peptides last longer. In this model, output lifts a little more than with an ACE inhibitor or ARB and the drive eases further.</p>
+    </article>
+    <article data-step="13" data-step-title="Beta-blockers" data-kind="beta" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Beta-blockers</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">A <dfn data-def="A drug that blocks the sympathetic signal to the heart, slowing the rate.">beta-blocker</dfn> blunts the sympathetic signal reaching the heart. The rate falls, and the slower, calmer heart recovers some of its ejection fraction over time. In this model the rate drops sharply and the ejection fraction climbs; in the body, beta-blockade also lowers renin release, which this model does not show.</p>
+    </article>
+    <article data-step="14" data-step-title="Mineralocorticoid receptor antagonists" data-kind="mra" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Mineralocorticoid receptor antagonists</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">A <dfn data-def="A drug that blocks aldosterone's receptor, so the kidney holds less sodium and water.">mineralocorticoid receptor antagonist</dfn> blocks aldosterone's receptor in the kidney. Less sodium and water are held, so blood volume comes down. In this model the output and rate barely move; read its picture as the fall in blood volume. Because it spares potassium, the potassium reading tends to rise. Its real benefit in failure goes beyond the volume this model shows.</p>
+    </article>
+    <article data-step="15" data-step-title="SGLT2 inhibitors" data-kind="sglt2" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">SGLT2 inhibitors</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">An <dfn data-def="A drug that makes the kidney pass glucose and water in the urine.">SGLT2 inhibitor</dfn> makes the kidney spill glucose, pulling water out with it. Blood volume falls, easing congestion. In this model only the volume moves; the real benefit in heart failure holds even without diabetes and has causes this model does not show. Read its picture, like the MRA's, as a fall in volume.</p>
+    </article>
+
+    <div class="step-nav">
+      <button type="button" data-step-back disabled>Back</button>
+      <span data-step-progress aria-live="polite">Step 1 of 15</span>
+      <button type="button" data-step-next>Next</button>
+    </div>
+    <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. The numbers are the teaching model's own, illustrative, and the meters draw each change larger than life so it can be seen.</p>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></section>
+
+  <section id="summary" role="tabpanel" aria-labelledby="tab-summary" hidden></section>
+
+  <section id="clinical" role="tabpanel" aria-labelledby="tab-clinical" hidden>
+    <h2>Reference values, beside the model.</h2>
+    <p id="disclaimer" class="disclaimer">Loading reference values…</p>
+    <div class="cv-top">
+      <div id="clinical-visual" class="visual"></div>
+      <div class="cv-controls">
+        <div>
+          <label for="clinical-state">Show a state</label>
+          <select id="clinical-state"><option value="healthy">Healthy heart</option></select>
+        </div>
+        <div>
+          <label for="clinical-strength">Failure drive and treatment (set in Explore) <output id="clinical-strength-label" for="clinical-strength">healthy</output></label>
+          <input id="clinical-strength" type="range" min="0" max="100" step="5" value="0" disabled>
+        </div>
+        <div>
+          <button type="button" id="clinical-reset">Back to a healthy heart</button>
+        </div>
+      </div>
+    </div>
+    <p id="state-summary" class="state-summary" aria-live="polite">A healthy heart.</p>
+    <details class="lx-fine">
+      <summary>The cited evidence for this state</summary>
+      <div id="state-evidence" class="model-note"></div>
+    </details>
+    <details class="lx-fine">
+      <summary>How to read these bars</summary>
+      <p>Grey-blue bands are the cited typical adult ranges. The blue marker is the lesson's teaching model: it starts on a healthy heart inside each range and moves live as you change the failure drive and the drugs in Explore freely. Its numbers are illustrative, never patient values, and these references are not decision rules. A direction arrow appears only for a value whose shift a quoted source states for that state; the markers move either way, but an arrow is only claimed where a source backs it.</p>
+    </details>
+    <div id="value-rows"></div>
+    <h3>Sources</h3>
+    <ul id="sources"></ul>
+    <p id="load-error" class="load-error" hidden></p>
+  </section>
+
+  <section id="explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
+    <h2>Turn the drive up. Interrupt it.</h2>
+    <p class="model-intro">An illustrative teaching model of the neurohormonal spiral. Choose a heart, set how strongly the failure drive and any drug act, and watch the four meters settle over a dashed healthy line. The picture draws each change larger than life; the numbers under it are the model's own.</p>
+    <div class="explore-grid">
+      <div id="explore-visual" class="visual"></div>
+      <div class="controls">
+        <fieldset>
+          <legend>The heart</legend>
+          <label for="scenario">State</label>
+          <select id="scenario">
+            <option value="healthy">Healthy heart</option>
+            <option value="hfref">Heart failure, untreated</option>
+            <option value="acearb">On an ACE inhibitor or ARB</option>
+            <option value="arni">On an ARNI</option>
+            <option value="beta">On a beta-blocker</option>
+            <option value="mra">On an MRA</option>
+            <option value="sglt2">On an SGLT2 inhibitor</option>
+          </select>
+          <label for="strength">How strongly it acts <output id="strength-out" for="strength"></output></label>
+          <input id="strength" type="range" min="0" max="100" step="5" value="100">
+        </fieldset>
+        <button type="button" id="reset">Reset to a healthy heart</button>
+      </div>
+    </div>
+    <p id="model-results" class="model-results" aria-live="polite"></p>
+    <details>
+      <summary>How this teaching model works</summary>
+      <p>A weak left ventricle lowers forward output. The body reads the gap between the output it wants and the output it gets, and turns on a failure drive: sympathetic tone, the renin axis and antidiuretic hormone, rolled into one number. That drive is solved to a standing balance, so it rises when output falls and eases when a drug restores output or unloads the heart.</p>
+      <p>The drive helps a little: it raises the rate and squeezes harder, propping output part of the way back. But it also raises afterload and holds salt and water, which burden a failing heart, and through antidiuretic hormone it holds free water that dilutes the blood's sodium. That is the spiral: the same responses that prop the output up also make the heart's job harder.</p>
+      <p>Each drug interrupts one part. Arterial-unloading drugs (an ACE inhibitor or ARB, and an ARNI) and the beta-blocker lift output and ease the drive. The volume-shedders (an MRA, an SGLT2 inhibitor) relieve congestion by lowering blood volume; in this standing-balance snapshot their output and rate barely move, so read their picture as the fall in volume, not a rise in output. The model leaves out time, remodeling, and much of each drug's real benefit.</p>
+    </details>
+  </section>
+
+  <footer>Lesson 49 of The Lab · Added 2026-12-26 · <a href="/lab/">All lessons</a></footer>
+</main>
+</body>
+</html>
