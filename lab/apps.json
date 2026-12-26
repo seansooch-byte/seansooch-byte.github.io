@@ -927,7 +927,7 @@
   },
   {
     "slug": "na-k-pump-digoxin",
-    "title": "The Na⁺/K⁺ Pump (digoxin)",
+    "title": "The Na\u207a/K\u207a Pump (digoxin)",
     "date": "2026-11-16",
     "description": "The pump that keeps sodium outside the cell and potassium inside, and how digoxin slows that pump so the heart cell holds more calcium and squeezes harder.",
     "category": "medicine",
@@ -1522,5 +1522,20 @@
         "reviewer": null
       }
     ]
+  },
+  {
+    "slug": "heart-failure-neurohormonal",
+    "title": "Heart Failure: The Neurohormonal Spiral",
+    "date": "2026-12-26",
+    "description": "How a weak left ventricle turns on sympathetic drive, the renin axis and antidiuretic hormone, and how those same responses then make the failure worse.",
+    "category": "medicine",
+    "builder": {
+      "tool": "Claude Code",
+      "model": "claude-opus-4-8"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]

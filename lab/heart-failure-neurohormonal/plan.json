@@ -1,0 +1,215 @@
+{
+  "minutes": 24,
+  "prerequisites": ["frank-starling-cardiac-output", "renin-angiotensin-aldosterone", "adh-water-balance"],
+  "objectives": [
+    "Explain how a weak left ventricle lowers cardiac output and ejection fraction in heart failure with a reduced ejection fraction.",
+    "Trace the neurohormonal spiral: how sympathetic drive, the renin axis and antidiuretic hormone answer low output and then make the failing heart worse.",
+    "Predict what each drug class, from an ACE inhibitor to an SGLT2 inhibitor, does to output, heart rate and blood volume.",
+    "Tell a drug that interrupts the spiral apart from one, such as a loop diuretic, that only relieves the congestion."
+  ],
+  "checks": {
+    "activation": {
+      "prompt": "A weak left ventricle pumps too little, so the body turns on the full failure drive: sympathetic tone, the renin axis and antidiuretic hormone. Compared with a healthy heart, which way do the four meters move?",
+      "choices": [
+        "Output and ejection fraction fall; heart rate and blood volume rise",
+        "All four fall together",
+        "Output and ejection fraction rise; heart rate and volume fall",
+        "Only the heart rate changes; the others stay put"
+      ],
+      "answer": 0,
+      "why": "The weak ventricle lowers output and ejection fraction. The drive answers by speeding the heart (rate up) and holding salt and water (volume up). It props the output part of the way back but cannot restore it, so output and ejection stay low while rate and volume are high."
+    },
+    "acearb": {
+      "prompt": "An ACE inhibitor makes less angiotensin II, and an ARB blocks its receptor, so the axis acts less: arteries loosen and the kidney holds less salt and water. What happens to output and blood volume?",
+      "choices": [
+        "Output lifts and blood volume comes down",
+        "Output falls and blood volume rises",
+        "Output and volume both rise",
+        "Nothing changes, because the heart muscle is still weak"
+      ],
+      "answer": 0,
+      "why": "Loosening the arteries drops the afterload the weak ventricle pumps against, so forward output lifts. Holding less salt and water lowers blood volume. Because output recovers a little, the body eases the drive. The muscle is still weak, but the heart's load is lighter."
+    },
+    "arni": {
+      "prompt": "An ARNI blocks the angiotensin receptor and also blocks neprilysin, so the body's own vessel-relaxing, salt-shedding peptides last longer. Compared with an ACE inhibitor or ARB alone, what do you expect?",
+      "choices": [
+        "A little more unloading: output lifts somewhat more and the drive eases further",
+        "The arteries tighten instead, raising afterload",
+        "The heart rate climbs sharply",
+        "Blood volume rises well above the untreated heart"
+      ],
+      "answer": 0,
+      "why": "An ARNI unloads the arteries like an ARB and, by sparing the natriuretic peptides, relaxes vessels and sheds salt a bit more. So in this illustrative model output lifts somewhat more than with an ACE inhibitor or ARB alone, and the failure drive eases further; the exact size of that extra effect is the model's, not a fixed real-world amount."
+    },
+    "beta": {
+      "prompt": "A beta-blocker blunts the sympathetic signal reaching the heart. In this model that signal is what was driving the rate up. What happens to the heart rate and, over time, the ejection fraction?",
+      "choices": [
+        "The rate falls, and the ejection fraction climbs back up some",
+        "The rate rises, and the ejection fraction falls",
+        "The rate falls, but the ejection fraction falls with it",
+        "Neither changes, because the drive is unaffected"
+      ],
+      "answer": 0,
+      "why": "Blunting the sympathetic signal slows the rate. A slower, calmer heart recovers some ejection fraction in this model. Lowering a weak heart's rate seems backwards, which is the trap; it works because it lifts the chronic strain of a racing, over-driven heart."
+    },
+    "mra": {
+      "prompt": "A mineralocorticoid receptor antagonist blocks aldosterone's receptor in the kidney, so less sodium and water are held. In this standing-balance model, which meter moves the most?",
+      "choices": [
+        "Blood volume falls; output and rate barely move",
+        "Output rises sharply; volume is unchanged",
+        "Heart rate falls; volume is unchanged",
+        "Ejection fraction climbs back to normal"
+      ],
+      "answer": 0,
+      "why": "Blocking aldosterone sheds sodium and water, so blood volume falls. It does not unload the arteries or slow the heart directly, so in this snapshot output and rate barely move; its job here is to relieve the congestion that the held fluid caused."
+    },
+    "sglt2": {
+      "prompt": "An SGLT2 inhibitor makes the kidney spill glucose, pulling water out in the urine with it. In this model, which reading changes?",
+      "choices": [
+        "Blood volume falls, easing congestion",
+        "Ejection fraction climbs back to normal",
+        "Cardiac output rises sharply",
+        "Heart rate falls steeply"
+      ],
+      "answer": 0,
+      "why": "Spilling glucose draws water out, so blood volume falls and congestion eases. In this model the output, ejection fraction and rate do not move. Its real benefit in heart failure holds even without diabetes and has causes beyond the water loss this model shows."
+    }
+  },
+  "quiz": [
+    {
+      "id": "what-is-ef",
+      "objective": 1,
+      "step": "pump",
+      "stem": "The ejection fraction is which of these?",
+      "choices": [
+        "The share of the filled ventricle pumped out on one beat",
+        "The blood the heart pumps each minute",
+        "The pressure the ventricle generates in systole",
+        "The volume of blood left in the ventricle after it fills"
+      ],
+      "answer": 0,
+      "why": "Ejection fraction is a share: how much of the filled ventricle leaves on a beat. The blood pumped each minute is the cardiac output, a different number. A healthy ventricle ejects well over half of what it holds."
+    },
+    {
+      "id": "hfref-numbers",
+      "objective": 1,
+      "step": "weak",
+      "stem": "A weak left ventricle empties poorly. What happens to its ejection fraction and cardiac output?",
+      "choices": [
+        "Both fall: a low share is ejected, so less blood leaves each minute",
+        "Both rise, as the heart works harder",
+        "Ejection fraction falls but cardiac output rises",
+        "Ejection fraction rises but cardiac output falls"
+      ],
+      "answer": 0,
+      "why": "If the ventricle ejects a smaller share of its blood, the ejection fraction is low and, beat after beat, the cardiac output falls too. This is heart failure with a reduced ejection fraction."
+    },
+    {
+      "id": "afterload-up",
+      "objective": 2,
+      "step": "sympathetic",
+      "stem": "Sympathetic drive tightens the arteries to defend the blood pressure. Why does that burden a failing ventricle?",
+      "choices": [
+        "Tighter arteries raise the afterload the weak ventricle must pump against",
+        "Tighter arteries slow the heart rate too much",
+        "Tighter arteries lower the blood volume",
+        "Tighter arteries dilute the blood's sodium"
+      ],
+      "answer": 0,
+      "why": "Afterload is the resistance the ventricle ejects against. Tightening arteries raises it, and a weak pump struggles against a higher afterload, so the same response that defends pressure also makes the heart's job harder."
+    },
+    {
+      "id": "renin-axis",
+      "objective": 2,
+      "step": "renin",
+      "stem": "The kidneys read low flow and release renin. Which best traces what follows?",
+      "choices": [
+        "Renin starts a chain forming angiotensin II, which raises aldosterone, so the kidney holds salt and water",
+        "Renin itself makes the kidney pass more salt and water",
+        "Renin lowers angiotensin II, loosening the arteries",
+        "Renin is released by the adrenal glands to lower blood volume"
+      ],
+      "answer": 0,
+      "why": "Renin begins a chain that forms angiotensin II. Angiotensin II tightens arteries and tells the adrenal glands to release aldosterone, which makes the kidney hold sodium and water, so blood volume climbs."
+    },
+    {
+      "id": "dilutional-na",
+      "objective": 2,
+      "step": "adh",
+      "stem": "A patient with badly failing heart failure has a low plasma sodium. In this spiral, why?",
+      "choices": [
+        "Antidiuretic hormone holds free water, which dilutes the sodium",
+        "The kidney is dumping sodium into the urine",
+        "Aldosterone has stopped working",
+        "The body has too little total water"
+      ],
+      "answer": 0,
+      "why": "Antidiuretic hormone, part of the drive, makes the kidney hold free water, water with no matching salt. That water dilutes the blood, so the sodium concentration drifts down even though total volume is up. In heart failure a low sodium marks a strongly activated heart, though low sodium has other causes too."
+    },
+    {
+      "id": "why-spiral",
+      "objective": 2,
+      "step": "spiral",
+      "stem": "Why is the neurohormonal response called a spiral rather than a simple fix?",
+      "choices": [
+        "Its answers to low output raise afterload, preload and rate, which burden the pump, and because output stays below normal the drive never switches off",
+        "It reverses itself once output recovers, so nothing is left behind",
+        "It works perfectly but only for a few minutes",
+        "It lowers the blood pressure so far that the heart stops"
+      ],
+      "answer": 0,
+      "why": "The drive props output up a little but cannot restore it, so output stays low and the drive never switches off. Its burdens, a higher afterload, more volume and a faster rate, keep a failing heart under strain; held on for months in the body, that strain worsens the failure. In this model the drive settles in a bad standing balance rather than driving output lower still."
+    },
+    {
+      "id": "beta-paradox",
+      "objective": 3,
+      "step": "beta",
+      "stem": "A beta-blocker slows an already struggling heart. Why does easing the sympathetic signal help a failing heart over time?",
+      "choices": [
+        "The slower, calmer heart lifts the chronic strain of over-drive and recovers some ejection fraction",
+        "Slowing the heart raises the cardiac output right away",
+        "It tightens the arteries to defend pressure",
+        "It makes the kidney hold more salt and water"
+      ],
+      "answer": 0,
+      "why": "Relentless sympathetic drive wears a failing heart down. Blunting it slows the rate and, over time, lets the ventricle recover some ejection fraction. The move seems backwards, which is the trap, but it lifts a chronic strain rather than adding output on the spot."
+    },
+    {
+      "id": "ace-vs-arb",
+      "objective": 3,
+      "step": "acearb",
+      "stem": "How do an ACE inhibitor and an angiotensin receptor blocker differ in how they quiet the renin axis?",
+      "choices": [
+        "The ACE inhibitor makes less angiotensin II; the ARB blocks the receptor it acts on",
+        "The ACE inhibitor blocks the receptor; the ARB makes more angiotensin II",
+        "Both raise angiotensin II but block aldosterone",
+        "Both block the sympathetic signal to the heart"
+      ],
+      "answer": 0,
+      "why": "An ACE inhibitor blocks the enzyme that forms angiotensin II, so less is made; an ARB blocks the receptor angiotensin II acts through, so the hormone cannot act even though its level is not lowered and may even rise. Either way the axis acts less: arteries loosen and the kidney holds less salt and water."
+    },
+    {
+      "id": "diuretic-vs-spiral",
+      "objective": 4,
+      "step": "congestion",
+      "stem": "A patient on a loop diuretic feels less breathless, but their heart failure keeps progressing. What does this show?",
+      "choices": [
+        "A loop diuretic drains the congestion but does not switch off the spiral driving it",
+        "A loop diuretic reverses the weak ventricle",
+        "A loop diuretic blocks the renin axis",
+        "A loop diuretic slows the heart like a beta-blocker"
+      ],
+      "answer": 0,
+      "why": "A loop diuretic makes the kidney pass the extra salt and water, so congestion and breathlessness ease. But it does not directly suppress the chronic spiral, the sympathetic drive, the renin axis or antidiuretic hormone (brisk diuresis can even stir those responses up), so the failure runs on. The drugs that change the course interrupt the spiral itself."
+    }
+  ],
+  "takeaways": [
+    "In heart failure with a reduced ejection fraction, a weak left ventricle ejects a low share of its blood, so cardiac output and ejection fraction fall.",
+    "The body reads the low output as too little flow and turns on a failure drive: sympathetic tone, the renin axis and antidiuretic hormone.",
+    "The drive props output up at a cost: a faster rate, a higher afterload, and salt and water held, which burden a failing heart and feed the spiral.",
+    "Antidiuretic hormone holds free water that dilutes the blood, so in heart failure a low plasma sodium marks a strongly activated heart, though low sodium is not specific to it.",
+    "ACE inhibitors, ARBs and ARNIs unload the arteries and quiet the renin axis; a beta-blocker slows the over-driven heart and recovers some ejection fraction.",
+    "Mineralocorticoid receptor antagonists and SGLT2 inhibitors lower blood volume in this model, relieving congestion; in the body they also change the disease course in ways a volume-only model does not capture.",
+    "A loop diuretic relieves the congestion without changing the course. The guideline's course-changing drugs do more: in this model the arterial unloaders and the beta-blocker ease the spiral while the MRA and SGLT2 inhibitor lower volume, and in the body all of them improve outcomes beyond what the model shows."
+  ]
+}
