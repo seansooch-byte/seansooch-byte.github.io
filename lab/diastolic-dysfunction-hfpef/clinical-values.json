@@ -1,0 +1,173 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "about": "Reference values come from OpenStax Anatomy and Physiology 2e, each quoted word for word with the heading it sits under. No filling-pressure row is shown: no permitted source at hand gives a checkable adult reference range for the left atrium's mean pressure or the ventricle's end-diastolic pressure, so the model shows those only as its own numbers in Explore freely. A state shows a direction only where its own cited passages state one; every other row shows the model's marker with no direction claimed. A cited finding with no reference row here (left ventricular mass) is listed under the state instead. A state with no quoted, cited direction at all (heart failure with preserved ejection fraction as a whole) is not offered; it is taught in the lesson's steps and can be set in Explore freely. Everything in modelBaseline is an illustrative setting of the teaching model, not a reference value.",
+  "modelBaseline": {
+    "about": "Illustrative settings of the teaching model, not reference values. edv and esv are mL (the ventricle's volume at the end of filling and after its squeeze, at baseline; the squeeze always ejects the same share); hr is beats/min; systole, tauNormal, tauStiff and atrialDur are seconds (the squeeze's length at hr, how quickly a healthy or a stiff ventricle fills on its own, and how long the atrium's squeeze lasts, drawn in the filling pictures); kick and kickStiff are percent of filling (the atrial kick's share in a healthy and in a stiff ventricle); pla and plaStiff are mmHg (the left atrium's mean pressure that fills a healthy and a fully stiff ventricle to edv at hr); floodAt is mmHg (the model's flood line: above it, fluid starts to seep into the lungs' air sacs); floodSpan is mmHg (how far above the flood line the model's air sac is drawn fully flooded); lungsTo is mmHg (the pressure the lung step's picture climbs to); scales gives, in mmHg, the top of the pictures' pressure bars (bar), of the filling-curve graph (curve) and of the lung step's gauge (gauge); the model gives the filling pressure a ventricle needs and does not track blood volume; k is mM and kMra is mM (plasma potassium, and how far a full mineralocorticoid receptor antagonist raises it in the model, one illustrative case); heartWeight is g and heartGain a share (the heart's weight, set on the edge the two cited ranges share, and how much a fully thickened wall adds to it in the model). units names the unit the model's own pressures (pla, floodAt and the ventricle's end-of-filling pressure), volumes (edv, esv, stroke volume) and times are shown in, in Explore freely. controls.hr gives the Explore freely heart-rate slider's lowest and highest setting and its step, in beats/min. The healthy settings sit inside each cited range or on the cited typical value; hr and systole are the settings Lessons 40 and 42 use.",
+    "edv": 120, "esv": 48, "hr": 72, "systole": 0.3333,
+    "tauNormal": 0.06, "tauStiff": 0.16, "atrialDur": 0.1, "kick": 20, "kickStiff": 30,
+    "pla": 4, "plaStiff": 16, "floodAt": 14, "floodSpan": 12, "lungsTo": 24,
+    "scales": { "bar": 46, "curve": 34, "gauge": 30 },
+    "k": 4.2, "kMra": 0.5, "heartWeight": 300, "heartGain": 0.35,
+    "units": { "pressure": "mmHg", "volume": "mL", "time": "s" },
+    "controls": { "hr": { "min": 60, "max": 140, "step": 4 } },
+    "scenarios": {
+      "about": "The settings each 'What changes it' step and the matching Clinical values choice apply to the model. stiff runs from 0 (a healthy, stretchy ventricle) to 1; atrial is 1 when the atrium squeezes and 0 when it does not (as in atrial fibrillation; the model does not draw the irregular rhythm); hr is beats/min; drug is none, sglt2, mra or both. Each is the model's settled state: the filling pressure it takes to fill the ventricle (lowered in part by a drug that sheds salt and water). The lesson's kick and rate steps show the first moment, before the pressure has moved, separately.",
+      "healthy": { "label": "Healthy heart", "settings": { "stiff": 0, "atrial": 1, "hr": 72, "drug": "none" } },
+      "stiff": { "label": "Stiff ventricle, preserved ejection fraction", "settings": { "stiff": 1, "atrial": 1, "hr": 72, "drug": "none" } },
+      "nokick": { "label": "Stiff ventricle, atrial kick lost", "settings": { "stiff": 1, "atrial": 0, "hr": 72, "drug": "none" } },
+      "fast": { "label": "Stiff ventricle, faster rate", "settings": { "stiff": 1, "atrial": 1, "hr": 120, "drug": "none" } },
+      "sglt2": { "label": "Stiff ventricle, on an SGLT2 inhibitor", "settings": { "stiff": 1, "atrial": 1, "hr": 72, "drug": "sglt2" } },
+      "mra": { "label": "Stiff ventricle, on a mineralocorticoid receptor antagonist", "settings": { "stiff": 1, "atrial": 1, "hr": 72, "drug": "mra" } }
+    }
+  },
+  "sources": {
+    "openstax194": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Section 19.4 Cardiac Physiology.",
+    "openstax191": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Section 19.1 Heart Anatomy.",
+    "openstax263": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Section 26.3 Electrolyte Balance.",
+    "openstax176": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Section 17.6 The Adrenal Glands.",
+    "openstax179": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Section 17.9 The Endocrine Pancreas.",
+    "sp-lvh": "Shams P, Pujari SH, Marwaha K. Left Ventricular Hypertrophy. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2026. NCBI Bookshelf, PMID 32491466 (abstract as indexed by Europe PMC)."  },
+  "values": [
+    {
+      "id": "lvef", "label": "Left-ventricular ejection fraction", "unit": "percent",
+      "low": 55, "high": 70, "typical": null, "display": "55 to 70", "decimals": 0, "scale": [40, 80],
+      "source": "openstax194", "where": "Section 19.4 Cardiac Physiology, Resting Cardiac Output",
+      "excerpt": "Ejection fractions range from approximately 55\u201370 percent, with a mean of 58 percent.",
+      "modelKey": "lvef",
+      "note": "The share of the filled ventricle pumped out each beat. The model starts at an illustrative 60 percent inside the range, and its squeeze always ejects that share, so its marker does not move."
+    },
+    {
+      "id": "kick", "label": "Atrial kick: share of filling from the atrium's squeeze", "unit": "% of filling",
+      "low": null, "high": null, "typical": 20, "display": "approximately 20", "decimals": 0, "scale": [0, 50],
+      "source": "openstax191", "where": "Section 19.1 Heart Anatomy, 'Chambers and Circulation through the Heart', 'Left Atrium'",
+      "excerpt": "Most blood flows passively into the heart while both the atria and ventricles are relaxed, but toward the end of the ventricular relaxation period, the left atrium will contract, pumping blood into the ventricle. This atrial contraction accounts for approximately 20 percent of ventricular filling.",
+      "modelKey": "kick",
+      "note": "The source gives one typical value for a healthy heart. The model's share grows as a stiff ventricle relies more on the atrium (as in Lesson 42), and drops to zero when the atrium stops squeezing; those are the model's own."
+    },
+    {
+      "id": "hr", "label": "Heart rate", "unit": "bpm",
+      "low": 60, "high": 100, "typical": null, "display": "60 to 100", "decimals": 0, "scale": [50, 160],
+      "source": "openstax194", "where": "Section 19.4 Cardiac Physiology, Resting Cardiac Output",
+      "excerpt": "An average resting HR would be approximately 75 bpm but could range from 60\u2013100 in some individuals.",
+      "modelKey": "hr",
+      "note": "Beats each minute at rest. A faster rate shortens diastole, the filling time."
+    },
+    {
+      "id": "heartWeightW", "label": "Heart weight, women", "unit": "g",
+      "low": 250, "high": 300, "typical": null, "display": "250 to 300", "decimals": 0, "scale": [200, 440],
+      "source": "openstax191", "where": "Section 19.1 Heart Anatomy, 'Shape and Size of the Heart'",
+      "excerpt": "Given the size difference between most members of the sexes, the weight of a female heart is approximately 250\u2013300 grams (9 to 11 ounces), and the weight of a male heart is approximately 300\u2013350 grams (11 to 12 ounces).",
+      "modelKey": "heartWeight",
+      "note": "The model starts on 300 g, the edge the two cited ranges share, and adds the thickened wall's extra muscle as the wall stiffens. That rise is the model's illustration only: no source quoted here states that total heart weight increases, so no state shows a direction on this row."
+    },
+    {
+      "id": "heartWeightM", "label": "Heart weight, men", "unit": "g",
+      "low": 300, "high": 350, "typical": null, "display": "300 to 350", "decimals": 0, "scale": [200, 440],
+      "source": "openstax191", "where": "Section 19.1 Heart Anatomy, 'Shape and Size of the Heart'",
+      "excerpt": "Given the size difference between most members of the sexes, the weight of a female heart is approximately 250\u2013300 grams (9 to 11 ounces), and the weight of a male heart is approximately 300\u2013350 grams (11 to 12 ounces).",
+      "modelKey": "heartWeight",
+      "note": "The model has one heart, so the same marker sits on both rows. Its rise with a stiff wall is the model's own, with no cited direction."
+    },
+    {
+      "id": "k", "label": "Plasma potassium", "unit": "mM",
+      "low": 3.5, "high": 5, "typical": null, "display": "3.5 to 5.0", "decimals": 1, "scale": [3, 6],
+      "source": "openstax263", "where": "Section 26.3 Electrolyte Balance, Table 26.1 Electrolyte and Ion Reference Values, Potassium, Plasma column",
+      "excerpt": "3.50\u20135.00 (mM)",
+      "modelKey": "k",
+      "note": "In the model only a mineralocorticoid receptor antagonist moves it, raising it by one illustrative amount that stays inside the range; in people the change varies, and some develop a high potassium."
+    }
+  ],
+  "states": [
+    {
+      "id": "healthy", "label": "Healthy heart (the reference)", "kind": "physiologic",
+      "summary": "The reference the cited ranges describe: a stretchy left ventricle that fills at a low pressure, mostly on its own early in diastole, with the atrium's squeeze adding the last share.",
+      "compareLabel": "the reference",
+      "reference": true,
+      "shifts": {},
+      "source": "openstax191", "where": "Section 19.1 Heart Anatomy, 'Chambers and Circulation through the Heart', 'Left Atrium'",
+      "evidence": [
+        { "source": "openstax191", "where": "Section 19.1 Heart Anatomy, 'Chambers and Circulation through the Heart', 'Left Atrium'",
+          "excerpt": "This atrial contraction accounts for approximately 20 percent of ventricular filling." }
+      ],
+      "unstatedNote": "This is the starting point every other state is measured from, not a change, so it carries no direction; the model's markers sit inside each cited range.",
+      "scenario": "healthy"
+    },
+    {
+      "id": "lvh", "label": "Stiff ventricle from left ventricular hypertrophy", "kind": "disease",
+      "summary": "The left ventricle's wall thickens and its mass increases, which makes it stiff; in the model it ejects its usual share but needs a higher pressure to fill.",
+      "compareLabel": "a healthy heart",
+      "shifts": {},
+      "findings": [
+        { "label": "Left ventricular mass", "direction": "up", "source": "sp-lvh", "where": "StatPearls, Left Ventricular Hypertrophy, abstract (opening sentence)",
+          "excerpt": "Left ventricular hypertrophy (LVH) is a condition in which there is an increase in left ventricular mass, with or without an increase in chamber size",
+          "note": "No reference range for left ventricular mass is shown here, so this cited direction is listed on its own rather than on a bar." }
+      ],
+      "source": "sp-lvh", "where": "StatPearls, Left Ventricular Hypertrophy, abstract (opening sentence, and the sentences on concentric hypertrophy)",
+      "evidence": [
+        { "source": "sp-lvh", "where": "StatPearls, Left Ventricular Hypertrophy, abstract",
+          "excerpt": "Left ventricular hypertrophy (LVH) is a condition in which there is an increase in left ventricular mass, with or without an increase in chamber size" },
+        { "source": "sp-lvh", "where": "StatPearls, Left Ventricular Hypertrophy, abstract",
+          "excerpt": "In concentric hypertrophy, wall thickness increases symmetrically, and the sarcomeres are added in parallel. Concentric LVH occurs in conditions of pressure overload, such as aortic stenosis." }
+      ],
+      "unstatedNote": "The quoted passages state an increase in left ventricular mass, shown above as a cited finding. They do not state a change in total heart weight, so the two heart-weight rows carry no direction; their markers rise only because the model adds the thickened wall's muscle. The state is the hypertrophied, stiff ventricle the lesson draws; it is not offered as every case of heart failure with preserved ejection fraction.",
+      "scenario": "stiff"
+    },
+    {
+      "id": "fast", "label": "A faster heart rate, in a stiff ventricle", "kind": "physiologic",
+      "summary": "Each beat is shorter and the filling time shrinks, so a stiff, slowly relaxing ventricle has less time to fill.",
+      "compareLabel": "the stiff ventricle at its resting rate",
+      "shifts": { "hr": "up" },
+      "source": "openstax194", "where": "Section 19.4 Cardiac Physiology, Preload",
+      "evidence": [
+        { "source": "openstax194", "where": "Section 19.4 Cardiac Physiology, Preload",
+          "excerpt": "The more rapidly the heart contracts, the shorter the filling time becomes, and the lower the EDV and preload are." }
+      ],
+      "basis": "The passage ties a faster rate to a shorter filling time and a smaller end-diastolic volume, which is what the lesson's step shows first, at the same filling pressure. The model's settled state, shown here, is the higher filling pressure it would take to refill the ventricle; that later rise in pressure is the model's, not the passage's.",
+      "scenario": "fast"
+    },
+    {
+      "id": "nokick", "label": "Atrial contraction lost (as in atrial fibrillation), in a stiff ventricle", "kind": "disease",
+      "summary": "The atrium no longer contracts at the end of diastole, so the share of filling its contraction supplied is lost.",
+      "compareLabel": "the stiff ventricle with its atrial kick",
+      "shifts": { "kick": "down" },
+      "source": "openstax191", "where": "Section 19.1 Heart Anatomy, 'Chambers and Circulation through the Heart', 'Left Atrium'",
+      "evidence": [
+        { "source": "openstax191", "where": "Section 19.1 Heart Anatomy, 'Chambers and Circulation through the Heart', 'Left Atrium'",
+          "excerpt": "Most blood flows passively into the heart while both the atria and ventricles are relaxed, but toward the end of the ventricular relaxation period, the left atrium will contract, pumping blood into the ventricle. This atrial contraction accounts for approximately 20 percent of ventricular filling." }
+      ],
+      "basis": "The passage names the share of filling that the left atrium's contraction supplies. This state is defined by that contraction being lost, so that share falls, to nothing in the model. At once, at the same pressure, the ventricle fills less; the higher filling pressure in the model's settled state shown here is the pressure it would later take to refill the ventricle, and is the model's, not the passage's. No passage at hand describes atrial fibrillation itself, so the state is named for the lost contraction, with atrial fibrillation given as the usual cause.",
+      "scenario": "nokick"
+    },
+    {
+      "id": "sglt2", "label": "SGLT2 inhibitor, in a stiff ventricle", "kind": "drug",
+      "summary": "It makes the kidney pass glucose in the urine, and some water goes with it; in the model that takes away part of the stiff ventricle's extra filling pressure.",
+      "compareLabel": "the stiff ventricle untreated",
+      "shifts": {},
+      "source": "openstax179", "where": "Section 17.9 The Endocrine Pancreas, 'Disorders of the... Endocrine System: Diabetes Mellitus'",
+      "evidence": [
+        { "source": "openstax179", "where": "Section 17.9 The Endocrine Pancreas, 'Disorders of the... Endocrine System: Diabetes Mellitus'",
+          "excerpt": "Excessive blood glucose draws water into the urine, and as a result the person eliminates an abnormally large quantity of sweet urine." }
+      ],
+      "contextNote": "Context only: the passage describes glucose in the urine drawing water with it, in diabetes; it is not about the drug, and no permitted passage at hand states this drug's effect on any value shown here, so no direction is claimed. Choosing the state applies it to the model, so the markers move; those moves are the model's. The drug's real benefit in heart failure goes beyond the water loss the model shows.",
+      "scenario": "sglt2"
+    },
+    {
+      "id": "mra", "label": "Mineralocorticoid receptor antagonist, in a stiff ventricle", "kind": "drug",
+      "summary": "It blocks the receptor for aldosterone, the main mineralocorticoid, so the kidney holds less sodium and water; in the model that takes away part of the stiff ventricle's extra filling pressure, and its potassium marker rises a little.",
+      "compareLabel": "the stiff ventricle untreated",
+      "shifts": {},
+      "source": "openstax263", "where": "Section 26.3 Electrolyte Balance, 'Regulation of Sodium and Potassium', 'Angiotensin II'",
+      "evidence": [
+        { "source": "openstax176", "where": "Section 17.6 The Adrenal Glands, 'Hormones of the Zona Glomerulosa'",
+          "excerpt": "Aldosterone is the major mineralocorticoid." },
+        { "source": "openstax176", "where": "Section 17.6 The Adrenal Glands, 'Hormones of the Zona Glomerulosa'",
+          "excerpt": "In response, aldosterone increases the excretion of K + and the retention of Na + , which in turn increases blood volume and blood pressure." },
+        { "source": "openstax263", "where": "Section 26.3 Electrolyte Balance, 'Regulation of Sodium and Potassium', 'Angiotensin II'",
+          "excerpt": "Thus, aldosterone causes an increase in blood sodium levels and blood volume. Aldosterone’s effect on potassium is the reverse of that of sodium; under its influence, excess potassium is pumped into the renal filtrate for excretion from the body." }
+      ],
+      "contextNote": "Context only: the passages give the action of aldosterone, the hormone this drug blocks. They describe aldosterone itself, not the drug, and no permitted passage at hand states this drug's effect on any value shown here, so no direction is claimed. Choosing the state applies it to the model, so the markers move; the model's potassium rise is one illustrative case that stays inside the range.",
+      "scenario": "mra"
+    }
+  ],
+  "statesNote": "A state shows a direction only where its own cited passages state one; every other row shows the model's marker with no direction claimed. The two drug states are selectable and apply the drug to the model, but carry no direction: the passages quoted for them describe glucose in the urine and aldosterone's own action, not the drugs. Heart failure with preserved ejection fraction as a whole is not offered here: no permitted passage at hand states its direction on these values. It is taught in the lesson and can be set in Explore freely."
+}

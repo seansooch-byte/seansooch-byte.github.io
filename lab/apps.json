@@ -1537,5 +1537,20 @@
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
     }
+  },
+  {
+    "slug": "diastolic-dysfunction-hfpef",
+    "title": "Diastolic Dysfunction and HFpEF",
+    "date": "2026-12-27",
+    "description": "A ventricle that still ejects a normal share of its volume but fills stiffly, so pressure rises and the lungs flood while the ejection fraction looks preserved.",
+    "category": "medicine",
+    "builder": {
+      "tool": "Claude Code",
+      "model": "claude-opus-5-5"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]
