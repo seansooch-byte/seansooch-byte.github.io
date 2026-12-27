@@ -1,0 +1,204 @@
+{
+  "minutes": 27,
+  "prerequisites": ["pressure-volume-loop", "cardiac-cycle-wiggers", "starling-forces-edema", "heart-failure-neurohormonal"],
+  "objectives": [
+    "Explain how a healthy left ventricle fills in diastole: most of it early as the muscle relaxes, the last share from the atrial kick.",
+    "Explain why a stiff ventricle needs a higher filling pressure, and how that pressure floods the lungs while the ejection fraction stays normal.",
+    "Predict what losing the atrial kick or a faster heart rate does to a stiff ventricle's filling at once, and what refilling it later takes.",
+    "Predict what an SGLT2 inhibitor and a mineralocorticoid receptor antagonist do to the filling pressure of a stiff ventricle."
+  ],
+  "checks": {
+    "stiff": {
+      "prompt": "In this model a thick, scarred left ventricle keeps its usual squeeze, but its wall resists stretching. For it to fill to its normal volume, what happens to the filling pressure and to the ejection fraction?",
+      "choices": [
+        "The filling pressure climbs; the ejection fraction stays about normal",
+        "The filling pressure climbs; the ejection fraction falls far below normal",
+        "The filling pressure falls; the ejection fraction rises",
+        "Neither changes, because the squeeze is normal"
+      ],
+      "answer": 0,
+      "why": "A stiff wall needs more pressure for the same volume, so the pressure behind it climbs, here past the flood line. The model leaves the squeeze untouched, so the ventricle still ejects the same share of what it holds."
+    },
+    "nokick": {
+      "prompt": "A stiff ventricle leans on the atrium's squeeze for a bigger share of its filling than a healthy one. In atrial fibrillation the atria quiver instead of squeezing. What happens at once, with the filling pressure still where it was?",
+      "choices": [
+        "It fills less, so each beat pumps less blood",
+        "It fills more, because the atrium no longer pushes against it",
+        "Nothing changes, because the ventricle fills on its own anyway",
+        "The filling pressure jumps at once, and the ventricle fills just as before"
+      ],
+      "answer": 0,
+      "why": "At once, at the same pressure, the ventricle loses the share the kick supplied: in the model it fills to about seven tenths of its normal volume, so each beat pumps less. The pressure rise comes only in the model's later step, which assumes for illustration that the body holds on to fluid until the ventricle fills fully again; on the steep curve that refilling costs far more pressure."
+    },
+    "fast": {
+      "prompt": "A stiff ventricle relaxes slowly, so it fills slowly. When the heart speeds up, diastole shortens much more than the squeeze does. What happens at once, with the filling pressure still where it was?",
+      "choices": [
+        "It fills less, because it is still filling when the next squeeze starts",
+        "It fills more, because each beat is shorter",
+        "Nothing changes, because the volume is the same",
+        "The filling pressure jumps at once, and the ventricle fills just as before"
+      ],
+      "answer": 0,
+      "why": "A slow-filling ventricle is still filling when the next squeeze starts, so at the same pressure it falls short. Filling it fully again takes a higher filling pressure, which the model shows as a later step. A healthy ventricle fills so quickly that the lost time barely matters."
+    },
+    "sglt2": {
+      "prompt": "An SGLT2 inhibitor makes the kidney pass glucose in the urine, and some water goes with it. In a stiff ventricle filled at a high pressure, what happens in this model to the filling pressure and to how full the ventricle gets?",
+      "choices": [
+        "The filling pressure falls, and the ventricle fills a little less",
+        "The filling pressure rises, and the ventricle fills more",
+        "The wall softens, so the filling curve becomes normal",
+        "The ejection fraction falls far below normal"
+      ],
+      "answer": 0,
+      "why": "In the model the drug takes away part of the extra filling pressure, here to just below its flood line. The wall stays stiff, so at the lower pressure the ventricle fills a little less, though it still ejects the same share of what it holds. The size of the effect is the model's illustrative setting."
+    },
+    "mra": {
+      "prompt": "A mineralocorticoid receptor antagonist blocks aldosterone's receptor, so the kidney holds less salt and water. What happens in the stiff ventricle?",
+      "choices": [
+        "The filling pressure falls, and it fills a little less",
+        "The wall softens at once, so the filling curve becomes normal",
+        "The filling pressure rises, because the kidney holds more water",
+        "The ejection fraction falls far below normal"
+      ],
+      "answer": 0,
+      "why": "In the model, holding less salt and water takes away part of the extra filling pressure, here to just under the flood line. The wall is still stiff, so the curve stays steep and the ventricle fills a little less, though it still ejects the same share of what it holds."
+    }
+  },
+  "quiz": [
+    {
+      "id": "diastole-is-filling",
+      "objective": 1,
+      "step": "beat",
+      "stem": "Diastole is the half of each beat when the left ventricle does what?",
+      "choices": [
+        "Relaxes and fills with blood from the left atrium",
+        "Squeezes and pushes blood into the aorta",
+        "Pumps blood back into the left atrium",
+        "Stays shut and does nothing"
+      ],
+      "answer": 0,
+      "why": "In diastole the ventricle relaxes, the mitral valve opens and blood flows in. Squeezing blood into the aorta is systole, the other half of the beat."
+    },
+    {
+      "id": "kick-share",
+      "objective": 1,
+      "step": "kick",
+      "stem": "In a healthy heart at rest, how much of the ventricle's filling does the atrial kick supply, and when?",
+      "choices": [
+        "About a fifth, at the end of diastole",
+        "Most of it, early in diastole",
+        "None: filling is all passive",
+        "About half, in the middle of diastole"
+      ],
+      "answer": 0,
+      "why": "Most filling happens early, on its own, as the muscle relaxes. The atrium's squeeze adds the last share, about a fifth, just before the ventricle squeezes."
+    },
+    {
+      "id": "stiff-curve",
+      "objective": 2,
+      "step": "stiffcurve",
+      "stem": "Filled to the same volume as a healthy ventricle, a stiff one has what inside it?",
+      "choices": [
+        "A much higher pressure",
+        "A lower pressure",
+        "The same pressure, but less blood",
+        "A weaker squeeze"
+      ],
+      "answer": 0,
+      "why": "A stiff wall makes the filling curve steep: each bit of blood added raises the pressure far more. The trouble shown here is in filling; the squeeze is a separate question."
+    },
+    {
+      "id": "why-breathless",
+      "objective": 2,
+      "step": "lungs",
+      "stem": "Why does a high pressure in the left atrium make a person breathless?",
+      "choices": [
+        "It backs up through the lung veins, and the lungs' small vessels push fluid out into the air sacs",
+        "The left atrium pumps fluid straight into the airways",
+        "It lowers the ejection fraction, so the body runs short of oxygen",
+        "It squeezes the lungs from outside the heart"
+      ],
+      "answer": 0,
+      "why": "The atrium's pressure is passed back to the lungs' small blood vessels, and above a certain pressure they push fluid out: pulmonary edema. The ejection fraction in this condition stays normal, so it is not the cause."
+    },
+    {
+      "id": "normal-ef-failure",
+      "objective": 2,
+      "step": "preserved",
+      "stem": "A breathless patient's ejection fraction comes back normal. How can a ventricle that ejects a normal share still be failing?",
+      "choices": [
+        "It fills only at a high pressure, which floods the lungs",
+        "Its ejection fraction must have been measured wrongly",
+        "Breathlessness never comes from the heart when the ejection fraction is normal",
+        "A normal ejection fraction proves the heart muscle is working normally"
+      ],
+      "answer": 0,
+      "why": "The ejection fraction measures only the share of the filled ventricle that is pumped out, not how strong the squeeze is. A stiff ventricle can eject a normal share yet fill only at a high pressure, which backs up into the lungs: heart failure with preserved ejection fraction. A normal ejection fraction does not prove normal muscle function; real HFpEF can include a weaker squeeze."
+    },
+    {
+      "id": "af-at-once-and-later",
+      "objective": 3,
+      "step": "nokick",
+      "stem": "A woman whose left ventricle is thick and stiff from years of high blood pressure suddenly goes into atrial fibrillation. In this lesson's model, what does losing the atrial kick do at once, and what comes later?",
+      "choices": [
+        "At once, at the same filling pressure, the ventricle fills less and each beat pumps less; later, only if the body then holds on to fluid until the ventricle fills fully again (the model's illustrative assumption), the filling pressure climbs far higher",
+        "At once the filling pressure jumps far past the flood line, while the ventricle fills just as before",
+        "At once her ejection fraction falls sharply, because the atria stop squeezing",
+        "At once the ventricle fills more, because the quivering atria no longer push against it"
+      ],
+      "answer": 0,
+      "why": "The immediate effect is less filling: at the same pressure the model's ventricle fills to about seven tenths of its normal volume, so its stroke volume also falls to about seven tenths of its starting value. The steep pressure rise is the model's later, conditional step: it assumes, for illustration, that the body then holds on to fluid until the ventricle fills fully again, and on the steep curve that costs a far higher filling pressure. It is not a claim that every stiff heart gains fluid. Thinking the pressure jumps at once is the tempting mistake. In the model the squeeze, and so the ejection fraction, is unchanged throughout."
+    },
+    {
+      "id": "rate-hurts-stiff",
+      "objective": 3,
+      "step": "fast",
+      "stem": "At the same filling pressure, why does a faster heart rate cut the filling of a stiff ventricle much more than that of a healthy one?",
+      "choices": [
+        "The stiff one relaxes and fills slowly, so it is still filling when the shortened diastole ends",
+        "A faster rate weakens the stiff ventricle's squeeze",
+        "A faster rate lengthens diastole in a stiff ventricle",
+        "A healthy ventricle has no filling time to lose"
+      ],
+      "answer": 0,
+      "why": "A faster rate shortens diastole the most. A healthy ventricle fills quickly and barely needs that time; a slowly relaxing one is still filling, so at the same pressure it falls short. Filling it fully again would take a higher pressure, which the model shows as a later step."
+    },
+    {
+      "id": "drugs-in-common",
+      "objective": 4,
+      "step": "sglt2",
+      "stem": "In this lesson's model, what do an SGLT2 inhibitor and a mineralocorticoid receptor antagonist have in common?",
+      "choices": [
+        "Both make the kidney shed some salt and water, which lowers the filling pressure",
+        "Both soften the stiff wall at once",
+        "Both raise the ejection fraction well above normal",
+        "Both slow the heart to add filling time"
+      ],
+      "answer": 0,
+      "why": "Both make the kidney lose fluid, one with glucose in the urine, the other by blocking aldosterone. In the model each takes away part of the stiff ventricle's extra filling pressure. Neither changes the wall in the model, and the ventricle still ejects the same share of what it holds."
+    },
+    {
+      "id": "mra-potassium",
+      "objective": 4,
+      "step": "mra",
+      "stem": "Aldosterone makes the kidney hold sodium and pass potassium. Which blood reading can rise on a mineralocorticoid receptor antagonist, so that it is checked?",
+      "choices": [
+        "Potassium",
+        "Sodium, sharply",
+        "Glucose in the urine",
+        "The ejection fraction, far above normal"
+      ],
+      "answer": 0,
+      "why": "Blocking aldosterone's receptor lets the kidney pass more sodium and water but hold on to potassium, so potassium can rise, and it is watched on the drug. It does not rise in everyone. Glucose in the urine is the SGLT2 inhibitor's action."
+    }
+  ],
+  "takeaways": [
+    "The left ventricle fills in diastole: most of the blood flows in early as the muscle relaxes, and the atrial kick adds about the last fifth.",
+    "A faster heart rate shortens diastole much more than it shortens the squeeze, so filling time is the first thing a fast heart loses.",
+    "A thick or scarred wall is stiff: its filling curve is steep, so it needs a much higher pressure to fill to a normal volume. That trouble filling is diastolic dysfunction.",
+    "The left atrium and lung veins must hold that pressure. Above a certain level the lungs' small vessels push fluid into the air sacs, and breathing gets hard.",
+    "In heart failure with preserved ejection fraction the ventricle ejects a normal share of its blood, while the filling pressure floods the lungs. The ejection fraction measures the share ejected, not the squeeze's strength, so a normal value does not prove a normal squeeze.",
+    "A stiff ventricle leans on the atrial kick and on filling time. Losing the kick or a fast rate first makes it fill less at the same pressure; filling it fully again later takes a much higher filling pressure.",
+    "SGLT2 inhibitors and mineralocorticoid receptor antagonists make the kidney shed some salt and water: in the model the filling pressure falls, while the stiff wall stays stiff. On the antagonist, potassium can rise and is watched."
+  ]
+}
