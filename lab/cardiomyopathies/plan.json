@@ -1,0 +1,204 @@
+{
+  "minutes": 24,
+  "prerequisites": ["frank-starling-cardiac-output", "heart-failure-neurohormonal", "diastolic-dysfunction-hfpef"],
+  "objectives": [
+    "Explain how the left ventricle fills and empties, and what stroke volume, ejection fraction and preload mean.",
+    "Tell dilated, hypertrophic and restrictive cardiomyopathy apart by what each does to the chamber, the wall, the squeeze and the filling.",
+    "Explain how a thickened septum and the front mitral leaflet can obstruct the outflow tract.",
+    "Predict how more or less preload changes the stroke volume, and how less preload changes the outflow obstruction, in obstructive hypertrophic cardiomyopathy."
+  ],
+  "checks": {
+    "dcm": {
+      "prompt": "In dilated cardiomyopathy the muscle squeezes weakly, and the left ventricle stretches larger. Compared with a healthy heart, what happens to the share of its blood the ventricle pushes out each beat?",
+      "choices": [
+        "It falls: the large chamber pushes out a small share of what it holds",
+        "It rises, because a bigger chamber holds more blood",
+        "It stays normal, because the extra stretch makes up for the weak squeeze completely",
+        "It cannot change, because the share is fixed by the heart rate"
+      ],
+      "answer": 0,
+      "why": "The ejection fraction is the share pushed out, and a weak squeeze pushes out a smaller share. In this model the chamber holds about one and a half times its normal blood, yet the ejection fraction falls to about half of normal. The extra stretch props up the stroke volume a little (more filling, a stronger squeeze), so it falls only by about a fifth, but it never makes up the loss."
+    },
+    "hcm": {
+      "prompt": "In hypertrophic cardiomyopathy the wall thickens, the septum most of all, and the chamber inside gets smaller. During the squeeze, what can happen just below the aortic valve?",
+      "choices": [
+        "The bulging septum and the front mitral leaflet come close together and narrow the outflow tract",
+        "The aortic valve's leaflets fuse and stiffen",
+        "The wall thins and the chamber balloons outward",
+        "The septum moves away from the mitral valve, so the outflow widens"
+      ],
+      "answer": 0,
+      "why": "The thick septum bulges into the outflow tract, and as the small chamber empties the front mitral leaflet is drawn toward it, so the way out narrows. In this model the opening shrinks to about two fifths of normal and the pressure difference across it rises. Fused, stiff aortic leaflets are aortic stenosis, a valve disease, not this muscle disease."
+    },
+    "rcm": {
+      "prompt": "In restrictive cardiomyopathy the wall becomes very stiff, while the ventricle is not dilated and its squeeze stays close to normal. What happens to its filling and to its ejection fraction?",
+      "choices": [
+        "It fills less even with a much higher filling pressure, and the ejection fraction stays about normal",
+        "It fills more than normal, and the ejection fraction falls to about half",
+        "It fills normally, but the ejection fraction falls to about half",
+        "It dilates and its squeeze weakens, as in dilated cardiomyopathy"
+      ],
+      "answer": 0,
+      "why": "A stiff wall resists stretching, so the ventricle fills less at any pressure. In this model, even with a filling pressure over two and a half times normal, it holds about a sixth less than a healthy one, while the squeeze still pushes out about the normal share, so the ejection fraction stays about normal and the stroke volume falls by about a sixth. A fall in ejection fraction is the dilated picture, not this one."
+    },
+    "morepreload": {
+      "prompt": "A person with obstructive hypertrophic cardiomyopathy squats. Squatting sends more blood back to the heart, so the ventricle fills more: more preload. What does the extra filling do to the stroke volume?",
+      "choices": [
+        "It rises, because the more stretched muscle contracts more powerfully",
+        "It falls, because a fuller chamber cannot squeeze as hard",
+        "It stays the same, because a thick wall cannot be stretched",
+        "It cannot change, because only the heart rate sets it"
+      ],
+      "answer": 0,
+      "why": "This is the Frank-Starling mechanism from earlier in the lesson: more filling stretches the muscle, so it contracts more powerfully and pushes out more. In this model the stroke volume rises by about a fifth. Squatting also raises afterload, which the model leaves out, and the lesson makes no claim about what more filling does to the outflow obstruction."
+    },
+    "lesspreload": {
+      "prompt": "The same person stands up quickly, or strains against a closed throat (a Valsalva maneuver). Less blood returns to the heart, so the ventricle fills less. What happens to the obstruction and to the stroke volume?",
+      "choices": [
+        "The obstruction worsens and the stroke volume falls",
+        "The obstruction lessens and the stroke volume rises",
+        "The obstruction worsens, but the stroke volume rises",
+        "Neither changes, because the heart rate is unchanged"
+      ],
+      "answer": 0,
+      "why": "A smaller chamber brings the septum and the front mitral leaflet closer, so the outflow narrows and the gradient, and the murmur it makes, grow. Less stretch also means a weaker squeeze and a smaller stroke volume. In this model the opening narrows to about a quarter of normal and the stroke volume falls by about a quarter."
+    }
+  },
+  "quiz": [
+    {
+      "id": "ef-meaning",
+      "objective": 1,
+      "step": "ejection",
+      "stem": "What does the ejection fraction measure?",
+      "choices": [
+        "The share of the blood in the filled ventricle that one beat pushes out",
+        "The amount of blood the heart pumps each minute",
+        "How much blood the ventricle holds at the end of filling",
+        "How thick the ventricle's wall is"
+      ],
+      "why": "The ejection fraction is a share: the stroke volume divided by the volume at the end of filling. The amount pumped each minute is the cardiac output, and the filled volume is the starting point the share is taken from.",
+      "answer": 0
+    },
+    {
+      "id": "starling",
+      "objective": 1,
+      "step": "stretch",
+      "stem": "A healthy ventricle fills more than usual before a beat. What does the Frank-Starling mechanism predict?",
+      "choices": [
+        "The stretched muscle contracts more powerfully, so the stroke volume rises",
+        "The stretched muscle tires, so the stroke volume falls",
+        "Nothing, because the squeeze is set only by nerves",
+        "The ventricle pushes out the same amount and keeps the rest"
+      ],
+      "why": "More filling stretches the muscle toward its best length, so more cross bridges form and the squeeze is stronger: the stroke volume rises. Nerves and hormones can change the squeeze too, but stretch alone is enough to change it.",
+      "answer": 0
+    },
+    {
+      "id": "systolic-diastolic",
+      "objective": 2,
+      "step": "stiff",
+      "stem": "Which pairing is right?",
+      "choices": [
+        "Dilated cardiomyopathy is mainly a problem of emptying; restrictive cardiomyopathy is mainly a problem of filling",
+        "Dilated cardiomyopathy is mainly a problem of filling; restrictive cardiomyopathy is mainly a problem of emptying",
+        "Both are mainly problems of emptying",
+        "Both are mainly problems of the heart valves"
+      ],
+      "why": "A weak squeeze is systolic dysfunction, the dilated picture. A stiff wall that fills poorly is diastolic dysfunction, the restrictive picture. All three cardiomyopathies are diseases of the muscle itself, not of the valves.",
+      "answer": 0
+    },
+    {
+      "id": "dcm-shape",
+      "objective": 2,
+      "step": "dcm",
+      "stem": "An echocardiogram shows a large left ventricle, with a wall of about normal thickness, that barely moves. Which cardiomyopathy fits best?",
+      "choices": [
+        "Dilated cardiomyopathy",
+        "Hypertrophic cardiomyopathy",
+        "Restrictive cardiomyopathy",
+        "A healthy athlete's heart"
+      ],
+      "why": "A big chamber with a weak squeeze is dilated cardiomyopathy. Hypertrophic cardiomyopathy has a thick wall and a small chamber; restrictive cardiomyopathy has a chamber that is not dilated and a squeeze that is often close to normal.",
+      "answer": 0
+    },
+    {
+      "id": "hcm-shape",
+      "objective": 2,
+      "step": "hcm",
+      "stem": "Which description fits hypertrophic cardiomyopathy?",
+      "choices": [
+        "A thick wall, most of all at the septum, around a small chamber that squeezes hard",
+        "A wall of about normal thickness around a large chamber that squeezes weakly",
+        "A wall of normal thickness that is stiff, around a chamber that is not dilated",
+        "A normal wall with a narrowed aortic valve"
+      ],
+      "why": "Hypertrophy means a thickened wall; here the septum is often thickest and the chamber is small. In this model the share pushed out each beat is higher than normal. The large, weak chamber is the dilated picture, and a narrowed aortic valve is aortic stenosis.",
+      "answer": 0
+    },
+    {
+      "id": "rcm-ef",
+      "objective": 2,
+      "step": "rcm",
+      "stem": "A patient has breathlessness, a high filling pressure and a ventricle that is not dilated, with an ejection fraction close to normal. Which mechanism fits restrictive cardiomyopathy?",
+      "choices": [
+        "A stiff wall that fills poorly, though it still squeezes",
+        "A weak squeeze in a stretched chamber",
+        "A thick septum blocking the outflow tract",
+        "A leaking mitral valve"
+      ],
+      "why": "Restrictive cardiomyopathy is diastolic dysfunction in a ventricle that is not dilated: the stiff wall needs a high pressure to fill, which backs up into the lungs, while the share pushed out can stay about normal. A weak, stretched chamber is dilated cardiomyopathy.",
+      "answer": 0
+    },
+    {
+      "id": "what-narrows",
+      "objective": 3,
+      "step": "hcm",
+      "stem": "In obstructive hypertrophic cardiomyopathy, what narrows the outflow tract?",
+      "choices": [
+        "The thickened septum and the front mitral leaflet coming together during the squeeze",
+        "Fused, stiff leaflets of the aortic valve",
+        "A clot lodged in the aorta",
+        "A thin, ballooning wall pulling the valve open"
+      ],
+      "why": "The thick septum bulges into the outflow tract, and as the small chamber empties the front mitral leaflet swings toward it (systolic anterior motion), so the way out narrows during the squeeze. In this model the opening shrinks to about two fifths of normal. Fused, stiff aortic leaflets are aortic stenosis, a valve disease, not this muscle disease.",
+      "answer": 0
+    },
+    {
+      "id": "stand-up",
+      "objective": 4,
+      "step": "lesspreload",
+      "stem": "A young athlete with obstructive hypertrophic cardiomyopathy has a systolic murmur. What happens to the murmur when they stand up from squatting?",
+      "choices": [
+        "It gets louder, because less filling narrows the outflow further",
+        "It gets softer, because less blood passes through the heart",
+        "It stays the same, because standing does not change filling",
+        "It disappears, because the septum relaxes"
+      ],
+      "why": "Standing lets blood pool in the legs, so less returns and the ventricle fills less. The smaller chamber brings the septum and the front mitral leaflet together, the gradient across the outflow rises and the murmur grows louder. Less blood flows, but the jet through the narrower gap is what makes the sound.",
+      "answer": 0
+    },
+    {
+      "id": "squat",
+      "objective": 4,
+      "step": "morepreload",
+      "stem": "The same athlete squats, which raises preload (and afterload too). Why does the extra filling on its own raise the stroke volume?",
+      "choices": [
+        "The muscle is stretched more before the beat, so it contracts more powerfully",
+        "The heart rate rises, so each beat pushes out more",
+        "The thick wall thins out, so the chamber squeezes less",
+        "The aortic valve opens wider"
+      ],
+      "why": "More filling stretches the muscle toward its best length, so more cross bridges form and the squeeze is stronger: the Frank-Starling mechanism. In this model the stroke volume rises by about a fifth. The model changes only the filling, not the afterload or the heart rate, and the lesson makes no claim about the outflow obstruction here.",
+      "answer": 0
+    }
+  ],
+  "takeaways": [
+    "A cardiomyopathy is a disease of the heart muscle itself, not of the valves or the coronary arteries.",
+    "Stroke volume is the blood one beat pushes out; ejection fraction is that amount as a share of the filled ventricle; preload is how much the ventricle is stretched by filling.",
+    "Frank-Starling: more filling stretches the muscle and it contracts more powerfully, so the stroke volume rises; less filling does the opposite.",
+    "Dilated cardiomyopathy: a large chamber with a weak squeeze (systolic dysfunction). The ejection fraction falls, and the extra stretch only partly props up the stroke volume.",
+    "Hypertrophic cardiomyopathy: a thick wall, often thickest at the septum, around a small chamber. In the obstructive form the septum and the front mitral leaflet narrow the outflow tract during the squeeze.",
+    "Restrictive cardiomyopathy: a stiff ventricle that is not dilated fills poorly (diastolic dysfunction), so the filling pressure is high while the squeeze can stay near normal.",
+    "The hypertrophic obstruction is dynamic: less preload (standing, Valsalva) narrows the outflow and the gradient and murmur rise. More preload (squatting, which also raises afterload) raises the stroke volume by the Frank-Starling mechanism."
+  ]
+}
