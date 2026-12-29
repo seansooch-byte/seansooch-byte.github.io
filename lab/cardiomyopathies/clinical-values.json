@@ -1,0 +1,546 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "about": "Reference values (ejection fraction, stroke volume, cardiac output, heart weight) come from OpenStax Anatomy and Physiology 2e, each quoted word for word with the heading it sits under. Five teaching-model measures (left ventricle size, systolic function, wall thickness, diastolic function and outflow obstruction) sit outside the values list, in modelMeasures: no source quoted here gives a reference number for them, so each is drawn against the model's own healthy heart and quotes the passage that names it. The diseases' cited directions on them are in each state's measureShifts, each with its quotation. Each quotes the passage that names it, and each state's cited directions on them are in its shifts, with their quotations. The three diseases are cited to their StatPearls chapters on NCBI Bookshelf, each quoted word for word with the heading it sits under on the chapter's printable page. More preload cites the Frank-Starling paragraph of OpenStax section 19.4 for the stroke volume. Less preload claims no cited direction: no eligible passage at hand states one word for word. A state puts an arrow on a row only where one of its own quoted passages states that direction; every other marker shows only the teaching model's own result. Everything in modelBaseline is an illustrative setting of the teaching model, not a reference value.",
+  "modelBaseline": {
+    "about": "Illustrative settings of the teaching model, not reference values. edv and esv are mL: the healthy ventricle's volume at the end of filling and after its squeeze, set so that the stroke volume (70 mL) matches the cited typical value and the ejection fraction (58 percent) sits on the cited mean; hr is beats/min, the cited average resting rate, held fixed, so that cardiac output starts on the cited mean; heartWeight is g, set on the edge the two cited heart-weight ranges share. Every other model number is a share of these: volumes as a share of the healthy full ventricle, pressures as a multiple of a healthy one. scenarios gives the settings each 'What changes it' step and each Clinical values state applies (squeeze, stiff, size, muscle and fill are multiples of healthy; septum, 0 to 1, is how far a thickened septum bulges into the outflow; atrium, 0 to 1, is how enlarged the left atrium is drawn, a picture setting only). controls gives each Explore freely slider's lowest and highest setting and its step.",
+    "edv": 120,
+    "esv": 50,
+    "hr": 75,
+    "heartWeight": 300,
+    "controls": {
+      "squeeze": {
+        "min": 0.4,
+        "max": 1.5,
+        "step": 0.05
+      },
+      "stiff": {
+        "min": 1,
+        "max": 4,
+        "step": 0.1
+      },
+      "septum": {
+        "min": 0,
+        "max": 1,
+        "step": 0.05
+      },
+      "fill": {
+        "min": 0.6,
+        "max": 2.6,
+        "step": 0.1
+      }
+    },
+    "scenarios": {
+      "healthy": {
+        "label": "Healthy heart",
+        "settings": {
+          "squeeze": 1,
+          "stiff": 1,
+          "size": 1,
+          "muscle": 1,
+          "septum": 0,
+          "fill": 1,
+          "atrium": 0
+        }
+      },
+      "dcm": {
+        "label": "Dilated cardiomyopathy",
+        "settings": {
+          "squeeze": 0.5,
+          "stiff": 1,
+          "size": 1.35,
+          "muscle": 1.3,
+          "septum": 0,
+          "fill": 1.5,
+          "atrium": 0.4
+        }
+      },
+      "hcm": {
+        "label": "Hypertrophic cardiomyopathy with outflow obstruction",
+        "settings": {
+          "squeeze": 1.35,
+          "stiff": 1.8,
+          "size": 0.7,
+          "muscle": 1.6,
+          "septum": 1,
+          "fill": 1.6,
+          "atrium": 0.5
+        }
+      },
+      "rcm": {
+        "label": "Restrictive cardiomyopathy",
+        "settings": {
+          "squeeze": 1,
+          "stiff": 3.5,
+          "size": 0.95,
+          "muscle": 1,
+          "septum": 0,
+          "fill": 2.6,
+          "atrium": 1
+        }
+      },
+      "morepreload": {
+        "label": "Hypertrophic cardiomyopathy, more preload",
+        "settings": {
+          "squeeze": 1.35,
+          "stiff": 1.8,
+          "size": 0.7,
+          "muscle": 1.6,
+          "septum": 1,
+          "fill": 2.6,
+          "atrium": 0.5
+        }
+      },
+      "lesspreload": {
+        "label": "Hypertrophic cardiomyopathy, less preload",
+        "settings": {
+          "squeeze": 1.35,
+          "stiff": 1.8,
+          "size": 0.7,
+          "muscle": 1.6,
+          "septum": 1,
+          "fill": 0.8,
+          "atrium": 0.5
+        }
+      }
+    }
+  },
+  "sources": {
+    "openstax191": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Section 19.1 Heart Anatomy. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+    "openstax194": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Section 19.4 Cardiac Physiology. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology",
+    "sp-dcm": "Hill M, Singhal M. Dilated Cardiomyopathy. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2026 Jan-. NCBI Bookshelf NBK441911, current edition: https://www.ncbi.nlm.nih.gov/sites/books/NBK441911/ (the plain /books/ and ?report=printable addresses of the same chapter can return a browser check; the ?report=classic view can show an older edition's wording)",
+    "sp-hcm": "Haleem SM, Alahmadi MH, Sharma S. Hypertrophic Cardiomyopathy. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2026 Jan-. NCBI Bookshelf NBK430788. Reader view, which opens without a browser check: https://www.ncbi.nlm.nih.gov/books/NBK430788/?report=reader; the same chapter at https://www.ncbi.nlm.nih.gov/sites/books/NBK430788/",
+    "sp-rcm": "Brown KN, Pendela VS, Ahmed I, Diaz RR. Restrictive Cardiomyopathy. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2023 Jan-. NCBI Bookshelf NBK537234: https://www.ncbi.nlm.nih.gov/sites/books/NBK537234/ (the plain /books/ and ?report=printable addresses can return a browser check); its abstract, which opens with the quoted Introduction sentence, at https://pubmed.ncbi.nlm.nih.gov/30725919/. Authors as that PubMed record lists them, numbered 1 to 4 with their affiliations: Brown KN, Pendela VS, Ahmed I, Diaz RR.",
+    "sp-dcm-pm": "Mahmaljy H, Yelamanchili VS, Singhal M. Dilated Cardiomyopathy. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing. NCBI Bookshelf NBK441911, the edition shown on its PubMed record, PMID 28722940: https://pubmed.ncbi.nlm.nih.gov/28722940/ (an earlier edition of the chapter cited as sp-dcm, worded differently)",
+    "sp-lvh": "Shams P, Pujari SH, Marwaha K. Left Ventricular Hypertrophy. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2026. PMID 32491466: https://pubmed.ncbi.nlm.nih.gov/32491466/ (abstract, as indexed by Europe PMC: https://europepmc.org/article/MED/32491466)"
+  },
+  "values": [
+    {
+      "id": "lvef",
+      "label": "Left-ventricular ejection fraction",
+      "unit": "percent",
+      "low": 55,
+      "high": 70,
+      "typical": null,
+      "display": "55 to 70",
+      "decimals": 0,
+      "scale": [
+        20,
+        90
+      ],
+      "source": "openstax194",
+      "where": "Section 19.4 Cardiac Physiology, Resting Cardiac Output",
+      "excerpt": "Ejection fractions range from approximately 55\u201370 percent, with a mean of 58 percent.",
+      "modelKey": "lvef",
+      "note": "The share of the filled ventricle pushed out each beat. The model starts at 58 percent, on the cited mean."
+    },
+    {
+      "id": "sv",
+      "label": "Stroke volume (resting adult)",
+      "unit": "mL",
+      "low": null,
+      "high": null,
+      "typical": 70,
+      "display": "approximately 70",
+      "decimals": 0,
+      "scale": [
+        20,
+        110
+      ],
+      "source": "openstax191",
+      "where": "Section 19.1 Heart Anatomy, opening paragraph (after the learning objectives)",
+      "excerpt": "Each of the major pumping chambers of the heart ejects approximately 70 mL blood per contraction in a resting adult.",
+      "modelKey": "sv",
+      "note": "The blood one ventricle pushes out in one beat. The source gives one typical value, not a range."
+    },
+    {
+      "id": "co",
+      "label": "Cardiac output",
+      "unit": "L/min",
+      "low": 4,
+      "high": 8,
+      "typical": null,
+      "display": "4.0 to 8.0",
+      "decimals": 2,
+      "scale": [
+        1,
+        9
+      ],
+      "source": "openstax194",
+      "where": "Section 19.4 Cardiac Physiology, Resting Cardiac Output",
+      "excerpt": "Using these numbers, the mean CO is 5.25 L/min, with a range of 4.0\u20138.0 L/min.",
+      "modelKey": "co",
+      "note": "Stroke volume times beats per minute. The model holds the heart rate at its resting setting, so its output moves only with the stroke volume, and starts on the cited mean of 5.25."
+    },
+    {
+      "id": "heartWeightW",
+      "label": "Heart weight, women",
+      "unit": "g",
+      "low": 250,
+      "high": 300,
+      "typical": null,
+      "display": "250 to 300",
+      "decimals": 0,
+      "scale": [
+        200,
+        520
+      ],
+      "source": "openstax191",
+      "where": "Section 19.1 Heart Anatomy, Shape and Size of the Heart",
+      "excerpt": "Given the size difference between most members of the sexes, the weight of a female heart is approximately 250\u2013300 grams (9 to 11 ounces), and the weight of a male heart is approximately 300\u2013350 grams (11 to 12 ounces).",
+      "modelKey": "heartWeight",
+      "note": "The model starts on 300 g, the edge the two cited ranges share, and scales the weight with the wall's muscle. That rise is the model's illustration only: no passage quoted here states a heart weight for any cardiomyopathy, so no state shows a direction on this row."
+    },
+    {
+      "id": "heartWeightM",
+      "label": "Heart weight, men",
+      "unit": "g",
+      "low": 300,
+      "high": 350,
+      "typical": null,
+      "display": "300 to 350",
+      "decimals": 0,
+      "scale": [
+        200,
+        520
+      ],
+      "source": "openstax191",
+      "where": "Section 19.1 Heart Anatomy, Shape and Size of the Heart",
+      "excerpt": "Given the size difference between most members of the sexes, the weight of a female heart is approximately 250\u2013300 grams (9 to 11 ounces), and the weight of a male heart is approximately 300\u2013350 grams (11 to 12 ounces).",
+      "modelKey": "heartWeight",
+      "note": "The model has one heart, so the same marker sits on both rows. Its rise with a heavier wall is the model's own, with no cited direction."
+    }
+  ],
+  "states": [
+    {
+      "id": "healthy",
+      "label": "Healthy heart (the reference)",
+      "kind": "physiologic",
+      "reference": true,
+      "summary": "The reference the cited values describe: a left ventricle of normal size, wall and stiffness, with a wide-open outflow tract, pushing out a little under three fifths of its blood each beat.",
+      "compareLabel": "the reference",
+      "shifts": {},
+      "source": "openstax191",
+      "where": "Section 19.1 Heart Anatomy, opening paragraph (after the learning objectives)",
+      "evidence": [
+        {
+          "source": "openstax191",
+          "where": "Section 19.1 Heart Anatomy, opening paragraph (after the learning objectives)",
+          "excerpt": "Each of the major pumping chambers of the heart ejects approximately 70 mL blood per contraction in a resting adult."
+        }
+      ],
+      "unstatedNote": "This is the starting point every other state is compared with, not a change, so it carries no direction. The model's markers sit inside each cited range, on each cited typical value, and on the model's own healthy tick for the five rows with no cited number.",
+      "scenario": "healthy"
+    },
+    {
+      "id": "dcm",
+      "label": "Dilated cardiomyopathy",
+      "kind": "disease",
+      "summary": "As the quoted chapter says, the left ventricle (or both ventricles) is enlarged and dilated, with impaired contractility, and by definition there is systolic dysfunction: left ventricle size up, systolic function down. The chapter also says the disease is not defined by a specific ejection-fraction cutoff, so no ejection-fraction arrow is claimed; the size of every change shown is the model's own.",
+      "compareLabel": "a healthy heart",
+      "shifts": {},
+      "shiftNotes": {},
+      "shiftEvidence": {},
+      "source": "sp-dcm",
+      "where": "PubMed record PMID 28722940, opening sentence of the Excerpt; and the 2026 edition: Continuing Education Activity; Introduction",
+      "evidence": [
+        {
+          "source": "sp-dcm-pm",
+          "where": "Abstract (Excerpt) on the PubMed record, PMID 28722940, opening sentence",
+          "excerpt": "Dilated cardiomyopathy (DCM) is a disease of the heart muscle characterized by enlargement and dilation of one or both ventricles, along with impaired contractility",
+          "note": "Quoted up to \"impaired contractility\"; the sentence goes on (\"defined ...\") with a definition not reproduced here. This edition is worded differently from the 2026 one quoted below, and states the same two directions."
+        },
+        {
+          "source": "sp-dcm",
+          "where": "Continuing Education Activity (the chapter's opening summary, above the Introduction)",
+          "excerpt": "Dilated cardiomyopathy (DCM) is a heart muscle disease characterized by enlargement and dilation of the left ventricle or both ventricles, with impaired contractility not explained by abnormal loading conditions or coronary artery disease."
+        },
+        {
+          "source": "sp-dcm",
+          "where": "Continuing Education Activity (the chapter's opening summary, above the Introduction)",
+          "excerpt": "By definition, patients have systolic dysfunction and may or may not have overt symptoms of heart failure."
+        },
+        {
+          "source": "sp-dcm",
+          "where": "Introduction",
+          "excerpt": "DCM is not defined by a specific left ventricular ejection fraction (LVEF) cutoff"
+        }
+      ],
+      "unstatedNote": "The quoted passages state the chamber's size and its systolic function, and no direction for anything else shown: not the ejection fraction (the chapter sets no cutoff for it), the stroke volume, the cardiac output, the heart weight, the wall, the filling or the outflow. Those markers move only with the model.",
+      "modelNote": "The model's own result, not a cited claim: with a squeeze half as strong, the chamber holds about one and a half times its normal blood, the ejection fraction falls to about half of normal, the stroke volume falls by about a fifth, and the wall carries more muscle, so the heart-weight marker rises.",
+      "scenario": "dcm",
+      "measureShifts": {
+        "lvSize": "up",
+        "systolic": "down"
+      },
+      "measureNotes": {
+        "lvSize": "enlarged and dilated",
+        "systolic": "impaired contractility; systolic dysfunction by definition"
+      },
+      "measureEvidence": {
+        "lvSize": {
+          "source": "sp-dcm-pm",
+          "where": "Abstract (Excerpt) on the PubMed record, PMID 28722940, opening sentence",
+          "excerpt": "Dilated cardiomyopathy (DCM) is a disease of the heart muscle characterized by enlargement and dilation of one or both ventricles, along with impaired contractility",
+          "note": "Quoted up to \"impaired contractility\"; the sentence goes on (\"defined ...\") with a definition not reproduced here. This edition is worded differently from the 2026 one quoted below, and states the same two directions.",
+          "also": {
+            "source": "sp-dcm",
+            "where": "Continuing Education Activity (the chapter's opening summary, above the Introduction)",
+            "excerpt": "Dilated cardiomyopathy (DCM) is a heart muscle disease characterized by enlargement and dilation of the left ventricle or both ventricles, with impaired contractility not explained by abnormal loading conditions or coronary artery disease."
+          }
+        },
+        "systolic": {
+          "source": "sp-dcm-pm",
+          "where": "Abstract (Excerpt) on the PubMed record, PMID 28722940, opening sentence",
+          "excerpt": "Dilated cardiomyopathy (DCM) is a disease of the heart muscle characterized by enlargement and dilation of one or both ventricles, along with impaired contractility",
+          "note": "Quoted up to \"impaired contractility\"; the sentence goes on (\"defined ...\") with a definition not reproduced here. This edition is worded differently from the 2026 one quoted below, and states the same two directions.",
+          "also": {
+            "source": "sp-dcm",
+            "where": "Continuing Education Activity (the chapter's opening summary, above the Introduction)",
+            "excerpt": "By definition, patients have systolic dysfunction and may or may not have overt symptoms of heart failure."
+          }
+        }
+      }
+    },
+    {
+      "id": "hcm",
+      "label": "Hypertrophic cardiomyopathy with outflow obstruction",
+      "kind": "disease",
+      "summary": "As the quoted chapter says, the left ventricle's wall thickens (hypertrophy), which can cause dynamic obstruction of its outflow tract and diastolic dysfunction, among other changes: wall thickness up, outflow obstruction up, diastolic function down. This state is the obstructive form; the size of each change shown is the model's own.",
+      "compareLabel": "a healthy heart",
+      "shifts": {},
+      "shiftNotes": {},
+      "shiftEvidence": {},
+      "source": "sp-hcm",
+      "where": "Introduction",
+      "evidence": [
+        {
+          "source": "sp-hcm",
+          "where": "Introduction",
+          "excerpt": "Characteristic cardiac structural changes include increased left ventricular wall thickness (hypertrophy), which can cause dynamic left ventricular outflow tract obstruction, diastolic dysfunction, myocardial ischemia, arrhythmias, autonomic dysfunction, and mitral regurgitation."
+        },
+        {
+          "source": "sp-lvh",
+          "where": "Abstract, as indexed by Europe PMC and shown on PubMed (PMID 32491466), its last paragraph",
+          "excerpt": "The closely relevant term 'hypertrophic cardiomyopathy' (HCM) refers to a primary genetic condition characterized by hypertrophy of the heart muscle, particularly in the left ventricle."
+        }
+      ],
+      "unstatedNote": "The quoted passage states the wall, the obstruction and the filling, and no direction for anything else shown: not the heart weight, the ejection fraction, the stroke volume, the cardiac output, the chamber's size or the squeeze. Those markers move only with the model.",
+      "modelNote": "The model's own result, not a cited claim: a small, stiff chamber holding about two thirds of normal, a larger share pushed out each beat, a stroke volume a little below normal, and an outflow tract that narrows to about two fifths of its normal opening as the septum and the front mitral leaflet come together in the squeeze.",
+      "scenario": "hcm",
+      "measureShifts": {
+        "wall": "up",
+        "obstruction": "up",
+        "diastolic": "down"
+      },
+      "measureNotes": {
+        "wall": "increased (hypertrophy)",
+        "obstruction": "can be caused by the thickened wall; this state is the obstructive form",
+        "diastolic": "can be caused by the thickened wall (diastolic dysfunction)"
+      },
+      "measureEvidence": {
+        "wall": {
+          "source": "sp-hcm",
+          "where": "Introduction",
+          "excerpt": "Characteristic cardiac structural changes include increased left ventricular wall thickness (hypertrophy), which can cause dynamic left ventricular outflow tract obstruction, diastolic dysfunction, myocardial ischemia, arrhythmias, autonomic dysfunction, and mitral regurgitation.",
+          "also": {
+            "source": "sp-lvh",
+            "where": "Abstract, as indexed by Europe PMC and shown on PubMed (PMID 32491466), its last paragraph",
+            "excerpt": "The closely relevant term 'hypertrophic cardiomyopathy' (HCM) refers to a primary genetic condition characterized by hypertrophy of the heart muscle, particularly in the left ventricle."
+          }
+        },
+        "obstruction": {
+          "source": "sp-hcm",
+          "where": "Introduction",
+          "excerpt": "Characteristic cardiac structural changes include increased left ventricular wall thickness (hypertrophy), which can cause dynamic left ventricular outflow tract obstruction, diastolic dysfunction, myocardial ischemia, arrhythmias, autonomic dysfunction, and mitral regurgitation.",
+          "basis": "The passage says the hypertrophy can cause it, not that it is always present; this state is the obstructive form the lesson teaches. How far the opening closes is the model's own."
+        },
+        "diastolic": {
+          "source": "sp-hcm",
+          "where": "Introduction",
+          "excerpt": "Characteristic cardiac structural changes include increased left ventricular wall thickness (hypertrophy), which can cause dynamic left ventricular outflow tract obstruction, diastolic dysfunction, myocardial ischemia, arrhythmias, autonomic dysfunction, and mitral regurgitation.",
+          "basis": "The passage says the hypertrophy can cause it; how much the filling suffers is the model's own."
+        }
+      }
+    },
+    {
+      "id": "rcm",
+      "label": "Restrictive cardiomyopathy",
+      "kind": "disease",
+      "summary": "As the quoted chapter says, the defining problem is diastolic dysfunction, poor filling, in a ventricle that is not dilated: diastolic function down. The size of each change shown is the model's own.",
+      "compareLabel": "a healthy heart",
+      "shifts": {},
+      "shiftNotes": {},
+      "shiftEvidence": {},
+      "source": "sp-rcm",
+      "where": "Introduction",
+      "evidence": [
+        {
+          "source": "sp-rcm",
+          "where": "Introduction",
+          "excerpt": "Restrictive cardiomyopathy (RCM) is distinguished by diastolic dysfunction in a non-dilated ventricle."
+        }
+      ],
+      "unstatedNote": "The quoted passage states the filling, and no direction for anything else shown. It says the ventricle is not dilated, which is not the same as exactly normal in size, so no direction is put on the size row either. Those markers move only with the model.",
+      "modelNote": "The model's own result, not a cited claim: even with a filling pressure over two and a half times normal, the stiff ventricle fills to about a sixth less than normal, the ejection fraction stays about normal, the stroke volume falls by about a sixth, and the left atrium is drawn enlarged.",
+      "scenario": "rcm",
+      "measureShifts": {
+        "diastolic": "down"
+      },
+      "measureNotes": {
+        "diastolic": "impaired (diastolic dysfunction)"
+      },
+      "measureEvidence": {
+        "diastolic": {
+          "source": "sp-rcm",
+          "where": "Introduction",
+          "excerpt": "Restrictive cardiomyopathy (RCM) is distinguished by diastolic dysfunction in a non-dilated ventricle."
+        }
+      }
+    },
+    {
+      "id": "morepreload",
+      "label": "More preload, in hypertrophic cardiomyopathy",
+      "kind": "physiologic",
+      "summary": "The hypertrophic heart of the lesson, filled more, as when squatting. As the quoted OpenStax paragraph says, more filling stretches the muscle so it contracts more powerfully: stroke volume up. Squatting raises afterload as well as preload, while the model raises only the filling. No direction is claimed for the outflow obstruction: no passage from the lesson's eligible sources at hand states, word for word, what more preload does to it.",
+      "compareLabel": "the hypertrophic heart at its usual filling",
+      "shifts": {
+        "sv": "up"
+      },
+      "shiftNotes": {
+        "sv": "rises with more filling (the Frank-Starling relationship); the size of the rise is the model's own"
+      },
+      "shiftEvidence": {
+        "sv": {
+          "source": "openstax194",
+          "where": "Section 19.4 Cardiac Physiology, Preload (the Frank-Starling paragraph)",
+          "excerpt": "With increased ventricular filling, the ventricular muscle is increasingly stretched and the sarcomere length increases. As the sarcomeres reach their optimal lengths, they will contract more powerfully, because more of the myosin heads can bind to the actin on the thin filaments, forming cross bridges and increasing the strength of contraction and SV.",
+          "basis": "The size of the rise is the model's own."
+        }
+      },
+      "source": "openstax194",
+      "where": "Section 19.4 Cardiac Physiology, Preload (the Frank-Starling paragraph)",
+      "evidence": [
+        {
+          "source": "openstax194",
+          "where": "Section 19.4 Cardiac Physiology, Preload (the Frank-Starling paragraph)",
+          "excerpt": "With increased ventricular filling, the ventricular muscle is increasingly stretched and the sarcomere length increases. As the sarcomeres reach their optimal lengths, they will contract more powerfully, because more of the myosin heads can bind to the actin on the thin filaments, forming cross bridges and increasing the strength of contraction and SV."
+        }
+      ],
+      "unstatedNote": "The quoted paragraph states the stroke volume only. The direction of the outflow obstruction with more preload is not claimed: the eligible sources for it (the StatPearls Hypertrophic Cardiomyopathy chapter and the 2024 AHA/ACC/AMSSM/HRS/PACES/SCMR hypertrophic cardiomyopathy guideline) were not available to quote word for word, so no outflow tract gradient row is given. The obstruction measure's marker is hidden for this state, and neither this tab's picture nor the lesson's step draws a gradient bar or an obstruction arrow. Every other marker moves only with the model; only the stroke volume carries a cited arrow.",
+      "withheldMeasures": [
+        "obstruction"
+      ],
+      "withheldFrom": "hcm",
+      "withheldNote": "Not shown: no direction is claimed for the obstruction with more preload (no eligible passage at hand states it word for word)",
+      "modelNote": "The model's own result, not a cited claim: compared with the hypertrophic heart at its usual filling, the chamber holds about a fifth more and the stroke volume rises by about a fifth.",
+      "scenario": "morepreload"
+    },
+    {
+      "id": "lesspreload",
+      "label": "Less preload, in hypertrophic cardiomyopathy",
+      "kind": "physiologic",
+      "summary": "The hypertrophic heart of the lesson, filled less, as in the strain phase of a Valsalva maneuver or on standing. The model lowers only the filling; a real maneuver changes more than preload. No passage from the lesson's eligible sources (textbooks, StatPearls, major guidelines) at hand states, word for word, what less preload does to the outflow obstruction or the stroke volume, so no direction is claimed; the narrower outflow and smaller stroke volume shown are the model's own result.",
+      "compareLabel": "the hypertrophic heart at its usual filling",
+      "shifts": {},
+      "source": "openstax194",
+      "where": "Section 19.4 Cardiac Physiology, Preload (the Frank-Starling paragraph), for what preload is",
+      "evidence": [
+        {
+          "source": "openstax194",
+          "where": "Section 19.4 Cardiac Physiology, Preload (the Frank-Starling paragraph)",
+          "excerpt": "With increased ventricular filling, the ventricular muscle is increasingly stretched and the sarcomere length increases. As the sarcomeres reach their optimal lengths, they will contract more powerfully, because more of the myosin heads can bind to the actin on the thin filaments, forming cross bridges and increasing the strength of contraction and SV.",
+          "note": "Context only: what filling (preload) does. It describes more filling, so it carries no arrow for this state."
+        }
+      ],
+      "unstatedNote": "No direction is claimed for any row or measure here: no passage from the lesson's eligible sources (textbooks, StatPearls, major guidelines) at hand states one word for word. The markers move only with the model.",
+      "modelNote": "The model's own result, not a cited claim: compared with the hypertrophic heart at its usual filling, the chamber holds about a fifth less, the stroke volume falls by about a quarter, the outflow opening narrows from about two fifths to about a quarter of normal, and the pressure drop across it more than doubles.",
+      "scenario": "lesspreload",
+      "shiftNotes": {},
+      "shiftEvidence": {}
+    }
+  ],
+  "statesNote": "A reference row or a teaching-model measure carries an arrow only where one of the state's own quoted passages states its direction. Dilated cardiomyopathy: left ventricle size up, systolic function down. Hypertrophic cardiomyopathy: wall thickness up, outflow obstruction up, diastolic function down. Restrictive cardiomyopathy: diastolic function down. More preload in the hypertrophic heart: stroke volume up. Less preload: no cited direction. No direction is claimed for what more preload does to the obstruction. Every other marker shows only the teaching model's own result.",
+  "measuresNote": "Teaching-model measures, not reference values and not part of the values list. No source quoted here gives a reference number for these five, so none is shown: each bar is drawn against the model's own healthy heart (marked \"model healthy\"), with the model's current value beside it. Each quotes the passage that names it, and a state shows a cited direction on one only where its own quoted passage states that direction (measureShifts, with the quotation in measureEvidence).",
+  "modelMeasures": [
+    {
+      "id": "lvSize",
+      "label": "Left ventricle size, at the end of filling",
+      "unit": "× the model's healthy heart",
+      "healthy": 1,
+      "decimals": 2,
+      "scale": [
+        0.3,
+        2
+      ],
+      "modelKey": "lvSize",
+      "source": "sp-dcm",
+      "where": "Continuing Education Activity (the chapter's opening summary, above the Introduction)",
+      "excerpt": "Dilated cardiomyopathy (DCM) is a heart muscle disease characterized by enlargement and dilation of the left ventricle or both ventricles, with impaired contractility not explained by abnormal loading conditions or coronary artery disease.",
+      "note": "No source quoted here gives a reference number for the chamber's size, so none is shown. The tick is the model's own healthy heart, set by the model, not by any source; the marker is the model's filled volume as a multiple of it. The passage names the measure and its direction in disease."
+    },
+    {
+      "id": "systolic",
+      "label": "Systolic function (contractility), the strength of the squeeze",
+      "unit": "× the model's healthy heart",
+      "healthy": 1,
+      "decimals": 2,
+      "scale": [
+        0.3,
+        1.6
+      ],
+      "modelKey": "contractility",
+      "source": "sp-dcm",
+      "where": "Continuing Education Activity (the chapter's opening summary, above the Introduction)",
+      "excerpt": "By definition, patients have systolic dysfunction and may or may not have overt symptoms of heart failure.",
+      "note": "No source gives a reference number for contractility. The tick is the model's own healthy heart, set by the model, not by any source; the marker is the model's squeeze setting."
+    },
+    {
+      "id": "wall",
+      "label": "Left ventricular wall thickness",
+      "unit": "× the model's healthy heart",
+      "healthy": 1,
+      "decimals": 2,
+      "scale": [
+        0.6,
+        2.6
+      ],
+      "modelKey": "wall",
+      "source": "sp-hcm",
+      "where": "Introduction",
+      "excerpt": "Characteristic cardiac structural changes include increased left ventricular wall thickness (hypertrophy), which can cause dynamic left ventricular outflow tract obstruction, diastolic dysfunction, myocardial ischemia, arrhythmias, autonomic dysfunction, and mitral regurgitation.",
+      "note": "No source quoted here gives a reference number for wall thickness. The tick is the model's own healthy heart, set by the model, not by any source; the marker is the model's wall at the end of filling, its muscle spread over its chamber."
+    },
+    {
+      "id": "diastolic",
+      "label": "Diastolic function, how easily the relaxed ventricle fills",
+      "unit": "× the model's healthy heart",
+      "healthy": 1,
+      "decimals": 2,
+      "scale": [
+        0,
+        1.2
+      ],
+      "modelKey": "diastolic",
+      "source": "sp-rcm",
+      "where": "Introduction",
+      "excerpt": "Restrictive cardiomyopathy (RCM) is distinguished by diastolic dysfunction in a non-dilated ventricle.",
+      "note": "No source gives a reference number for this measure. The tick is the model's own healthy heart, set by the model, not by any source; the marker is how easily the model's wall gives as it fills (one over its stiffness)."
+    },
+    {
+      "id": "obstruction",
+      "label": "Left ventricular outflow tract obstruction: how much of the opening closes in the squeeze",
+      "unit": "share closed",
+      "healthy": 0,
+      "decimals": 2,
+      "scale": [
+        0,
+        1
+      ],
+      "modelKey": "narrowing",
+      "source": "sp-hcm",
+      "where": "Introduction",
+      "excerpt": "Characteristic cardiac structural changes include increased left ventricular wall thickness (hypertrophy), which can cause dynamic left ventricular outflow tract obstruction, diastolic dysfunction, myocardial ischemia, arrhythmias, autonomic dysfunction, and mitral regurgitation.",
+      "note": "No source quoted here gives a reference number for the obstruction or its pressure gradient. The model's healthy outflow is wide open, set by the model, not by any source; the marker is the share of the model's opening that closes at the height of the squeeze."
+    }
+  ]
+}

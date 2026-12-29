@@ -1552,5 +1552,20 @@
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
     }
+  },
+  {
+    "slug": "cardiomyopathies",
+    "title": "Cardiomyopathies",
+    "date": "2026-12-29",
+    "description": "Three diseases of the muscle itself: one that dilates and weakens, one that thickens and can obstruct outflow, and one that only stiffens.",
+    "category": "medicine",
+    "builder": {
+      "tool": "Claude Code",
+      "model": "claude-opus-5-5"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]
