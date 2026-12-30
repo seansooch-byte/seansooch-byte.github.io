@@ -1,0 +1,204 @@
+{
+  "minutes": 22,
+  "prerequisites": ["frank-starling-cardiac-output", "cardiac-cycle-wiggers"],
+  "objectives": [
+    "Explain how fluid under pressure in the pericardium stops the heart filling, and why fluid that gathers fast is more dangerous than fluid that gathers slowly.",
+    "Predict how the four diastolic pressures change in tamponade, and read their coming together as a sign of a limit outside the heart.",
+    "Trace how a breath in, with a tight sac, bows the septum toward the left ventricle and cuts its filling.",
+    "Tell the normal small fall in systolic pressure on a breath in apart from pulsus paradoxus, and predict what drainage changes."
+  ],
+  "checks": {
+    "effusion": {
+      "prompt": "Fluid gathers fast in the pericardium, uses up the sac's spare room, and the pericardial pressure climbs. That pressure presses on the heart from outside while it relaxes. What happens to the two ventricles?",
+      "choices": [
+        "Both fill less, the thin right ventricle most, so less blood leaves with each beat",
+        "Both fill more, because the pressure around them pushes blood in",
+        "Only the left ventricle fills less, because it does most of the work",
+        "Nothing changes, because the sac stretches to fit any amount of fluid"
+      ],
+      "answer": 0,
+      "why": "A chamber fills with the push across its wall, the pressure inside minus the pressure outside. The sac's pressure shrinks that push for every chamber, so both ventricles fill less and push out less. The right ventricle fills at a lower pressure, so it is overcome first and most."
+    },
+    "equalize": {
+      "prompt": "The sac now presses on all four chambers. Each chamber's diastolic pressure must stay above the sac's for it to fill at all. What happens to the four diastolic pressures?",
+      "choices": [
+        "They all rise and come together, just above the sac's pressure",
+        "They all fall, because there is less blood in the chambers",
+        "The left side rises and the right side falls, so they spread further apart",
+        "They stay as they were, and only the sac's pressure changes"
+      ],
+      "answer": 0,
+      "why": "Every chamber needs a pressure inside a little above the sac's just to fill. So each one climbs to just above that same outside pressure, and the normal gap between the low right side and the higher left side closes."
+    },
+    "inspiration": {
+      "prompt": "With the sac tight, you breathe in and more blood returns to the right ventricle. Its outer wall cannot move outward against the sac. Where does the right ventricle find the room?",
+      "choices": [
+        "The septum bows toward the left ventricle, which then fills less",
+        "The sac stretches at once to make room",
+        "The left ventricle fills more, because the right side passes the blood straight on",
+        "Both ventricles fill more together"
+      ],
+      "answer": 0,
+      "why": "The sac fixes the space both ventricles share. The only part that can move is the septum, their shared wall, so the right ventricle gains its room by pushing the septum toward the left ventricle, which loses filling on every breath in."
+    },
+    "paradox": {
+      "prompt": "In tamponade, the left ventricle fills much less on every breath in than when breathing out. What does that do to systolic pressure through a breath?",
+      "choices": [
+        "It falls far more than normal on each breath in, and recovers on breathing out",
+        "It rises on each breath in",
+        "It stays steady, because breathing no longer affects it",
+        "It falls only on breathing out"
+      ],
+      "answer": 0,
+      "why": "Less filling means less blood pushed out with each beat, and a smaller beat makes a lower systolic peak. The fall repeats on every breath in and is far larger than the normal small dip: pulsus paradoxus."
+    },
+    "drainage": {
+      "prompt": "A tube drains the extra fluid from the sac, and the pericardial pressure falls back toward zero. What happens to filling, and to the fall in systolic pressure on a breath in?",
+      "choices": [
+        "The chambers fill again, the pressures separate, and the fall shrinks back to a small one",
+        "Filling stays low until the heart muscle grows back",
+        "The fall on a breath in grows larger, because the septum is now free to bow",
+        "The four pressures stay together at the sac's former level"
+      ],
+      "answer": 0,
+      "why": "With the pressure outside gone, the push across each wall is back, so the chambers fill as before and their pressures return to their own levels. The right ventricle's outer wall can move out again on a breath in, so the septum stays put and the dip is small again."
+    }
+  },
+  "quiz": [
+    {
+      "id": "cavity",
+      "objective": 1,
+      "step": "sac",
+      "stem": "What is the pericardial cavity?",
+      "choices": [
+        "The thin space between the pericardium and the heart's surface, holding a film of fluid",
+        "The inside of the left ventricle",
+        "The space between the lungs and the chest wall",
+        "The gap between the two upper chambers of the heart"
+      ],
+      "answer": 0,
+      "why": "The pericardium is the sac; the cavity is the thin space inside it, around the heart, with a slippery film of fluid. The space between the lungs and the chest wall is a different one, the pleural cavity."
+    },
+    {
+      "id": "fast-slow",
+      "objective": 1,
+      "step": "stretch",
+      "stem": "Two patients have extra fluid around the heart. In one, a small amount gathered within an hour of a chest injury; in the other, a larger amount built up over weeks. Why can the first be in more danger?",
+      "choices": [
+        "Fluid that gathers fast meets a sac with no time to stretch, so its pressure climbs steeply",
+        "Fluid that gathers fast is always heavier than fluid that gathers slowly",
+        "A larger amount of fluid always presses less on the heart",
+        "Fluid that gathers slowly drains away as fast as it collects"
+      ],
+      "answer": 0,
+      "why": "The sac has only a little spare room, and past it the pressure climbs steeply. Given weeks, the sac stretches and holds far more at a low pressure. So it is how fast the fluid gathers, not only how much, that decides the pressure."
+    },
+    {
+      "id": "right-first",
+      "objective": 1,
+      "step": "effusion",
+      "stem": "In tamponade, why is the right ventricle squeezed sooner and more than the left?",
+      "choices": [
+        "Its wall is thin and it fills at a lower pressure, so the sac's pressure overcomes it first",
+        "It lies farther from the sac than the left ventricle does",
+        "Its oxygen-poor blood is easier to compress",
+        "Its valves leak whenever the heart is pressed"
+      ],
+      "answer": 0,
+      "why": "A chamber fills with its pressure inside minus the sac's outside. The right ventricle's pressure inside is the lower, and its wall is thin, so a rising pericardial pressure cuts its filling first. The left ventricle, filling at a higher pressure, holds out a little longer."
+    },
+    {
+      "id": "equal-sign",
+      "objective": 2,
+      "step": "equalize",
+      "stem": "Measured during filling, the right atrium, right ventricle, left atrium and left ventricle are all at about the same raised pressure. What does this pattern point to?",
+      "choices": [
+        "Something outside the heart, such as fluid in the sac, limiting how far every chamber can fill",
+        "A healthy heart at rest",
+        "Low blood volume after heavy bleeding",
+        "A problem confined to the right atrium"
+      ],
+      "answer": 0,
+      "why": "Normally the right side fills at a lower pressure than the left. When all four rise to one level, they are being set by one pressure acting on all of them from outside: the sac's. Low blood volume would lower the pressures, not raise them together."
+    },
+    {
+      "id": "high-but-empty",
+      "objective": 2,
+      "step": "push",
+      "stem": "In tamponade the left ventricle's diastolic pressure is raised, yet it fills poorly. How can both be true?",
+      "choices": [
+        "The sac's pressure outside is nearly as high, so the transmural pressure that widens it is small",
+        "A high pressure inside always means a full chamber, so it cannot be true",
+        "The blood inside becomes too thick to flow in",
+        "The valve into the ventricle stays shut"
+      ],
+      "answer": 0,
+      "why": "What widens a chamber is the transmural pressure, the pressure inside minus the pressure outside. Both are high in tamponade, so the difference is small and the chamber stays small. Reading the inside pressure alone as fullness is the trap."
+    },
+    {
+      "id": "septum-room",
+      "objective": 3,
+      "step": "inspiration",
+      "stem": "Why does a breath in make the left ventricle fill less in tamponade, but barely at all with a normal sac?",
+      "choices": [
+        "With a tight sac, the extra blood in the right ventricle can only make room by bowing the septum into the left ventricle",
+        "Breathing in squeezes the left ventricle directly through the lungs",
+        "With a normal sac, the left ventricle takes the extra blood instead",
+        "In tamponade, breathing in stops blood reaching the right ventricle"
+      ],
+      "answer": 0,
+      "why": "A breath in brings more blood to the right ventricle either way. With a slack sac, its outer wall moves out to take it. With a tight sac it cannot, so the septum bows toward the left ventricle and the two ventricles fill at each other's expense."
+    },
+    {
+      "id": "normal-dip",
+      "objective": 4,
+      "step": "pulse",
+      "stem": "A healthy person's systolic pressure dips slightly with each breath in. What is this?",
+      "choices": [
+        "A normal small fall, from blood held in the widened lungs and the falling chest pressure",
+        "Pulsus paradoxus, a sign of tamponade",
+        "A sign that the heart muscle is failing",
+        "A measuring error, since blood pressure does not change with breathing"
+      ],
+      "answer": 0,
+      "why": "A small fall on every breath in is normal. Pulsus paradoxus is the same fall made far larger, because a tight sac forces the ventricles to fill at each other's expense."
+    },
+    {
+      "id": "stab-wound",
+      "objective": 4,
+      "step": "paradox",
+      "stem": "After a stab wound to the chest, a patient has low blood pressure and a fast heart rate, and systolic pressure falls far more than normal on each breath in. What best explains the large fall?",
+      "choices": [
+        "Fluid under pressure in the sac makes the septum bow into the left ventricle on each breath in, so it fills and pushes out much less",
+        "The lungs collapse completely on every breath in",
+        "The heart stops beating for a moment on every breath in",
+        "Breathing in raises the pressure in the arteries above the pressure in the sac"
+      ],
+      "answer": 0,
+      "why": "Blood gathering fast in the sac after an injury is tamponade. On each breath in, the right ventricle takes room from the left through the septum, the left ventricle pushes out much less, and the systolic peak drops far more than normal."
+    },
+    {
+      "id": "after-drain",
+      "objective": 4,
+      "step": "drainage",
+      "stem": "After the fluid around a patient's heart is drained through a tube, what should a tracing of the pressure in an artery show?",
+      "choices": [
+        "Higher pressure, with only a small dip on each breath in",
+        "An even larger dip on each breath in",
+        "No beats at all while breathing in",
+        "The same large dip, because the four filling pressures stay together"
+      ],
+      "answer": 0,
+      "why": "Drainage removes the pressure outside the heart. The chambers fill again, the four filling pressures separate, and the right ventricle's outer wall can move out on a breath in, so only the normal small dip is left."
+    }
+  ],
+  "takeaways": [
+    "The pericardium is a tough, closed sac around the heart; a thin film of fluid in the pericardial cavity lets the heart slide as it beats.",
+    "The sac has only a little spare room, and past it the pericardial pressure climbs steeply. Fluid that gathers fast is dangerous in small amounts; fluid that gathers over weeks lets the sac stretch.",
+    "A chamber fills with its transmural pressure, the pressure inside minus the pressure outside. In tamponade the sac squeezes every chamber, so both ventricles fill less, the thin right one first, and less blood leaves with each beat.",
+    "In tamponade the four diastolic pressures rise and come together just above the sac's pressure: their equalization points to a limit outside the heart.",
+    "A breath in brings more blood to the right ventricle. In a tight sac it can only take room from the left, so the septum bows toward the left ventricle: ventricular interdependence.",
+    "Pulsus paradoxus is a fall in systolic pressure on each breath in that is far larger than the normal small dip.",
+    "Draining the fluid removes the constraint: the chambers fill again, the pressures separate and the breath-in dip shrinks back to the normal small one."
+  ]
+}
