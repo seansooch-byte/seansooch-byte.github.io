@@ -1567,5 +1567,20 @@
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
     }
+  },
+  {
+    "slug": "tamponade-pulsus-paradoxus",
+    "title": "Tamponade and Pulsus Paradoxus",
+    "date": "2026-12-30",
+    "description": "Fluid under pressure in the pericardial sac, the diastolic pressures that come together, and the fall in systolic pressure that a deep breath produces.",
+    "category": "medicine",
+    "builder": {
+      "tool": "Claude Code",
+      "model": "claude-opus-5-5"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]

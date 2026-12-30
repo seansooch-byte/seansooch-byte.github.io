@@ -1,0 +1,221 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "about": "Every reference number and every arrow rests on a verbatim excerpt from an open textbook, quoted with its section. Each state gives a direction only for the values its own excerpts cover, including 'none' where an excerpt says the value stays put; a direction no excerpt states is left out and named in the state's unstatedNote. Units are kept as each source writes them. The teaching model's starting point is in modelBaseline: illustrative settings, not reference values.",
+  "modelBaseline": {
+    "about": "Where the illustrative teaching model starts, and its control ranges. Stroke volume sits on its cited typical value, and cardiac output inside its cited range. The sac's spare room is set at the amount OpenStax 19.1 says may trigger tamponade when it gathers fast (quoted under the tamponade state), so the model's sac starts to bind there; it is a model setting, not a reference value. Heart rate, the four filling pressures, the arterial pressures, the sac's resting pressure, the breath's dip in alveolar pressure and the control ranges are the model's own illustrative choices in bpm, mmHg and mL, not reference values.",
+    "sv": 70,
+    "hr": 75,
+    "sbp": 115,
+    "dbp": 75,
+    "ra": 4,
+    "rv": 5,
+    "la": 8,
+    "lv": 9,
+    "sacRest": 0,
+    "room": 100,
+    "alv": 760,
+    "alvDip": 1,
+    "controls": {
+      "fluidMax": 1200
+    }
+  },
+  "sources": {
+    "openstax191": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Section 19.1 Heart Anatomy.",
+    "openstax194": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Section 19.4 Cardiac Physiology.",
+    "openstax223": "Betts JG, Young KA, Wise JA, et al. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Section 22.3 The Process of Breathing."
+  },
+  "values": [
+    {
+      "id": "sv",
+      "label": "Stroke volume (resting adult)",
+      "unit": "mL",
+      "low": null,
+      "high": null,
+      "typical": 70,
+      "display": "about 70",
+      "decimals": 0,
+      "scale": [
+        0,
+        80
+      ],
+      "source": "openstax191",
+      "where": "Section 19.1 Heart Anatomy, opening paragraph (after the learning objectives)",
+      "excerpt": "Each of the major pumping chambers of the heart ejects approximately 70 mL blood per contraction in a resting adult.",
+      "modelKey": "sv",
+      "note": "The blood one ventricle pushes out with each beat, at the moment of the breath shown. The source gives one typical value, not a range."
+    },
+    {
+      "id": "co",
+      "label": "Cardiac output",
+      "unit": "L/min",
+      "low": 4,
+      "high": 8,
+      "typical": null,
+      "display": "4.0 to 8.0",
+      "decimals": 2,
+      "scale": [
+        0,
+        9
+      ],
+      "source": "openstax194",
+      "where": "Section 19.4 Cardiac Physiology, Resting Cardiac Output",
+      "excerpt": "Using these numbers, the mean CO is 5.25 L/min, with a range of 4.0\u20138.0 L/min.",
+      "modelKey": "co",
+      "note": "The blood the heart pumps out each minute: stroke volume times heart rate. The model averages the pause after breathing out and the top of a breath in, so it does not move with the moment of the breath shown."
+    },
+    {
+      "id": "alv",
+      "label": "Air pressure in the alveoli",
+      "unit": "mmHg",
+      "low": null,
+      "high": null,
+      "typical": 760,
+      "display": "760",
+      "decimals": 0,
+      "scale": [
+        757,
+        762
+      ],
+      "close": 0.4,
+      "source": "openstax223",
+      "where": "Section 22.3 The Process of Breathing, Pressure Relationships (Figure 22.16 caption)",
+      "excerpt": "It equalizes at 760 mm Hg but does not remain at 760 mm Hg.",
+      "modelKey": "alv",
+      "note": "Air pressure inside the lungs' tiny air sacs, the alveoli. It equals the air outside only when no air flows: in the pause after breathing out and at the top of a breath in. It falls below that while air flows in, and rises above it while air flows out. The model shows only the pause after breathing out and the breath in, and the size of its dip is its own illustrative choice."
+    }
+  ],
+  "states": [
+    {
+      "id": "healthy",
+      "label": "Healthy heart, pause after breathing out",
+      "kind": "physiologic",
+      "reference": true,
+      "summary": "A thin film of lubricating fluid fills the space around the heart and reduces friction as it beats.",
+      "shifts": {},
+      "source": "openstax191",
+      "where": "Section 19.1 Heart Anatomy, Membranes",
+      "evidence": [
+        {
+          "source": "openstax191",
+          "where": "Section 19.1 Heart Anatomy, Membranes",
+          "excerpt": "This mesothelium secretes the lubricating serous fluid that fills the pericardial cavity and reduces friction as the heart contracts."
+        }
+      ],
+      "unstatedNote": "The reference state: every other state's arrows are compared with it, so it carries none of its own.",
+      "model": {
+        "setting": "normal",
+        "phase": 0
+      }
+    },
+    {
+      "id": "tamponade",
+      "label": "Cardiac tamponade (fluid gathered fast), pause after breathing out",
+      "kind": "disease",
+      "summary": "Extra fluid fills the sac and presses on the heart, which cannot relax fully, so its chambers fill less and less blood is pushed out.",
+      "shifts": {
+        "sv": "down",
+        "alv": "none"
+      },
+      "shiftNotes": {
+        "alv": "Shown in the pause after breathing out, when no air flows; the source says alveolar pressure always equalizes with the air outside."
+      },
+      "source": "openstax191",
+      "where": "Section 19.1 Heart Anatomy, Disorders of the Heart: Cardiac Tamponade",
+      "evidence": [
+        {
+          "source": "openstax191",
+          "where": "Section 19.1 Heart Anatomy, Disorders of the Heart: Cardiac Tamponade",
+          "excerpt": "If excess fluid builds within the pericardial space, it can lead to a condition called cardiac tamponade, or pericardial tamponade."
+        },
+        {
+          "source": "openstax191",
+          "where": "Section 19.1 Heart Anatomy, Disorders of the Heart: Cardiac Tamponade",
+          "excerpt": "Rapid accumulation of as little as 100 mL of fluid following trauma may trigger cardiac tamponade."
+        },
+        {
+          "source": "openstax191",
+          "where": "Section 19.1 Heart Anatomy, Disorders of the Heart: Cardiac Tamponade",
+          "excerpt": "However, the excess fluid in the pericardial cavity puts pressure on the heart and prevents full relaxation, so the chambers within the heart contain slightly less blood as they begin each heart cycle."
+        },
+        {
+          "source": "openstax191",
+          "where": "Section 19.1 Heart Anatomy, Disorders of the Heart: Cardiac Tamponade",
+          "excerpt": "Over time, less and less blood is ejected from the heart."
+        },
+        {
+          "source": "openstax223",
+          "where": "Section 22.3 The Process of Breathing, Pressure Relationships",
+          "excerpt": "Because the alveoli are connected to the atmosphere via the tubing of the airways (similar to the two- and one-liter containers in the example above), the intrapulmonary pressure of the alveoli always equalizes with the atmospheric pressure."
+        }
+      ],
+      "unstatedNote": "The excerpts state less blood ejected from the heart, so stroke volume falls; alveolar pressure is back to the air outside in the pause after breathing out. They give no direction for cardiac output, the blood pumped each minute, because heart rate can change too; the model's output marker falls by the model's own rules and carries no arrow. The source's 'as little as 100 mL' is the smallest amount that may trigger tamponade when it gathers fast, not a typical value, so it has no row; the model's sac starts to bind at about that amount. The model shows one steady moment, with more fluid than that smallest trigger.",
+      "model": {
+        "setting": "tamponade",
+        "phase": 0
+      }
+    },
+    {
+      "id": "drained",
+      "label": "Fluid drained from the sac, pause after breathing out",
+      "kind": "physiologic",
+      "kindNote": "A procedure: the format's kinds are disease, drug and physiologic, and this is the closest.",
+      "summary": "A drainage tube placed in the sac removes the extra fluid.",
+      "shifts": {
+        "alv": "none"
+      },
+      "shiftNotes": {
+        "alv": "Shown in the pause after breathing out, when no air flows; the source says alveolar pressure always equalizes with the air outside."
+      },
+      "basis": "Compared with tamponade, the state before the fluid is drained.",
+      "against": "tamponade",
+      "source": "openstax191",
+      "where": "Section 19.1 Heart Anatomy, Disorders of the Heart: Cardiac Tamponade",
+      "evidence": [
+        {
+          "source": "openstax191",
+          "where": "Section 19.1 Heart Anatomy, Disorders of the Heart: Cardiac Tamponade",
+          "excerpt": "Removal of this excess fluid requires insertion of drainage tubes into the pericardial cavity."
+        },
+        {
+          "source": "openstax223",
+          "where": "Section 22.3 The Process of Breathing, Pressure Relationships",
+          "excerpt": "Because the alveoli are connected to the atmosphere via the tubing of the airways (similar to the two- and one-liter containers in the example above), the intrapulmonary pressure of the alveoli always equalizes with the atmospheric pressure."
+        }
+      ],
+      "unstatedNote": "The excerpt states only that the extra fluid is removed through drainage tubes. It gives no direction for stroke volume or cardiac output after drainage; the model's markers return to healthy by the model's own rules and carry no arrow.",
+      "model": {
+        "setting": "drained",
+        "phase": 0
+      }
+    },
+    {
+      "id": "inspiration",
+      "label": "Healthy heart, partway through a breath in (air flowing in)",
+      "kind": "physiologic",
+      "summary": "The chest widens and the pressure in the alveoli falls below the air outside, so air flows into the lungs.",
+      "shifts": {
+        "alv": "down"
+      },
+      "source": "openstax223",
+      "where": "Section 22.3 The Process of Breathing, Pulmonary Ventilation",
+      "evidence": [
+        {
+          "source": "openstax223",
+          "where": "Section 22.3 The Process of Breathing, Pulmonary Ventilation",
+          "excerpt": "This increase in volume leads to a decrease in intra-alveolar pressure, creating a pressure lower than atmospheric pressure."
+        },
+        {
+          "source": "openstax223",
+          "where": "Section 22.3 The Process of Breathing, Pulmonary Ventilation",
+          "excerpt": "As a result, a pressure gradient is created that drives air into the lungs."
+        }
+      ],
+      "unstatedNote": "The excerpts state the fall in alveolar pressure while air flows in; at the top of the breath it equalizes again. They give no direction for stroke volume or cardiac output. The extra blood returning to the right side of the heart on a breath in is taught in the lesson as the model's mechanism, not as a cited claim here.",
+      "model": {
+        "setting": "normal",
+        "phase": 0.5
+      }
+    }
+  ],
+  "statesNote": "Pulsus paradoxus (a large fall in systolic pressure on a breath in) and the four diastolic pressures coming together are not offered as states here: no allowed source quoted in this file states them, so they appear only in the lesson and in Explore freely as the teaching model's own results. Heart rate and the four filling pressures have no rows for the same reason, and cardiac output carries no arrow, because the excerpts speak of blood ejected, not blood pumped each minute. The fluid in the sac has no row either: the source gives only the smallest amount that may trigger tamponade, not a typical adult value."
+}
