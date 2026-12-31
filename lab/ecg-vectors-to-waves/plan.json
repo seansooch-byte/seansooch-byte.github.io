@@ -1,0 +1,219 @@
+{
+  "minutes": 28,
+  "prerequisites": ["cardiac-action-potential", "ion-channels-channelopathies"],
+  "objectives": [
+    "Explain how a moving wave of depolarization makes a vector, and why a wave heading toward an electrode writes an upward deflection.",
+    "Trace the P wave, the QRS complex and the T wave to the atria depolarizing, the ventricles depolarizing and the ventricles recovering.",
+    "Predict how the lead you look from, limb or chest, changes the shape of the same beat.",
+    "Name the mean QRS axis and predict what leads I and aVF show when it swings.",
+    "Predict how slower spread through the ventricles or slower recovery changes the QRS width and the QT interval."
+  ],
+  "checks": {
+    "atrial": {
+      "prompt": "Suppose the atria are set off from below, near the AV node, so their wave crosses them upward instead of downward. Lead II looks from below on the left. What happens to the P wave in lead II?",
+      "choices": [
+        "It turns upside down, because the atrial arrow now points away from lead II",
+        "It grows taller, because the atria depolarize faster from below",
+        "It disappears, because the AV node hides it",
+        "Nothing, because the atria are the same size"
+      ],
+      "answer": 0,
+      "why": "A lead writes an upward deflection when the vector points toward its positive end and a downward one when it points away. Crossed from below, the atrial arrow points up, away from lead II, so the P wave flips. The QRS does not change, because the ventricles are still reached the usual way."
+    },
+    "wide": {
+      "prompt": "The ventricles are no longer reached through the fast wiring, so the wave crawls from muscle cell to muscle cell. In this model the arrows keep their directions but take longer to sweep round. What happens to the QRS complex?",
+      "choices": [
+        "It widens: the same deflections, stretched out over more time",
+        "It grows taller, because more muscle is flipping at once",
+        "It turns upside down, because the wave now runs backward",
+        "It shrinks to a flat line, because no wavefront forms"
+      ],
+      "answer": 0,
+      "why": "The QRS lasts as long as the ventricles take to depolarize. A slower spread takes longer, so the complex widens. In this model the directions are kept, so the deflections keep their sign in each lead and only stretch out."
+    },
+    "long": {
+      "prompt": "The potassium current that ends each ventricular cell's action potential (the brief swing of its charge with each beat) is reduced, so every cell takes longer to recover its resting charge. Depolarization is unchanged. Which part of the tracing moves?",
+      "choices": [
+        "The T wave comes later, so the QT interval lengthens",
+        "The QRS widens, so the QT interval lengthens",
+        "The P wave comes later, so the PR interval lengthens",
+        "Nothing, because recovery leaves no mark on the tracing"
+      ],
+      "answer": 0,
+      "why": "The T wave is the ventricles recovering, so slower recovery pushes it later and stretches it out. The QT interval runs from the start of the QRS to the end of the T wave, so it lengthens. The P wave and the QRS come from depolarization, which has not changed."
+    },
+    "view": {
+      "prompt": "The heart and its beat stay exactly the same. Only the viewpoint moves, from lead II (below, on the left) round to aVR (above, on the right), which looks from almost the opposite side. What happens to the waves?",
+      "choices": [
+        "The P, the QRS and the T all turn upside down",
+        "Only the QRS turns upside down; the P and T stay upright",
+        "All three stay the same, because the heart has not changed",
+        "All three disappear, because aVR is not over the heart"
+      ],
+      "answer": 0,
+      "why": "Each wave is the shadow of one vector on the lead's line. All three vectors point down and to the left, toward lead II and away from aVR, so seen from aVR every shadow falls on the negative side and every wave points down."
+    },
+    "axisshift": {
+      "prompt": "The ventricles' main arrow swings to point up and to the left instead of down and to the left. Lead I looks from the patient's left side; aVF looks from straight below. What happens to the QRS in each?",
+      "choices": [
+        "Lead I stays mostly upward; aVF turns mostly downward",
+        "Both turn mostly downward",
+        "Lead I turns mostly downward; aVF stays mostly upward",
+        "Both stay as they were, because the arrow is the same size"
+      ],
+      "answer": 0,
+      "why": "The arrow still points partly to the left, toward lead I's positive end, so lead I stays upward. It now points up, away from aVF, which looks from below, so aVF turns downward. Leads I and aVF, read together, place the axis."
+    }
+  },
+  "quiz": [
+    {
+      "id": "toward-electrode",
+      "objective": 1,
+      "step": "electrode",
+      "stem": "A wave of depolarization runs along a strip of heart muscle straight toward a positive electrode. What does the tracing do?",
+      "choices": [
+        "It moves upward",
+        "It moves downward",
+        "It stays flat, because only the end of the wave counts",
+        "It moves down first and then up, whatever the direction"
+      ],
+      "answer": 0,
+      "why": "The wavefront's arrow points the way the wave travels, so a wave heading toward the positive electrode writes an upward deflection. Moving away it would write a downward one."
+    },
+    {
+      "id": "flat-when-done",
+      "objective": 1,
+      "step": "electrode",
+      "stem": "The whole strip of muscle has depolarized, and every cell's outside is now negative. What does the tracing show while it stays that way?",
+      "choices": [
+        "A flat line, because no wavefront is moving",
+        "An upward line held high, because the muscle is depolarized",
+        "A downward line held low, because the outside is negative",
+        "A steady wobble, because the cells keep firing"
+      ],
+      "answer": 0,
+      "why": "The tracing moves only while a front between flipped and resting muscle exists. Once every cell has flipped there is no front and no vector, so the line returns to its baseline. Thinking that depolarized muscle holds the line up is the trap."
+    },
+    {
+      "id": "small-p",
+      "objective": 2,
+      "step": "pwave",
+      "stem": "Why is the P wave much smaller than the QRS complex?",
+      "choices": [
+        "The atria have thin walls, so less muscle flips and the vector is small",
+        "The atria depolarize more slowly, which shrinks the wave",
+        "The AV node absorbs most of the atrial signal",
+        "The P wave comes from recovery, which is always weaker"
+      ],
+      "answer": 0,
+      "why": "The size of the vector follows how much muscle is flipping at the front. The thin-walled atria have far less muscle than the thick ventricles, so their arrow, and the P wave, is small. The AV node's delay comes after the P wave and does not shrink it."
+    },
+    {
+      "id": "t-upright",
+      "objective": 2,
+      "step": "twave",
+      "stem": "Repolarization is a wave of the opposite charge. Why, then, is the T wave upright in the same leads where the QRS is upright?",
+      "choices": [
+        "The outer wall recovers first, so recovery runs the opposite way, and the two reversals cancel",
+        "Recovery runs the same way as depolarization, so it has the same sign",
+        "The T wave comes from the atria, whose arrow points the same way",
+        "Recovery makes no vector, so the T wave copies the QRS"
+      ],
+      "answer": 0,
+      "why": "A wave of opposite charge alone would flip the deflection. But the outer wall, depolarized last, recovers first, so recovery also travels in the opposite direction. One reversal undoes the other, and the T wave points the same way as the QRS."
+    },
+    {
+      "id": "right-angles",
+      "objective": 3,
+      "step": "lead",
+      "stem": "The ventricles' vector points exactly at right angles to a lead's line. What does that lead show for the QRS?",
+      "choices": [
+        "A small complex, about as much up as down",
+        "The tallest upward complex of all the leads",
+        "The deepest downward complex of all the leads",
+        "Nothing at all in any other part of the beat"
+      ],
+      "answer": 0,
+      "why": "A lead records only the part of the vector along its line, like a shadow. At right angles the shadow is almost nothing, so the complex is small and about as much up as down. The tallest complex is in the lead that looks along the vector."
+    },
+    {
+      "id": "avr-down",
+      "objective": 3,
+      "step": "view",
+      "stem": "In a healthy heart, the P, QRS and T waves point downward in aVR. What does that tell you?",
+      "choices": [
+        "aVR looks from up and to the right, so the vectors pointing down and left run away from it",
+        "The heart is beating backward in that lead",
+        "aVR records only recovery, which is negative",
+        "The electrodes for aVR have been placed on the wrong limbs"
+      ],
+      "answer": 0,
+      "why": "aVR looks from above on the patient's right, almost opposite lead II. The atrial, ventricular and recovery vectors all point down and to the left, away from it, so all three shadows fall on its negative side. Nothing is wrong with the heart."
+    },
+    {
+      "id": "v1-v6",
+      "objective": 3,
+      "step": "chest",
+      "stem": "In a healthy heart, why is the QRS mostly downward in V1 and mostly upward in V6?",
+      "choices": [
+        "The big left ventricular arrow points left and back, away from V1 at the front and toward V6 at the side",
+        "V1 sits over the atria and V6 over the ventricles",
+        "V1 records repolarization and V6 depolarization",
+        "The right ventricle is larger, so it pulls the arrow toward V1"
+      ],
+      "answer": 0,
+      "why": "The chest leads look across the horizontal plane. The thick left ventricle sits to the left and toward the back, so its large arrow runs away from V1 on the front of the chest and toward V6 on the left side. The same beat gives opposite shapes."
+    },
+    {
+      "id": "axis-up-left",
+      "objective": 4,
+      "step": "axisshift",
+      "stem": "A tracing shows a mostly upward QRS in lead I and a mostly downward QRS in aVF. Which way does the mean QRS axis point?",
+      "choices": [
+        "Up and to the left",
+        "Down and to the left",
+        "Down and to the right",
+        "Up and to the right"
+      ],
+      "answer": 0,
+      "why": "Upward in lead I means the arrow points partly to the left, toward lead I's positive end. Downward in aVF means it points away from below, so upward. Together: up and to the left. With this model’s baseline axis, down and to the left, both leads are upward; across the healthy range that is not always so, since an axis near its rightward end already turns lead I slightly downward."
+    },
+    {
+      "id": "wide-qrs",
+      "objective": 5,
+      "step": "wide",
+      "stem": "The QRS complex on a tracing is wider than usual. What does that say about the ventricles?",
+      "choices": [
+        "They took longer than usual to depolarize",
+        "Their main arrow pointed the other way",
+        "They took longer than usual to recover",
+        "The atria took longer than usual to depolarize"
+      ],
+      "answer": 0,
+      "why": "The QRS lasts as long as the ventricles take to depolarize, so a wider one means they took longer, whatever slowed them: a slower spread, or a thicker wall that takes longer to cross. An arrow pointing the other way flips a deflection rather than widening it; slower recovery moves the T wave; the atria make the P wave."
+    },
+    {
+      "id": "long-qt",
+      "objective": 5,
+      "step": "long",
+      "stem": "A drug blocks the potassium channels that end the ventricular action potential, the brief swing of each cell's charge with every beat. Which change would you expect on the tracing?",
+      "choices": [
+        "A longer QT interval, with the T wave coming later",
+        "A wider QRS complex, with the T wave unchanged",
+        "A longer PR interval, with the P wave coming earlier",
+        "A taller P wave, with the QRS unchanged"
+      ],
+      "answer": 0,
+      "why": "With less potassium current, each cell stays depolarized longer and recovers later, so the T wave moves later and the QT interval lengthens. Depolarization is unchanged, so the P wave and the QRS stay as they were. A wide QRS would mean a slower spread instead."
+    }
+  ],
+  "takeaways": [
+    "The tracing moves only while a wavefront is moving; fully flipped or fully resting muscle writes a flat line.",
+    "A wavefront acts as a vector pointing the way the wave travels; heading toward a lead's positive end it writes an upward deflection, heading away a downward one.",
+    "A lead records only the part of the vector along its line, so the same beat looks different in each of the six limb leads and six chest leads.",
+    "The P wave is the small atrial vector, the QRS complex is the large ventricular vector as it swings from septum to left ventricle to base, and the T wave is the ventricles recovering.",
+    "The T wave usually points the same way as the QRS, because recovery is a wave of the opposite charge that also runs the opposite way.",
+    "The mean QRS axis is the average ventricular arrow; healthy, it points down and to the left, and leads I and aVF together show where it points.",
+    "A slower spread through the ventricles widens the QRS; slower recovery pushes the T wave later and lengthens the QT interval."
+  ]
+}

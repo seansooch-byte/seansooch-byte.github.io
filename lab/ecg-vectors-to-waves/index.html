@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ECG: Vectors to Waves · The Lab · Sean Sooch</title>
+<meta name="description" content="A guided visual lesson: how a moving wave of electrical charge in the heart makes a vector, how each limb and chest lead reads that vector from its own angle, and how the atria, the ventricles and their recovery become the P wave, the QRS complex and the T wave.">
+<link rel="canonical" href="https://seansooch.dev/lab/ecg-vectors-to-waves/">
+<meta property="og:title" content="The ECG: Vectors to Waves">
+<meta property="og:description" content="Watch the heart's electrical arrow swing through one beat, and see each lead turn it into the P wave, the QRS complex and the T wave, one picture at a time.">
+<meta property="og:url" content="https://seansooch.dev/lab/ecg-vectors-to-waves/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/ecg-vectors-to-waves/model.js":"/lab/ecg-vectors-to-waves/model.js?v=44b507deae","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/heart.js":"/lab/kit/art/heart.js?v=9e759d8f55","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=009ecfcd46">
+<script type="module" src="app.js?v=eda50f64ba"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="site-top">
+  <div class="site-top-in">
+    <a class="site-brand" href="/" aria-label="Sean Sooch, home">Sean Sooch</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-nav-home" href="/#work">Work</a>
+      <a href="/#writing">Writing</a>
+      <a href="/#films">Films</a>
+      <a href="/#editions">Editions</a>
+      <a class="site-nav-lab" href="/lab/" aria-current="true">The Lab</a>
+    </nav>
+  </div>
+</header>
+<main id="main" data-slug="ecg-vectors-to-waves">
+  <div class="intro">
+    <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#heart-and-vessels">Unit 10: Heart and vessels</a> / Lesson 53</p>
+    <h1>The ECG: vectors to waves.</h1>
+    <p class="lede">As the heart's electrical signal spreads, it acts like one arrow that swings and grows through each beat. See how each lead on the skin reads that arrow from its own angle, and how the atria, the ventricles and their recovery become the P wave, the QRS complex and the T wave.</p>
+    <p class="note">Educational, not for clinical use</p>
+    <div class="lx-plan" data-lx-plan></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Lesson views">
+    <button type="button" role="tab" id="tab-lesson" aria-controls="lesson" aria-selected="true">Lesson</button>
+    <button type="button" role="tab" id="tab-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1">Quiz</button>
+    <button type="button" role="tab" id="tab-summary" aria-controls="summary" aria-selected="false" tabindex="-1">Summary</button>
+    <button type="button" role="tab" id="tab-clinical" aria-controls="clinical" aria-selected="false" tabindex="-1">Clinical values</button>
+    <button type="button" role="tab" id="tab-explore" aria-controls="explore" aria-selected="false" tabindex="-1">Explore freely</button>
+  </div>
+
+  <section id="lesson" role="tabpanel" aria-labelledby="tab-lesson">
+    <article data-step="1" data-step-title="The heart runs on an electrical signal" data-kind="heart">
+      <p class="eyebrow">The heart's electrical arrow</p>
+      <h2 tabindex="-1">The heart runs on an electrical signal</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Each beat starts as an electrical signal in the <dfn data-part="sa" data-def="A small patch of pacemaker cells high in the right upper chamber that starts each beat.">sinoatrial node</dfn>, high in the right upper chamber. It spreads through both upper chambers, the <dfn data-part="atria" data-def="The two thin-walled upper chambers of the heart, which fill the ventricles.">atria</dfn>, then along fast wiring, the <dfn data-part="conduction" data-def="Fast-conducting fibres that carry the signal from the atria into the ventricles.">conduction system</dfn>, into the two pumping chambers, the <dfn data-part="ventricles" data-def="The two lower, thick-walled pumping chambers of the heart.">ventricles</dfn>. Muscle squeezes as the signal reaches it, as <a href="/lab/cardiac-action-potential/">Lesson 7</a> showed.</p>
+    </article>
+    <article data-step="2" data-step-title="A wave flips the charge on each cell" data-kind="charge" hidden>
+      <p class="eyebrow">The heart's electrical arrow</p>
+      <h2 tabindex="-1">A wave flips the charge on each cell</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Here is a strip of heart muscle. At rest the outside of every cell is positive compared with its inside. When the signal reaches a cell, its charge flips and the outside turns negative: <dfn data-part="depolarized" data-def="The flip of a muscle cell's charge as the signal reaches it, which turns its outside negative.">depolarization</dfn>. The flip passes from cell to cell, so a moving edge, the <dfn data-part="front" data-def="The moving edge between muscle that has depolarized and muscle still at rest.">wavefront</dfn>, sweeps along the strip until every cell has flipped.</p>
+    </article>
+    <article data-step="3" data-step-title="The wavefront acts as an arrow" data-kind="vector" hidden>
+      <p class="eyebrow">The heart's electrical arrow</p>
+      <h2 tabindex="-1">The wavefront acts as an arrow</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">At the wavefront, negative outside meets positive outside, a pair of charges that pushes current the way the wave is heading. An arrow with both a direction and a size is a <dfn data-part="vector" data-def="An arrow with both a direction and a size; here, the push of the charges at the wavefront.">vector</dfn>. A thick strip flips more muscle at once, so its arrow is longer than a thin strip's. When every cell has flipped there is no front left, and no arrow.</p>
+    </article>
+    <article data-step="4" data-step-title="An electrode sees the wave come or go" data-kind="electrode" hidden>
+      <p class="eyebrow">The heart's electrical arrow</p>
+      <h2 tabindex="-1">An electrode sees the wave come or go</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">An <dfn data-part="electrode" data-def="A sensor stuck on the skin that picks up the charge moving beneath it.">electrode</dfn> on the skin picks up the arrow. A wavefront travelling toward it pushes the tracing up; one travelling away pushes it down. Each bump away from the flat line is a <dfn data-part="deflection" data-def="A bump in the tracing, up or down from its flat line.">deflection</dfn>. Once the whole strip has flipped, nothing is moving, so both tracings fall back flat even though every cell is still depolarized.</p>
+    </article>
+    <article data-step="5" data-step-title="A lead reads the arrow along one line" data-kind="lead" hidden>
+      <p class="eyebrow">The heart's electrical arrow</p>
+      <h2 tabindex="-1">A lead reads the arrow along one line</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">A <dfn data-part="lead" data-def="One line of view across the body, with a positive end, along which the arrow is measured.">lead</dfn> is one line of view across the body, with a positive end. It records only the part of the arrow that lies along its line, the arrow's <dfn data-part="shadow" data-def="The part of the arrow that lies along a lead's line, like a shadow cast on it.">shadow</dfn> on that line. Pointing toward the positive end gives an upward deflection, pointing away a downward one, and an arrow at right angles casts almost no shadow at all.</p>
+    </article>
+    <article data-step="6" data-step-title="Six limb leads circle the front of the heart" data-kind="limb" hidden>
+      <p class="eyebrow">Leads around the heart</p>
+      <h2 tabindex="-1">Six limb leads circle the front of the heart</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Electrodes on both arms and the left leg give six <dfn data-part="limb-leads" data-def="Six leads from the arm and leg electrodes that look across the front of the body.">limb leads</dfn>. Each looks across the front of the body from its own angle: lead I from the left side, aVL from up and to the left, II and III from below, aVF from straight below and aVR from up and to the right. Together they circle the heart like the spokes of a wheel.</p>
+    </article>
+    <article data-step="7" data-step-title="Six chest leads look across the heart" data-kind="chest" hidden>
+      <p class="eyebrow">Leads around the heart</p>
+      <h2 tabindex="-1">Six chest leads look across the heart</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Six more electrodes sit on the chest, from just right of the breastbone round to the left side. These <dfn data-part="chest-leads" data-def="Six leads, V1 to V6, on the chest wall that look across the heart from the front round to the left side.">chest leads</dfn> look through a flat slice across the chest, the <dfn data-part="slice" data-def="A flat slice straight across the chest, here seen from below, in which the chest leads look.">horizontal plane</dfn>. The big ventricular arrow runs left and toward the back, away from V1 at the front and toward V6 at the side, so the same beat looks opposite in the two.</p>
+    </article>
+    <article data-step="8" data-step-title="The atria go first: the P wave" data-kind="pwave" hidden>
+      <p class="eyebrow">One beat, wave by wave</p>
+      <h2 tabindex="-1">The atria go first: the P wave</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The signal crosses the atria from the sinoatrial node, high on the right, down toward the left. Their arrow is small, because the atrial walls are thin, and it points down and to the left. Lead II looks from below on the left, so the arrow comes toward it and writes a small, rounded upward bump, the <dfn data-part="p-wave" data-def="The small, rounded bump in the tracing made as the atria depolarize.">P wave</dfn>.</p>
+    </article>
+    <article data-step="9" data-step-title="The AV node holds the signal: a flat line" data-kind="pause" hidden>
+      <p class="eyebrow">One beat, wave by wave</p>
+      <h2 tabindex="-1">The AV node holds the signal: a flat line</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">To reach the ventricles the signal must pass the <dfn data-part="av" data-def="A knot of slowly conducting cells between the atria and the ventricles that delays the signal.">atrioventricular (AV) node</dfn>, which holds it back so the atria can finish filling the ventricles. Too few cells are flipping to make an arrow the skin can pick up, so the tracing stays on its <dfn data-part="baseline" data-def="The flat line the tracing sits on while no wavefront is moving.">baseline</dfn> until the ventricles start.</p>
+    </article>
+    <article data-step="10" data-step-title="The ventricles' arrow swings: the QRS complex" data-kind="qrs" hidden>
+      <p class="eyebrow">One beat, wave by wave</p>
+      <h2 tabindex="-1">The ventricles' arrow swings: the QRS complex</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">First the <dfn data-part="septum" data-def="The muscle wall between the two ventricles, which depolarizes first, from left to right.">septum</dfn>, the wall between the ventricles, flips from left to right: a small arrow to the right. Then the thick left ventricle swamps the rest: a big arrow down and to the left. Last, the top of the ventricles: a small arrow up. In lead II these write a small dip, a tall spike and a small dip, the <dfn data-part="qrs" data-def="The sharp group of deflections made as the ventricles depolarize.">QRS complex</dfn>.</p>
+    </article>
+    <article data-step="11" data-step-title="Recovery writes the T wave" data-kind="twave" hidden>
+      <p class="eyebrow">One beat, wave by wave</p>
+      <h2 tabindex="-1">Recovery writes the T wave</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">After a flat pause, the ventricles regain their resting charge: <dfn data-part="recovery" data-def="The return of each ventricular cell to its resting charge after it has depolarized.">repolarization</dfn>. That is a wave of the opposite charge, which alone would turn the deflection over. But the outer wall, depolarized last, recovers first, so the wave also runs the opposite way. The two reversals cancel, and the broad <dfn data-part="t-wave" data-def="The broad, rounded bump made as the ventricles recover their resting charge.">T wave</dfn> points the same way as the QRS.</p>
+    </article>
+    <article data-step="12" data-step-title="One beat in one lead" data-kind="beat" hidden>
+      <p class="eyebrow">One beat, wave by wave</p>
+      <h2 tabindex="-1">One beat in one lead</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Lined up, one beat in lead II runs P, QRS, T. The <dfn data-part="pr" data-def="The time from the start of the P wave to the start of the QRS complex.">PR interval</dfn> covers the atria plus the AV node's pause. The <dfn data-part="qrs-width" data-def="How long the QRS complex lasts: the time the ventricles take to depolarize.">QRS duration</dfn> is how long the ventricles take to depolarize. The <dfn data-part="qt" data-def="The time from the start of the QRS complex to the end of the T wave.">QT interval</dfn> runs from the start of the QRS to the end of the T wave: the ventricles flipping and recovering.</p>
+    </article>
+    <article data-step="13" data-step-title="The average arrow is the mean QRS axis" data-kind="mean" hidden>
+      <p class="eyebrow">One beat, wave by wave</p>
+      <h2 tabindex="-1">The average arrow is the mean QRS axis</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Average every arrow the ventricles make during the QRS, and you get one arrow, the <dfn data-part="axis" data-def="The average direction of the ventricles' arrow during the QRS, read as an angle on the limb-lead wheel.">mean QRS axis</dfn>. In most healthy hearts it points down and to the left, where the thick left ventricle pulls it. A lead that looks along it shows the tallest upward QRS; a lead at right angles to it shows a small one, about as much up as down.</p>
+    </article>
+    <article data-step="14" data-step-title="The P wave as the atrial vector" data-kind="atrial" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">The P wave as the atrial vector</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Suppose the atria are set off from below, near the AV node, instead of from the sinoatrial node. Their wave now crosses them upward, so the atrial arrow points up. Lead II, looking from below, sees it going away, and the P wave turns upside down. The QRS does not change, because the ventricles are still reached the usual way. Which way a P wave points shows which way the atria were crossed.</p>
+    </article>
+    <article data-step="15" data-step-title="The QRS as the ventricular vector" data-kind="wide" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">The QRS as the ventricular vector</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">If the ventricles are not reached through the fast wiring, the wave crawls from muscle cell to muscle cell and takes longer. In this model the arrows keep their directions and only sweep round more slowly, so each deflection keeps its sign and stretches out. The QRS complex widens. A wide QRS means the ventricles took longer than usual to depolarize, whatever slowed them.</p>
+    </article>
+    <article data-step="16" data-step-title="The T wave as repolarization" data-kind="long" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">The T wave as repolarization</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Each ventricular cell's <dfn data-part="qt" data-def="The brief swing of a heart cell's charge with each beat: it flips, holds, then recovers.">action potential</dfn> is the brief swing of its charge with each beat. If the potassium current that ends it is reduced, as in <a href="/lab/ion-channels-channelopathies/">Lesson 30</a>, every cell stays depolarized longer and recovers later. The T wave starts later and stretches out, so the QT interval lengthens. The P wave and the QRS do not move, because depolarization runs as before: only recovery has slowed.</p>
+    </article>
+    <article data-step="17" data-step-title="A lead as a viewpoint on that vector" data-kind="view" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">A lead as a viewpoint on that vector</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Nothing in the heart changes here: only the viewpoint turns, from lead II, below on the left, round to aVR, above on the right. As it turns, less and less of each arrow lies along it, and the waves shrink. At right angles the QRS is small and as much down as up. Past that, the lead looks from the far side, and in aVR the P, the QRS and the T all point down.</p>
+    </article>
+    <article data-step="18" data-step-title="The mean QRS axis" data-kind="axisshift" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">The mean QRS axis</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Suppose the ventricles' main arrow swings to point up and to the left. Lead I, looking from the left side, still sees it coming, so its QRS stays mostly upward. Lead aVF, looking from straight below, now sees it going away, so its QRS turns mostly downward. Read together, leads I and aVF show which quarter of the wheel the mean QRS axis points into.</p>
+    </article>
+
+    <div class="step-nav">
+      <button type="button" data-step-back disabled>Back</button>
+      <span data-step-progress aria-live="polite">Step 1 of 18</span>
+      <button type="button" data-step-next>Next</button>
+    </div>
+    <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. The arrows and tracings come from a simple teaching model; their sizes are illustrative.</p>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></section>
+
+  <section id="summary" role="tabpanel" aria-labelledby="tab-summary" hidden></section>
+
+  <section id="clinical" role="tabpanel" aria-labelledby="tab-clinical" hidden>
+    <h2>Reference values, beside the model.</h2>
+    <p id="disclaimer" class="disclaimer">Loading reference values…</p>
+    <div class="cv-top">
+      <div id="clinical-visual" class="visual"></div>
+      <div class="cv-controls">
+        <div>
+          <label for="clinical-state">Show a state</label>
+          <select id="clinical-state"><option value="normal">Healthy heart</option></select>
+        </div>
+        <div>
+          <button type="button" id="clinical-reset">Back to the healthy heart</button>
+        </div>
+      </div>
+    </div>
+    <p id="state-summary" class="state-summary" aria-live="polite">The model's normal beat.</p>
+    <details class="lx-fine">
+      <summary>The cited evidence for this state</summary>
+      <div id="state-evidence" class="model-note"></div>
+    </details>
+    <details class="lx-fine">
+      <summary>How to read these bars</summary>
+      <p>Grey-blue bands are the cited typical adult ranges; a black tick is a cited typical value. The blue line is the lesson's teaching model. It starts on or inside each cited value, and moves when you pick a state here or change the controls in Explore freely, which share the same model. Its numbers are illustrative, never patient values, and these references are not decision rules. Arrows appear only where a cited source states the direction for the state you picked; a model setting you make yourself shows no arrows.</p>
+    </details>
+    <div id="value-rows"></div>
+    <p id="states-note" class="model-note"></p>
+    <h3>Sources</h3>
+    <ul id="sources"></ul>
+    <p id="load-error" class="load-error" hidden></p>
+  </section>
+
+  <section id="explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
+    <h2>Swing the arrow. Pick a lead.</h2>
+    <p class="model-intro">An illustrative teaching model of the heart's electrical arrow through one beat. Choose a lead to look from, set the mean QRS axis, slow the spread or the recovery, and watch the tracing redraw over a dashed copy of the normal beat in the same lead.</p>
+    <div class="explore-grid">
+      <div id="explore-visual" class="visual"></div>
+      <div class="controls">
+        <fieldset>
+          <legend>Where you look from</legend>
+          <label for="lead">Lead</label>
+          <select id="lead">
+            <option value="I">Lead I</option>
+            <option value="II" selected>Lead II</option>
+            <option value="III">Lead III</option>
+            <option value="aVR">aVR</option>
+            <option value="aVL">aVL</option>
+            <option value="aVF">aVF</option>
+            <option value="V1">V1</option>
+            <option value="V2">V2</option>
+            <option value="V3">V3</option>
+            <option value="V4">V4</option>
+            <option value="V5">V5</option>
+            <option value="V6">V6</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>The heart</legend>
+          <label for="axis">Mean QRS axis <output id="axis-out" for="axis"></output></label>
+          <input id="axis" type="range" min="-90" max="180" step="1" value="60">
+          <label for="atria">Atria set off from</label>
+          <select id="atria">
+            <option value="top">The sinoatrial node (normal)</option>
+            <option value="low">Below, near the AV node</option>
+          </select>
+          <label for="pause">AV node pause <output id="pause-out" for="pause"></output></label>
+          <input id="pause" type="range" min="70" max="200" step="5" value="100">
+          <label for="spread">Speed of spread through the ventricles <output id="spread-out" for="spread"></output></label>
+          <input id="spread" type="range" min="50" max="100" step="5" value="100">
+          <label for="recovery">Length of recovery <output id="recovery-out" for="recovery"></output></label>
+          <input id="recovery" type="range" min="80" max="150" step="5" value="100">
+        </fieldset>
+        <button type="button" id="reset">Reset to normal</button>
+      </div>
+    </div>
+    <p id="model-results" class="model-results" aria-live="polite"></p>
+    <details>
+      <summary>How this teaching model works</summary>
+      <p>The heart's electrical arrow is one vector in three directions: toward the patient's left, toward the feet and toward the front. During one beat it is the sum of a few smooth bumps. The atria make one small arrow. The ventricles make three in turn: the septum (small, to the right and forward), the bulk of the ventricles (large, along the mean QRS axis and a little toward the back) and their top (small, up and back). Recovery makes one broad arrow the same way as the QRS's average.</p>
+      <p>A lead is a direction. What it records at each moment is the part of the arrow that lies along it. The limb leads lie in the front of the body, on the usual wheel; the chest leads lie in a slice across the chest. The chest electrodes sit closer to the heart, so the model records them a little larger.</p>
+      <p>The septal and top arrows sit evenly on either side of the axis and last equally long, so the average of the QRS arrows points along the axis you set. The speed of spread stretches the QRS; the AV node pause stretches the gap before it; the length of recovery moves the end of the T wave. Times in seconds come from the starting values in the Clinical values data file.</p>
+      <p>The model leaves out a great deal: the heart's real shape and how it lies in the chest, the different sizes of the limb leads, how a slower path through the ventricles also changes the arrows' directions, the effect of heart rate on the QT interval, and every rhythm.</p>
+    </details>
+  </section>
+
+  <footer>Lesson 53 of The Lab · Added 2026-12-31 · <a href="/lab/">All lessons</a></footer>
+</main>
+</body>
+</html>

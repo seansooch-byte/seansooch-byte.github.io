@@ -1,0 +1,102 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "about": "Every reference number and every arrow names its source and the place in it. The QRS duration, the Q-T interval and the three drug states repeat, word for word, the citations Lesson 7 (The Cardiac Action Potential) uses, so the two lessons agree. A direction the cited passage does not state is shown as not stated. The model's starting point is in modelBaseline: illustrative settings, not reference values.",
+  "modelBaseline": {
+    "about": "Where the illustrative teaching model starts and how its outputs are turned into units. Its normal P-R interval and Q-T interval sit on the cited typical values, its normal QRS duration inside the cited range and its normal mean QRS axis on the cited typical value. These are model settings, not reference values.",
+    "pr": 0.16,
+    "qrs": 0.07,
+    "qt": 0.35,
+    "axis": 59
+  },
+  "sources": {
+    "guyton13": "Hall JE. Guyton and Hall Textbook of Medical Physiology. 13th edition. Philadelphia: Elsevier; 2016.",
+    "jcs2020": "Ono K, Iwasaki YK, Akao M, et al. JCS/JHRS 2020 Guideline on Pharmacotherapy of Cardiac Arrhythmias. Journal of Arrhythmia. 2022;38(6):833. doi:10.1002/joa3.12714.",
+    "sp-longqt": "Al-Akchar M, Siddique MS. Long QT Syndrome. In: StatPearls. Treasure Island (FL): StatPearls Publishing; 2022. NCBI Bookshelf NBK441860, PMID 28722890."
+  },
+  "values": [
+    {
+      "id": "pr", "label": "P-R interval (electrocardiogram)", "unit": "s",
+      "low": null, "high": null, "typical": 0.16, "display": "about 0.16", "decimals": 2,
+      "scale": [0.08, 0.36],
+      "source": "guyton13",
+      "where": "Chapter 11, The Normal Electrocardiogram: 'P-Q or P-R Interval' (from the beginning of the P wave to the beginning of the QRS complex; normally about 0.16 second).",
+      "modelKey": "pr",
+      "note": "The source gives a single approximate value, not a range. In the model it is the atria's time plus the AV node's pause."
+    },
+    {
+      "id": "qrs", "label": "QRS complex duration (electrocardiogram)", "unit": "s",
+      "low": 0.06, "high": 0.08, "typical": null, "display": "0.06 to 0.08", "decimals": 3,
+      "scale": [0.03, 0.16],
+      "source": "guyton13",
+      "where": "Chapter 12, Electrocardiographic Interpretation of Cardiac Muscle and Coronary Blood Flow Abnormalities: Vectorial Analysis: 'Prolonged and Bizarre Patterns of the QRS Complex' (the normal QRS complex lasts 0.06 to 0.08 second, as long as depolarization is still spreading through the ventricles).",
+      "modelKey": "qrs",
+      "note": "The model treats the QRS duration as the time the wave takes to spread through the ventricles, so it lengthens as the spread slows."
+    },
+    {
+      "id": "qt", "label": "Q-T interval (electrocardiogram)", "unit": "s",
+      "low": null, "high": null, "typical": 0.35, "display": "about 0.35", "decimals": 2,
+      "scale": [0.2, 0.6],
+      "source": "guyton13",
+      "where": "Chapter 11, The Normal Electrocardiogram: 'Q-T Interval' (from the beginning of the Q wave to the end of the T wave; ordinarily about 0.35 second).",
+      "modelKey": "qt",
+      "definition": { "source": "sp-longqt", "where": "StatPearls NBK441860, Long QT Syndrome, abstract",
+        "excerpt": "The QT interval on an electrocardiogram (ECG) represents the duration of the ventricular action potential, and this physiologically correlates with the duration of the ventricular depolarization and repolarization." },
+      "note": "The source gives a single approximate value, not a range. The model lengthens it with the ventricles' recovery."
+    },
+    {
+      "id": "axis", "label": "Mean electrical axis of the ventricles (QRS)", "unit": "degrees",
+      "low": 20, "high": 100, "typical": 59, "display": "about 20 to about 100", "typicalDisplay": "about 59", "decimals": 0,
+      "scale": [-100, 190],
+      "source": "guyton13",
+      "where": "Chapter 12: 'Mean Electrical Axis of the Ventricular QRS' (the usual mean electrical axis of the normal ventricles is about 59 degrees, and in the normal heart it can swing from about 20 degrees to about 100 degrees). Angles are measured on the limb-lead wheel, with lead I at 0 degrees and positive angles turning toward the feet.",
+      "modelKey": "axis",
+      "note": "The model sets this directly with its axis control; the lesson's own pictures draw it at the typical value."
+    }
+  ],
+  "states": [
+    {
+      "id": "normal", "label": "Healthy heart (the model's normal beat)", "kind": "physiologic",
+      "reference": true,
+      "summary": "The reference state: the model's normal beat, drawn on the cited typical values. No change from normal is claimed.",
+      "shifts": {},
+      "source": "guyton13",
+      "where": "Chapter 11, The Normal Electrocardiogram.",
+      "model": { "spread": 100, "pause": 100, "recovery": 100, "atria": "top", "axis": "baseline" }
+    },
+    {
+      "id": "class1a", "label": "Sodium channel blockers, class IA", "kind": "drug",
+      "summary": "They block the fast sodium channels that make the heart muscle cell's rapid upswing; class IA drugs prolong the PR interval, widen the QRS complex and lengthen the Q-T interval.",
+      "shifts": { "pr": "up", "qrs": "up", "qt": "up" },
+      "source": "jcs2020",
+      "where": "Section 2.2.1 Vaughan Williams Classification and Table 5: \"Class IA drugs prolong the PR interval, QRS duration, and QT interval, class IB drugs shorten the QT interval without effects on the PR interval nor QRS duration, and class IC drugs prolong the PR interval and QRS duration without effects on the QT interval\".",
+      "mechanismSource": "guyton13",
+      "mechanismWhere": "Chapter 9: 'Action Potentials in Cardiac Muscle' (the rapid upstroke spike is caused by opening of the fast sodium channels), the channel these drugs block.",
+      "modelNote": "The model shows class IA as a slower spread through the ventricles, a longer pause before them and a longer recovery. The sizes are the model's, not the drug's.",
+      "model": { "spread": 80, "pause": 115, "recovery": 120, "atria": "top", "axis": "baseline" }
+    },
+    {
+      "id": "class1c", "label": "Sodium channel blockers, class IC", "kind": "drug",
+      "summary": "They strongly block the fast sodium channels that make the heart muscle cell's rapid upswing; class IC drugs prolong the PR interval and widen the QRS complex and leave the Q-T interval unchanged.",
+      "shifts": { "pr": "up", "qrs": "up", "qt": "none" },
+      "source": "jcs2020",
+      "where": "Section 2.2.1 Vaughan Williams Classification and Table 5: \"Class IA drugs prolong the PR interval, QRS duration, and QT interval, class IB drugs shorten the QT interval without effects on the PR interval nor QRS duration, and class IC drugs prolong the PR interval and QRS duration without effects on the QT interval\".",
+      "mechanismSource": "guyton13",
+      "mechanismWhere": "Chapter 9: 'Action Potentials in Cardiac Muscle' (the rapid upstroke spike is caused by opening of the fast sodium channels), the channel these drugs block.",
+      "modelNote": "The model shows class IC as a clearly slower spread through the ventricles and a longer pause before them, with recovery untouched. The sizes are the model's, not the drug's.",
+      "model": { "spread": 65, "pause": 115, "recovery": 100, "atria": "top", "axis": "baseline" }
+    },
+    {
+      "id": "class3", "label": "Potassium channel blockers (class III)", "kind": "drug",
+      "summary": "They block potassium channels, and potassium leaving the cell is what ends the heart muscle cell's plateau, so the ventricles recover later and the Q-T interval lengthens.",
+      "shifts": { "qt": "up" },
+      "source": "jcs2020",
+      "where": "Section 2.2.1 Vaughan Williams Classification: \"APD prolongation by class III drugs is caused by K+ channel blockade\". Table 61, Causes of Acquired Long QT Syndrome: \"Class III (sotalol, nifekalant, amiodarone, etc.)\" (Q-T interval up).",
+      "mechanismSource": "guyton13",
+      "mechanismWhere": "Chapter 9: 'Action Potentials in Cardiac Muscle' (at the end of the plateau, potassium permeability rises rapidly and the loss of potassium returns the membrane to its resting level), the process these drugs slow.",
+      "modelNote": "The model shows class III as a longer recovery only. The cited passages give no direction for the P-R interval or the QRS duration, so none is shown.",
+      "model": { "spread": 100, "pause": 100, "recovery": 130, "atria": "top", "axis": "baseline" }
+    }
+  ],
+  "statesNote": "The five steps of the lesson's last stage (the atria set off from below, a slower spread, a slower recovery, another lead, a swung axis) are teaching manipulations of the model, not clinical states, so they live in the lesson and in Explore freely. The drug states here are the classes whose effect on these intervals a cited guideline states; they are shown as directions of change only.",
+  "sourceDois": { "jcs2020": "10.1002/joa3.12714" }
+}
