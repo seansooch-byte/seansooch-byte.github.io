@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Conduction System and Heart Block · The Lab · Sean Sooch</title>
+<meta name="description" content="A guided visual lesson: how the heartbeat's signal runs from the SA node through the atria, the AV node, the bundle of His, the bundle branches and the Purkinje fibres, how to read it on a rhythm strip, and what first-, second- and third-degree AV block, bundle branch block, beta-blockers, calcium channel blockers and raised vagal tone do to the rhythm.">
+<link rel="canonical" href="https://seansooch.dev/lab/conduction-system-heart-block/">
+<meta property="og:title" content="The Conduction System and Heart Block">
+<meta property="og:description" content="Follow the heartbeat's signal from the SA node to the ventricular muscle, then watch the rhythm strip change when that path is delayed or blocked, one picture at a time.">
+<meta property="og:url" content="https://seansooch.dev/lab/conduction-system-heart-block/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- shell -->
+<script src="/lab/kit/look.js?v=63e66d3db0"></script>
+<script type="importmap">{"imports":{"/lab/conduction-system-heart-block/model.js":"/lab/conduction-system-heart-block/model.js?v=d8243b85cb","/lab/kit/art/core.js":"/lab/kit/art/core.js?v=7c320847ce","/lab/kit/art/heart.js":"/lab/kit/art/heart.js?v=9e759d8f55","/lab/kit/art/metrics.js":"/lab/kit/art/metrics.js?v=6ce5673e89","/lab/kit/art/molecules.js":"/lab/kit/art/molecules.js?v=ee157e85a5","/lab/kit/draw.js":"/lab/kit/draw.js?v=529b234913","/lab/kit/kit.js":"/lab/kit/kit.js?v=ccdb61b78b","/lab/kit/look.js":"/lab/kit/look.js?v=63e66d3db0","/lab/kit/progress.js":"/lab/kit/progress.js?v=d6e3a39485","/lab/kit/quiz.js":"/lab/kit/quiz.js?v=ba2844eb06","/lab/kit/sources.js":"/lab/kit/sources.js?v=a147640524"}}</script>
+<link rel="stylesheet" href="/lab/kit/kit.css?v=c22344d959">
+<!-- /shell -->
+<link rel="stylesheet" href="style.css?v=3f03540b15">
+<script type="module" src="app.js?v=5e450fade5"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="site-top">
+  <div class="site-top-in">
+    <a class="site-brand" href="/" aria-label="Sean Sooch, home">Sean Sooch</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="site-nav-home" href="/#work">Work</a>
+      <a href="/#writing">Writing</a>
+      <a href="/#films">Films</a>
+      <a href="/#editions">Editions</a>
+      <a class="site-nav-lab" href="/lab/" aria-current="true">The Lab</a>
+    </nav>
+  </div>
+</header>
+<main id="main" data-slug="conduction-system-heart-block">
+  <div class="intro">
+    <p class="eyebrow"><a href="/lab/">The Lab</a> / <a href="/lab/#heart-and-vessels">Unit 10: Heart and vessels</a> / Lesson 54</p>
+    <h1>The conduction system and heart block.</h1>
+    <p class="lede">Follow one heartbeat's signal from the pacemaker at the top of the heart to the muscle at the bottom, and learn to read it on a rhythm strip. Then watch what the strip does when that path is slowed, or blocked partway, or cut.</p>
+    <p class="note">Educational, not for clinical use</p>
+    <div class="lx-plan" data-lx-plan></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Lesson views">
+    <button type="button" role="tab" id="tab-lesson" aria-controls="lesson" aria-selected="true">Lesson</button>
+    <button type="button" role="tab" id="tab-quiz" aria-controls="quiz" aria-selected="false" tabindex="-1">Quiz</button>
+    <button type="button" role="tab" id="tab-summary" aria-controls="summary" aria-selected="false" tabindex="-1">Summary</button>
+    <button type="button" role="tab" id="tab-clinical" aria-controls="clinical" aria-selected="false" tabindex="-1">Clinical values</button>
+    <button type="button" role="tab" id="tab-explore" aria-controls="explore" aria-selected="false" tabindex="-1">Explore freely</button>
+  </div>
+
+  <section id="lesson" role="tabpanel" aria-labelledby="tab-lesson">
+    <article data-step="1" data-step-title="The heart wires its own beat" data-kind="path">
+      <p class="eyebrow">The wiring</p>
+      <h2 tabindex="-1">The heart wires its own beat</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Each heartbeat starts as an electrical signal made inside the heart itself. It runs along special muscle fibres, the <dfn data-part="conduction" data-def="The special muscle fibres that make the heartbeat's signal and carry it through the heart.">conduction system</dfn>, from the top of the heart to the bottom. Follow the blue: the signal spreads through the two upper chambers, pauses, then races down to the two lower chambers, which fire and squeeze together.</p>
+    </article>
+    <article data-step="2" data-step-title="The SA node sets the pace" data-kind="sa" hidden>
+      <p class="eyebrow">The wiring</p>
+      <h2 tabindex="-1">The SA node sets the pace</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The signal starts in the <dfn data-part="sa" data-def="A small patch of pacemaker cells in the wall of the right upper chamber that starts each heartbeat.">sinoatrial (SA) node</dfn>, a small patch of cells high in the wall of the right upper chamber. Its cells fire on their own, again and again, with no nerve needed to start them: each one is a <dfn data-def="A cell or tissue that fires by itself, over and over, and so sets a rhythm.">pacemaker</dfn>. It fires faster than any other part of the wiring, so it sets the heart's rate.</p>
+    </article>
+    <article data-step="3" data-step-title="The signal spreads through the atria" data-kind="atria" hidden>
+      <p class="eyebrow">The wiring</p>
+      <h2 tabindex="-1">The signal spreads through the atria</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The two upper chambers are the <dfn data-part="atria" data-def="The two upper chambers of the heart, which collect blood and top up the chambers below.">atria</dfn>; the two lower ones, which do the main pumping, are the <dfn data-part="ventricles" data-def="The two lower, pumping chambers of the heart, left and right.">ventricles</dfn>. From the SA node the signal spreads from cell to cell through the atria, and they squeeze. A <dfn data-def="The ring of tough tissue between the atria and the ventricles, which does not carry the signal.">fibrous ring</dfn> between upper and lower chambers does not carry it, so the ventricles stay unlit for now.</p>
+    </article>
+    <article data-step="4" data-step-title="The AV node holds the signal" data-kind="av" hidden>
+      <p class="eyebrow">The wiring</p>
+      <h2 tabindex="-1">The AV node holds the signal</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">There is one way across the fibrous ring: the <dfn data-part="av" data-def="A small knot of slow-conducting cells low in the wall between the atria; the only electrical way across to the ventricles.">atrioventricular (AV) node</dfn>, low in the wall between the atria. Its cells pass the signal on slowly, so each signal is held there for a moment. That <dfn data-part="av" data-def="The short wait while the AV node passes the signal on, which gives the atria time to empty.">AV delay</dfn> gives the atria time to finish emptying into the ventricles before the ventricles squeeze.</p>
+    </article>
+    <article data-step="5" data-step-title="Fast wiring down the septum" data-kind="fast" hidden>
+      <p class="eyebrow">The wiring</p>
+      <h2 tabindex="-1">Fast wiring down the septum</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Past the AV node the signal enters the <dfn data-part="his" data-def="The short cable of fast fibres that carries the signal from the AV node into the wall between the ventricles.">bundle of His</dfn>, a short cable into the <dfn data-part="septum" data-def="The muscular wall that divides the left ventricle from the right.">septum</dfn>, the wall between the ventricles. It splits into a left and a right <dfn data-part="bundle-branches" data-def="Either of the two cables, left and right, that carry the signal down each side of the septum.">bundle branch</dfn>, one for each ventricle. These fibres carry the signal far faster than ordinary heart muscle can.</p>
+    </article>
+    <article data-step="6" data-step-title="Purkinje fibres fire the ventricles" data-kind="purkinje" hidden>
+      <p class="eyebrow">The wiring</p>
+      <h2 tabindex="-1">Purkinje fibres fire the ventricles</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">At the ends of the branches, a fine net of <dfn data-part="purkinje" data-def="A fine network of fast fibres under the inner lining of the ventricles that hands the signal to their muscle.">Purkinje fibres</dfn> runs under the inner lining of the ventricles and hands the signal to their muscle almost at once. The septum fires first, then the wave sweeps from the tip of the heart up toward its base, so both ventricles squeeze together and push blood up and out.</p>
+    </article>
+    <article data-step="7" data-step-title="A rhythm strip: P wave and QRS complex" data-kind="strip" hidden>
+      <p class="eyebrow">Reading the rhythm</p>
+      <h2 tabindex="-1">A rhythm strip: P wave and QRS complex</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">A <dfn data-part="trace" data-def="A tracing of the heart's electricity over a few seconds, read from left to right.">rhythm strip</dfn> records that electricity, time running left to right. The atria firing draws a small bump, the <dfn data-part="p" data-def="The small bump on a tracing drawn as the signal spreads through the atria.">P wave</dfn>. The ventricles firing draws a tall spike, the <dfn data-part="qrs" data-def="The tall, narrow spike on a tracing drawn as the ventricles fire.">QRS complex</dfn>, and a gentle hump, the <dfn data-part="twave" data-def="The gentle hump after each QRS complex, drawn as the ventricles recover.">T wave</dfn>, follows as they recover. How each wave gets its shape is <a href="/lab/ecg-vectors-to-waves/">Lesson 53</a>.</p>
+    </article>
+    <article data-step="8" data-step-title="The PR interval times the crossing" data-kind="pr" hidden>
+      <p class="eyebrow">Reading the rhythm</p>
+      <h2 tabindex="-1">The PR interval times the crossing</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The time from the start of the P wave to the start of the QRS complex is the <dfn data-part="pr" data-def="The time on a strip from the start of the P wave to the start of the QRS complex.">PR interval</dfn>. In it the signal spreads through the atria, waits in the AV node and runs down the fast wiring. In this lesson's model the AV node's hold is most of it, so a slower AV node shows up on the strip as a longer PR interval.</p>
+    </article>
+    <article data-step="9" data-step-title="A ladder diagram follows each signal" data-kind="ladder" hidden>
+      <p class="eyebrow">Reading the rhythm</p>
+      <h2 tabindex="-1">A ladder diagram follows each signal</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">A <dfn data-part="ladder" data-def="A drawing under a rhythm strip, with one row each for the atria, the AV node and the ventricles, that traces every signal down.">ladder diagram</dfn> sits under the strip, with one row for the atria, one for the AV node and one for the ventricles. Each signal is a line drawn down through the rows. Its slant across the AV node row is the hold: a steep line crossed quickly, a flatter one waited longer. Normally every P wave's line reaches the ventricles.</p>
+    </article>
+    <article data-step="10" data-step-title="Backup pacemakers lower down" data-kind="backup" hidden>
+      <p class="eyebrow">Backup pacemakers</p>
+      <h2 tabindex="-1">Backup pacemakers lower down</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">The SA node is not the only pacemaker. The AV node, the bundle of His, the bundle branches and the Purkinje fibres are <dfn data-part="backups" data-def="Conduction tissue below the SA node that can fire on its own, more slowly, if no beat arrives in time.">backup pacemakers</dfn>: each can fire on its own, and the lower it sits, the slower it fires. Normally the SA node's beat reaches each of them before it is ready and starts it over, so the fastest pacemaker always sets the rate.</p>
+    </article>
+    <article data-step="11" data-step-title="When the SA node falls silent" data-kind="escape" hidden>
+      <p class="eyebrow">Backup pacemakers</p>
+      <h2 tabindex="-1">When the SA node falls silent</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">In this lesson's example the SA node falls silent and nothing else fires the atria, so no more P waves appear; in a real heart other atrial cells may take over, or a backup's signal may run back up into the atria. After a pause the fastest backup left here, the AV node, fires on its own: an <dfn data-part="escape" data-def="A beat started by a backup pacemaker because no signal arrived from above in time.">escape beat</dfn>. Its QRS complex stays narrow, but the beats come more slowly.</p>
+    </article>
+    <article data-step="12" data-step-title="Two nerves tune the nodes" data-kind="nerves" hidden>
+      <p class="eyebrow">Nerves on the nodes</p>
+      <h2 tabindex="-1">Two nerves tune the nodes</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">Two sets of nerves tune the SA and AV nodes. <dfn data-part="sympathetic" data-def="The nerves of the fight-or-flight system, whose noradrenaline speeds the heart's nodes up.">Sympathetic nerves</dfn> release noradrenaline, a chemical messenger that acts on <dfn data-def="Receptors on heart cells that noradrenaline switches on, speeding the nodes up.">beta receptors</dfn>: the rate rises and the AV node passes signals sooner. The <dfn data-part="vagus" data-def="The main parasympathetic nerve to the heart, whose acetylcholine slows the SA and AV nodes.">vagus nerve</dfn> releases acetylcholine, which slows the SA node and lengthens the AV node's hold (<a href="/lab/autonomic-synapse/">Lesson 6</a>).</p>
+    </article>
+    <article data-step="13" data-step-title="First-degree AV block" data-kind="first" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">First-degree AV block</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">In <dfn data-def="A rhythm in which every signal crosses from the atria to the ventricles, but each is held longer than normal.">first-degree AV block</dfn> every signal still gets through, only late. Here the AV node's hold stretches, so on the strip the PR interval lengthens while every P wave is still followed by a QRS complex. On the ladder each line slants further across the AV node row. The rate does not change. A long PR interval is usually a delay in the AV node, as drawn here.</p>
+    </article>
+    <article data-step="14" data-step-title="Second-degree AV block" data-kind="second" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Second-degree AV block</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">In <dfn data-def="A rhythm in which some signals from the atria cross to the ventricles and others are stopped.">second-degree AV block</dfn> some signals cross and some do not: a P wave stands alone, with no QRS complex after it. In the type drawn here, type I, the hold grows beat by beat until one signal is stopped, and the cycle starts again; here one beat in four drops. In type II the PR interval stays the same until a beat suddenly drops; that type usually sits lower down and is more dangerous.</p>
+    </article>
+    <article data-step="15" data-step-title="Third-degree AV block" data-kind="third" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Third-degree AV block</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">In <dfn data-def="A rhythm in which no signal crosses from the atria to the ventricles, so the two beat separately.">third-degree AV block</dfn>, also called complete heart block, no signal crosses. The atria keep the SA node's pace, but their P waves no longer lead to anything. Below the block a backup pacemaker, here in the bundle of His, fires its own escape beats, much more slowly. P waves and QRS complexes now march at their own rates, unlinked.</p>
+    </article>
+    <article data-step="16" data-step-title="Bundle branch block" data-kind="bbb" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Bundle branch block</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">In a <dfn data-def="A block in the left or the right bundle branch, so that one ventricle is reached late.">bundle branch block</dfn> one branch stops carrying the signal, here the left. The signal runs down the right branch, then creeps through ordinary muscle to reach the left ventricle late. The ventricles fire one after the other instead of together, so the QRS complex widens. In this example the AV node is untouched: the PR interval and the rate stay normal.</p>
+    </article>
+    <article data-step="17" data-step-title="Beta-blockers" data-kind="beta" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Beta-blockers</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">A <dfn data-def="A drug that blocks the beta receptors through which noradrenaline speeds the heart up.">beta-blocker</dfn> sits on the beta receptors, so noradrenaline from the sympathetic nerves cannot push the SA node as hard. The node fires less often and the heart rate falls: on the strip the beats spread further apart, and fewer fit in the same few seconds. This picture shows only that slower rate, with every signal still crossing.</p>
+    </article>
+    <article data-step="18" data-step-title="Non-dihydropyridine calcium channel blockers" data-kind="ccb" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Non-dihydropyridine calcium channel blockers</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption">SA and AV node cells use calcium channels to fire and to pass the signal on. <dfn data-def="Calcium channel blockers such as verapamil and diltiazem, which act on the heart's nodes as well as on blood vessels.">Non-dihydropyridine calcium channel blockers</dfn>, such as verapamil and diltiazem, block those channels. The SA node fires more slowly and the AV node holds each signal longer, so the beats spread out and the PR interval lengthens. The dihydropyridine kind acts mainly on blood vessels instead.</p>
+    </article>
+    <article data-step="19" data-step-title="Raised vagal tone" data-kind="vagal" hidden>
+      <p class="eyebrow">What changes it</p>
+      <h2 tabindex="-1">Raised vagal tone</h2>
+      <div class="visual" data-visual></div>
+      <p class="caption"><dfn data-def="More steady signalling down the vagus nerve to the heart, as in sleep or in trained athletes.">Raised vagal tone</dfn> means the vagus nerve is sending more signals, as in sleep or in trained athletes. Its acetylcholine slows the SA node and lengthens the AV node's hold: the rate falls and the PR interval grows, while every signal still crosses. Of the three slowing steps in this lesson's model, raised vagal tone slows the rate the most.</p>
+    </article>
+
+    <div class="step-nav">
+      <button type="button" data-step-back disabled>Back</button>
+      <span data-step-progress aria-live="polite">Step 1 of 19</span>
+      <button type="button" data-step-next>Next</button>
+    </div>
+    <p class="hint">Start with Next, or use the arrow keys. Under a moving picture: pause, drag to any moment, or slow it down. Underlined terms light up their part of the picture. The strips are the lesson's illustrative model, not real tracings: timings are stretched so each change can be seen.</p>
+  </section>
+
+  <section id="quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden></section>
+
+  <section id="summary" role="tabpanel" aria-labelledby="tab-summary" hidden></section>
+
+  <section id="clinical" role="tabpanel" aria-labelledby="tab-clinical" hidden>
+    <h2>Reference values, beside the model.</h2>
+    <p id="disclaimer" class="disclaimer">Loading reference values…</p>
+    <div class="cv-top">
+      <div id="clinical-visual" class="visual"></div>
+      <div class="cv-controls">
+        <div>
+          <label for="clinical-state">Show a rhythm, drug or state</label>
+          <select id="clinical-state"><option value="normal">Normal conduction</option></select>
+        </div>
+        <div>
+          <button type="button" id="clinical-reset">Back to normal</button>
+        </div>
+      </div>
+    </div>
+    <p id="state-summary" class="state-summary" aria-live="polite">Normal conduction.</p>
+    <details class="lx-fine">
+      <summary>The cited evidence for this state</summary>
+      <div id="state-evidence" class="model-note"></div>
+    </details>
+    <details class="lx-fine">
+      <summary>How to read these bars</summary>
+      <p>Grey-blue bands are the cited typical adult ranges; a black tick is a single cited typical value. The blue line is the lesson's teaching model, the same one Explore freely runs: choosing a state here sets its controls, and moving them there moves these markers. The model starts on the cited average heart rate and the cited AV node delay, and its backup paces sit inside their cited ranges. Its numbers are illustrative, never patient values, and these references are not decision rules. Arrows appear only where a quoted sentence states the direction; a state set up in Explore freely that matches none of the cited states shows no arrows.</p>
+      <p id="states-note"></p>
+    </details>
+    <div id="value-rows"></div>
+    <h3>Sources</h3>
+    <ul id="sources"></ul>
+    <p id="source-pages" class="model-note"></p>
+    <p id="load-error" class="load-error" hidden></p>
+  </section>
+
+  <section id="explore" role="tabpanel" aria-labelledby="tab-explore" hidden>
+    <h2>Slow it, block it, cut it. Watch the strip.</h2>
+    <p class="model-intro">An illustrative teaching model of the heart's wiring, beat by beat. Choose a rhythm, how far it has set in, and how much of each drug or nerve effect, and watch the rhythm strip and its ladder diagram over a dashed strip of normal. The numbers under it are the model's own.</p>
+    <div class="explore-grid">
+      <div id="explore-visual" class="visual"></div>
+      <div class="controls">
+        <fieldset>
+          <legend>The wiring</legend>
+          <label for="rhythm">Rhythm</label>
+          <select id="rhythm">
+            <option value="normal">Normal conduction</option>
+            <option value="first">First-degree AV block</option>
+            <option value="wenck">Second-degree AV block, type I</option>
+            <option value="mobitz2">Second-degree AV block, type II</option>
+            <option value="third">Third-degree AV block</option>
+            <option value="lbbb">Left bundle branch block</option>
+            <option value="rbbb">Right bundle branch block</option>
+            <option value="stop">SA node silent</option>
+          </select>
+          <label for="block">How far it has set in <output id="block-out" for="block"></output></label>
+          <input id="block" type="range" min="0" max="100" step="5" value="100">
+          <label for="escape">Backup below a third-degree block</label>
+          <select id="escape" disabled>
+            <option value="bundle">Bundle of His</option>
+            <option value="branches">Bundle branches</option>
+            <option value="purkinje">Purkinje fibres</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Drugs and nerves</legend>
+          <label for="beta">Beta-blocker effect <output id="beta-out" for="beta"></output></label>
+          <input id="beta" type="range" min="0" max="100" step="10" value="0">
+          <label for="ccb">Non-dihydropyridine calcium channel blocker effect <output id="ccb-out" for="ccb"></output></label>
+          <input id="ccb" type="range" min="0" max="100" step="10" value="0">
+          <label for="vagal">Raised vagal tone <output id="vagal-out" for="vagal"></output></label>
+          <input id="vagal" type="range" min="0" max="100" step="10" value="0">
+        </fieldset>
+        <button type="button" id="reset">Reset to normal</button>
+      </div>
+    </div>
+    <p id="model-results" class="model-results" aria-live="polite"></p>
+    <details>
+      <summary>How this teaching model works</summary>
+      <p>Time runs in normal cycles. The SA node fires at a steady pace; each signal reaches the AV node, is held there, and then reaches the ventricles. The PR interval is the hold plus a fixed share for the spread through the atria and down the fast wiring. The starting pace, the starting hold and the backups' paces come from the Clinical values data file.</p>
+      <p>First-degree block multiplies every hold. Type I second-degree block lets the hold grow over three beats and stops the fourth signal; type II stops every third signal with the hold unchanged. Third-degree block stops every signal, and the chosen backup fires on its own pace. A bundle branch block widens every QRS complex and leaves the timing alone.</p>
+      <p>Every backup keeps a timer that each ventricular beat starts again. If no signal arrives before the highest working backup's timer runs out (the AV node, or the bundle of His below a block in the AV node), it fires an escape beat. Beats that start in the bundle branches or the Purkinje fibres are wide, because they spread through ordinary muscle.</p>
+      <p>A beta-blocker slows only the SA node's pace here; a non-dihydropyridine calcium channel blocker and raised vagal tone slow the pace and lengthen the hold. Their effects multiply when combined. The model leaves out the body's reflexes, the effect of nerves and drugs on the backups themselves, and the heart's pumping, and its strips are drawings, not real tracings.</p>
+    </details>
+  </section>
+
+  <footer>Lesson 54 of The Lab · Added 2027-01-02 · <a href="/lab/">All lessons</a></footer>
+</main>
+</body>
+</html>

@@ -1597,5 +1597,20 @@
       "tool": "OpenAI Codex",
       "model": "gpt-6.1-terra"
     }
+  },
+  {
+    "slug": "conduction-system-heart-block",
+    "title": "The Conduction System and Heart Block",
+    "date": "2027-01-02",
+    "description": "The path of an impulse from the sinus node to the ventricular muscle, and what the rhythm does when that path delays or blocks.",
+    "category": "medicine",
+    "builder": {
+      "tool": "Claude Code",
+      "model": "claude-opus-5-5"
+    },
+    "reviewer": {
+      "tool": "OpenAI Codex",
+      "model": "gpt-6.1-terra"
+    }
   }
 ]
