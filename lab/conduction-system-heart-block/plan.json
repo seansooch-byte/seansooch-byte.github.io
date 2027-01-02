@@ -1,0 +1,240 @@
+{
+  "minutes": 29,
+  "prerequisites": ["autonomic-synapse", "cardiac-action-potential", "ecg-vectors-to-waves"],
+  "objectives": [
+    "Trace the heartbeat's signal from the SA node through the atria, the AV node, the bundle of His, the bundle branches and the Purkinje fibres to the ventricular muscle, and explain why the AV node holds it.",
+    "Read a rhythm strip and its ladder diagram: the P wave, the QRS complex, the PR interval, and whether each signal crosses to the ventricles.",
+    "Explain how backup pacemakers take over when no beat arrives from above, and why an escape rhythm is slower.",
+    "Tell first-, second- and third-degree AV block and bundle branch block apart, and predict how beta-blockers, non-dihydropyridine calcium channel blockers and raised vagal tone change the rhythm."
+  ],
+  "checks": {
+    "first": {
+      "prompt": "In first-degree AV block the AV node still passes every signal on to the ventricles, but it holds each one longer than normal. What does the strip show?",
+      "choices": [
+        "A longer PR interval, with a QRS complex after every P wave",
+        "Some P waves with no QRS complex after them",
+        "A slower rate, with a normal PR interval",
+        "A wider QRS complex"
+      ],
+      "answer": 0,
+      "why": "The PR interval is the time from the start of the P wave to the start of the QRS complex, and the AV node's hold is part of it. A longer hold stretches the PR interval, but since every signal still crosses, every P wave is still followed by a QRS complex and the rate does not change."
+    },
+    "second": {
+      "prompt": "In type I second-degree AV block, the AV node's hold grows with each beat until it fails to pass one signal on; then the cycle starts again. What happens on the strip?",
+      "choices": [
+        "The PR interval lengthens beat by beat, then one P wave stands alone, and the pattern repeats",
+        "Every P wave is followed by a QRS complex, after a long PR interval that stays the same",
+        "P waves and QRS complexes run at two separate rates, unlinked",
+        "The QRS complexes widen, but none are missing"
+      ],
+      "answer": 0,
+      "why": "Each beat's hold is longer than the last, so the PR interval grows; the signal that is stopped leaves a P wave with no QRS complex after it. The next signal finds the node rested and crosses with a shorter hold, so the cycle repeats. In this model one beat in four is dropped."
+    },
+    "third": {
+      "prompt": "In third-degree AV block no signal crosses from the atria to the ventricles, and a backup pacemaker below the block fires on its own. What do the atria and the ventricles do?",
+      "choices": [
+        "The atria keep their pace; the ventricles beat more slowly, out of step with them",
+        "Both stop beating until the block clears",
+        "Both slow down together and stay linked",
+        "The ventricles speed up to make up for the block"
+      ],
+      "answer": 0,
+      "why": "The SA node still fires the atria at its own pace, so P waves keep coming. The ventricles are driven by the backup below the block, which fires more slowly and takes no notice of the P waves, so the two run at separate rates."
+    },
+    "bbb": {
+      "prompt": "In left bundle branch block the left branch stops conducting, so the signal reaches the left ventricle late, creeping through ordinary muscle from the right side. How does the QRS complex change?",
+      "choices": [
+        "It widens, because the two ventricles fire one after the other",
+        "It disappears after every other P wave",
+        "It narrows, because only one side fires",
+        "It stays the same, because the AV node is untouched"
+      ],
+      "answer": 0,
+      "why": "Ordinary heart muscle carries the signal far more slowly than the bundle branches, so the left ventricle fires late and the ventricles take longer to fire as a whole. That longer firing is a wider QRS complex. The AV node is untouched in this example, so the PR interval and the rate stay normal."
+    },
+    "beta": {
+      "prompt": "A beta-blocker sits on the beta receptors of the SA node, so noradrenaline from the sympathetic nerves cannot push it as hard. What happens to the heart rate on the strip?",
+      "choices": [
+        "It falls: the beats spread further apart",
+        "It rises: the beats come closer together",
+        "It stays the same, because only the vagus nerve sets the rate",
+        "It turns irregular, with dropped beats"
+      ],
+      "answer": 0,
+      "why": "The sympathetic nerves speed the SA node up through its beta receptors. With those receptors blocked, the node fires less often, so the heart rate falls and the beats spread out on the strip. The picture shows only that slower rate, with every signal still crossing."
+    },
+    "ccb": {
+      "prompt": "A non-dihydropyridine calcium channel blocker blocks the calcium channels that SA node and AV node cells use to fire and to pass the signal on. What does the strip show?",
+      "choices": [
+        "A slower rate and a longer PR interval",
+        "A faster rate and a shorter PR interval",
+        "A wider QRS complex, with the rate unchanged",
+        "No change, because these drugs act only on blood vessels"
+      ],
+      "answer": 0,
+      "why": "With fewer calcium channels open, the SA node fires less often, so the rate falls, and the AV node holds each signal longer, so the PR interval lengthens. It is the dihydropyridine kind that acts mainly on blood vessels."
+    },
+    "vagal": {
+      "prompt": "The vagus nerve releases acetylcholine onto the SA node and the AV node. With raised vagal tone, what happens to the rhythm?",
+      "choices": [
+        "The rate falls and the PR interval lengthens, with every signal still crossing",
+        "The rate rises and the PR interval shortens",
+        "The atria and the ventricles beat at separate rates",
+        "The QRS complex widens"
+      ],
+      "answer": 0,
+      "why": "Acetylcholine slows the SA node's firing, so the rate falls, and lengthens the AV node's hold, so the PR interval grows. In this model the hold stays short enough that every signal still crosses."
+    }
+  },
+  "quiz": [
+    {
+      "id": "signal-path",
+      "objective": 1,
+      "step": "path",
+      "stem": "Which order does the signal of a normal heartbeat follow?",
+      "choices": [
+        "SA node, atria, AV node, bundle of His, bundle branches, Purkinje fibres",
+        "AV node, SA node, atria, bundle branches, bundle of His, Purkinje fibres",
+        "SA node, bundle branches, AV node, atria, Purkinje fibres, bundle of His",
+        "Purkinje fibres, bundle branches, bundle of His, AV node, atria, SA node"
+      ],
+      "answer": 0,
+      "why": "The SA node starts each beat and the atria fire first. The signal then crosses at the AV node, runs down the bundle of His into the two bundle branches, and the Purkinje fibres hand it to the ventricular muscle. Starting at the AV node is the common slip: it is a backup, not the first pacemaker."
+    },
+    {
+      "id": "why-hold",
+      "objective": 1,
+      "step": "av",
+      "stem": "Why does the AV node hold the signal for a moment before passing it on?",
+      "choices": [
+        "So the atria finish emptying into the ventricles before the ventricles squeeze",
+        "So the SA node can fire a second time",
+        "Because the signal has to cross the heart valves",
+        "So the Purkinje fibres can rest between beats"
+      ],
+      "answer": 0,
+      "why": "The hold means the atria squeeze and top up the ventricles first; only then does the signal race down to fire the ventricles. The valves do not carry the signal at all: a ring of fibrous tissue insulates the atria from the ventricles, and the AV node is the one way across."
+    },
+    {
+      "id": "pr-read",
+      "objective": 2,
+      "step": "pr",
+      "stem": "On a rhythm strip, where does the PR interval run?",
+      "choices": [
+        "From the start of the P wave to the start of the QRS complex",
+        "From the peak of one QRS complex to the peak of the next",
+        "From the end of the QRS complex to the start of the T wave",
+        "From the start of the P wave to the end of the T wave"
+      ],
+      "answer": 0,
+      "why": "The PR interval times the crossing: it starts as the atria begin to fire and ends as the ventricles begin to fire. Peak to peak is the time between beats, which sets the rate, not the PR interval."
+    },
+    {
+      "id": "ladder-stop",
+      "objective": 2,
+      "step": "second",
+      "stem": "On a ladder diagram, one signal's line stops in the AV node row at a red bar. What does the strip show at that beat?",
+      "choices": [
+        "A P wave with no QRS complex after it",
+        "A QRS complex with no P wave before it",
+        "A wide QRS complex",
+        "A normal beat after a long PR interval"
+      ],
+      "answer": 0,
+      "why": "The atria fired, so there is a P wave, but the signal was stopped in the AV node, so the ventricles did not fire and no QRS complex follows. A QRS with no P wave before it is what a backup pacemaker's escape beat looks like instead."
+    },
+    {
+      "id": "who-sets-rate",
+      "objective": 3,
+      "step": "backup",
+      "stem": "The AV node can fire on its own. Why does the SA node, not the AV node, normally set the heart rate?",
+      "choices": [
+        "The SA node fires fastest, so its beat reaches and resets the slower pacemakers before they fire",
+        "The AV node fires only when the vagus nerve tells it to",
+        "The SA node is the only tissue that carries the signal",
+        "The AV node fires faster but its beats are blocked"
+      ],
+      "answer": 0,
+      "why": "Every pacemaker lower down fires more slowly than the one above it. Each beat from the SA node arrives before the slower ones are ready and starts them over, so the fastest pacemaker always wins."
+    },
+    {
+      "id": "sa-silent",
+      "objective": 3,
+      "step": "escape",
+      "stem": "A patient's SA node falls silent. Which pacemaker most likely takes over, and how does the rate compare with before?",
+      "choices": [
+        "The AV node, at a slower rate",
+        "The Purkinje fibres, at a faster rate",
+        "The bundle branches, at the same rate",
+        "None: the heart stops until the SA node recovers"
+      ],
+      "answer": 0,
+      "why": "The fastest backup left usually takes charge; in this lesson that is the AV node, just below the atria (in a real heart other atrial cells can sometimes take over first). Every backup is slower than the SA node, so its escape beats come less often. Its signal still runs down the fast wiring, so the QRS complex stays narrow."
+    },
+    {
+      "id": "unlinked",
+      "objective": 4,
+      "step": "third",
+      "stem": "A strip shows P waves at a steady normal rate and QRS complexes at a slow, steady rate, with no fixed link between the two. Which is it?",
+      "choices": [
+        "Third-degree AV block",
+        "First-degree AV block",
+        "Bundle branch block",
+        "Raised vagal tone"
+      ],
+      "answer": 0,
+      "why": "When no signal crosses, the atria follow the SA node and the ventricles follow a slow backup below the block, so P waves and QRS complexes march at separate rates. In first-degree block and with raised vagal tone every P wave is still followed by a QRS complex."
+    },
+    {
+      "id": "long-fixed-pr",
+      "objective": 4,
+      "step": "first",
+      "stem": "A strip shows a long PR interval that is the same at every beat, and a QRS complex after every P wave. Which is it?",
+      "choices": [
+        "First-degree AV block",
+        "Second-degree AV block, type I",
+        "Third-degree AV block",
+        "Left bundle branch block"
+      ],
+      "answer": 0,
+      "why": "Every signal crosses, only late: that is first-degree block. In type I second-degree block the PR interval grows from beat to beat until a P wave stands alone; in third-degree block P waves and QRS complexes are not linked at all."
+    },
+    {
+      "id": "wide-qrs",
+      "objective": 4,
+      "step": "bbb",
+      "stem": "A strip shows a normal rate and a normal PR interval, but every QRS complex is wide. Which of these fits best?",
+      "choices": [
+        "A bundle branch block",
+        "First-degree AV block",
+        "A beta-blocker",
+        "Raised vagal tone"
+      ],
+      "answer": 0,
+      "why": "A wide QRS complex means the ventricles took longer to fire, and a block in one bundle branch is one possible cause: one ventricle is reached late through ordinary muscle. The other three change the rate or the PR interval, not the width of the QRS complex."
+    },
+    {
+      "id": "verapamil",
+      "objective": 4,
+      "step": "ccb",
+      "stem": "A patient starts verapamil, a non-dihydropyridine calcium channel blocker. Which change on the strip fits its action on the heart's nodes?",
+      "choices": [
+        "A slower rate and a longer PR interval",
+        "A wider QRS complex",
+        "P waves with no link to the QRS complexes",
+        "A faster rate"
+      ],
+      "answer": 0,
+      "why": "Verapamil blocks the calcium channels the nodes use, so the SA node fires less often and the AV node holds each signal longer. The bundle branches and the ventricular muscle conduct as before, so the QRS complex keeps its width."
+    }
+  ],
+  "takeaways": [
+    "Each heartbeat starts in the SA node, spreads through the atria, is held in the AV node, then runs down the bundle of His, the bundle branches and the Purkinje fibres to the ventricular muscle.",
+    "The AV node is the only electrical way across from the atria to the ventricles, and its hold lets the atria empty before the ventricles squeeze.",
+    "On a rhythm strip the P wave is the atria firing, the QRS complex the ventricles firing, and the PR interval the time the signal takes to cross; in this lesson's model most of it is the AV node's hold.",
+    "Pacemakers lower down fire more slowly; when no beat arrives from above, the fastest one left fires escape beats.",
+    "First-degree AV block delays every signal (a long PR interval), second-degree block stops some (P waves with no QRS complex), and third-degree block stops them all, so the atria and a slow backup below the block beat separately.",
+    "A bundle branch block reaches one ventricle late, so the QRS complex widens.",
+    "Beta-blockers, non-dihydropyridine calcium channel blockers and raised vagal tone all slow the heart rate; in this lesson the calcium channel blocker and the vagus nerve also lengthen the AV node's hold."
+  ]
+}

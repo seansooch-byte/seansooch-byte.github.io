@@ -1,0 +1,185 @@
+{
+  "disclaimer": "Typical adult reference ranges; labs vary; not for clinical decisions.",
+  "about": "Every reference number and every arrow rests on a verbatim excerpt from OpenStax Anatomy and Physiology 2e, Sections 19.2 and 19.4, quoted with its section heading and page address. A direction the excerpts do not state is left out of a state's shifts and shown as not stated. Units are kept exactly as each sentence writes them. The teaching model's starting point is in modelBaseline: illustrative choices, not reference values.",
+  "modelBaseline": {
+    "about": "Where the illustrative teaching model starts. The SA node's pace is set on the cited average resting heart rate, the backups' own paces inside their cited ranges, and the AV node's hold on its cited typical delay. prRest is the model's own share of the PR interval outside the AV node (the spread through the atria and down the fast wiring): a model setting with no cited value.",
+    "sinusRate": 75, "avDelay": 100, "prRest": 60, "avNodeRate": 50, "bundleRate": 35, "branchRate": 25, "purkinjeRate": 18
+  },
+  "sources": {
+    "os192": "Betts JG, Young KA, Wise JA, Johnson E, Poe B, Kruse DH, Korol O, Johnson JE, Womble M, DeSaix P. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Chapter 19, The Cardiovascular System: The Heart; Section 19.2, Cardiac Muscle and Electrical Activity. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
+    "os194": "Betts JG, Young KA, Wise JA, Johnson E, Poe B, Kruse DH, Korol O, Johnson JE, Womble M, DeSaix P. Anatomy and Physiology 2e. Houston (TX): OpenStax, Rice University; 2022. Chapter 19, The Cardiovascular System: The Heart; Section 19.4, Cardiac Physiology. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology"
+  },
+  "values": [
+    {
+      "id": "hr", "label": "Resting heart rate (ventricular beats)", "unit": "bpm",
+      "low": 60, "high": 100, "typical": 75, "display": "60 to 100, average about 75", "decimals": 0,
+      "source": "os194", "where": "Section 19.4 Cardiac Physiology, Resting Cardiac Output",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology",
+      "excerpt": "An average resting HR would be approximately 75 bpm but could range from 60\u2013100 in some individuals.",
+      "modelKey": "hr",
+      "scale": [10, 110],
+      "note": "The model counts the beats of the ventricles, the ones felt as a pulse."
+    },
+    {
+      "id": "avDelay", "label": "Delay at the AV node", "unit": "ms",
+      "low": null, "high": null, "typical": 100, "display": "approximately 100", "decimals": 0,
+      "source": "os192", "where": "Section 19.2 Cardiac Muscle and Electrical Activity, Conduction System of the Heart, caption of Figure 19.19",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
+      "excerpt": "there is a delay of approximately 100 ms",
+      "modelKey": "avDelay",
+      "scale": [0, 650],
+      "note": "The source gives one typical value, not a range. In type I second-degree block the model's hold grows beat by beat, and the marker shows the longest hold before the stopped signal. When no signal crosses, there is no hold to show."
+    },
+    {
+      "id": "avNodeRate", "label": "AV node's own rate, without the SA node", "unit": "beats per minute",
+      "low": 40, "high": 60, "typical": null, "display": "40 to 60", "decimals": 0,
+      "source": "os192", "where": "Section 19.2 Cardiac Muscle and Electrical Activity, Comparative Rates of Conduction System Firing",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
+      "excerpt": "Without the SA node, the AV node would generate a heart rate of 40\u201360 beats per minute.",
+      "modelKey": "avNodeRate",
+      "note": "A backup pace: the model's setting for it, which drives the ventricles only when no signal arrives from above in time."
+    },
+    {
+      "id": "bundleRate", "label": "AV bundle's own rate, with the AV node blocked", "unit": "impulses per minute",
+      "low": 30, "high": 40, "typical": null, "display": "approximately 30 to 40", "decimals": 0,
+      "source": "os192", "where": "Section 19.2 Cardiac Muscle and Electrical Activity, Comparative Rates of Conduction System Firing",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
+      "excerpt": "If the AV node were blocked, the atrioventricular bundle would fire at a rate of approximately 30\u201340 impulses per minute.",
+      "modelKey": "bundleRate",
+      "note": "The model's backup below a complete block at the AV node, unless a lower one is chosen in Explore freely."
+    },
+    {
+      "id": "branchRate", "label": "Bundle branches' own rate", "unit": "impulses per minute",
+      "low": 20, "high": 30, "typical": null, "display": "20 to 30", "decimals": 0,
+      "source": "os192", "where": "Section 19.2 Cardiac Muscle and Electrical Activity, Comparative Rates of Conduction System Firing",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
+      "excerpt": "The bundle branches would have an inherent rate of 20\u201330 impulses per minute, and the Purkinje fibers would fire at 15\u201320 impulses per minute.",
+      "modelKey": "branchRate"
+    },
+    {
+      "id": "purkinjeRate", "label": "Purkinje fibres' own rate", "unit": "impulses per minute",
+      "low": 15, "high": 20, "typical": null, "display": "15 to 20", "decimals": 0,
+      "source": "os192", "where": "Section 19.2 Cardiac Muscle and Electrical Activity, Comparative Rates of Conduction System Firing",
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
+      "excerpt": "The bundle branches would have an inherent rate of 20\u201330 impulses per minute, and the Purkinje fibers would fire at 15\u201320 impulses per minute.",
+      "modelKey": "purkinjeRate"
+    }
+  ],
+  "statesNote": "This tab cites only Sections 19.2 and 19.4. No reference row is given for the PR interval or the width of the QRS complex, because neither section gives a value for them that could be quoted word for word; the lesson's model still prints both.",
+  "states": [
+    {
+      "id": "normal", "label": "Normal conduction", "kind": "physiologic", "reference": true,
+      "summary": "The SA node sets the pace and every signal crosses the AV node after a short delay.",
+      "shifts": {},
+      "source": "os192", "where": "Section 19.2 Cardiac Muscle and Electrical Activity, Conduction System of the Heart, caption of Figure 19.19",
+      "evidence": [
+        { "source": "os192", "where": "Section 19.2 Cardiac Muscle and Electrical Activity, Conduction System of the Heart, caption of Figure 19.19",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
+          "excerpt": "there is a delay of approximately 100 ms" },
+        { "source": "os194", "where": "Section 19.4 Cardiac Physiology, Resting Cardiac Output",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology",
+          "excerpt": "An average resting HR would be approximately 75 bpm but could range from 60\u2013100 in some individuals." }
+      ],
+      "unstatedNote": "This is the reference state the others are compared with, so it carries no arrows.",
+      "model": { "rhythm": "normal" }
+    },
+    {
+      "id": "first", "label": "First-degree AV block", "kind": "disease",
+      "summary": "Every impulse is conducted, but late: a delay in conduction that is visible as a longer PR interval.",
+      "shifts": {},
+      "source": "os192", "where": "Section 19.2 Cardiac Muscle and Electrical Activity, Electrocardiogram",
+      "evidence": [
+        { "source": "os192", "where": "Section 19.2 Cardiac Muscle and Electrical Activity, Electrocardiogram",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
+          "excerpt": "A first-degree or partial block indicates a delay in conduction between the SA and AV nodes." },
+        { "source": "os192", "where": "Section 19.2 Cardiac Muscle and Electrical Activity, Electrocardiogram",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
+          "excerpt": "Should there be a delay in passage of the impulse from the SA node to the AV node, it would be visible in the PR interval." }
+      ],
+      "locationNote": "Where the delay lies: the OpenStax sentence places it between the SA and AV nodes, a simplification. A long PR interval can come from slow conduction anywhere along the path from the atria down to the ventricles: through the atria, in the AV node (the usual site) or in the His-Purkinje system. The lesson draws it in the AV node, as one example.",
+      "unstatedNote": "The excerpts give no value, and this tab has no cited PR row, so no arrow is shown; they give no direction for the heart rate either. The markers are the model's own: it draws the delay as a longer hold in the AV node and leaves the rate unchanged.",
+      "model": { "rhythm": "first" }
+    },
+    {
+      "id": "second", "label": "Second-degree AV block", "kind": "disease",
+      "summary": "Some impulses from the SA node reach the AV node and continue, while others do not.",
+      "shifts": {},
+      "source": "os192", "where": "Section 19.2 Cardiac Muscle and Electrical Activity, Electrocardiogram",
+      "evidence": [
+        { "source": "os192", "where": "Section 19.2 Cardiac Muscle and Electrical Activity, Electrocardiogram",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
+          "excerpt": "A second-degree or incomplete block occurs when some impulses from the SA node reach the AV node and continue, while others do not." }
+      ],
+      "unstatedNote": "The excerpt names no value and no direction, so no arrow is shown. The markers are the model's own: with some signals stopped it counts fewer ventricular beats, and in the type I pattern it draws the hold growing before each stopped signal.",
+      "model": { "rhythm": "wenck" }
+    },
+    {
+      "id": "third", "label": "Third-degree AV block (block at the AV node)", "kind": "disease",
+      "summary": "There is no correlation between atrial activity and ventricular activity; with the AV node blocked, the atrioventricular bundle fires on its own.",
+      "shifts": {},
+      "source": "os192", "where": "Section 19.2 Cardiac Muscle and Electrical Activity, Electrocardiogram",
+      "evidence": [
+        { "source": "os192", "where": "Section 19.2 Cardiac Muscle and Electrical Activity, Electrocardiogram",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
+          "excerpt": "In the third-degree or complete block, there is no correlation between atrial activity (the P wave) and ventricular activity (the QRS complex)." },
+        { "source": "os192", "where": "Section 19.2 Cardiac Muscle and Electrical Activity, Comparative Rates of Conduction System Firing",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
+          "excerpt": "If the AV node were blocked, the atrioventricular bundle would fire at a rate of approximately 30\u201340 impulses per minute." }
+      ],
+      "unstatedNote": "The first excerpt defines the block: atrial and ventricular activity no longer match. The second gives the backup's own pace. Neither sentence states a change in the heart rate, so no arrow is shown. The markers are the model's own: its backup in the bundle drives the ventricles at that bundle's pace. No direction is given for the AV node's delay either; with no signal crossing, the model has none to show.",
+      "model": { "rhythm": "third", "escape": "bundle" }
+    },
+    {
+      "id": "bbb", "label": "Bundle branch block (left, in the model)", "kind": "disease",
+      "summary": "A block within either the left or the right atrioventricular bundle branch.",
+      "shifts": {},
+      "source": "os192", "where": "Section 19.2 Cardiac Muscle and Electrical Activity, Electrocardiogram",
+      "evidence": [
+        { "source": "os192", "where": "Section 19.2 Cardiac Muscle and Electrical Activity, Electrocardiogram",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
+          "excerpt": "Bundle branch blocks occur within either the left or right atrioventricular bundle branches." }
+      ],
+      "unstatedNote": "The excerpt names no value and no direction, so no arrow is shown. The width of the QRS complex, which the lesson shows widening, has no cited row here.",
+      "model": { "rhythm": "lbbb" }
+    },
+    {
+      "id": "beta", "label": "Beta-blockers", "kind": "drug",
+      "summary": "They block the receptors through which the sympathetic nerves act on the heart, slowing the heart rate.",
+      "shifts": { "hr": "down" },
+      "source": "os194", "where": "Section 19.4 Cardiac Physiology, Heart Rates, Cardiovascular Centers",
+      "evidence": [
+        { "source": "os194", "where": "Section 19.4 Cardiac Physiology, Heart Rates, Cardiovascular Centers",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology",
+          "excerpt": "Some cardiac medications (for example, beta blockers) work by blocking these receptors, thereby slowing HR" }
+      ],
+      "unstatedNote": "The excerpt states the heart rate only, so the state's one arrow is the heart rate. The teaching model, in the lesson and here, likewise applies a beta-blocker to the SA node's pace only and leaves the AV node's delay as it is.",
+      "model": { "beta": 1 }
+    },
+    {
+      "id": "ccb", "label": "Calcium channel blockers (the non-dihydropyridine kind in the model)", "kind": "drug",
+      "summary": "They bind to calcium channels and slow the heart rate.",
+      "shifts": { "hr": "down" },
+      "source": "os194", "where": "Section 19.4 Cardiac Physiology, Heart Rates, Other Factors Influencing Heart Rate",
+      "evidence": [
+        { "source": "os194", "where": "Section 19.4 Cardiac Physiology, Heart Rates, Other Factors Influencing Heart Rate",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology",
+          "excerpt": "Drugs known as calcium channel blockers slow HR by binding to these channels and blocking or slowing" }
+      ],
+      "unstatedNote": "The sentence continues past the quoted words; only its opening is quoted here. It speaks of calcium channel blockers as a class; the lesson's step and the model show the non-dihydropyridine kind. No arrow is given for the AV node's delay, which the model also lengthens.",
+      "model": { "ccb": 1 }
+    },
+    {
+      "id": "vagal", "label": "Raised vagal tone", "kind": "physiologic",
+      "summary": "More steady signalling down the vagus nerve to the heart. The quoted sentence gives the action of ACh (acetylcholine) on the heart's pacemaker cells.",
+      "shifts": {},
+      "source": "os194", "where": "Section 19.4 Cardiac Physiology, Heart Rates, Cardiovascular Centers",
+      "evidence": [
+        { "source": "os194", "where": "Section 19.4 Cardiac Physiology, Heart Rates, Cardiovascular Centers",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology",
+          "excerpt": "ACh slows HR by opening chemical- or ligand-gated potassium ion channels to slow the rate of spontaneous depolarization, which extends repolarization and increases the time before the next spontaneous depolarization occurs." }
+      ],
+      "unstatedNote": "No arrow is shown. The quoted sentence says ACh slows the heart rate, but it does not say that the vagus nerve releases ACh, and no sentence saying so could be copied word for word from Section 19.4 for this tab. So the heart-rate direction is not claimed for raised vagal tone here. The markers are the model's own: it slows the SA node's pace and lengthens the AV node's hold, as the lesson shows.",
+      "model": { "vagal": 1 }
+    }
+  ]
+}
